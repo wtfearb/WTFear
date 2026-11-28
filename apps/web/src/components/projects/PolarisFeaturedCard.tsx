@@ -47,16 +47,16 @@ export function PolarisFeaturedCard(): React.ReactElement {
                 <span className="font-mono text-[10px] uppercase tracking-wider text-[#717684] block mb-2">
                   SYSTEM COMPONENTS
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <ul aria-label="Technology stack" className="flex flex-wrap gap-2 list-none m-0 p-0">
                   {['Next.js 15', 'PostgreSQL 16', 'Drizzle ORM', 'Autonomous Ledger'].map((tech) => (
-                    <span
+                    <li
                       key={tech}
                       className="px-2.5 py-1 bg-[#F4F5F8] border border-[#E2E2E8] rounded-[3px] font-mono text-[11px] text-[#3F414A]"
                     >
                       {tech}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </div>
 

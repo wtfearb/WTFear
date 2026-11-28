@@ -49,33 +49,36 @@ export function Header(): React.ReactElement {
           </Link>
 
           {/* Center Navigation with Active Orange Bottom Bar */}
-          <nav className="hidden lg:flex items-center gap-8" aria-label="Main Navigation">
-            {NAV_ITEMS.map((item) => {
-              const isActive =
-                item.href === '/'
-                  ? pathname === '/'
-                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
+          <nav className="hidden lg:block" aria-label="Primary navigation">
+            <ul className="flex items-center gap-8 list-none m-0 p-0">
+              {NAV_ITEMS.map((item) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
-              return (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className={`font-sans text-[13.5px] transition-colors relative py-1.5 ${
-                    isActive
-                      ? 'font-semibold text-[#0A0A0C]'
-                      : 'font-medium text-[#4B4E59] hover:text-[#0A0A0C]'
-                  }`}
-                >
-                  {item.label}
-                  {isActive && (
-                    <span
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C83E1B]"
-                      aria-hidden="true"
-                    />
-                  )}
-                </Link>
-              );
-            })}
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      className={`font-sans text-[13.5px] transition-colors relative py-1.5 inline-block ${
+                        isActive
+                          ? 'font-semibold text-[#0A0A0C]'
+                          : 'font-medium text-[#4B4E59] hover:text-[#0A0A0C]'
+                      }`}
+                    >
+                      {item.label}
+                      {isActive && (
+                        <span
+                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C83E1B]"
+                          aria-hidden="true"
+                        />
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
           </nav>
 
           {/* Right Primary CTAs (Desktop + Mobile) & Mobile Menu Toggle */}

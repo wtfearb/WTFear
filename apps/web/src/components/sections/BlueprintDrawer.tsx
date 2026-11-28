@@ -152,16 +152,16 @@ export function BlueprintDrawer({ blueprintId, onClose }: BlueprintDrawerProps):
               <div className="font-mono text-xs uppercase text-[var(--color-terminal-muted)] mb-1">
                 Target Production Stack
               </div>
-              <div className="flex flex-wrap gap-1.5 font-mono text-xs">
+              <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 font-mono text-xs list-none m-0 p-0">
                 {blueprint.stack.map((item) => (
-                  <span
+                  <li
                     key={item}
                     className="border border-[var(--color-terminal-border)] px-2 py-0.5 text-white"
                   >
                     {item}
-                  </span>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           </div>
         </div>

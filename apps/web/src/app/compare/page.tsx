@@ -19,11 +19,20 @@ export const metadata: Metadata = {
     url: '/compare',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=compare',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB Engineering Comparisons & Tradeoffs',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Engineering Comparisons & Tradeoffs',
     description: PAGE_DESCRIPTION,
+    images: ['/api/og?slug=compare'],
   },
 };
 

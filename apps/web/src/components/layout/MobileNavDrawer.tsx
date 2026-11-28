@@ -77,25 +77,28 @@ export function MobileNavDrawer({
             </button>
           </div>
 
-          <nav className="flex flex-col space-y-3 font-sans text-sm font-medium">
-            {[
-              { href: '/', label: 'Home' },
-              { href: '/services', label: 'Services' },
-              { href: '/blueprints', label: 'Engineering Blueprints' },
-              { href: '/playbooks', label: 'Playbooks & Guides' },
-              { href: '/projects', label: 'Projects' },
-              { href: '/about', label: 'About' },
-              { href: '/contact', label: 'Contact' },
-            ].map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={onClose}
-                className="py-1.5 text-[#3F414A] hover:text-[#C83E1B] transition-colors"
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label="Mobile navigation">
+            <ul className="flex flex-col space-y-3 font-sans text-sm font-medium list-none m-0 p-0">
+              {[
+                { href: '/', label: 'Home' },
+                { href: '/services', label: 'Services' },
+                { href: '/blueprints', label: 'Engineering Blueprints' },
+                { href: '/playbooks', label: 'Playbooks & Guides' },
+                { href: '/projects', label: 'Projects' },
+                { href: '/about', label: 'About' },
+                { href: '/contact', label: 'Contact' },
+              ].map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={onClose}
+                    className="block py-1.5 text-[#3F414A] hover:text-[#C83E1B] transition-colors"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
 

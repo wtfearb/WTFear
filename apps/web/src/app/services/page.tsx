@@ -21,12 +21,21 @@ export const metadata: Metadata = {
     url: '/services',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=services',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB AI Automation, Agentic AI & SaaS Engineering Services',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI Automation, Agentic AI & SaaS Engineering',
     description:
       'Custom AI workflow automation, multi-agent RAG systems, enterprise LLM engineering, B2B SaaS portals, and distributed pipelines by WTFearB.',
+    images: ['/api/og?slug=services'],
   },
 };
 

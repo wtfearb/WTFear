@@ -160,16 +160,16 @@ export async function ProjectsPreviewSection(): Promise<React.ReactElement> {
 
                 {/* Technology Tags & CTA */}
                 <div className="pt-5 mt-auto border-t border-[#E0E2E7] flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
+                  <ul aria-label="Technology stack" className="flex flex-wrap gap-2 list-none m-0 p-0">
                     {['Next.js 15', 'PostgreSQL 16', 'Drizzle ORM', 'TypeScript 5.7'].map((tech) => (
-                      <span
+                      <li
                         key={tech}
                         className="px-2.5 py-1 bg-[#F7F7F9] border border-[#E0E2E7] rounded-[3px] font-mono text-[11px] font-medium text-[#596171]"
                       >
                         {tech}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   <Link
                     href="/projects/polaris-erp"

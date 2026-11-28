@@ -21,12 +21,21 @@ export const metadata: Metadata = {
     url: '/blueprints',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=blueprints',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB AI & Distributed Engineering Blueprints',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'AI & Distributed Engineering Blueprints',
     description:
       'Reference architectures for governed RAG triage agents, multi-tenant Postgres SaaS portals, and distributed integration pipelines.',
+    images: ['/api/og?slug=blueprints'],
   },
 };
 
@@ -300,16 +309,16 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
                       {aiTriage.stack.map((tech) => (
-                        <span
+                        <li
                           key={tech}
                           className="rounded-[2px] border border-[#E2E2E8] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-mono text-[#0A0A0C] font-semibold"
                         >
                           {tech}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
                   {/* Action Row */}
@@ -376,16 +385,16 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
                       {saasPortal.stack.map((tech) => (
-                        <span
+                        <li
                           key={tech}
                           className="rounded-[2px] border border-[#E2E2E8] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-mono text-[#0A0A0C] font-semibold"
                         >
                           {tech}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
                   {/* Action Row */}
@@ -442,16 +451,16 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <div className="flex flex-wrap gap-1.5">
+                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
                       {eventSpine.stack.map((tech) => (
-                        <span
+                        <li
                           key={tech}
                           className="rounded-[2px] border border-[#E2E2E8] bg-[#FFFFFF] px-2.5 py-1 text-[11px] font-mono text-[#0A0A0C] font-semibold"
                         >
                           {tech}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
 
                   {/* Action Row */}

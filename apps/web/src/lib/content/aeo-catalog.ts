@@ -89,7 +89,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
       {
         dimension: 'IP & Code Ownership',
         wtfearApproach:
-          '100% client GitHub organization ownership from commit #1. Zero vendor lock-in.',
+          '100% client GitHub organization ownership from commit #1 and portable standard-stack code.',
         alternativeApproach:
           'Proprietary internal frameworks, delayed repository transfers, or licensing retainers.',
       },
@@ -174,7 +174,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
       'Why mission-critical production workflows require code-governed schemas, vector indexing, and CI test harnesses.',
     summary:
       'See why production systems require PostgreSQL RLS, pgvector HNSW hybrid search, and Pydantic validation over brittle Zapier or Bubble scripts.',
-    keyMetric: 'Sub-45ms Code vs. Fragile Multi-Second Wrappers',
+    keyMetric: 'Indexed Hybrid SQL Code vs. Multi-Second Wrappers',
     comparisonTarget: 'No-Code AI Wrappers & DIY Tools',
     questionHeading:
       'Why do mission-critical workflows outgrow no-code automation wrappers?',
@@ -206,7 +206,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
       {
         dimension: 'Latency & Reliability',
         wtfearApproach:
-          'Sub-45ms single-query pgvector + BM25 search, sub-15ms edge webhook intake, and automated DLQ replay.',
+          'Single-query pgvector + BM25 search (< 50ms indexed target), fast edge webhook intake, and automated DLQ replay.',
         alternativeApproach:
           'Chained HTTP webhooks with 3,000-8,000ms latency and silent failure drops during outages.',
       },
@@ -364,7 +364,7 @@ export const PLAYBOOKS: Record<string, PlaybookData> = {
       'Step-by-step engineering playbook for building deterministic RAG governance, Reciprocal Rank Fusion, and CI-blocking 50-case evaluation suites.',
     summary:
       'A principal engineer guide to building zero-hallucination agentic retrieval systems in Python 3.12, FastAPI, and PostgreSQL 16.',
-    targetLatency: 'Retriever < 45ms, Orchestrator < 1,400ms',
+    targetLatency: 'Retriever < 50ms indexed, Orchestrator < 1,400ms',
     stack: ['Python 3.12', 'Pydantic v2', 'FastAPI', 'Golden Eval Harness', 'Astral uv'],
     questionHeading:
       'How do you guarantee zero unverified hallucinations in a production RAG pipeline?',
@@ -412,12 +412,12 @@ def verify_autonomous_citations(self) -> Self:
       'Complete guide for pgvector HNSW and lexical BM25 search in PostgreSQL 16 with Row-Level Security and Reciprocal Rank Fusion.',
     summary:
       'Architecting single-query multi-tenant hybrid search without external vector database dependencies or synchronization drift.',
-    targetLatency: 'p95 query latency < 45ms across 1M chunks',
+    targetLatency: 'p95 query latency < 50ms indexed across partitioned chunks',
     stack: ['PostgreSQL 16', 'pgvector', 'HNSW', 'BM25 RRF', 'Row-Level Security'],
     questionHeading:
       'Why combine pgvector HNSW with PostgreSQL Row-Level Security in one database?',
     answerFirst:
-      'Co-locating embeddings inside PostgreSQL 16 alongside relational tenant tables eliminates sync drift between primary databases and external vector stores. By pairing HNSW vector indexes with GIN lexical indexes and Row-Level Security policies inside a single transaction, queries enforce cryptographic tenant isolation with sub-45ms p95 latency across million-chunk workloads.',
+      'Co-locating embeddings inside PostgreSQL 16 alongside relational tenant tables eliminates sync drift between primary databases and external vector stores. By pairing HNSW vector indexes with GIN lexical indexes and Row-Level Security policies inside a single transaction, queries enforce cryptographic tenant isolation with single-query indexed p95 latency (< 50ms target).',
     definitionLead:
       'PostgreSQL 16 Hybrid Search combines pgvector HNSW cosine distance with ParadeDB BM25 (pg_search) / Lexical FTS (ts_rank_cd) RRF inside a single transaction secured by Row-Level Security (RLS).',
     keywords: [
@@ -435,7 +435,7 @@ def verify_autonomous_citations(self) -> Self:
       {
         heading: '2. Production HNSW & GIN Index Provisioning',
         content:
-          'Provision an HNSW index with m = 16 and ef_construction = 64 for sub-45ms cosine distance searches (<=>), paired with a STORED tsvector column and GIN index for lexical search.',
+          'Provision an HNSW index with m = 16 and ef_construction = 64 for fast indexed cosine distance searches (<=>), paired with a STORED tsvector column and GIN index for lexical search.',
         codeSnippet: `CREATE INDEX idx_knowledge_chunks_hnsw 
     ON knowledge_chunks USING hnsw (embedding vector_cosine_ops)
     WITH (m = 16, ef_construction = 64);

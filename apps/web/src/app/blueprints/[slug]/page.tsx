@@ -21,11 +21,7 @@ export async function generateMetadata({
   if (!blueprint) return {};
 
   const canonicalUrl = `${SITE_URL}/blueprints/${blueprint.id}`;
-  const ogImageUrl = `${SITE_URL}/api/og?title=${encodeURIComponent(
-    blueprint.title
-  )}&badge=${encodeURIComponent(blueprint.badge)}&duration=${encodeURIComponent(
-    blueprint.durationLabel
-  )}`;
+  const ogImageUrl = `${SITE_URL}/api/og?slug=${encodeURIComponent(blueprint.id)}`;
 
   const cleanSummary =
     blueprint.summary.length > 150 ? `${blueprint.summary.slice(0, 147)}...` : blueprint.summary;
@@ -204,16 +200,16 @@ export default async function BlueprintPage({
                 <div className="font-mono text-xs uppercase text-[var(--color-ink-muted)] font-semibold">
                   Production Stack
                 </div>
-                <div className="flex flex-wrap gap-2 font-mono text-xs">
+                <ul aria-label="Technology stack" className="flex flex-wrap gap-2 font-mono text-xs list-none m-0 p-0">
                   {blueprint.stack.map((item) => (
-                    <span
+                    <li
                       key={item}
                       className="border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] px-2.5 py-1 text-[var(--color-ink-secondary)]"
                     >
                       {item}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             </aside>
           </div>

@@ -34,12 +34,21 @@ export const metadata: Metadata = {
     url: '/contact',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=contact',
+        width: 1200,
+        height: 630,
+        alt: 'Contact WTFearB Principal Engineers',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Contact WTFearB Principal Engineers',
     description:
       'Engage directly with WTFearB principal engineers to scope custom AI automation, governed RAG systems, or enterprise SaaS platforms.',
+    images: ['/api/og?slug=contact'],
   },
 };
 

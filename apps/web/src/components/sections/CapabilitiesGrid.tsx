@@ -313,7 +313,7 @@ export function CapabilitiesGrid(): React.ReactElement {
                   <span className="text-[#C83E1B] font-bold">END-TO-END DELIVERY</span>
                 </div>
                 <div className="font-mono text-[11px] leading-relaxed text-[#9FA3B0]">
-                  Grounded systems engineering with transparent architecture and zero vendor lock-in.
+                  Grounded systems engineering with transparent architecture and full client code ownership.
                 </div>
               </div>
             </aside>
@@ -580,16 +580,16 @@ export function CapabilitiesGrid(): React.ReactElement {
 
                 <div>
                   {/* WORK-TYPE TAGS */}
-                  <div className="flex flex-wrap gap-1.5 mb-5 mt-auto">
+                  <ul aria-label="Capability tags" className="flex flex-wrap gap-1.5 mb-5 mt-auto list-none p-0">
                     {card.tags.map((tag) => (
-                      <span
+                      <li
                         key={tag}
                         className="px-2.5 py-1 bg-[#F9F9FB] border border-[#E2E2E8] rounded-[3px] font-mono text-[10.5px] sm:text-[11px] font-medium text-[#3F414A]"
                       >
                         {tag}
-                      </span>
+                      </li>
                     ))}
-                  </div>
+                  </ul>
 
                   {/* BOTTOM CTA BAR */}
                   <div className="pt-3.5 border-t border-[#E2E2E8] flex items-center justify-between gap-2">

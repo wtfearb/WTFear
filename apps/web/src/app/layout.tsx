@@ -57,7 +57,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/api/og',
+        url: '/api/og?slug=home',
         width: 1200,
         height: 630,
         alt: 'WTFearB Engineering Studio',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
     title: 'WTFearB — Custom AI Software & Automation Agency',
     description:
       'WTFearB engineers governed multi-agent AI systems, custom RAG pipelines, enterprise ERPs, and B2B SaaS platforms. Make What If Work with senior rigor.',
-    images: ['/api/og'],
+    images: ['/api/og?slug=home'],
   },
   robots: {
     index: true,

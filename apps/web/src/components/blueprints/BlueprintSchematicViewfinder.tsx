@@ -61,7 +61,7 @@ export function BlueprintSchematicViewfinder({
                 pgvector HNSW + BM25 RRF
               </span>
             </div>
-            <span className="font-mono text-[9px] text-[#5A5D6A] mt-2 block">&lt; 45ms</span>
+            <span className="font-mono text-[9px] text-[#5A5D6A] mt-2 block">&lt; 50ms</span>
           </div>
 
           {/* Node 3 (Highlighted Gate) */}
@@ -173,7 +173,7 @@ export function BlueprintSchematicViewfinder({
                 Zero-Leakage SSR + React 19 RSC Stream
               </span>
             </div>
-            <span className="font-mono text-[9px] text-[#8C90A0] mt-3 block">&lt; 180ms LCP</span>
+            <span className="font-mono text-[9px] text-[#8C90A0] mt-3 block">&lt; 200ms TTFB</span>
           </div>
         </div>
       </div>

@@ -388,8 +388,8 @@ export function AdminDashboardClient({
           ? (editingProject.keyFeatures as string).split('\n').filter(Boolean)
           : [],
         architectureNodesJson: editingProject.architectureNodesJson || [
-          { id: 'node_1', label: 'Ingress Gateway', role: 'Validation', latency: '< 15ms' },
-          { id: 'node_2', label: 'Processing Core', role: 'Execution', latency: '< 45ms' },
+          { id: 'node_1', label: 'Ingress Gateway', role: 'Validation', latency: 'Ingress Stage' },
+          { id: 'node_2', label: 'Processing Core', role: 'Execution', latency: 'Async Stage' },
         ],
         isPublished: editingProject.isPublished ?? true,
       };

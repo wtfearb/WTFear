@@ -22,8 +22,8 @@ const SPECIALIST_PLATFORMS: readonly SpecialistPlatform[] = [
     buyer: 'VP SALES / HEAD OF CX',
     title: 'NexusVoice — Sovereign Real-Time Voice AI',
     description:
-      'Low-latency sovereign conversational voice AI platform designed for automated call dispatch, inbound qualification, and real-time telephony routing via direct WebRTC and SIP integration.',
-    moat: 'Direct WebRTC & SIP trunking with zero vendor lock-in and streaming audio turn-taking.',
+      'Modular conversational voice AI reference architecture designed for automated call dispatch, inbound qualification, and real-time telephony routing via WebRTC and SIP trunking.',
+    moat: 'Modular WebRTC & SIP voice pipeline (LiveKit-ready with pluggable STT/TTS providers) and streaming audio turn-taking.',
     repoUrl: 'https://github.com/wtfear/NexusVoice',
     renderDiagram: () => (
       <svg viewBox="0 0 112 84" fill="none" className="w-full h-full block">
@@ -94,7 +94,7 @@ const SPECIALIST_PLATFORMS: readonly SpecialistPlatform[] = [
         {/* Sweep Needle */}
         <line x1="56" y1="42" x2="76" y2="22" stroke="#C83E1B" strokeWidth="1.5" />
         <text x="56" y="78" textAnchor="middle" fill="#898E99" fontFamily="monospace" fontSize="7">
-          3s SCAN
+          WEB AUDIT
         </text>
       </svg>
     ),
@@ -132,8 +132,8 @@ const SPECIALIST_PLATFORMS: readonly SpecialistPlatform[] = [
     buyer: 'CHIEF STRATEGY OFFICER / PRODUCT',
     title: 'NexusPersona — Autonomous Multi-Agent Persona Engine',
     description:
-      'Multi-agent simulation engine that models synthetic user cohorts and structured executive decision debates using calibrated psychometric constraint vectors.',
-    moat: 'Psychometric Big Five constraint vectors preventing drift across multi-turn debate loops.',
+      'Multi-agent persona and structured debate simulation engine modeling synthetic user cohorts and executive decision reviews with pluggable LLM adapters.',
+    moat: 'Psychometric Big Five constraint vectors and pluggable LLM adapters for multi-turn debate loops.',
     repoUrl: 'https://github.com/wtfear/NexusPersona',
     renderDiagram: () => (
       <svg viewBox="0 0 112 84" fill="none" className="w-full h-full block">

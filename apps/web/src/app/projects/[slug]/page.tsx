@@ -47,6 +47,8 @@ export async function generateMetadata({
   const shortTitle = SHORT_TITLES[project.slug] || `${project.title} — Systems Monograph`;
   const cleanSummary = project.summary.length > 150 ? `${project.summary.slice(0, 147)}...` : project.summary;
 
+  const ogImageUrl = `${SITE_URL}/api/og?slug=${encodeURIComponent(project.slug)}`;
+
   return {
     title: shortTitle,
     description: cleanSummary,
@@ -59,11 +61,13 @@ export async function generateMetadata({
       url: canonicalUrl,
       siteName: 'WTFearB',
       type: 'article',
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: shortTitle }],
     },
     twitter: {
       card: 'summary_large_image',
       title: shortTitle,
       description: cleanSummary,
+      images: [ogImageUrl],
     },
   };
 }
@@ -240,7 +244,7 @@ export default async function ProjectDetailPage({
             <div className="flex items-center gap-3 text-xs sm:text-sm font-mono text-emerald-900">
               <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 shrink-0" />
               <span>
-                <strong className="text-emerald-950 font-bold uppercase tracking-wider">Production Outcome:</strong>{' '}
+                <strong className="text-emerald-950 font-bold uppercase tracking-wider">Reference Architecture:</strong>{' '}
                 {project.outcomesSummary}
               </span>
             </div>
@@ -285,7 +289,7 @@ export default async function ProjectDetailPage({
                     System Architecture
                   </span>
                   <h2 className="text-xl font-bold text-[var(--color-ink-primary)] mt-1">
-                    Distributed Node Topology &amp; Latency Budget
+                    Distributed Node Topology &amp; Stage Boundaries
                   </h2>
                 </div>
                 <span className="font-mono text-xs text-[var(--color-ink-muted)]">
@@ -314,7 +318,7 @@ export default async function ProjectDetailPage({
                     </div>
                     {node.latency && (
                       <div className="mt-3 pt-2 border-t border-[var(--color-border-hairline)] text-[10px] text-[var(--color-accent-signal)] font-semibold">
-                        Budget: {node.latency}
+                        Stage: {node.latency}
                       </div>
                     )}
                   </div>
@@ -352,16 +356,16 @@ export default async function ProjectDetailPage({
                 <h2 className="text-lg font-bold text-[var(--color-ink-primary)] mb-4">
                   Verified Dependencies
                 </h2>
-                <div className="flex flex-wrap gap-2">
+                <ul aria-label="Technology stack" className="flex flex-wrap gap-2 list-none m-0 p-0">
                   {stack.map((t) => (
-                    <span
+                    <li
                       key={t}
                       className="font-mono text-xs px-2.5 py-1 border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink-secondary)]"
                     >
                       {t}
-                    </span>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
 
               <div className="mt-8 pt-6 border-t border-[var(--color-border-hairline)]">

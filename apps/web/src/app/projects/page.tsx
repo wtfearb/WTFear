@@ -23,12 +23,21 @@ export const metadata: Metadata = {
     url: '/projects',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=projects',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB Flagship AI, ERP & SaaS Engineering Platforms',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Flagship AI, ERP & SaaS Engineering Work',
     description:
       'Explore WTFearB’s 10 flagship platforms including PolarisERP, NexusVoice, VegaDocs, NexusAudit, and CapellaBI with live deployments and repos.',
+    images: ['/api/og?slug=projects'],
   },
 };
 

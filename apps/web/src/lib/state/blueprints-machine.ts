@@ -49,7 +49,7 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
         stepIndex: '02',
         title: 'Hybrid Reciprocal Rank Fusion Retrieval',
         specification: 'PostgreSQL 16 combines dense pgvector HNSW cosine similarity (<=>) with ParadeDB BM25 (pg_search) / Lexical FTS (ts_rank_cd) RRF in a single indexed query.',
-        latencyTarget: '< 45ms',
+        latencyTarget: '< 50ms indexed target',
       },
       {
         stepIndex: '03',
@@ -79,8 +79,8 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
       {
         stepIndex: '02',
         title: 'Server-Rendered Multi-Tenant Data Layer',
-        specification: 'PostgreSQL 16 RLS policies isolate organization records with zero ORM overhead; React Server Components stream UI chunks with sub-second LCP.',
-        latencyTarget: '< 180ms',
+        specification: 'PostgreSQL 16 RLS policies isolate organization records with zero ORM overhead; React Server Components stream UI chunks with fast SSR rendering.',
+        latencyTarget: '< 200ms SSR TTFB',
       },
       {
         stepIndex: '03',

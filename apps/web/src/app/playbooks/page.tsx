@@ -19,11 +19,20 @@ export const metadata: Metadata = {
     url: '/playbooks',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=playbooks',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB Engineering Playbooks & Tech Guides',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Engineering Playbooks & Tech Guides',
     description: PAGE_DESCRIPTION,
+    images: ['/api/og?slug=playbooks'],
   },
 };
 
@@ -97,16 +106,16 @@ export default function PlaybooksIndexPage(): React.ReactElement {
                       {pb.targetLatency}
                     </div>
 
-                    <div className="flex flex-wrap gap-1.5 mb-4">
+                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 mb-4 list-none m-0 p-0">
                       {pb.stack.map((t) => (
-                        <span
+                        <li
                           key={t}
                           className="font-mono text-[11px] px-2 py-0.5 border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink-secondary)]"
                         >
                           {t}
-                        </span>
+                        </li>
                       ))}
-                    </div>
+                    </ul>
 
                     <Link
                       href={`/playbooks/${pb.slug}`}

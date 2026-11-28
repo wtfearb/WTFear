@@ -31,7 +31,7 @@ const STACK_ROWS: readonly StackRow[] = [
     layer: 'Hybrid Vector & Lexical',
     technology: 'PostgreSQL 16 + pgvector HNSW + BM25 GIN + Drizzle ORM',
     role: 'Single-round Reciprocal Rank Fusion + strict tenant Row-Level Security',
-    latencyTarget: 'p95 < 45ms query',
+    latencyTarget: 'p95 < 50ms indexed query',
     verificationGate: 'RLS multi-tenant isolation unit tests + HNSW recall > 95%',
   },
   {
@@ -76,7 +76,7 @@ export function TechStackMatrix(): React.ReactElement {
           </div>
           <div className="max-w-md md:border-l md:border-[#E2E2E8] md:pl-6">
             <p className="text-sm text-[#5B616E] leading-relaxed">
-              Every layer in our production blueprint is chosen for latency determinism, type safety, and zero vendor lock-in. No fragile low-code wrappers or black-box abstractions.
+              Every layer in our production blueprint is chosen for latency determinism, type safety, and full client code ownership. No fragile low-code wrappers or black-box abstractions.
             </p>
           </div>
         </div>

@@ -19,12 +19,21 @@ export const metadata: Metadata = {
     url: '/about',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=about',
+        width: 1200,
+        height: 630,
+        alt: 'About WTFearB — Governed AI & Engineering',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'About WTFearB — Governed AI & Engineering',
     description:
       'Learn how WTFearB combines frontier AI engineering and systems rigor to build governed AI agents, custom ERPs, and resilient software platforms.',
+    images: ['/api/og?slug=about'],
   },
 };
 

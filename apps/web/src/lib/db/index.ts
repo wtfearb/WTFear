@@ -613,11 +613,8 @@ export async function ensureDatabaseSeeded(): Promise<void> {
     if (!db) return;
 
     try {
-      // 1. Check & seed portfolio projects
-      const existingProjects = await db
-        .select({ id: schema.portfolioProjects.id })
-        .from(schema.portfolioProjects)
-        .limit(1);
+      // 1. Check, seed & sync canonical flagship portfolio projects
+      const existingProjects = await db.select().from(schema.portfolioProjects);
 
       if (existingProjects.length === 0) {
         console.log('[DB] Seeding 10 Flagship Portfolio Projects to Neon DB...');
@@ -644,6 +641,25 @@ export async function ensureDatabaseSeeded(): Promise<void> {
               updatedAt: new Date(p.updatedAt),
             })
             .onConflictDoNothing();
+        }
+      } else {
+        for (const row of existingProjects) {
+          const canonical = SEED_PORTFOLIO_PROJECTS.find((p) => p.id === row.id);
+          if (canonical && !row.outcomesSummary.startsWith('Reference architecture')) {
+            await db
+              .update(schema.portfolioProjects)
+              .set({
+                summary: canonical.summary,
+                problem: canonical.problem,
+                solution: canonical.solution,
+                architectureNodesJson: canonical.architectureNodesJson as unknown,
+                stackTags: canonical.stackTags as unknown,
+                keyFeatures: canonical.keyFeatures as unknown,
+                outcomesSummary: canonical.outcomesSummary,
+                updatedAt: new Date(),
+              })
+              .where(eq(schema.portfolioProjects.id, row.id));
+          }
         }
       }
 

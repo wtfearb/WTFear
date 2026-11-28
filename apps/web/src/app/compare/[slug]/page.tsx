@@ -20,6 +20,8 @@ export async function generateMetadata({
   const comp = COMPARISONS[slug];
   if (!comp) return {};
 
+  const ogImageUrl = `${SITE_URL}/api/og?slug=${encodeURIComponent(slug)}`;
+
   return {
     title: comp.shortTitle,
     description: comp.metaDescription,
@@ -32,11 +34,13 @@ export async function generateMetadata({
       url: `${SITE_URL}/compare/${slug}`,
       siteName: 'WTFearB',
       type: 'article',
+      images: [{ url: ogImageUrl, width: 1200, height: 630, alt: comp.shortTitle }],
     },
     twitter: {
       card: 'summary_large_image',
       title: comp.shortTitle,
       description: comp.metaDescription,
+      images: [ogImageUrl],
     },
   };
 }

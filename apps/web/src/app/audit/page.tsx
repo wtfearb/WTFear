@@ -20,12 +20,21 @@ export const metadata: Metadata = {
     url: '/audit',
     siteName: 'WTFearB',
     type: 'website',
+    images: [
+      {
+        url: '/api/og?slug=audit',
+        width: 1200,
+        height: 630,
+        alt: 'WTFearB Architecture Review & Project Inquiry',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Architecture Review & Project Inquiry',
     description:
       'Direct technical bottleneck diagnosis with a Principal Systems Engineer. Zero sales reps, mathematically bounded deliverables.',
+    images: ['/api/og?slug=audit'],
   },
 };
 

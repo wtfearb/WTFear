@@ -120,9 +120,9 @@ export function Footer(): React.ReactElement {
               CONNECT
             </div>
 
-            <div className="space-y-3">
+            <ul className="space-y-3 list-none m-0 p-0">
               {/* Row 1: Studio Email */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
+              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${STUDIO_EMAIL}`}
@@ -130,10 +130,10 @@ export function Footer(): React.ReactElement {
                 >
                   {STUDIO_EMAIL}
                 </a>
-              </div>
+              </li>
 
               {/* Row 2: Support Email */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
+              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
@@ -141,10 +141,10 @@ export function Footer(): React.ReactElement {
                 >
                   {SUPPORT_EMAIL}
                 </a>
-              </div>
+              </li>
 
               {/* Row 3: WhatsApp */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
+              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={WHATSAPP_URL}
@@ -154,10 +154,10 @@ export function Footer(): React.ReactElement {
                 >
                   {WHATSAPP_NUMBER_DISPLAY}
                 </a>
-              </div>
+              </li>
 
               {/* Row 4: LinkedIn */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
+              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <LinkedInIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={LINKEDIN_URL}
@@ -167,10 +167,10 @@ export function Footer(): React.ReactElement {
                 >
                   WTFearB on LinkedIn
                 </a>
-              </div>
+              </li>
 
               {/* Row 5: X */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
+              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <XIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={X_URL}
@@ -180,8 +180,8 @@ export function Footer(): React.ReactElement {
                 >
                   @wtfearb on X
                 </a>
-              </div>
-            </div>
+              </li>
+            </ul>
 
             {/* Bottom 1-click Demo Modal Action */}
             <div className="mt-5 pt-3 border-t border-[#242731]">
@@ -265,20 +265,6 @@ export function Footer(): React.ReactElement {
               </span>
             </button>
           </div>
-        </div>
-
-        {/* Machine-Readable & Feeds (Hidden visually for humans, preserved in DOM for AI search crawlers) */}
-        <div className="sr-only overflow-hidden w-px h-px" aria-hidden="false">
-          <nav aria-label="Machine Feeds">
-            <Link href="/llms.txt">/llms.txt (AI Crawler Context)</Link>
-            <Link href="/llms-full.txt">/llms-full.txt (Technical Corpus)</Link>
-            <Link href="/compare/traditional-dev-agencies">WTFearB vs Traditional Consultancies</Link>
-            <Link href="/playbooks/governed-rag-evaluation-harness">
-              Playbook: Eliminating Hallucinations in RAG
-            </Link>
-            <Link href="/sitemap.xml">/sitemap.xml</Link>
-            <Link href="/robots.txt">/robots.txt</Link>
-          </nav>
         </div>
       </div>
     </footer>
