@@ -1,0 +1,127 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { NextRequest } from 'next/server';
+
+const {
+  createAuditLeadMock,
+  upsertVisitorSessionMock,
+  recordActivityEventMock,
+  sendAuditEmailsMock,
+} = vi.hoisted(() => ({
+  createAuditLeadMock: vi.fn(async (lead: Record<string, unknown>) => lead),
+  upsertVisitorSessionMock: vi.fn(async (s: Record<string, unknown>) => ({
+    ...s,
+    id: s.id || 'sid_mock_audit',
+  })),
+  recordActivityEventMock: vi.fn(async (evt: Record<string, unknown>) => evt),
+  sendAuditEmailsMock: vi.fn(async () => ({
+    studioEmailSent: true,
+    visitorEmailSent: true,
+    emailDispatched: true,
+    errors: [],
+  })),
+}));
+
+vi.mock('@/lib/db', () => ({
+  createAuditLead: createAuditLeadMock,
+  upsertVisitorSession: upsertVisitorSessionMock,
+  recordActivityEvent: recordActivityEventMock,
+}));
+
+vi.mock('@/lib/email/mailer', () => ({
+  sendAuditEmails: sendAuditEmailsMock,
+}));
+
+import { POST } from '@/app/api/audit/route';
+
+let ipCounter = 1;
+function makeAuditRequest(
+  payload: Record<string, unknown> | string,
+  headers: Record<string, string> = {}
+): NextRequest {
+  const ip = `198.51.100.${ipCounter++}`;
+  const rawBody = typeof payload === 'string' ? payload : JSON.stringify(payload);
+  return new NextRequest('http://localhost/api/audit', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-forwarded-for': ip,
+      ...headers,
+    },
+    body: rawBody,
+  });
+}
+
+describe('POST /api/audit validation & booking contract', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('accepts a valid booking payload with ONLY email (optional Short Description) and Custom Topic', async () => {
+    const req = makeAuditRequest({
+      email: 'Founder@Acme.io',
+      focusArea: 'Mobile App & CRM Sync',
+    });
+
+    const res = await POST(req);
+    const data = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(data.ok).toBe(true);
+    expect(data.referenceId).toMatch(/^WTFB-\d{4}-/);
+
+    expect(createAuditLeadMock).toHaveBeenCalledTimes(1);
+    const persistedLead = createAuditLeadMock.mock.calls[0][0] as Record<string, unknown>;
+    expect(persistedLead.workEmail).toBe('founder@acme.io');
+    expect(persistedLead.bottleneckDescription).toBe('No additional description provided.');
+    expect((persistedLead.calculatorSnapshotJson as Record<string, unknown>).focusArea).toBe(
+      'Mobile App & CRM Sync'
+    );
+  });
+
+  it('rejects invalid or empty email addresses with 400 INVALID_EMAIL', async () => {
+    for (const badEmail of ['', '   ', 'not-an-email', 'missing@tld', `${'a'.repeat(250)}@x.com`]) {
+      const res = await POST(makeAuditRequest({ email: badEmail }));
+      const data = await res.json();
+      expect(res.status).toBe(400);
+      expect(data.error).toBe('INVALID_EMAIL');
+    }
+    expect(createAuditLeadMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects oversized bottleneck descriptions (>3000 chars) and oversized names (>120 chars) with 400', async () => {
+    const tooLongDescRes = await POST(
+      makeAuditRequest({
+        email: 'cto@enterprise.io',
+        bottleneckDescription: 'x'.repeat(3001),
+      })
+    );
+    expect(tooLongDescRes.status).toBe(400);
+    expect((await tooLongDescRes.json()).error).toBe('BOTTLENECK_TOO_LONG');
+
+    const tooLongNameRes = await POST(
+      makeAuditRequest({
+        email: 'cto@enterprise.io',
+        name: 'n'.repeat(121),
+      })
+    );
+    expect(tooLongNameRes.status).toBe(400);
+    expect((await tooLongNameRes.json()).error).toBe('NAME_TOO_LONG');
+    expect(createAuditLeadMock).not.toHaveBeenCalled();
+  });
+
+  it('rejects requests when any honeypot trap field is populated', async () => {
+    for (const trapField of ['website', 'honeypot', '_gotcha', '_hp']) {
+      const res = await POST(
+        makeAuditRequest({
+          email: 'bot@spam.example',
+          [trapField]: 'http://spam.example',
+        })
+      );
+      const data = await res.json();
+      expect(res.status).toBe(400);
+      expect(data.error).toBe('INVALID_REQUEST');
+    }
+    expect(createAuditLeadMock).not.toHaveBeenCalled();
+    expect(sendAuditEmailsMock).not.toHaveBeenCalled();
+  });
+});
