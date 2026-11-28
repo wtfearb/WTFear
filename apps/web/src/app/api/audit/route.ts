@@ -204,6 +204,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const incomingSessionId =
       typeof body.sessionId === 'string'
         ? body.sessionId
+        : typeof body.sessionToken === 'string'
+        ? body.sessionToken
         : req.headers.get('x-session-id') || undefined;
     const sessionToken = incomingSessionId
       ? incomingSessionId.trim().slice(0, 64)
@@ -271,7 +273,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         ipHash,
         country: rawCountry?.slice(0, 64),
         city: formattedCity,
-        deviceType: parseDeviceSummary(userAgent, 'desktop'),
+        deviceType: parseDeviceSummary(userAgent),
         userAgent,
         entryPath: rawSourcePage,
         lastPath: rawSourcePage,

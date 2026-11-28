@@ -25,6 +25,26 @@ interface AdminDashboardClientProps {
 }
 
 type TabType = 'telemetry' | 'leads' | 'projects' | 'pricing';
+type VisitorFilter = 'all' | 'humans' | 'identified' | 'bots';
+
+const BTN_PRIMARY =
+  'inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-[#C83E1B] hover:bg-[#B33516] border border-[#C83E1B] text-white font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 font-semibold transition-colors cursor-pointer disabled:opacity-50';
+const BTN_SECONDARY =
+  'inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-[#14161B] hover:bg-[#1C1F27] border border-[#2A2D38] hover:border-[#4A4E5E] text-[#D8DBE6] hover:text-white font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 font-semibold transition-colors cursor-pointer disabled:opacity-50';
+const BTN_DESTRUCTIVE =
+  'inline-flex items-center justify-center gap-1.5 rounded-[2px] bg-red-950/20 hover:bg-red-950/45 border border-red-500/35 hover:border-red-400 text-red-400 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 font-semibold transition-colors cursor-pointer disabled:opacity-50';
+
+function formatCompactLastActive(isoOrDate: Date | string): string {
+  const ts = new Date(isoOrDate).getTime();
+  if (Number.isNaN(ts)) return '—';
+  const diffSec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+  if (diffSec < 60) return `${diffSec}s ago`;
+  if (diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
+  const d = new Date(ts);
+  const hh = String(d.getHours()).padStart(2, '0');
+  const mm = String(d.getMinutes()).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
 
 function formatReferrerHost(referrer: string | null): string {
   if (!referrer) return 'Direct';
@@ -186,6 +206,10 @@ export function AdminDashboardClient({
   // Leads Filter State
   const [leadStatusFilter, setLeadStatusFilter] = useState<string>('ALL');
   const [leadSearch, setLeadSearch] = useState<string>('');
+
+  // Visitor Filter State
+  const [visitorFilter, setVisitorFilter] = useState<VisitorFilter>('humans');
+  const [visitorSearch, setVisitorSearch] = useState<string>('');
 
   // --------------------------------------------------------------------------
   // ACTIONS
@@ -481,9 +505,9 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={() => setInspectModalData(null)}
-                className="text-xs text-[#717482] hover:text-white px-2 py-1 border border-[#272A34]"
+                className={BTN_SECONDARY}
               >
-                [ESC / ×]
+                ESC / Close
               </button>
             </div>
             <pre className="mt-4 p-4 border border-[#272A34] bg-[#0C0D10] text-[#00E599] text-xs leading-relaxed overflow-x-auto overflow-y-auto flex-1 font-mono">
@@ -493,7 +517,7 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={() => setInspectModalData(null)}
-                className="px-4 py-1.5 bg-[#272A34] text-white text-xs hover:bg-[#3F414A]"
+                className={BTN_SECONDARY}
               >
                 Close Inspector
               </button>
@@ -522,9 +546,9 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={() => setProjectEditorOpen(false)}
-                className="text-xs text-[#717482] hover:text-white px-2 py-1 border border-[#272A34]"
+                className={BTN_SECONDARY}
               >
-                [ESC / ×]
+                ESC / Close
               </button>
             </div>
 
@@ -716,14 +740,14 @@ export function AdminDashboardClient({
                 <button
                   type="button"
                   onClick={() => setProjectEditorOpen(false)}
-                  className="px-4 py-2 border border-[#272A34] text-[#9B9EAD] hover:text-white"
+                  className={BTN_SECONDARY}
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={projectSaving}
-                  className="px-5 py-2 bg-[#C83E1B] text-white font-bold hover:bg-[#E04D26] disabled:opacity-50"
+                  className={BTN_PRIMARY}
                 >
                   {projectSaving ? 'Saving...' : 'Save Project Record →'}
                 </button>
@@ -759,28 +783,40 @@ export function AdminDashboardClient({
             </div>
           </div>
 
-          <div className="flex items-center gap-3 self-start md:self-auto text-xs">
+          <div className="flex flex-wrap items-center gap-2.5 self-start md:self-auto">
             <button
               type="button"
               onClick={refreshAllData}
               disabled={isRefreshing}
-              className="px-3 py-1.5 border border-[#272A34] bg-[#0C0D10] text-[#C4C7D4] hover:text-white hover:border-[#3F414A] transition-colors cursor-pointer disabled:opacity-50"
+              className={BTN_SECONDARY}
+              title="Refresh Live Data"
             >
-              {isRefreshing ? '↻ Syncing...' : '↻ Refresh Live Data'}
+              <span
+                className={`h-2 w-2 rounded-full ${
+                  isRefreshing ? 'bg-amber-400 animate-pulse' : 'bg-emerald-400'
+                }`}
+                aria-hidden="true"
+              />
+              <span>{isRefreshing ? 'Syncing...' : 'Refresh'}</span>
+              {lastUpdatedLabel && (
+                <span className="text-[#8B90A0] font-normal">
+                  · Synced {lastUpdatedLabel}
+                </span>
+              )}
             </button>
             <Link
               href="/"
               target="_blank"
-              className="px-3 py-1.5 border border-[#272A34] bg-[#0C0D10] text-[#C4C7D4] hover:text-white hover:border-[#3F414A] transition-colors"
+              className={BTN_SECONDARY}
             >
-              ↗ View Live Site
+              ↗ Live Site
             </Link>
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3 py-1.5 border border-red-500/30 bg-red-950/20 text-red-300 hover:bg-red-950/40 transition-colors cursor-pointer"
+              className={BTN_DESTRUCTIVE}
             >
-              [ESC / Logout]
+              Logout
             </button>
           </div>
         </div>
@@ -815,34 +851,67 @@ export function AdminDashboardClient({
         {/* TAB 01: LIVE TELEMETRY & VISITOR JOURNEY INSPECTOR                 */}
         {/* ================================================================== */}
         {activeTab === 'telemetry' && (() => {
-          const selectedSession = sessions.find((s) => s.id === selectedSessionId) || null;
+          const humanCount = sessions.filter((s) => !s.isBot).length;
+          const identifiedCount = sessions.filter((s) => Boolean(s.identifiedEmail)).length;
+          const botCount = sessions.filter((s) => s.isBot).length;
+
+          const searchNeedle = visitorSearch.trim().toLowerCase();
+          const filteredSessions = sessions.filter((s) => {
+            if (visitorFilter === 'humans' && s.isBot) return false;
+            if (visitorFilter === 'identified' && !s.identifiedEmail) return false;
+            if (visitorFilter === 'bots' && !s.isBot) return false;
+
+            if (!searchNeedle) return true;
+            const hay = [
+              s.sessionToken,
+              s.identifiedEmail,
+              s.identifiedName,
+              s.outreachLead,
+              s.outreachRef,
+              s.utmSource,
+              s.networkOrg,
+              s.city,
+              s.country,
+              s.deviceSummary,
+              s.referrer,
+              s.lastPath,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            return hay.includes(searchNeedle);
+          });
+
+          const selectedSession =
+            sessions.find((s) => s.id === selectedSessionId) ||
+            filteredSessions[0] ||
+            null;
+
+          const filterTabs: readonly {
+            readonly id: VisitorFilter;
+            readonly label: string;
+            readonly count: number;
+          }[] = [
+            { id: 'all', label: `All (${sessions.length})`, count: sessions.length },
+            { id: 'humans', label: `Humans Only (${humanCount})`, count: humanCount },
+            {
+              id: 'identified',
+              label: `Identified Leads (${identifiedCount})`,
+              count: identifiedCount,
+            },
+            { id: 'bots', label: `Bots / Crawlers (${botCount})`, count: botCount },
+          ];
+
           return (
             <div className="space-y-8">
-              {/* Top Section Toolbar with Refresh & Timestamp */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                  <h2 className="text-xs font-bold uppercase tracking-widest text-white">
-                    REAL-TIME VISITOR TELEMETRY &amp; CONVERSION JOURNEYS
-                  </h2>
-                  <p className="text-[11px] text-[#717482] mt-0.5">
-                    Strictly sourced from Neon Postgres tables (`visitor_sessions`, `activity_events`, `audit_leads`). Zero placeholder metrics.
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  {lastUpdatedLabel && (
-                    <span className="text-[11px] text-[#717482]">
-                      Synced: {lastUpdatedLabel}
-                    </span>
-                  )}
-                  <button
-                    type="button"
-                    onClick={refreshAllData}
-                    disabled={isRefreshing}
-                    className="px-3.5 py-1.5 border border-[#C83E1B]/50 bg-[#0C0D10] text-white hover:border-[#C83E1B] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
-                  >
-                    {isRefreshing ? 'Refreshing...' : '↻ Refresh Live Data'}
-                  </button>
-                </div>
+              {/* Section Heading (Single Refresh lives in top header bar) */}
+              <div>
+                <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+                  REAL-TIME VISITOR TELEMETRY &amp; CONVERSION JOURNEYS
+                </h2>
+                <p className="text-[11px] text-[#717482] mt-0.5">
+                  Strictly sourced from Neon Postgres tables (`visitor_sessions`, `activity_events`, `audit_leads`). Zero placeholder metrics.
+                </p>
               </div>
 
               {/* KPI Strip (Strictly 0 when empty) */}
@@ -907,38 +976,109 @@ export function AdminDashboardClient({
               {/* Visitor Sessions & Full Journey Inspector */}
               <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
                 {/* Left/Main Table: Visitor Sessions */}
-                <div className="xl:col-span-7 border border-[#272A34] bg-[#14161B] p-5">
-                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-4">
-                    <div>
-                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-                        Visitor Sessions ({sessions.length})
-                      </h3>
-                      <p className="text-[11px] text-[#717482] mt-0.5">
-                        Click any session row to inspect that visitor&apos;s complete activity timeline
-                      </p>
+                <div className="xl:col-span-7 border border-[#272A34] bg-[#14161B] p-5 min-w-0">
+                  <div className="flex flex-col gap-3 pb-3 border-b border-[#272A34] mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div>
+                        <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                          Visitor Sessions ({filteredSessions.length}
+                          {filteredSessions.length !== sessions.length
+                            ? ` / ${sessions.length}`
+                            : ''}
+                          )
+                        </h3>
+                        <p className="text-[11px] text-[#717482] mt-0.5">
+                          Click any session row to inspect that visitor&apos;s complete activity timeline
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Smart Visitor Filter Bar + Search */}
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1">
+                      <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Visitor segment filters">
+                        {filterTabs.map((ft) => {
+                          const isActive = visitorFilter === ft.id;
+                          return (
+                            <button
+                              key={ft.id}
+                              type="button"
+                              onClick={() => setVisitorFilter(ft.id)}
+                              className={
+                                isActive
+                                  ? 'inline-flex items-center justify-center rounded-[2px] bg-[#C83E1B] border border-[#C83E1B] text-white font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-1.5 font-semibold cursor-pointer transition-colors'
+                                  : 'inline-flex items-center justify-center rounded-[2px] bg-[#0C0D10] border border-[#2A2D38] text-[#9B9EAD] hover:text-white hover:border-[#4A4E5E] font-mono text-[10px] uppercase tracking-[0.08em] px-2.5 py-1.5 font-semibold cursor-pointer transition-colors'
+                              }
+                            >
+                              {ft.label}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <div className="sm:w-56 shrink-0">
+                        <input
+                          type="text"
+                          value={visitorSearch}
+                          onChange={(e) => setVisitorSearch(e.target.value)}
+                          placeholder="Search email, lead, org, city..."
+                          aria-label="Filter visitor sessions"
+                          className="w-full rounded-[2px] px-2.5 py-1.5 border border-[#2A2D38] bg-[#0C0D10] text-white text-[11px] font-mono placeholder:text-[#5A5D6A] focus:outline-none focus:border-[#C83E1B]"
+                        />
+                      </div>
                     </div>
                   </div>
 
-                  {sessions.length === 0 ? (
-                    <div className="py-12 text-center border border-dashed border-[#272A34] bg-[#0C0D10]/60 text-xs text-[#717482]">
-                      No visitor sessions recorded yet
+                  {filteredSessions.length === 0 ? (
+                    <div className="py-12 px-4 text-center border border-dashed border-[#272A34] bg-[#0C0D10]/60 text-xs text-[#717482] space-y-3">
+                      <p>
+                        {sessions.length === 0
+                          ? 'No visitor sessions recorded yet'
+                          : `No sessions match the "${filterTabs.find((f) => f.id === visitorFilter)?.label}" filter${searchNeedle ? ` and search "${visitorSearch}"` : ''}.`}
+                      </p>
+                      {sessions.length > 0 && visitorFilter !== 'all' && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setVisitorFilter('all');
+                            setVisitorSearch('');
+                          }}
+                          className={BTN_SECONDARY}
+                        >
+                          Show All ({sessions.length})
+                        </button>
+                      )}
                     </div>
                   ) : (
-                    <div className="overflow-x-auto">
-                      <table className="w-full text-left text-xs border-collapse">
+                    <div className="w-full overflow-x-auto">
+                      <table className="w-full table-fixed text-left text-xs border-collapse">
                         <thead>
                           <tr className="border-b border-[#272A34] bg-[#0C0D10] text-[#717482]">
-                            <th className="p-2.5 font-semibold uppercase">Session &amp; Identity</th>
-                            <th className="p-2.5 font-semibold uppercase">Location &amp; Device</th>
-                            <th className="p-2.5 font-semibold uppercase">Referrer</th>
-                            <th className="p-2.5 font-semibold uppercase text-center">Pages</th>
-                            <th className="p-2.5 font-semibold uppercase text-center">Clicks</th>
-                            <th className="p-2.5 font-semibold uppercase text-right">Last Active</th>
+                            <th className="w-[32%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                              Session &amp; Identity
+                            </th>
+                            <th className="w-[27%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                              Location &amp; Network
+                            </th>
+                            <th className="w-[14%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                              Referrer
+                            </th>
+                            <th className="w-[8%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
+                              Pages
+                            </th>
+                            <th className="w-[8%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
+                              Clicks
+                            </th>
+                            <th className="w-[11%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-right whitespace-nowrap">
+                              Last Active
+                            </th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[#272A34]/60">
-                          {sessions.map((sess) => {
-                            const isSelected = sess.id === selectedSessionId;
+                          {filteredSessions.map((sess) => {
+                            const isSelected = sess.id === (selectedSession?.id ?? selectedSessionId);
+                            const locationText =
+                              sess.city || sess.country
+                                ? `${sess.city || ''}${sess.city && sess.country ? ', ' : ''}${sess.country || ''}`
+                                : 'Unknown Location';
                             return (
                               <tr
                                 key={sess.id}
@@ -949,51 +1089,114 @@ export function AdminDashboardClient({
                                     : 'hover:bg-[#1B1D24]'
                                 }`}
                               >
-                                <td className="p-2.5">
+                                <td className="p-2.5 min-w-0 align-top">
                                   {sess.identifiedEmail ? (
-                                    <div>
-                                      <span className="inline-block px-1.5 py-0.5 text-[10px] font-bold bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
-                                        {sess.identifiedEmail}
-                                      </span>
-                                      {sess.identifiedName && (
-                                        <div className="text-[11px] text-white font-semibold mt-0.5">
-                                          {sess.identifiedName}
-                                        </div>
-                                      )}
-                                      <div className="text-[10px] text-[#717482] mt-0.5 font-mono">
-                                        {sess.sessionToken.slice(0, 14)}...
+                                    <div className="min-w-0">
+                                      <div className="flex items-center gap-1 flex-wrap">
+                                        <span
+                                          title={sess.identifiedEmail}
+                                          className="inline-block max-w-full truncate px-1.5 py-0.5 text-[10px] font-bold bg-emerald-950/60 border border-emerald-500/40 text-emerald-300"
+                                        >
+                                          {sess.identifiedEmail}
+                                        </span>
+                                      </div>
+                                      <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
+                                        {sess.identifiedName && (
+                                          <span className="text-[11px] text-white font-semibold truncate max-w-[120px]">
+                                            {sess.identifiedName}
+                                          </span>
+                                        )}
+                                        <span className="text-[9.5px] font-mono uppercase px-1 py-px bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+                                          {sess.isReturningIdentified
+                                            ? 'Identified · Returning'
+                                            : 'Identified'}
+                                        </span>
+                                      </div>
+                                      <div className="text-[10px] text-[#717482] mt-0.5 font-mono truncate">
+                                        {sess.sessionToken}
                                       </div>
                                     </div>
                                   ) : (
-                                    <div>
-                                      <div className="text-white font-mono text-[11px]">
-                                        {sess.sessionToken.slice(0, 16)}...
+                                    <div className="min-w-0">
+                                      <div
+                                        title={sess.sessionToken}
+                                        className="text-white font-mono text-[11px] truncate"
+                                      >
+                                        {sess.sessionToken}
                                       </div>
-                                      <div className="text-[10px] text-[#717482]">Anonymous Visitor</div>
+                                      <div className="mt-0.5 flex items-center gap-1.5 flex-wrap">
+                                        {sess.isBot ? (
+                                          <span className="inline-block px-1.5 py-px text-[9.5px] font-mono uppercase bg-amber-950/40 border border-amber-500/40 text-amber-300">
+                                            Bot / Crawler
+                                          </span>
+                                        ) : (
+                                          <span className="text-[10px] text-[#717482]">
+                                            Anonymous Visitor
+                                          </span>
+                                        )}
+                                      </div>
+                                    </div>
+                                  )}
+
+                                  {sess.outreachLead && (
+                                    <div className="mt-1">
+                                      <span className="inline-block max-w-full truncate px-1.5 py-0.5 text-[9.5px] font-mono uppercase tracking-wider bg-[#C83E1B]/20 border border-[#C83E1B]/60 text-[#FF8A6B]">
+                                        LEAD: {sess.outreachLead}
+                                      </span>
+                                    </div>
+                                  )}
+                                  {!sess.outreachLead && sess.utmSource && (
+                                    <div className="mt-1">
+                                      <span className="inline-block max-w-full truncate px-1.5 py-0.5 text-[9.5px] font-mono uppercase bg-[#0C0D10] border border-[#2A2D38] text-[#9B9EAD]">
+                                        UTM: {sess.utmSource}
+                                      </span>
                                     </div>
                                   )}
                                 </td>
-                                <td className="p-2.5">
-                                  <div className="text-white text-[11px] font-medium">
-                                    {sess.city || sess.country
-                                      ? `${sess.city || ''}${sess.city && sess.country ? ', ' : ''}${sess.country || ''}`
-                                      : 'Unknown Location'}
+
+                                <td className="p-2.5 min-w-0 align-top">
+                                  <div
+                                    title={locationText}
+                                    className="text-white text-[11px] font-medium truncate"
+                                  >
+                                    {locationText}
                                   </div>
-                                  <div className="text-[10px] text-[#9B9EAD]">
+                                  <div
+                                    title={sess.deviceSummary}
+                                    className="text-[10px] text-[#9B9EAD] truncate mt-0.5"
+                                  >
                                     {sess.deviceSummary}
                                   </div>
+                                  {sess.networkOrg && (
+                                    <div
+                                      title={sess.networkOrg}
+                                      className="text-[10px] font-mono text-[#7D8599] truncate mt-0.5"
+                                    >
+                                      {sess.networkOrg}
+                                    </div>
+                                  )}
                                 </td>
-                                <td className="p-2.5 text-[11px] text-[#C4C7D4] max-w-[110px] truncate">
+
+                                <td
+                                  title={sess.referrer || 'Direct'}
+                                  className="p-2.5 text-[11px] text-[#C4C7D4] truncate align-top"
+                                >
                                   {formatReferrerHost(sess.referrer)}
                                 </td>
-                                <td className="p-2.5 text-center font-bold text-white">
+
+                                <td className="p-2.5 text-center font-bold text-white align-top">
                                   {sess.pageViewsCount}
                                 </td>
-                                <td className="p-2.5 text-center font-bold text-amber-400">
+
+                                <td className="p-2.5 text-center font-bold text-amber-400 align-top">
                                   {sess.clicksCount}
                                 </td>
-                                <td className="p-2.5 text-right whitespace-nowrap text-[11px] text-[#9B9EAD]">
-                                  {new Date(sess.lastSeenAt).toLocaleTimeString()}
+
+                                <td
+                                  title={new Date(sess.lastSeenAt).toLocaleString()}
+                                  className="p-2.5 text-right whitespace-nowrap text-[11px] font-mono text-[#9B9EAD] align-top"
+                                >
+                                  {formatCompactLastActive(sess.lastSeenAt)}
                                 </td>
                               </tr>
                             );
@@ -1036,10 +1239,39 @@ export function AdminDashboardClient({
                           <span className="text-[#717482]">IDENTITY:</span>
                           <span className="font-bold text-white truncate">
                             {selectedSession.identifiedEmail
-                              ? `${selectedSession.identifiedEmail}${selectedSession.identifiedName ? ` (${selectedSession.identifiedName})` : ''}`
+                              ? `${selectedSession.identifiedEmail}${selectedSession.identifiedName ? ` (${selectedSession.identifiedName})` : ''}${selectedSession.isReturningIdentified ? ' · Returning' : ''}`
                               : `Anonymous (${selectedSession.sessionToken.slice(0, 14)}...)`}
                           </span>
                         </div>
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#717482]">CLASSIFICATION:</span>
+                          <span className={selectedSession.isBot ? 'text-amber-400 font-semibold' : 'text-emerald-400 font-semibold'}>
+                            {selectedSession.isBot
+                              ? 'Bot / Automated Crawler'
+                              : selectedSession.isReturningIdentified
+                              ? 'Identified · Returning Human'
+                              : selectedSession.identifiedEmail
+                              ? 'Identified Human Lead'
+                              : 'Verified Human Visitor'}
+                          </span>
+                        </div>
+                        {selectedSession.networkOrg && (
+                          <div className="flex justify-between gap-2">
+                            <span className="text-[#717482]">NETWORK / ORG:</span>
+                            <span className="text-[#C4C7D4] truncate">{selectedSession.networkOrg}</span>
+                          </div>
+                        )}
+                        {(selectedSession.outreachLead || selectedSession.utmSource) && (
+                          <div className="flex justify-between gap-2">
+                            <span className="text-[#717482]">ATTRIBUTION:</span>
+                            <span className="text-[#FF8A6B] font-mono truncate">
+                              {selectedSession.outreachLead
+                                ? `LEAD: ${selectedSession.outreachLead}`
+                                : selectedSession.utmSource}
+                              {selectedSession.outreachRef ? ` · ref=${selectedSession.outreachRef}` : ''}
+                            </span>
+                          </div>
+                        )}
                         <div className="flex justify-between gap-2">
                           <span className="text-[#717482]">DEVICE:</span>
                           <span className="text-[#C4C7D4]">{selectedSession.deviceSummary}</span>
@@ -1254,7 +1486,7 @@ export function AdminDashboardClient({
                                         json: evt.payloadJson,
                                       })
                                     }
-                                    className="px-2 py-1 border border-[#272A34] bg-[#0C0D10] text-[#00E599] hover:border-[#00E599] text-[10px] cursor-pointer"
+                                    className="inline-flex items-center justify-center rounded-[2px] bg-[#14161B] border border-[#2A2D38] text-[#00E599] hover:border-[#00E599] font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 cursor-pointer transition-colors"
                                   >
                                     Inspect JSON
                                   </button>
@@ -1288,11 +1520,11 @@ export function AdminDashboardClient({
                     key={st}
                     type="button"
                     onClick={() => setLeadStatusFilter(st)}
-                    className={`px-3 py-1 text-xs font-semibold uppercase border ${
+                    className={
                       leadStatusFilter === st
-                        ? 'border-[#C83E1B] bg-[#C83E1B] text-white'
-                        : 'border-[#272A34] bg-[#0C0D10] text-[#717482] hover:text-white'
-                    }`}
+                        ? BTN_PRIMARY
+                        : BTN_SECONDARY
+                    }
                   >
                     {st}
                   </button>
@@ -1399,7 +1631,7 @@ export function AdminDashboardClient({
                                     json: lead.calculatorSnapshotJson,
                                   })
                                 }
-                                className="px-2 py-1 border border-[#272A34] bg-[#0C0D10] text-[#00E599] hover:border-[#00E599] text-[10px]"
+                                className="inline-flex items-center justify-center rounded-[2px] bg-[#14161B] border border-[#2A2D38] text-[#00E599] hover:border-[#00E599] font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 cursor-pointer transition-colors"
                               >
                                 Scope Snapshot
                               </button>
@@ -1407,7 +1639,7 @@ export function AdminDashboardClient({
                             <button
                               type="button"
                               onClick={() => handleDeleteLead(lead.id)}
-                              className="px-2 py-1 border border-red-500/30 text-red-400 hover:bg-red-950/30 text-[10px]"
+                              className={BTN_DESTRUCTIVE}
                             >
                               Delete
                             </button>
@@ -1455,11 +1687,11 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={handleTogglePortfolioMode}
-                className={`px-5 py-2.5 font-bold text-xs uppercase tracking-wider cursor-pointer border transition-colors ${
+                className={
                   settings.portfolioDisplayMode === 'coming_soon_empty_state'
-                    ? 'border-emerald-500 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-950/50'
-                    : 'border-amber-500 bg-amber-950/30 text-amber-300 hover:bg-amber-950/50'
-                }`}
+                    ? 'inline-flex items-center justify-center rounded-[2px] bg-[#14161B] border border-emerald-500/45 text-emerald-300 hover:bg-emerald-950/40 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 font-semibold transition-colors cursor-pointer'
+                    : BTN_SECONDARY
+                }
               >
                 {settings.portfolioDisplayMode === 'coming_soon_empty_state'
                   ? 'Switch To: Showcase 10 Projects →'
@@ -1488,7 +1720,7 @@ export function AdminDashboardClient({
                     });
                     setProjectEditorOpen(true);
                   }}
-                  className="px-4 py-2 bg-[#C83E1B] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#E04D26] cursor-pointer"
+                  className={BTN_PRIMARY}
                 >
                   + Create New Project
                 </button>
@@ -1550,14 +1782,14 @@ export function AdminDashboardClient({
                               setEditingProject(proj);
                               setProjectEditorOpen(true);
                             }}
-                            className="px-2.5 py-1 border border-[#272A34] bg-[#0C0D10] text-white hover:border-white text-xs"
+                            className={BTN_SECONDARY}
                           >
                             Edit
                           </button>
                           <button
                             type="button"
                             onClick={() => handleDeleteProject(proj.id, proj.title)}
-                            className="px-2.5 py-1 border border-red-500/30 text-red-400 hover:bg-red-950/30 text-xs"
+                            className={BTN_DESTRUCTIVE}
                           >
                             Delete
                           </button>
@@ -1598,11 +1830,11 @@ export function AdminDashboardClient({
               <button
                 type="button"
                 onClick={handleToggleCommercialFigures}
-                className={`px-5 py-2.5 font-bold text-xs uppercase tracking-wider cursor-pointer border transition-colors ${
+                className={
                   settings.hideCommercialFigures
-                    ? 'border-emerald-500 bg-emerald-950/30 text-emerald-300 hover:bg-emerald-950/50'
-                    : 'border-amber-500 bg-amber-950/30 text-amber-300 hover:bg-amber-950/50'
-                }`}
+                    ? 'inline-flex items-center justify-center rounded-[2px] bg-[#14161B] border border-emerald-500/45 text-emerald-300 hover:bg-emerald-950/40 font-mono text-[11px] uppercase tracking-[0.08em] px-3.5 py-2 font-semibold transition-colors cursor-pointer'
+                    : BTN_SECONDARY
+                }
               >
                 {settings.hideCommercialFigures
                   ? 'Switch To: Show Dollar Figures →'
@@ -1627,7 +1859,7 @@ export function AdminDashboardClient({
                       type="button"
                       disabled={pricingSaving}
                       onClick={() => handleSavePricingConfig(tier.modelSlug)}
-                      className="px-4 py-2 bg-[#C83E1B] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#E04D26] disabled:opacity-50 cursor-pointer self-start sm:self-auto"
+                      className={`${BTN_PRIMARY} self-start sm:self-auto`}
                     >
                       Save Tier Changes
                     </button>

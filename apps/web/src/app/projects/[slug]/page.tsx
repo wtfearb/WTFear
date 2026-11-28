@@ -175,6 +175,65 @@ export default async function ProjectDetailPage({
           </div>
         </section>
 
+        {/* Architecture & Engineering Specifications (Flagship Systems) */}
+        {(() => {
+          const specsMap: Record<
+            string,
+            readonly { readonly label: string; readonly value: string }[]
+          > = {
+            'polaris-erp': [
+              { label: 'RUNTIME ARCHITECTURE', value: 'Next.js 15 Edge + ACID Ledger' },
+              { label: 'DATA ISOLATION MODEL', value: 'Double-Entry PostgreSQL 16' },
+              { label: 'DEPLOYMENT FOOTPRINT', value: 'Vercel Edge + Serverless DB' },
+              { label: 'CORE STACK / PROTOCOL', value: 'Next.js 15 · Drizzle ORM · TS 5.7' },
+            ],
+            'nexus-voice': [
+              { label: 'RUNTIME ARCHITECTURE', value: 'Streaming VAD + Barge-In FSM' },
+              { label: 'DATA ISOLATION MODEL', value: 'Sovereign Tenant Trunking' },
+              { label: 'DEPLOYMENT FOOTPRINT', value: 'Self-Hosted Audio / SIP Bridge' },
+              { label: 'CORE STACK / PROTOCOL', value: 'Python 3.12 · WebRTC · SIP · FastAPI' },
+            ],
+            'vega-docs': [
+              { label: 'RUNTIME ARCHITECTURE', value: 'Hybrid RRF + Citation Gate' },
+              { label: 'DATA ISOLATION MODEL', value: 'Isolated Vector Memory / RLS' },
+              { label: 'DEPLOYMENT FOOTPRINT', value: 'Air-Gapped Private Deployment' },
+              { label: 'CORE STACK / PROTOCOL', value: 'pgvector HNSW · ParadeDB BM25 · Pydantic v2' },
+            ],
+            'nexus-audit': [
+              { label: 'RUNTIME ARCHITECTURE', value: '4-Stage Edge Probe & AST Engine' },
+              { label: 'DATA ISOLATION MODEL', value: 'Stateless Ephemeral Inspection' },
+              { label: 'DEPLOYMENT FOOTPRINT', value: 'Vercel Edge + Playwright Runner' },
+              { label: 'CORE STACK / PROTOCOL', value: 'Next.js 15 · TS AST · Playwright' },
+            ],
+          };
+          const specs = specsMap[project.slug];
+          if (!specs) return null;
+          return (
+            <section
+              aria-label="Architecture and Engineering Specifications"
+              className="border-b border-[var(--color-border-hairline)] bg-[var(--color-canvas-pure)] py-6"
+            >
+              <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
+                <div className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#C83E1B] font-semibold mb-3">
+                  Architecture &amp; Engineering Specifications
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-[var(--color-border-hairline)] border border-[var(--color-border-hairline)]">
+                  {specs.map((spec) => (
+                    <div key={spec.label} className="bg-[var(--color-canvas)] p-4">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--color-ink-muted)]">
+                        {spec.label}
+                      </div>
+                      <div className="mt-1.5 font-mono text-xs font-semibold text-[var(--color-ink-primary)]">
+                        {spec.value}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          );
+        })()}
+
         {/* Outcomes Banner */}
         <section className="border-b border-[var(--color-border-hairline)] bg-emerald-50/30 py-4">
           <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">

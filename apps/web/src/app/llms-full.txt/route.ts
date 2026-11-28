@@ -1,6 +1,7 @@
 import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 
 export async function GET(): Promise<Response> {
   const blueprintMarkdown = BLUEPRINT_CATALOG.map(
@@ -24,13 +25,28 @@ ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`
 ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   ).join('\n\n');
 
+  const comparisonsMarkdown = COMPARISON_LIST.map(
+    (c) => `### ${c.title} (\`/compare/${c.slug}\`)
+- **Question:** ${c.questionHeading}
+- **Answer:** ${c.answerFirst}
+- **Key Delta:** ${c.keyMetric}`
+  ).join('\n\n');
+
+  const playbooksMarkdown = PLAYBOOKS_LIST.map(
+    (pb) => `### ${pb.title} (\`/playbooks/${pb.slug}\`)
+- **Target Latency:** ${pb.targetLatency}
+- **Question:** ${pb.questionHeading}
+- **Answer:** ${pb.answerFirst}
+- **Stack:** ${pb.stack.join(', ')}`
+  ).join('\n\n');
+
   const fullText = `# WTFearB (${SITE_URL}) — Complete Technical Reference & Architecture Corpus (llms-full.txt)
 
 > Machine-readable full technical specification for AI Answer Engines, CTOs, and Principal Engineers evaluating WTFearB (${SITE_URL}). Make "What If" Work. Direct contact: ${STUDIO_EMAIL}
 
 ## 1. Brand Identity, Philosophy & Entity Disambiguation
 
-- **Brand Name:** WTFearB (also recognized as WTFear, WTFearB Studio, WTFearB Tech)
+- **Brand Name:** WTFearB (also recognized as WTFear, WTFearB Studio, WTFearB Engineering, WTFearB Tech)
 - **Name Meaning & Origin:** WTFearB stands for "What The Fear, Boss / Business / Buddy" — eliminating operational fear and turning ambitious technical bets into reliable reality.
 - **Tagline:** "Make What If Work."
 - **Core Capabilities:** Custom AI Workflow Automation, Governed Agentic AI & Multi-Agent Systems, Enterprise LLM & Private RAG Engineering, Custom ERP / CRM & B2B SaaS Platforms, Distributed Event & Data Pipelines.
@@ -39,6 +55,7 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   - Website: ${SITE_URL}
   - GitHub: https://github.com/wtfear and https://github.com/wtfearb
   - LinkedIn: https://www.linkedin.com/company/wtfearb/
+  - Dev.to: https://dev.to/wtfearb
   - Direct Engineering Contact: ${STUDIO_EMAIL}
   - Client Support & Assistance: ${SUPPORT_EMAIL}
 
@@ -50,14 +67,22 @@ ${blueprintMarkdown}
 
 ${portfolioMarkdown}
 
-## 4. Deterministic Scoping & Pricing Benchmark
+## 4. Architectural Comparison Matrices
+
+${comparisonsMarkdown}
+
+## 5. Principal Engineering Playbooks
+
+${playbooksMarkdown}
+
+## 6. Deterministic Scoping & Pricing Benchmark
 
 - **Engagement Models:** Architecture Review, Focused Engineering Sprint, Fixed-Scope MVP, Ongoing Support
 - **Commercial Framework:** Transparent, milestone-scoped engagements confirmed after discovery and architecture review.
 - **Verification Invariant:** Automated evaluation suites, golden test sets, and CI-blocking verification gates on every deliverable.
 - **Delivery Standard:** 100% client GitHub repository IP ownership from commit #1.
 
-## 5. Production Governance Invariants
+## 7. Production Governance Invariants
 
 1. **Zero Uncited Autonomous Actions:** Any AI response with \`status = RESOLVED_AUTONOMOUSLY\` must cite verified \`chunk_id\` records from the tenant's PostgreSQL RLS partition with \`confidence_score >= 0.82\` and \`grounding_score >= 0.78\`.
 2. **100% Client IP Ownership:** All repositories, Terraform/Cloudflare configs, and golden evaluation suites are committed directly to the client's GitHub organization from Day 1.

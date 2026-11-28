@@ -9,6 +9,46 @@ export type { ActivityEventType };
 const SESSION_STORAGE_KEY = 'wtfearb_sid';
 const LEGACY_SESSION_KEY = 'wtfear_session_token';
 const ENTRY_PATH_KEY = 'wtfearb_entry_path';
+const ATTRIBUTION_STORAGE_KEY = 'wtfearb_attribution';
+
+interface VisitorAttribution {
+  lead?: string;
+  ref?: string;
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+}
+
+function syncAttributionFromUrl(): VisitorAttribution {
+  if (typeof window === 'undefined') return {};
+  try {
+    const existingRaw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    const stored: VisitorAttribution = existingRaw ? (JSON.parse(existingRaw) as VisitorAttribution) : {};
+    const urlParams = new URLSearchParams(window.location.search);
+
+    const next: VisitorAttribution = {
+      lead: urlParams.get('lead')?.trim().slice(0, 56) || stored.lead,
+      ref: urlParams.get('ref')?.trim().slice(0, 64) || stored.ref,
+      utmSource: urlParams.get('utm_source')?.trim().slice(0, 64) || stored.utmSource,
+      utmMedium: urlParams.get('utm_medium')?.trim().slice(0, 64) || stored.utmMedium,
+      utmCampaign: urlParams.get('utm_campaign')?.trim().slice(0, 64) || stored.utmCampaign,
+    };
+
+    const cleaned: VisitorAttribution = {};
+    if (next.lead) cleaned.lead = next.lead;
+    if (next.ref) cleaned.ref = next.ref;
+    if (next.utmSource) cleaned.utmSource = next.utmSource;
+    if (next.utmMedium) cleaned.utmMedium = next.utmMedium;
+    if (next.utmCampaign) cleaned.utmCampaign = next.utmCampaign;
+
+    if (Object.keys(cleaned).length > 0) {
+      window.sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(cleaned));
+    }
+    return cleaned;
+  } catch {
+    return {};
+  }
+}
 
 let lastManualClickEventAt = 0;
 
@@ -69,8 +109,15 @@ function dispatchTelemetryPayload(
     const sessionToken = getVisitorSessionId();
     const entryPath = getClientEntryPath();
     const referrer = document.referrer || undefined;
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get('utm_source') || undefined;
+    const attribution = syncAttributionFromUrl();
+    const utmSource =
+      (attribution.lead ? `lead:${attribution.lead}` : attribution.utmSource) ||
+      (attribution.ref ? `ref:${attribution.ref}` : undefined);
+
+    const mergedPayload =
+      Object.keys(attribution).length > 0
+        ? { ...(payload || {}), attribution }
+        : payload;
 
     const body = {
       sessionId: sessionToken,
@@ -78,12 +125,13 @@ function dispatchTelemetryPayload(
       entryPath,
       currentPath: path,
       referrer,
-      utmSource,
+      utmSource: utmSource?.slice(0, 64),
+      attribution,
       deviceType: detectDeviceType(),
       event: {
         eventType,
         targetLabel,
-        payloadJson: payload,
+        payloadJson: mergedPayload,
       },
     };
 
@@ -190,10 +238,10 @@ export function TelemetryTracker(): null {
     let maxScrollPct = 0;
     let exitSent = false;
 
-    const urlParams = new URLSearchParams(window.location.search);
-    const utmSource = urlParams.get('utm_source') || undefined;
-    const utmMedium = urlParams.get('utm_medium') || undefined;
-    const utmCampaign = urlParams.get('utm_campaign') || undefined;
+    const attribution = syncAttributionFromUrl();
+    const utmSource = attribution.utmSource;
+    const utmMedium = attribution.utmMedium;
+    const utmCampaign = attribution.utmCampaign;
 
     // Slight defer lets Next.js update document.title on client transitions
     const viewTimer = window.setTimeout(() => {
@@ -213,6 +261,8 @@ export function TelemetryTracker(): null {
           utmSource,
           utmMedium,
           utmCampaign,
+          lead: attribution.lead,
+          ref: attribution.ref,
         }
       );
     }, 50);

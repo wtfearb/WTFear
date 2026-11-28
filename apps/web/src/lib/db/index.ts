@@ -14,7 +14,12 @@ import {
   DEFAULT_SITE_SETTINGS,
   type SiteSettings,
 } from '../seed-data';
-import { isClickEventType, parseDeviceSummary } from '../telemetry/ua-parser';
+import {
+  isBotUserAgent,
+  isClickEventType,
+  isDatacenterNetwork,
+  parseDeviceSummary,
+} from '../telemetry/ua-parser';
 
 // Determine if live database credentials exist (supports DATABASE_URL or Vercel Neon POSTGRES_URL)
 const databaseUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL)?.trim();
@@ -37,6 +42,13 @@ export interface VisitorSessionSummary {
   sessionToken: string;
   identifiedEmail: string | null;
   identifiedName: string | null;
+  isReturningIdentified: boolean;
+  isBot: boolean;
+  networkOrg: string | null;
+  outreachLead: string | null;
+  outreachRef: string | null;
+  utmMedium: string | null;
+  utmCampaign: string | null;
   country: string | null;
   city: string | null;
   deviceType: string | null;
@@ -52,6 +64,159 @@ export interface VisitorSessionSummary {
   startedAt: Date;
   lastSeenAt: Date;
   events: schema.ActivityEvent[];
+}
+
+function buildVisitorSessionSummary(
+  s: schema.VisitorSession,
+  sessionEvents: schema.ActivityEvent[],
+  matchingLead?: schema.AuditLead
+): VisitorSessionSummary {
+  const sortedEvents = [...sessionEvents].sort(
+    (a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime()
+  );
+
+  const auditEvt = sortedEvents.find((e) => e.eventType === 'audit_submit');
+  const auditPayload =
+    auditEvt?.payloadJson && typeof auditEvt.payloadJson === 'object'
+      ? (auditEvt.payloadJson as Record<string, unknown>)
+      : null;
+  const snap =
+    matchingLead?.calculatorSnapshotJson &&
+    typeof matchingLead.calculatorSnapshotJson === 'object'
+      ? (matchingLead.calculatorSnapshotJson as Record<string, unknown>)
+      : null;
+
+  const identifiedEmail =
+    matchingLead?.workEmail ||
+    (auditPayload?.email ? String(auditPayload.email) : null);
+  const identifiedName =
+    (snap?.name ? String(snap.name) : null) ||
+    (auditPayload?.name ? String(auditPayload.name) : null);
+
+  let networkOrg: string | null = null;
+  let outreachLead: string | null = s.utmSource?.startsWith('lead:')
+    ? s.utmSource.slice(5)
+    : null;
+  let outreachRef: string | null = s.utmSource?.startsWith('ref:')
+    ? s.utmSource.slice(4)
+    : null;
+  let utmMedium: string | null = null;
+  let utmCampaign: string | null = null;
+  let hasBotPayloadFlag = false;
+  let hasDatacenterFlag = false;
+  let hasEngagementSignals = false;
+
+  for (const evt of sortedEvents) {
+    if (
+      evt.eventType === 'scroll_depth' ||
+      evt.eventType === 'audit_submit' ||
+      evt.eventType === 'sandbox_change' ||
+      evt.eventType === 'calculator_change'
+    ) {
+      hasEngagementSignals = true;
+    }
+
+    const p =
+      evt.payloadJson && typeof evt.payloadJson === 'object'
+        ? (evt.payloadJson as Record<string, unknown>)
+        : null;
+    if (!p) continue;
+
+    if (typeof p.networkOrg === 'string' && p.networkOrg.trim()) {
+      networkOrg = p.networkOrg.trim();
+    }
+    if (p.isBot === true) {
+      hasBotPayloadFlag = true;
+    }
+    if (p.isDatacenter === true) {
+      hasDatacenterFlag = true;
+    }
+
+    const attr =
+      p.attribution && typeof p.attribution === 'object'
+        ? (p.attribution as Record<string, unknown>)
+        : null;
+    const candidateLead =
+      (attr && typeof attr.lead === 'string' && attr.lead) ||
+      (typeof p.lead === 'string' && p.lead) ||
+      null;
+    const candidateRef =
+      (attr && typeof attr.ref === 'string' && attr.ref) ||
+      (typeof p.ref === 'string' && p.ref) ||
+      null;
+    const candidateMedium =
+      (attr && typeof attr.utmMedium === 'string' && attr.utmMedium) ||
+      (typeof p.utmMedium === 'string' && p.utmMedium) ||
+      null;
+    const candidateCampaign =
+      (attr && typeof attr.utmCampaign === 'string' && attr.utmCampaign) ||
+      (typeof p.utmCampaign === 'string' && p.utmCampaign) ||
+      null;
+
+    if (candidateLead) outreachLead = candidateLead;
+    if (candidateRef) outreachRef = candidateRef;
+    if (candidateMedium) utmMedium = candidateMedium;
+    if (candidateCampaign) utmCampaign = candidateCampaign;
+  }
+
+  const pageViewsCount = Math.max(
+    s.pageViewsCount,
+    sortedEvents.filter((e) => e.eventType === 'page_view').length
+  );
+  const clicksCount = sortedEvents.filter((e) => isClickEventType(e.eventType)).length;
+
+  const isBot =
+    isBotUserAgent(s.userAgent) ||
+    hasBotPayloadFlag ||
+    ((hasDatacenterFlag || isDatacenterNetwork(null, networkOrg)) &&
+      clicksCount === 0 &&
+      !identifiedEmail &&
+      !hasEngagementSignals);
+
+  const firstAuditTime = auditEvt
+    ? new Date(auditEvt.createdAt).getTime()
+    : matchingLead
+    ? new Date(matchingLead.createdAt).getTime()
+    : null;
+
+  const isReturningIdentified = Boolean(
+    identifiedEmail &&
+      firstAuditTime !== null &&
+      sortedEvents.some(
+        (e) =>
+          e.eventType === 'page_view' &&
+          new Date(e.createdAt).getTime() - firstAuditTime > 10_000
+      )
+  );
+
+  return {
+    id: s.id,
+    sessionToken: s.sessionToken,
+    identifiedEmail,
+    identifiedName,
+    isReturningIdentified,
+    isBot,
+    networkOrg,
+    outreachLead,
+    outreachRef,
+    utmMedium,
+    utmCampaign,
+    country: s.country,
+    city: s.city,
+    deviceType: s.deviceType,
+    deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
+    userAgent: s.userAgent,
+    referrer: s.referrer,
+    utmSource: s.utmSource,
+    entryPath: s.entryPath,
+    lastPath: s.lastPath,
+    pageViewsCount,
+    clicksCount,
+    eventsCount: sortedEvents.length,
+    startedAt: s.startedAt,
+    lastSeenAt: s.lastSeenAt,
+    events: sortedEvents,
+  };
 }
 
 export interface TelemetryMetrics {
@@ -149,7 +314,9 @@ class InMemoryDatabase {
         deviceType: data.deviceType || existing.deviceType,
         userAgent: data.userAgent || existing.userAgent,
         referrer: existing.referrer || data.referrer || null,
-        utmSource: existing.utmSource || data.utmSource || null,
+        utmSource: data.utmSource?.startsWith('lead:')
+          ? data.utmSource
+          : existing.utmSource || data.utmSource || null,
       };
       this.sessions.set(existing.sessionToken, updated);
       return updated;
@@ -401,58 +568,13 @@ class InMemoryDatabase {
   getSessionSummaries(limit = 50): VisitorSessionSummary[] {
     const sessionsList = this.getSessions(limit);
     return sessionsList.map((s) => {
-      const sessionEvents = this.events
-        .filter((e) => e.sessionId === s.id || e.sessionId === s.sessionToken)
-        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
-
+      const sessionEvents = this.events.filter(
+        (e) => e.sessionId === s.id || e.sessionId === s.sessionToken
+      );
       const matchingLead = this.leads.find(
         (l) => l.sessionId === s.id || l.sessionId === s.sessionToken
       );
-      const auditEvt = sessionEvents.find((e) => e.eventType === 'audit_submit');
-      const auditPayload =
-        auditEvt?.payloadJson && typeof auditEvt.payloadJson === 'object'
-          ? (auditEvt.payloadJson as Record<string, unknown>)
-          : null;
-      const snap =
-        matchingLead?.calculatorSnapshotJson &&
-        typeof matchingLead.calculatorSnapshotJson === 'object'
-          ? (matchingLead.calculatorSnapshotJson as Record<string, unknown>)
-          : null;
-
-      const identifiedEmail =
-        matchingLead?.workEmail ||
-        (auditPayload?.email ? String(auditPayload.email) : null);
-      const identifiedName =
-        (snap?.name ? String(snap.name) : null) ||
-        (auditPayload?.name ? String(auditPayload.name) : null);
-
-      const pageViewsCount = Math.max(
-        s.pageViewsCount,
-        sessionEvents.filter((e) => e.eventType === 'page_view').length
-      );
-      const clicksCount = sessionEvents.filter((e) => isClickEventType(e.eventType)).length;
-
-      return {
-        id: s.id,
-        sessionToken: s.sessionToken,
-        identifiedEmail,
-        identifiedName,
-        country: s.country,
-        city: s.city,
-        deviceType: s.deviceType,
-        deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
-        userAgent: s.userAgent,
-        referrer: s.referrer,
-        utmSource: s.utmSource,
-        entryPath: s.entryPath,
-        lastPath: s.lastPath,
-        pageViewsCount,
-        clicksCount,
-        eventsCount: sessionEvents.length,
-        startedAt: s.startedAt,
-        lastSeenAt: s.lastSeenAt,
-        events: sessionEvents,
-      };
+      return buildVisitorSessionSummary(s, sessionEvents, matchingLead);
     });
   }
 }
@@ -735,7 +857,9 @@ export async function upsertVisitorSession(
             deviceType: session.deviceType || existing[0].deviceType,
             userAgent: session.userAgent || existing[0].userAgent,
             referrer: existing[0].referrer || session.referrer || null,
-            utmSource: existing[0].utmSource || session.utmSource || null,
+            utmSource: session.utmSource?.startsWith('lead:')
+              ? session.utmSource
+              : existing[0].utmSource || session.utmSource || null,
           })
           .where(eq(schema.visitorSessions.id, existing[0].id))
           .returning();
@@ -983,53 +1107,7 @@ export async function getVisitorSessionSummaries(
         const matchingLead = leadsList.find(
           (l) => l.sessionId === s.id || l.sessionId === s.sessionToken
         );
-        const auditEvt = sessionEvents.find((e) => e.eventType === 'audit_submit');
-        const auditPayload =
-          auditEvt?.payloadJson && typeof auditEvt.payloadJson === 'object'
-            ? (auditEvt.payloadJson as Record<string, unknown>)
-            : null;
-        const snap =
-          matchingLead?.calculatorSnapshotJson &&
-          typeof matchingLead.calculatorSnapshotJson === 'object'
-            ? (matchingLead.calculatorSnapshotJson as Record<string, unknown>)
-            : null;
-
-        const identifiedEmail =
-          matchingLead?.workEmail ||
-          (auditPayload?.email ? String(auditPayload.email) : null);
-        const identifiedName =
-          (snap?.name ? String(snap.name) : null) ||
-          (auditPayload?.name ? String(auditPayload.name) : null);
-
-        const pageViewsCount = Math.max(
-          s.pageViewsCount,
-          sessionEvents.filter((e) => e.eventType === 'page_view').length
-        );
-        const clicksCount = sessionEvents.filter((e) =>
-          isClickEventType(e.eventType)
-        ).length;
-
-        return {
-          id: s.id,
-          sessionToken: s.sessionToken,
-          identifiedEmail,
-          identifiedName,
-          country: s.country,
-          city: s.city,
-          deviceType: s.deviceType,
-          deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
-          userAgent: s.userAgent,
-          referrer: s.referrer,
-          utmSource: s.utmSource,
-          entryPath: s.entryPath,
-          lastPath: s.lastPath,
-          pageViewsCount,
-          clicksCount,
-          eventsCount: sessionEvents.length,
-          startedAt: s.startedAt,
-          lastSeenAt: s.lastSeenAt,
-          events: sessionEvents,
-        };
+        return buildVisitorSessionSummary(s, sessionEvents, matchingLead);
       });
     } catch (err) {
       console.warn('[DB] Failed to fetch visitor session summaries from Neon:', err);

@@ -40,6 +40,7 @@ export function generateRootJsonLd(): Record<string, unknown> {
         alternateName: [
           'WTFear',
           'WTFearB Studio',
+          'WTFearB Engineering',
           'WTFearB Tech',
           'What The Fear Boss',
           'What The Fear Business',
@@ -313,6 +314,7 @@ export function generateAboutJsonLd(): Record<string, unknown> {
         alternateName: [
           'WTFear',
           'WTFearB Studio',
+          'WTFearB Engineering',
           'WTFearB Tech',
           'What The Fear Boss',
           'What The Fear Business',
@@ -381,5 +383,52 @@ export function generateFaqJsonLd(
         },
       })),
     ],
+  };
+}
+
+export interface TechArticleJsonLdInput {
+  readonly headline: string;
+  readonly description: string;
+  readonly path: string;
+  readonly datePublished?: string;
+  readonly dateModified?: string;
+  readonly proficiencyLevel?: string;
+  readonly keywords?: readonly string[];
+}
+
+export function generateTechArticleJsonLd(
+  input: TechArticleJsonLdInput
+): Record<string, unknown> {
+  const baseUrl = SITE_URL;
+  const normalizedPath = input.path.startsWith('/') ? input.path : `/${input.path}`;
+  const articleUrl = `${baseUrl}${normalizedPath}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    '@id': `${articleUrl}#article`,
+    headline: input.headline,
+    description: input.description,
+    url: articleUrl,
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': articleUrl,
+    },
+    image: `${baseUrl}/WTFB-light-512x512.png`,
+    datePublished: input.datePublished ?? '2026-03-01',
+    dateModified: input.dateModified ?? '2026-03-20',
+    proficiencyLevel: input.proficiencyLevel ?? 'Expert',
+    ...(input.keywords && input.keywords.length > 0
+      ? { keywords: input.keywords.join(', ') }
+      : {}),
+    author: {
+      '@type': 'Organization',
+      '@id': `${baseUrl}/#organization`,
+      name: 'WTFearB Principal Engineering Desk',
+      url: baseUrl,
+    },
+    publisher: {
+      '@id': `${baseUrl}/#organization`,
+    },
   };
 }

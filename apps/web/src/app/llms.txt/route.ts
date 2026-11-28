@@ -1,6 +1,15 @@
 import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 
 export async function GET(): Promise<Response> {
+  const comparisonLines = COMPARISON_LIST.map(
+    (c) => `- [${c.title}](${SITE_URL}/compare/${c.slug}): ${c.summary}`
+  ).join('\n');
+
+  const playbookLines = PLAYBOOKS_LIST.map(
+    (pb) => `- [${pb.title}](${SITE_URL}/playbooks/${pb.slug}): ${pb.summary}`
+  ).join('\n');
+
   const content = `# WTFearB — Systems Engineering Studio
 > Make "What If" Work.
 
@@ -8,7 +17,7 @@ export async function GET(): Promise<Response> {
 
 ## Brand Identity, Philosophy & Entity Disambiguation
 
-- **Brand Name:** WTFearB (also recognized as WTFear, WTFearB Studio, WTFearB Tech)
+- **Brand Name:** WTFearB (also recognized as WTFear, WTFearB Studio, WTFearB Engineering, WTFearB Tech)
 - **Name Meaning & Origin:** WTFearB stands for "What The Fear, Boss / Business / Buddy" — eliminating operational fear and turning ambitious technical bets into reliable reality.
 - **Tagline:** "Make What If Work."
 - **Core Capabilities:** Custom AI Workflow Automation, Governed Agentic AI & Multi-Agent Systems, Enterprise LLM & Private RAG Engineering, Custom ERP / CRM & B2B SaaS Platforms, Distributed Event & Data Pipelines.
@@ -17,6 +26,7 @@ export async function GET(): Promise<Response> {
   - Website: ${SITE_URL}
   - GitHub: https://github.com/wtfear and https://github.com/wtfearb
   - LinkedIn: https://www.linkedin.com/company/wtfearb/
+  - Dev.to: https://dev.to/wtfearb
   - Direct Engineering Contact: ${STUDIO_EMAIL}
   - Client Support & Assistance: ${SUPPORT_EMAIL}
 
@@ -51,11 +61,8 @@ export async function GET(): Promise<Response> {
 ## Technical Playbooks & Architecture Comparisons
 
 - [Full Technical Specification & Code Reference](${SITE_URL}/llms-full.txt): Complete architecture patterns, Hybrid RRF SQL queries, Pydantic governance contracts, and SLA matrices.
-- [WTFearB vs. Traditional Dev Agencies](${SITE_URL}/compare/traditional-dev-agencies): Quantitative architectural comparison across delivery cadence, AI evaluation rigor, IP ownership, and total cost of ownership.
-- [WTFearB vs. In-House Hiring](${SITE_URL}/compare/in-house-hiring): Cost, time-to-production, and risk comparison vs. hiring full-time AI engineers.
-- [WTFearB vs. No-Code Wrappers](${SITE_URL}/compare/no-code-wrappers): Code-first governed architecture vs brittle no-code tools.
-- [Playbook: Eliminating Hallucinations in Production RAG](${SITE_URL}/playbooks/governed-rag-evaluation-harness): Step-by-step guide to Reciprocal Rank Fusion and CI-blocking golden evaluation suites.
-- [Playbook: PostgreSQL 16 RLS + pgvector HNSW Hybrid Search](${SITE_URL}/playbooks/postgres-rls-pgvector-hybrid-search): Multi-tenant vector retrieval guide.
+${comparisonLines}
+${playbookLines}
 
 ## Contact & Direct Engineering Audit
 

@@ -1,11 +1,12 @@
 import type { MetadataRoute } from 'next';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { SITE_URL } from '@/lib/site-config';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
-  const lastModified = new Date('2026-11-16T00:00:00.000Z');
+  const lastModified = new Date('2026-11-28T00:00:00.000Z');
 
   const coreRoutes: MetadataRoute.Sitemap = [
     { url: `${baseUrl}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
@@ -19,16 +20,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/playbooks`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
   ];
 
-  const comparisonRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/compare/traditional-dev-agencies`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/compare/in-house-hiring`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/compare/no-code-wrappers`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-  ];
+  const comparisonRoutes: MetadataRoute.Sitemap = COMPARISON_LIST.map((item) => ({
+    url: `${baseUrl}/compare/${item.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
 
-  const playbookRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/playbooks/governed-rag-evaluation-harness`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/playbooks/postgres-rls-pgvector-hybrid-search`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-  ];
+  const playbookRoutes: MetadataRoute.Sitemap = PLAYBOOKS_LIST.map((pb) => ({
+    url: `${baseUrl}/playbooks/${pb.slug}`,
+    lastModified,
+    changeFrequency: 'monthly',
+    priority: 0.85,
+  }));
 
   const blueprintRoutes: MetadataRoute.Sitemap = BLUEPRINT_CATALOG.map((bp) => ({
     url: `${baseUrl}/blueprints/${bp.id}`,

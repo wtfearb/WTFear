@@ -31,6 +31,10 @@ export function HeroSection(): React.ReactElement {
               Make <span className="text-[#C83E1B]">&lsquo;What If&rsquo;</span>
               <br />
               Work.
+              <span className="sr-only">
+                {' '}
+                — WTFearB Custom AI &amp; Software Engineering Studio
+              </span>
             </h1>
 
             {/* Supporting Paragraph */}
