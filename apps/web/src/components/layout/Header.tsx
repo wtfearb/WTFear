@@ -26,15 +26,15 @@ export function Header(): React.ReactElement {
   const { openModal } = useAuditModal();
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
 
-  const handleAuditClick = () => {
-    trackClientEvent('cta_click', 'Header: Book an Architecture Audit');
+  const handleAuditClick = (sourceLabel: string) => {
+    trackClientEvent('cta_click', sourceLabel);
     openModal();
   };
 
   return (
     <>
       <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2E2E8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
           {/* Left Brand Lockup - Prominent Logo */}
           <Link
             href="/"
@@ -78,25 +78,49 @@ export function Header(): React.ReactElement {
             })}
           </nav>
 
-          {/* Right Primary CTA & Mobile Menu Toggle */}
-          <div className="flex items-center gap-3">
+          {/* Right Primary CTAs (Desktop + Mobile) & Mobile Menu Toggle */}
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
+            {/* Desktop 1-click Audit CTA */}
             <button
               type="button"
-              onClick={handleAuditClick}
-              className="bg-[#0A0A0C] hover:bg-[#1E2028] text-white font-mono text-[12px] font-semibold px-4 py-2.5 inline-flex items-center gap-2 transition-colors cursor-pointer"
+              onClick={() => handleAuditClick('Header Desktop: Book an Audit')}
+              className="hidden lg:inline-flex items-center gap-2 bg-[#0A0A0C] hover:bg-[#1E2028] text-white font-sans text-[13px] font-medium px-4 py-2 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
             >
-              <span>Book an Architecture Audit</span>
-              <span aria-hidden="true">&rarr;</span>
+              <span>Book an Audit</span>
+              <span className="text-[#C83E1B]" aria-hidden="true">
+                &rarr;
+              </span>
             </button>
 
+            {/* Mobile 1-tap Compact Audit CTA right next to hamburger */}
+            <button
+              type="button"
+              onClick={() => handleAuditClick('Header Mobile: Book Audit')}
+              className="inline-flex lg:hidden items-center bg-[#0A0A0C] hover:bg-[#1E2028] text-white text-[12px] font-medium px-3 py-1.5 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
+            >
+              Book Audit
+            </button>
+
+            {/* Mobile Hamburger Button */}
             <button
               type="button"
               onClick={() => setMobileNavOpen(true)}
-              className="inline-flex lg:hidden p-2 text-[#0A0A0C] border border-[#E2E2E8] hover:bg-[#F9F9FB] transition-colors cursor-pointer"
+              className="inline-flex lg:hidden w-8 h-8 items-center justify-center text-[#0A0A0C] border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] transition-colors cursor-pointer"
               aria-expanded={mobileNavOpen}
-              aria-label="Toggle navigation menu"
+              aria-label="Open navigation menu"
+              title="Menu"
             >
-              <span className="font-mono text-xs font-bold">[MENU]</span>
+              <svg
+                className="w-4 h-4"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                aria-hidden="true"
+              >
+                <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
+              </svg>
             </button>
           </div>
         </div>

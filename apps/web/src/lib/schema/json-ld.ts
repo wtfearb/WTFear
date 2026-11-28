@@ -3,11 +3,19 @@
  * @version 3.1.0
  */
 
-import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+import {
+  LINKEDIN_URL,
+  SITE_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  WHATSAPP_NUMBER_E164,
+  X_URL,
+} from '@/lib/site-config';
 
 export interface ContactPointJsonLd {
   readonly '@type': 'ContactPoint';
-  readonly email: string;
+  readonly email?: string;
+  readonly telephone?: string;
   readonly contactType: string;
 }
 
@@ -18,6 +26,7 @@ export interface OrganizationJsonLd {
   readonly alternateName: readonly string[];
   readonly url: string;
   readonly email?: string;
+  readonly telephone?: string;
   readonly logo: string;
   readonly slogan?: string;
   readonly description: string;
@@ -53,7 +62,8 @@ export function generateRootJsonLd(): Record<string, unknown> {
         sameAs: [
           'https://github.com/wtfear',
           'https://github.com/wtfearb',
-          'https://www.linkedin.com/company/wtfearb/',
+          LINKEDIN_URL,
+          X_URL,
           'https://dev.to/wtfearb',
         ],
         knowsAbout: [
@@ -68,15 +78,18 @@ export function generateRootJsonLd(): Record<string, unknown> {
         ],
         areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
         email: STUDIO_EMAIL,
+        telephone: WHATSAPP_NUMBER_E164,
         contactPoint: [
           {
             '@type': 'ContactPoint',
             email: STUDIO_EMAIL,
+            telephone: WHATSAPP_NUMBER_E164,
             contactType: 'technical sales & architecture audit',
           },
           {
             '@type': 'ContactPoint',
             email: SUPPORT_EMAIL,
+            telephone: WHATSAPP_NUMBER_E164,
             contactType: 'customer support',
           },
         ],
@@ -327,7 +340,8 @@ export function generateAboutJsonLd(): Record<string, unknown> {
         sameAs: [
           'https://github.com/wtfear',
           'https://github.com/wtfearb',
-          'https://www.linkedin.com/company/wtfearb/',
+          LINKEDIN_URL,
+          X_URL,
           'https://dev.to/wtfearb',
         ],
         knowsAbout: [
@@ -342,15 +356,18 @@ export function generateAboutJsonLd(): Record<string, unknown> {
         ],
         areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
         email: STUDIO_EMAIL,
+        telephone: WHATSAPP_NUMBER_E164,
         contactPoint: [
           {
             '@type': 'ContactPoint',
             email: STUDIO_EMAIL,
+            telephone: WHATSAPP_NUMBER_E164,
             contactType: 'technical sales & architecture audit',
           },
           {
             '@type': 'ContactPoint',
             email: SUPPORT_EMAIL,
+            telephone: WHATSAPP_NUMBER_E164,
             contactType: 'customer support',
           },
         ],

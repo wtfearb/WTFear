@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { getVisitorSessionId } from '../TelemetryTracker';
 import { STUDIO_EMAIL } from '@/lib/site-config';
+import { CloseIcon } from '../icons/ContactIcons';
 
 interface AuditBookingModalProps {
   readonly isOpen: boolean;
@@ -169,10 +170,11 @@ export function AuditBookingModal({
             ref={closeBtnRef}
             type="button"
             onClick={onClose}
-            aria-label="Close modal"
-            className="border border-[#E2E2E8] hover:border-[#0A0A0C] rounded-[2px] px-2.5 py-1 font-mono text-[11px] text-[#0A0A0C] whitespace-nowrap shrink-0 transition-colors cursor-pointer"
+            aria-label="Close"
+            title="Close"
+            className="w-8 h-8 border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] flex items-center justify-center text-[#3F414A] hover:text-[#0A0A0C] transition-colors cursor-pointer shrink-0"
           >
-            [ESC / &times;]
+            <CloseIcon className="w-4 h-4" />
           </button>
         </div>
 
@@ -218,7 +220,7 @@ export function AuditBookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-5 py-2.5 rounded-[2px] text-[12px] font-mono font-bold uppercase tracking-[0.08em] whitespace-nowrap cursor-pointer transition-colors"
+                className="bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-4 py-2 rounded-[2px] text-[13px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
               >
                 Done
               </button>
@@ -231,26 +233,26 @@ export function AuditBookingModal({
               <div>
                 <label
                   htmlFor="modal-audit-name"
-                  className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3F414A] block"
+                  className="font-sans text-[12px] font-medium text-[#3F414A] block"
                 >
-                  NAME
+                  Your Name <span className="text-[#898E99] font-normal">(optional)</span>
                 </label>
                 <input
                   id="modal-audit-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Your name"
-                  className="mt-1.5 w-full h-10 px-3 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-xs text-[#0A0A0C]"
+                  placeholder="Alex Morgan"
+                  className="mt-1.5 w-full h-10 px-3 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C]"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="modal-audit-email"
-                  className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3F414A] block"
+                  className="font-sans text-[12px] font-medium text-[#3F414A] block"
                 >
-                  EMAIL <span className="text-[#C83E1B]">*</span>
+                  Email <span className="text-[#C83E1B]">*</span>
                 </label>
                 <input
                   id="modal-audit-email"
@@ -259,15 +261,15 @@ export function AuditBookingModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@company.com"
-                  className="mt-1.5 w-full h-10 px-3 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-xs text-[#0A0A0C]"
+                  className="mt-1.5 w-full h-10 px-3 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C]"
                 />
               </div>
             </div>
 
             {/* Row 2 — Topic Selector (Compact 2x2 grid) */}
             <div>
-              <label className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3F414A] block">
-                FOCUS AREA
+              <label className="font-sans text-[12px] font-medium text-[#3F414A] block">
+                Topic
               </label>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
                 {AUDIT_FOCUS_AREAS.map((area) => {
@@ -279,8 +281,8 @@ export function AuditBookingModal({
                       onClick={() => setFocusArea(area)}
                       className={
                         isSelected
-                          ? 'bg-[#0A0A0C] text-[#FFFFFF] border border-[#0A0A0C] rounded-[2px] px-3 py-2 text-[12px] font-medium flex items-center gap-2 cursor-pointer text-left transition-colors'
-                          : 'bg-[#FFFFFF] text-[#3F414A] border border-[#E2E2E8] hover:border-[#0A0A0C] rounded-[2px] px-3 py-2 text-[12px] font-medium flex items-center gap-2 cursor-pointer text-left transition-colors'
+                          ? 'bg-[#0A0A0C] text-[#FFFFFF] border border-[#0A0A0C] rounded-[2px] px-3 py-2 text-[12.5px] font-medium flex items-center gap-2 cursor-pointer text-left transition-colors'
+                          : 'bg-[#FFFFFF] text-[#3F414A] border border-[#E2E2E8] hover:border-[#0A0A0C] rounded-[2px] px-3 py-2 text-[12.5px] font-medium flex items-center gap-2 cursor-pointer text-left transition-colors'
                       }
                     >
                       <span
@@ -299,9 +301,9 @@ export function AuditBookingModal({
             <div>
               <label
                 htmlFor="modal-audit-message"
-                className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#3F414A] block"
+                className="font-sans text-[12px] font-medium text-[#3F414A] block"
               >
-                WHAT WOULD YOU LIKE US TO REVIEW? <span className="text-[#C83E1B]">*</span>
+                How can we help? <span className="text-[#C83E1B]">*</span>
               </label>
               <textarea
                 id="modal-audit-message"
@@ -309,8 +311,8 @@ export function AuditBookingModal({
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Briefly describe your product, system, or bottleneck..."
-                className="mt-1.5 w-full px-3 py-2 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-xs text-[#0A0A0C] resize-none"
+                placeholder="Tell us briefly what you want to build or improve..."
+                className="mt-1.5 w-full px-3 py-2 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C] resize-none"
               />
             </div>
 
@@ -324,23 +326,23 @@ export function AuditBookingModal({
             <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#E2E2E8]">
               <a
                 href={`mailto:${STUDIO_EMAIL}`}
-                className="text-[11px] font-mono text-[#5A5D6A] hover:text-[#0A0A0C] whitespace-nowrap transition-colors"
+                className="text-[12px] font-sans text-[#5A5D6A] hover:text-[#0A0A0C] whitespace-nowrap truncate transition-colors"
               >
-                Direct to {STUDIO_EMAIL}
+                Replies from {STUDIO_EMAIL}
               </a>
 
               <div className="flex items-center gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-xs font-medium text-[#5A5D6A] hover:text-[#0A0A0C] px-2 py-1.5 cursor-pointer transition-colors"
+                  className="text-[13px] font-medium text-[#5A5D6A] hover:text-[#0A0A0C] px-2.5 py-2 cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="whitespace-nowrap bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-5 py-2.5 rounded-[2px] text-[12px] font-mono font-bold uppercase tracking-[0.08em] inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                  className="whitespace-nowrap bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-4 py-2 rounded-[2px] text-[13px] font-sans font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
                 >
                   <span>{isSubmitting ? 'Booking...' : 'Book Audit'}</span>
                   <span className="text-[#C83E1B]">&rarr;</span>

@@ -5,7 +5,20 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ContactFormClient } from '@/components/forms/ContactFormClient';
 import { CopyEmailButton } from '@/components/forms/CopyEmailButton';
-import { STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+import {
+  LinkedInIcon,
+  MailIcon,
+  WhatsAppIcon,
+  XIcon,
+} from '@/components/icons/ContactIcons';
+import {
+  LINKEDIN_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  X_URL,
+} from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Contact WTFearB Principal Engineers',
@@ -266,60 +279,118 @@ export default async function ContactPage({
                   </span>
 
                   <div className="divide-y divide-[#E2E2E8] border-t border-[#E2E2E8]">
-                    {/* Row 1: Direct Email */}
-                    <div className="py-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-3 items-center">
+                    {/* Row 1: Primary Email */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
-                        DIRECT ELECTRONIC MAIL
+                        PRIMARY EMAIL
                       </span>
-                      <div className="flex items-center gap-3 flex-wrap">
+                      <div className="flex items-center justify-between gap-2 flex-nowrap min-w-0">
                         <a
                           href={`mailto:${STUDIO_EMAIL}`}
-                          className="font-sans text-[14px] font-bold text-[#0A0A0C] border-b border-[#C83E1B] pb-0.5 hover:text-[#C83E1B] transition-colors"
+                          className="inline-flex items-center gap-2 min-w-0 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
                         >
-                          {STUDIO_EMAIL}
+                          <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                          <span className="truncate border-b border-[#C83E1B] pb-0.5">
+                            {STUDIO_EMAIL}
+                          </span>
                         </a>
                         <CopyEmailButton email={STUDIO_EMAIL} />
                       </div>
                     </div>
 
-                    {/* Row 2: Support & Client Assistance */}
-                    <div className="py-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-3 items-center">
+                    {/* Row 2: Support Email */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
-                        SUPPORT &amp; CLIENT ASSISTANCE
+                        SUPPORT EMAIL
                       </span>
-                      <div className="flex items-center gap-3 flex-wrap">
+                      <div className="flex items-center justify-between gap-2 flex-nowrap min-w-0">
                         <a
                           href={`mailto:${SUPPORT_EMAIL}`}
-                          className="font-sans text-[14px] font-bold text-[#0A0A0C] border-b border-[#C83E1B] pb-0.5 hover:text-[#C83E1B] transition-colors break-all"
+                          className="inline-flex items-center gap-2 min-w-0 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
                         >
-                          {SUPPORT_EMAIL}
+                          <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                          <span className="truncate border-b border-[#C83E1B] pb-0.5">
+                            {SUPPORT_EMAIL}
+                          </span>
                         </a>
                         <CopyEmailButton email={SUPPORT_EMAIL} />
                       </div>
                     </div>
 
-                    {/* Row 2: Studio Network */}
-                    <div className="py-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-3 items-center">
+                    {/* Row 3: WhatsApp */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
-                        STUDIO NETWORK
+                        WHATSAPP
+                      </span>
+                      <div className="flex items-center justify-between gap-2 flex-nowrap min-w-0">
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 min-w-0 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
+                        >
+                          <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                          <span className="truncate border-b border-[#C83E1B] pb-0.5">
+                            {WHATSAPP_NUMBER_DISPLAY}
+                          </span>
+                        </a>
+                        <a
+                          href={WHATSAPP_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="font-mono text-[11px] font-medium px-2.5 py-1 border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] text-[#3F414A] hover:text-[#0A0A0C] transition-colors shrink-0 whitespace-nowrap"
+                        >
+                          Chat ↗
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Row 4: LinkedIn */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
+                      <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
+                        LINKEDIN
                       </span>
                       <div>
                         <a
-                          href="https://www.linkedin.com/company/wtfearb/"
+                          href={LINKEDIN_URL}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-sans text-[14px] font-bold text-[#0A0A0C] border-b border-[#C83E1B] pb-0.5 inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
+                          className="inline-flex items-center gap-2 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
                         >
-                          <span>WTFearB on LinkedIn</span>
+                          <LinkedInIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                          <span className="border-b border-[#C83E1B] pb-0.5">
+                            WTFearB on LinkedIn
+                          </span>
                           <span className="text-[#C83E1B]">↗</span>
                         </a>
                       </div>
                     </div>
 
-                    {/* Row 3: Engagement Models */}
-                    <div className="py-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-3 items-center">
+                    {/* Row 5: X (Twitter) */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
-                        ENGAGEMENT MODELS
+                        X (TWITTER)
+                      </span>
+                      <div>
+                        <a
+                          href={X_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
+                        >
+                          <XIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                          <span className="border-b border-[#C83E1B] pb-0.5">
+                            @wtfearb on X
+                          </span>
+                          <span className="text-[#C83E1B]">↗</span>
+                        </a>
+                      </div>
+                    </div>
+
+                    {/* Row 6: Engagement Models */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
+                      <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
+                        ENGAGEMENTS
                       </span>
                       <div>
                         <span className="font-sans text-[12.5px] leading-[1.5] text-[#3F414A]">

@@ -2,17 +2,35 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+import {
+  LINKEDIN_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_URL,
+  X_URL,
+} from '@/lib/site-config';
+import { useAuditModal } from '../modals/AuditModalProvider';
+import { trackClientEvent } from '../TelemetryTracker';
+import {
+  LinkedInIcon,
+  MailIcon,
+  WhatsAppIcon,
+  XIcon,
+} from '../icons/ContactIcons';
 
 const EXPLORE_LINKS = [
   { label: 'Services', href: '/services' },
   { label: 'Engineering Blueprints', href: '/blueprints' },
+  { label: 'Playbooks & Guides', href: '/playbooks' },
   { label: 'Projects & Case Studies', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;
 
 export function Footer(): React.ReactElement {
+  const { openModal } = useAuditModal();
+
   const handleScrollToTop = () => {
     if (typeof window !== 'undefined') {
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -23,13 +41,18 @@ export function Footer(): React.ReactElement {
     }
   };
 
+  const handleFooterAuditClick = () => {
+    trackClientEvent('cta_click', 'Footer: Book an Audit');
+    openModal();
+  };
+
   return (
     <footer className="w-full bg-[#0C0D10] border-t-[1.5px] border-[#C83E1B] text-[#FFFFFF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* MAIN 3-COLUMN REGION */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
-          {/* LEFT COLUMN — BRAND IDENTITY (approx 48%) */}
-          <div className="lg:col-span-6 lg:pr-12">
+          {/* LEFT COLUMN — BRAND IDENTITY */}
+          <div className="lg:col-span-5 lg:pr-10">
             {/* Brand Lockup Row */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <img
@@ -64,7 +87,7 @@ export function Footer(): React.ReactElement {
             </div>
           </div>
 
-          {/* MIDDLE COLUMN — EXPLORE (approx 27%) */}
+          {/* MIDDLE COLUMN — EXPLORE */}
           <div className="lg:col-span-3 lg:px-10 lg:border-l lg:border-[#343740] pt-8 lg:pt-0 border-t border-[#343740] lg:border-t-0">
             <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
               EXPLORE
@@ -91,81 +114,90 @@ export function Footer(): React.ReactElement {
             </nav>
           </div>
 
-          {/* RIGHT COLUMN — CONNECT (approx 25%) */}
-          <div className="lg:col-span-3 lg:pl-10 lg:border-l lg:border-[#343740] pt-8 lg:pt-0 border-t border-[#343740] lg:border-t-0">
+          {/* RIGHT COLUMN — CONNECT */}
+          <div className="lg:col-span-4 lg:pl-10 lg:border-l lg:border-[#343740] pt-8 lg:pt-0 border-t border-[#343740] lg:border-t-0">
             <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
               CONNECT
             </div>
-            <div className="space-y-3.5 mb-6">
-              {/* Email Row */}
-              <div className="flex items-center gap-3">
-                <svg
-                  className="w-4 h-4 text-[#C83E1B] shrink-0"
-                  viewBox="0 0 16 16"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                >
-                  <rect x="2" y="3" width="12" height="10" rx="1.5" />
-                  <path d="M2 5l6 4 6-4" />
-                </svg>
+
+            <div className="space-y-3">
+              {/* Row 1: Studio Email */}
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+                <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${STUDIO_EMAIL}`}
-                  className="font-sans text-[14px] text-[#FFFFFF] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors break-all"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
                 >
                   {STUDIO_EMAIL}
                 </a>
               </div>
 
-              {/* Support Email Subtle Line */}
-              <div className="flex items-center gap-2 font-mono text-[11.5px] text-[#898E99]">
-                <span>Support:</span>
+              {/* Row 2: Support Email */}
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+                <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="text-[#B7BBC4] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors break-all"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
                 >
                   {SUPPORT_EMAIL}
                 </a>
               </div>
 
-              {/* LinkedIn Row */}
-              <div className="flex items-center gap-3">
-                <svg
-                  className="w-4 h-4 text-[#C83E1B] shrink-0"
-                  viewBox="0 0 16 16"
-                  fill="currentColor"
-                  aria-hidden="true"
-                >
-                  <path d="M2 2a2 2 0 012-2h8a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V2zm3.3 3.1a1.2 1.2 0 100-2.4 1.2 1.2 0 000 2.4zM4.1 6.8h2.4v6.4H4.1V6.8zm4 0h2.3v1c.3-.6 1.1-1.2 2.2-1.2 2.4 0 2.8 1.6 2.8 3.6v3H13V10.5c0-.9 0-2-1.3-2-1.3 0-1.5 1-1.5 2v2.7H8.1V6.8z" />
-                </svg>
+              {/* Row 3: WhatsApp */}
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+                <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
-                  href="https://www.linkedin.com/company/wtfearb/"
+                  href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[14px] text-[#FFFFFF] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                >
+                  {WHATSAPP_NUMBER_DISPLAY}
+                </a>
+              </div>
+
+              {/* Row 4: LinkedIn */}
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+                <LinkedInIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
                 >
                   WTFearB on LinkedIn
                 </a>
               </div>
+
+              {/* Row 5: X */}
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+                <XIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+                <a
+                  href={X_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                >
+                  @wtfearb on X
+                </a>
+              </div>
             </div>
 
-            {/* Prominent Orange Text CTA */}
-            <div>
-              <Link
-                href="/contact"
-                className="group inline-flex items-center gap-2 font-sans text-[15px] font-semibold text-[#C83E1B] pb-1 border-b border-[#C83E1B] hover:text-[#E0532E] hover:border-[#E0532E] transition-colors focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
+            {/* Bottom 1-click Audit Modal Action */}
+            <div className="mt-5 pt-3 border-t border-[#242731]">
+              <button
+                type="button"
+                onClick={handleFooterAuditClick}
+                className="group inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold text-[#C83E1B] pb-1 border-b border-[#C83E1B] hover:text-[#E0532E] hover:border-[#E0532E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
               >
-                <span>Start a conversation</span>
+                <span>Book an Audit</span>
                 <span
-                  className="transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
+                  className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
                   aria-hidden="true"
                 >
-                  &#8599;
+                  &rarr;
                 </span>
-              </Link>
+              </button>
             </div>
           </div>
         </div>
@@ -176,18 +208,43 @@ export function Footer(): React.ReactElement {
             &copy; {new Date().getFullYear()} WTFearB. Make “What If” Work.
           </div>
 
-          <div className="flex items-center gap-4 font-mono text-[12px] text-[#B7BBC4]">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-[12px] text-[#B7BBC4]">
             <a
-              href="https://www.linkedin.com/company/wtfearb/"
+              href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1.5 hover:text-[#C83E1B] transition-colors"
+              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
             >
               <span>LinkedIn</span>
-              <span
-                className="text-[#C83E1B] transition-transform duration-200 motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
+              <span className="text-[#C83E1B]" aria-hidden="true">
+                &#8599;
+              </span>
+            </a>
+
+            <span className="h-3 w-px bg-[#343740]" aria-hidden="true" />
+
+            <a
+              href={X_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
+            >
+              <span>X</span>
+              <span className="text-[#C83E1B]" aria-hidden="true">
+                &#8599;
+              </span>
+            </a>
+
+            <span className="h-3 w-px bg-[#343740]" aria-hidden="true" />
+
+            <a
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
+            >
+              <span>WhatsApp</span>
+              <span className="text-[#C83E1B]" aria-hidden="true">
                 &#8599;
               </span>
             </a>
@@ -197,7 +254,7 @@ export function Footer(): React.ReactElement {
             <button
               type="button"
               onClick={handleScrollToTop}
-              className="group inline-flex items-center gap-1.5 hover:text-[#C83E1B] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors cursor-pointer"
             >
               <span>Back to top</span>
               <span

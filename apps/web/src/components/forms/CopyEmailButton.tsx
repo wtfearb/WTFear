@@ -26,10 +26,10 @@ export function CopyEmailButton({
     <button
       type="button"
       onClick={handleCopy}
-      className="font-mono text-[10px] font-bold px-2.5 py-1 border border-[#E2E2E8] hover:border-[#0A0A0C] rounded-[2px] text-[#3F414A] hover:text-[#0A0A0C] transition-colors cursor-pointer shrink-0"
-      aria-label="Copy direct email address"
+      className="font-mono text-[11px] font-medium px-2.5 py-1 border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] text-[#3F414A] hover:text-[#0A0A0C] transition-colors cursor-pointer shrink-0 whitespace-nowrap"
+      aria-label={`Copy ${email}`}
     >
-      {copied ? 'COPIED' : 'COPY'}
+      {copied ? 'Copied' : 'Copy'}
     </button>
   );
 }

@@ -1,3 +1,9 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wtfearb.tech').replace(/\/$/, '');
 export const STUDIO_EMAIL = 'hello@wtfearb.tech';
 export const SUPPORT_EMAIL = 'contactsupport@wtfearb.tech';
+export const WHATSAPP_NUMBER_DISPLAY = '+91 9346416627';
+export const WHATSAPP_NUMBER_E164 = '+91-9346416627';
+export const WHATSAPP_URL =
+  "https://wa.me/919346416627?text=Hi%20WTFearB%2C%20I'd%20like%20to%20discuss%20a%20project%20or%20architecture%20audit.";
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/wtfearb/';
+export const X_URL = 'https://x.com/wtfearb';

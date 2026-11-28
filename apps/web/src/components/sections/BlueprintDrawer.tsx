@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
+import { CloseIcon } from '../icons/ContactIcons';
 
 interface BlueprintDrawerProps {
   readonly blueprintId: BlueprintId | null;
@@ -93,10 +94,11 @@ export function BlueprintDrawer({ blueprintId, onClose }: BlueprintDrawerProps):
               data-autofocus
               type="button"
               onClick={onClose}
-              aria-label="Close blueprint inspection drawer"
-              className="p-2 font-mono text-xs border border-[var(--color-terminal-border)] hover:border-[var(--color-accent-signal)] hover:text-white transition-colors whitespace-nowrap shrink-0"
+              aria-label="Close"
+              title="Close"
+              className="w-8 h-8 rounded-[2px] border border-[var(--color-terminal-border)] hover:border-white hover:bg-[#1C1F27] flex items-center justify-center text-[#9B9EAD] hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              [ESC / &times;]
+              <CloseIcon className="w-4 h-4" />
             </button>
           </div>
 

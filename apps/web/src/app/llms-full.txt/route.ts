@@ -1,4 +1,11 @@
-import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+import {
+  LINKEDIN_URL,
+  SITE_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  X_URL,
+} from '@/lib/site-config';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
@@ -54,8 +61,10 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
 - **Official Entity Links:**
   - Website: ${SITE_URL}
   - GitHub: https://github.com/wtfear and https://github.com/wtfearb
-  - LinkedIn: https://www.linkedin.com/company/wtfearb/
+  - LinkedIn: ${LINKEDIN_URL}
+  - X (Twitter): ${X_URL}
   - Dev.to: https://dev.to/wtfearb
+  - WhatsApp: ${WHATSAPP_NUMBER_DISPLAY}
   - Direct Engineering Contact: ${STUDIO_EMAIL}
   - Client Support & Assistance: ${SUPPORT_EMAIL}
 

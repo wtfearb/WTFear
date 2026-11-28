@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { trackClientEvent } from '../TelemetryTracker';
 import { STUDIO_EMAIL } from '@/lib/site-config';
+import { CloseIcon } from '../icons/ContactIcons';
 
 interface MobileNavDrawerProps {
   readonly isOpen: boolean;
@@ -68,27 +69,29 @@ export function MobileNavDrawer({
               ref={closeBtnRef}
               type="button"
               onClick={onClose}
-              className="font-mono text-xs px-2 py-1 border border-[var(--color-border-hairline)] text-[var(--color-ink-secondary)] hover:text-[var(--color-accent-signal)] hover:border-[var(--color-accent-signal)] transition-colors"
-              aria-label="Close navigation drawer"
+              aria-label="Close"
+              title="Close"
+              className="w-8 h-8 border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] flex items-center justify-center text-[#3F414A] hover:text-[#0A0A0C] transition-colors cursor-pointer shrink-0"
             >
-              [ESC / &times;]
+              <CloseIcon className="w-4 h-4" />
             </button>
           </div>
 
-          <nav className="flex flex-col space-y-3 font-mono text-sm">
+          <nav className="flex flex-col space-y-3 font-sans text-sm font-medium">
             {[
-              { href: '/', label: '01 // Home' },
-              { href: '/services', label: '02 // Services' },
-              { href: '/blueprints', label: '03 // Engineering Blueprints' },
-              { href: '/projects', label: '04 // Projects' },
-              { href: '/about', label: '05 // About' },
-              { href: '/contact', label: '06 // Contact' },
+              { href: '/', label: 'Home' },
+              { href: '/services', label: 'Services' },
+              { href: '/blueprints', label: 'Engineering Blueprints' },
+              { href: '/playbooks', label: 'Playbooks & Guides' },
+              { href: '/projects', label: 'Projects' },
+              { href: '/about', label: 'About' },
+              { href: '/contact', label: 'Contact' },
             ].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={onClose}
-                className="py-1 text-[var(--color-ink-secondary)] hover:text-[var(--color-accent-signal)] transition-colors"
+                className="py-1.5 text-[#3F414A] hover:text-[#C83E1B] transition-colors"
               >
                 {link.label}
               </Link>
@@ -101,12 +104,12 @@ export function MobileNavDrawer({
             type="button"
             onClick={() => {
               onClose();
-              trackClientEvent('cta_click', 'Mobile Nav: Book an Architecture Audit');
+              trackClientEvent('cta_click', 'Mobile Nav: Book an Audit');
               onOpenAuditModal();
             }}
-            className="w-full bg-[var(--color-ink-primary)] text-white font-mono text-xs font-semibold py-3 px-4 hover:bg-[var(--color-accent-signal)] transition-colors"
+            className="w-full bg-[#0A0A0C] hover:bg-[#1E2028] text-white rounded-[2px] font-sans text-[13px] font-semibold py-2.5 px-4 transition-colors cursor-pointer"
           >
-            Book an Architecture Audit &rarr;
+            Book an Audit &rarr;
           </button>
           <div className="text-center font-mono text-xs text-[var(--color-ink-muted)]">
             <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-[#0A0A0C] transition-colors">

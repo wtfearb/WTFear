@@ -347,9 +347,9 @@ export function ContactFormClient({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full h-12 bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] rounded-[2px] font-mono text-[12px] font-bold uppercase tracking-[0.12em] flex items-center justify-center gap-2 transition-colors cursor-pointer group disabled:opacity-50"
+          className="w-full h-12 bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] rounded-[2px] font-sans text-[14px] font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer group disabled:opacity-50"
         >
-          <span>{isSubmitting ? 'TRANSMITTING BRIEF...' : 'TRANSMIT TECHNICAL BRIEF'}</span>
+          <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
           <span className="text-[#C83E1B] group-hover:translate-x-1 transition-transform">
             &rarr;
           </span>
