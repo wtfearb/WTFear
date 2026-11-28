@@ -94,6 +94,9 @@ function buildVisitorSessionSummary(
     (auditPayload?.name ? String(auditPayload.name) : null);
 
   let networkOrg: string | null = null;
+  let eventCity: string | null = null;
+  let eventRegion: string | null = null;
+  let eventCountry: string | null = null;
   let outreachLead: string | null = s.utmSource?.startsWith('lead:')
     ? s.utmSource.slice(5)
     : null;
@@ -124,6 +127,15 @@ function buildVisitorSessionSummary(
 
     if (typeof p.networkOrg === 'string' && p.networkOrg.trim()) {
       networkOrg = p.networkOrg.trim();
+    }
+    if (typeof p.city === 'string' && p.city.trim()) {
+      eventCity = p.city.trim();
+    }
+    if (typeof p.region === 'string' && p.region.trim()) {
+      eventRegion = p.region.trim();
+    }
+    if (typeof p.country === 'string' && p.country.trim()) {
+      eventCountry = p.country.trim();
     }
     if (p.isBot === true) {
       hasBotPayloadFlag = true;
@@ -189,6 +201,13 @@ function buildVisitorSessionSummary(
       )
   );
 
+  const resolvedCityLabel =
+    s.city ||
+    (eventCity
+      ? `${eventCity}${eventRegion && eventRegion !== eventCity ? `, ${eventRegion}` : ''}`
+      : eventRegion);
+  const resolvedCountryLabel = s.country || eventCountry;
+
   return {
     id: s.id,
     sessionToken: s.sessionToken,
@@ -201,8 +220,8 @@ function buildVisitorSessionSummary(
     outreachRef,
     utmMedium,
     utmCampaign,
-    country: s.country,
-    city: s.city,
+    country: resolvedCountryLabel,
+    city: resolvedCityLabel,
     deviceType: s.deviceType,
     deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
     userAgent: s.userAgent,

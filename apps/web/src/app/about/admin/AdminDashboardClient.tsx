@@ -46,6 +46,12 @@ function formatCompactLastActive(isoOrDate: Date | string): string {
   return `${hh}:${mm}`;
 }
 
+function formatOrgDisplay(networkOrg: string | null): string {
+  if (!networkOrg) return '';
+  const stripped = networkOrg.replace(/^AS\d+\s+/i, '').trim();
+  return stripped || networkOrg;
+}
+
 function formatReferrerHost(referrer: string | null): string {
   if (!referrer) return 'Direct';
   try {
@@ -222,10 +228,10 @@ export function AdminDashboardClient({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'logout' }),
       });
-      router.push('/admin/login');
+      router.push('/about/admin/login');
       router.refresh();
     } catch {
-      router.push('/admin/login');
+      router.push('/about/admin/login');
     }
   };
 
@@ -760,12 +766,17 @@ export function AdminDashboardClient({
       {/* TOP COMMAND CENTER HEADER */}
       <header className="border-b border-[#272A34] bg-[#14161B] px-4 sm:px-6 lg:px-8 py-4">
         <div className="mx-auto max-w-[var(--max-w-editorial)] flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <span className="w-3 h-3 bg-[#C83E1B] shadow-[0_0_10px_#C83E1B]" />
-            <div>
+          <div className="flex items-center gap-3 min-w-0">
+            <img
+              src="/brand/wtfearb-wordmark-dark.svg"
+              alt="WTFearB"
+              className="h-6 w-auto shrink-0 block"
+            />
+            <span className="h-5 w-px bg-[#2A2D38] shrink-0" aria-hidden="true" />
+            <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-bold tracking-wider text-white">
-                  WTFearB // ENGINEERING COMMAND CENTER
+                <span className="text-xs sm:text-sm font-bold tracking-wider text-white">
+                  COMMAND CENTER
                 </span>
                 <span
                   className={`text-[10px] font-bold px-2 py-0.5 border ${
@@ -777,7 +788,7 @@ export function AdminDashboardClient({
                   {isLiveDatabase ? 'DATABASE: NEON POSTGRES LIVE' : 'DATABASE: FALLBACK MEMORY'}
                 </span>
               </div>
-              <p className="text-[11px] text-[#717482] mt-0.5">
+              <p className="text-[11px] text-[#717482] mt-0.5 truncate">
                 Session Active &bull; Neon Serverless Postgres &bull; {lastUpdatedLabel ? `Last synced: ${lastUpdatedLabel}` : 'Live Sync Ready'}
               </p>
             </div>
@@ -915,7 +926,7 @@ export function AdminDashboardClient({
               </div>
 
               {/* KPI Strip (Strictly 0 when empty) */}
-              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 <div className="border border-[#272A34] bg-[#14161B] p-4">
                   <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
                     TOTAL VISITORS
@@ -1049,25 +1060,25 @@ export function AdminDashboardClient({
                     </div>
                   ) : (
                     <div className="w-full overflow-x-auto">
-                      <table className="w-full table-fixed text-left text-xs border-collapse">
+                      <table className="w-full min-w-[600px] xl:min-w-full table-fixed text-left text-xs border-collapse">
                         <thead>
                           <tr className="border-b border-[#272A34] bg-[#0C0D10] text-[#717482]">
-                            <th className="w-[32%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                            <th className="w-[31%] px-2 py-2.5 font-semibold uppercase text-[10px] tracking-wider">
                               Session &amp; Identity
                             </th>
-                            <th className="w-[27%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                            <th className="w-[26%] px-2 py-2.5 font-semibold uppercase text-[10px] tracking-wider">
                               Location &amp; Network
                             </th>
-                            <th className="w-[14%] p-2.5 font-semibold uppercase text-[10px] tracking-wider">
+                            <th className="w-[13%] px-2 py-2.5 font-semibold uppercase text-[10px] tracking-wider">
                               Referrer
                             </th>
-                            <th className="w-[8%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
+                            <th className="w-[7%] px-1.5 py-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
                               Pages
                             </th>
-                            <th className="w-[8%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
+                            <th className="w-[8%] px-1.5 py-2.5 font-semibold uppercase text-[10px] tracking-wider text-center">
                               Clicks
                             </th>
-                            <th className="w-[11%] p-2.5 font-semibold uppercase text-[10px] tracking-wider text-right whitespace-nowrap">
+                            <th className="w-[15%] px-2 py-2.5 font-semibold uppercase text-[10px] tracking-wider text-right whitespace-nowrap">
                               Last Active
                             </th>
                           </tr>
@@ -1170,9 +1181,9 @@ export function AdminDashboardClient({
                                   {sess.networkOrg && (
                                     <div
                                       title={sess.networkOrg}
-                                      className="text-[10px] font-mono text-[#7D8599] truncate mt-0.5"
+                                      className="text-[10px] font-mono text-[#A6B0C4] truncate mt-0.5"
                                     >
-                                      {sess.networkOrg}
+                                      {formatOrgDisplay(sess.networkOrg)}
                                     </div>
                                   )}
                                 </td>
@@ -1258,7 +1269,9 @@ export function AdminDashboardClient({
                         {selectedSession.networkOrg && (
                           <div className="flex justify-between gap-2">
                             <span className="text-[#717482]">NETWORK / ORG:</span>
-                            <span className="text-[#C4C7D4] truncate">{selectedSession.networkOrg}</span>
+                            <span title={selectedSession.networkOrg} className="text-[#C4C7D4] truncate">
+                              {formatOrgDisplay(selectedSession.networkOrg)}
+                            </span>
                           </div>
                         )}
                         {(selectedSession.outreachLead || selectedSession.utmSource) && (

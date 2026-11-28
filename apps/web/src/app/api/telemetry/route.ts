@@ -19,71 +19,108 @@ import {
   rateLimitExceededResponse,
 } from '@/lib/security/rate-limit';
 
+interface IpInfoResult {
+  readonly org: string | null;
+  readonly city: string | null;
+  readonly region: string | null;
+  readonly country: string | null;
+}
+
 const IPINFO_CACHE_MAX = 1000;
-const IPINFO_CACHE_TTL_MS = 24 * 60 * 60 * 1000;
-const ipOrgCache = new Map<string, { org: string | null; expiresAt: number }>();
+const IPINFO_CACHE_TTL_MS = 60 * 60 * 1000; // 1 hour
+const ipInfoCache = new Map<string, { data: IpInfoResult; expiresAt: number }>();
 
 function isPrivateOrLocalIp(ip: string): boolean {
+  const cleaned = ip.replace(/^::ffff:/i, '');
   return (
-    !ip ||
-    ip === 'unknown' ||
-    ip === '127.0.0.1' ||
-    ip === '::1' ||
-    ip.startsWith('10.') ||
-    ip.startsWith('192.168.') ||
-    /^172\.(1[6-9]|2\d|3[01])\./.test(ip) ||
-    ip.startsWith('fc') ||
-    ip.startsWith('fd')
+    !cleaned ||
+    cleaned === 'unknown' ||
+    cleaned === '127.0.0.1' ||
+    cleaned === '::1' ||
+    cleaned.startsWith('10.') ||
+    cleaned.startsWith('192.168.') ||
+    /^172\.(1[6-9]|2\d|3[01])\./.test(cleaned) ||
+    cleaned.startsWith('fc') ||
+    cleaned.startsWith('fd')
   );
 }
 
-async function resolveNetworkOrg(
+async function resolveIpInfo(
   clientIp: string,
-  vercelAsn: string | undefined
-): Promise<string | null> {
+  vercelAsn: string | undefined,
+  vercelGeo: { country?: string; region?: string; city?: string }
+): Promise<IpInfoResult> {
   const token = process.env.IPINFO_TOKEN?.trim();
-  const fallbackAsn = vercelAsn ? `ASN ${vercelAsn}` : null;
+  const fallbackOrg = vercelAsn ? `ASN ${vercelAsn}` : null;
+  const fallback: IpInfoResult = {
+    org: fallbackOrg,
+    city: vercelGeo.city || null,
+    region: vercelGeo.region || null,
+    country: vercelGeo.country || null,
+  };
 
   if (!token || isPrivateOrLocalIp(clientIp)) {
-    return fallbackAsn;
+    return fallback;
   }
 
+  const normalizedIp = clientIp.replace(/^::ffff:/i, '');
   const now = Date.now();
-  const cached = ipOrgCache.get(clientIp);
+  const cached = ipInfoCache.get(normalizedIp);
   if (cached && cached.expiresAt > now) {
-    return cached.org || fallbackAsn;
+    return {
+      org: cached.data.org || fallbackOrg,
+      city: cached.data.city || vercelGeo.city || null,
+      region: cached.data.region || vercelGeo.region || null,
+      country: cached.data.country || vercelGeo.country || null,
+    };
   }
 
   try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1500);
     const res = await fetch(
-      `https://ipinfo.io/${encodeURIComponent(clientIp)}?token=${encodeURIComponent(token)}`,
+      `https://ipinfo.io/${encodeURIComponent(normalizedIp)}/json?token=${encodeURIComponent(token)}`,
       {
-        signal: controller.signal,
+        signal: AbortSignal.timeout(2000),
         headers: { Accept: 'application/json' },
       }
     );
-    clearTimeout(timer);
 
     if (res.ok) {
-      const data = (await res.json()) as { org?: unknown };
-      const org =
-        typeof data.org === 'string' && data.org.trim()
-          ? data.org.trim().slice(0, 96)
-          : null;
-      if (ipOrgCache.size >= IPINFO_CACHE_MAX) {
-        const oldestKey = ipOrgCache.keys().next().value;
-        if (oldestKey) ipOrgCache.delete(oldestKey);
+      const json = (await res.json()) as {
+        org?: unknown;
+        city?: unknown;
+        region?: unknown;
+        country?: unknown;
+      };
+      const result: IpInfoResult = {
+        org:
+          typeof json.org === 'string' && json.org.trim()
+            ? json.org.trim().slice(0, 120)
+            : fallbackOrg,
+        city:
+          typeof json.city === 'string' && json.city.trim()
+            ? json.city.trim().slice(0, 64)
+            : vercelGeo.city || null,
+        region:
+          typeof json.region === 'string' && json.region.trim()
+            ? json.region.trim().slice(0, 64)
+            : vercelGeo.region || null,
+        country:
+          typeof json.country === 'string' && json.country.trim()
+            ? json.country.trim().slice(0, 64)
+            : vercelGeo.country || null,
+      };
+      if (ipInfoCache.size >= IPINFO_CACHE_MAX) {
+        const oldestKey = ipInfoCache.keys().next().value;
+        if (oldestKey) ipInfoCache.delete(oldestKey);
       }
-      ipOrgCache.set(clientIp, { org, expiresAt: now + IPINFO_CACHE_TTL_MS });
-      return org || fallbackAsn;
+      ipInfoCache.set(normalizedIp, { data: result, expiresAt: now + IPINFO_CACHE_TTL_MS });
+      return result;
     }
   } catch {
-    // Fail open to Vercel ASN header on timeout or upstream error
+    // Fail open to Vercel edge geo & ASN headers on timeout or upstream error
   }
 
-  return fallbackAsn;
+  return fallback;
 }
 
 async function sha256Hash(message: string): Promise<string> {
@@ -139,7 +176,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     // Never record admin routes in public visitor telemetry
-    if (currentPath.startsWith('/admin')) {
+    if (currentPath.startsWith('/about/admin') || currentPath.startsWith('/admin')) {
       return NextResponse.json({ success: true, ignored: true }, { status: 200 });
     }
 
@@ -223,21 +260,31 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       }
     }
 
-    // 4. Extract Edge Geo/ASN Headers, Network Org & Bot Classification
-    const rawCountry =
+    // 4. Extract Edge Geo/ASN Headers, IPINFO Enrichment & Bot Classification
+    const vercelCountry =
       safeDecodeHeader(req.headers.get('x-vercel-ip-country')) ||
       safeDecodeHeader(req.headers.get('cf-ipcountry'));
-    const rawCity = safeDecodeHeader(req.headers.get('x-vercel-ip-city'));
-    const rawRegion = safeDecodeHeader(req.headers.get('x-vercel-ip-country-region'));
-    const formattedCity = rawCity
-      ? `${rawCity}${rawRegion && rawRegion !== rawCity ? `, ${rawRegion}` : ''}`.slice(0, 64)
-      : rawRegion?.slice(0, 64);
-
+    const vercelCity = safeDecodeHeader(req.headers.get('x-vercel-ip-city'));
+    const vercelRegion = safeDecodeHeader(req.headers.get('x-vercel-ip-country-region'));
     const vercelAsn = safeDecodeHeader(req.headers.get('x-vercel-ip-as-number'));
+
+    const ipInfo = await resolveIpInfo(clientIp, vercelAsn, {
+      country: vercelCountry,
+      region: vercelRegion,
+      city: vercelCity,
+    });
+
+    const resolvedCountry = ipInfo.country || vercelCountry;
+    const resolvedRegion = ipInfo.region || vercelRegion;
+    const resolvedCity = ipInfo.city || vercelCity;
+    const formattedCity = resolvedCity
+      ? `${resolvedCity}${resolvedRegion && resolvedRegion !== resolvedCity ? `, ${resolvedRegion}` : ''}`.slice(0, 64)
+      : resolvedRegion?.slice(0, 64);
+
     const acceptLanguage = req.headers.get('accept-language');
     const userAgent = req.headers.get('user-agent') || undefined;
     const deviceSummary = parseDeviceSummary(userAgent, deviceTypeInput);
-    const networkOrg = await resolveNetworkOrg(clientIp, vercelAsn);
+    const networkOrg = ipInfo.org;
     const trafficClass = classifyVisitorTraffic({
       userAgent,
       asn: vercelAsn,
@@ -266,7 +313,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         id: sessionToken,
         sessionToken,
         ipHash,
-        country: rawCountry?.slice(0, 64),
+        country: resolvedCountry?.slice(0, 64),
         city: formattedCity,
         deviceType: deviceSummary,
         userAgent,
@@ -281,11 +328,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       isPageView
     );
 
-    // 6. Record Validated Activity Event (with intelligence metadata on page_view or enriched payloads)
+    // 6. Record Validated Activity Event (with intelligence & IPINFO metadata in payloadJson)
     let recordedEvent = null;
     if (validatedEventType) {
       const intelligenceMeta: Record<string, unknown> = {
-        ...(rawRegion ? { region: rawRegion } : {}),
+        ...(resolvedCountry ? { country: resolvedCountry } : {}),
+        ...(resolvedRegion ? { region: resolvedRegion } : {}),
+        ...(resolvedCity ? { city: resolvedCity } : {}),
         ...(vercelAsn ? { asn: vercelAsn } : {}),
         ...(networkOrg ? { networkOrg } : {}),
         ...(trafficClass.isBot ? { isBot: true } : {}),

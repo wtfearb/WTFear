@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useSearchParams } from 'next/navigation';
 
 export function AdminLoginForm(): React.ReactElement {
-  const router = useRouter();
   const searchParams = useSearchParams();
-  const from = searchParams.get('from') || '/admin';
+  const rawFrom = searchParams.get('from') || '/about/admin';
+  const from = rawFrom.startsWith('/about/admin') ? rawFrom : '/about/admin';
 
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -31,7 +31,7 @@ export function AdminLoginForm(): React.ReactElement {
       }
 
       // Full window reload so Edge middleware and Server Component immediately read the new cookie
-      window.location.href = from || '/admin';
+      window.location.href = from;
     } catch (err: unknown) {
       setErrorMessage(err instanceof Error ? err.message : 'Login failed');
     } finally {
@@ -67,9 +67,9 @@ export function AdminLoginForm(): React.ReactElement {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#717482] hover:text-white"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#717482] hover:text-white cursor-pointer"
           >
-            {showPassword ? '[HIDE]' : '[SHOW]'}
+            {showPassword ? 'Hide' : 'Show'}
           </button>
         </div>
       </div>
@@ -77,9 +77,9 @@ export function AdminLoginForm(): React.ReactElement {
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full inline-flex items-center justify-center px-4 py-3 bg-[#C83E1B] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#E04D26] transition-colors disabled:opacity-50 cursor-pointer"
+        className="w-full inline-flex items-center justify-center rounded-[2px] px-4 py-3 bg-[#C83E1B] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:bg-[#B33516] transition-colors disabled:opacity-50 cursor-pointer"
       >
-        {isSubmitting ? 'Verifying Signature...' : 'Enter Engineering Command Center →'}
+        {isSubmitting ? 'Verifying Signature...' : 'Sign In to Command Center →'}
       </button>
     </form>
   );

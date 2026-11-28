@@ -636,10 +636,10 @@ export function CapabilitiesGrid(): React.ReactElement {
         </div>
 
         {/* 3. BOTTOM EDITORIAL DIVIDER & CLOSING STATEMENT */}
-        <div className="mt-14 flex items-center gap-4">
+        <div className="mt-14 flex flex-wrap sm:flex-nowrap items-center gap-3 sm:gap-4">
           <span className="w-12 h-[3px] bg-[#C83E1B] shrink-0" aria-hidden="true" />
-          <div className="h-px flex-1 bg-[#E2E2E8]" aria-hidden="true" />
-          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#3F414A] shrink-0">
+          <div className="h-px flex-1 min-w-[24px] bg-[#E2E2E8]" aria-hidden="true" />
+          <div className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#3F414A] sm:shrink-0">
             FROM PROBLEM TO PRODUCTION <span className="text-[#C83E1B] mx-1.5">//</span> ENGINEERING CAPABILITIES
           </div>
         </div>

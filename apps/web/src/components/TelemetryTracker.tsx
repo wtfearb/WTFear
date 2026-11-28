@@ -93,6 +93,10 @@ function detectDeviceType(): string {
   return 'desktop';
 }
 
+function isAdminRoutePath(p: string): boolean {
+  return p.startsWith('/about/admin') || p.startsWith('/admin');
+}
+
 function dispatchTelemetryPayload(
   path: string,
   eventType: ActivityEventType,
@@ -101,7 +105,7 @@ function dispatchTelemetryPayload(
   useBeacon = false
 ): void {
   if (typeof window === 'undefined') return;
-  if (path.startsWith('/admin') || window.location.pathname.startsWith('/admin')) {
+  if (isAdminRoutePath(path) || isAdminRoutePath(window.location.pathname)) {
     return;
   }
 
@@ -172,7 +176,7 @@ export async function trackClientEvent(
 ): Promise<void> {
   if (typeof window === 'undefined') return;
   const currentPath = window.location.pathname;
-  if (currentPath.startsWith('/admin')) return;
+  if (isAdminRoutePath(currentPath)) return;
 
   if (!options?.internalAuto && eventType !== 'page_view' && eventType !== 'scroll_depth' && eventType !== 'page_exit') {
     lastManualClickEventAt = Date.now();
@@ -230,7 +234,7 @@ export function TelemetryTracker(): null {
 
   // 1. Page views, Scroll depth milestones, and Time-on-Page (page_exit)
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/admin')) return;
+    if (!pathname || isAdminRoutePath(pathname)) return;
 
     const currentRoute = pathname;
     const pageStartMs = Date.now();
@@ -348,14 +352,14 @@ export function TelemetryTracker(): null {
 
   // 2. Global Click Delegation across <a>, <button>, and [data-track]
   useEffect(() => {
-    if (!pathname || pathname.startsWith('/admin')) return;
+    if (!pathname || isAdminRoutePath(pathname)) return;
 
     const handleDocumentClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const actionable = target.closest('a, button, [data-track]') as HTMLElement | null;
       if (!actionable) return;
-      if (window.location.pathname.startsWith('/admin')) return;
+      if (isAdminRoutePath(window.location.pathname)) return;
 
       const href = actionable.getAttribute('href') || '';
       const tagName = actionable.tagName.toLowerCase();

@@ -155,7 +155,7 @@ export async function sendAuditEmails(
   const visitorLabel = payload.name || payload.email;
   const sourcePage = payload.sourcePage || (payload.source === 'modal' ? '/' : '/contact');
   const sessionIdLabel = payload.sessionId || 'Direct Session';
-  const adminUrl = `${SITE_URL}/admin`;
+  const adminUrl = `${SITE_URL}/about/admin`;
 
   // 1. Studio / Team Notification Email
   const studioSubject = `[WTFearB Audit] New Booking — ${focusArea} (${visitorLabel})`;
@@ -234,7 +234,7 @@ ${adminUrl}
 
     <div style="margin-top: 24px;">
       <a href="${adminUrl}" style="display: inline-block; background: #0A0A0C; color: #FFFFFF; text-decoration: none; padding: 10px 18px; font-family: monospace; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.08em;">
-        Inspect Visitor Journey in /admin &rarr;
+        Inspect Visitor Journey in /about/admin &rarr;
       </a>
     </div>
 

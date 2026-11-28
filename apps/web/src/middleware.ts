@@ -22,12 +22,16 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 
   const isProduction = process.env.NODE_ENV === 'production';
 
-  // Gate Admin Routes & APIs
-  if (pathname.startsWith('/admin') && pathname !== '/admin/login') {
+  // Gate Admin Routes (/about/admin/*) & APIs (/api/admin/*)
+  const isAboutAdminRoute =
+    pathname === '/about/admin' ||
+    (pathname.startsWith('/about/admin/') && !pathname.startsWith('/about/admin/login'));
+
+  if (isAboutAdminRoute) {
     const adminToken = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
     const isValid = await verifyAdminToken(adminToken);
     if (!isValid) {
-      const loginUrl = new URL('/admin/login', request.url);
+      const loginUrl = new URL('/about/admin/login', request.url);
       loginUrl.searchParams.set('from', pathname);
       return NextResponse.redirect(loginUrl);
     }
@@ -95,7 +99,7 @@ export const config = {
   matcher: [
     /*
      * Match all request paths except static asset optimization bundles and root favicon.
-     * Prefetch exclusions are intentionally removed so /admin/* and /api/admin/* are always gated.
+     * Prefetch exclusions are intentionally removed so /about/admin/* and /api/admin/* are always gated.
      */
     '/((?!_next/static|_next/image|favicon.ico).*)',
   ],

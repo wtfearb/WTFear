@@ -103,13 +103,13 @@ export default function RootLayout({
   const jsonLd = generateRootJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
       <head>
         <script type="application/ld+json">
           {JSON.stringify(jsonLd)}
         </script>
       </head>
-      <body className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased selection:bg-[var(--color-accent-signal)] selection:text-white">
+      <body className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased selection:bg-[var(--color-accent-signal)] selection:text-white overflow-x-clip">
         <AuditModalProvider>
           <TelemetryTracker />
           {children}

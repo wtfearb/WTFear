@@ -31,7 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           '/llms.txt',
           '/llms-full.txt',
         ],
-        disallow: ['/admin', '/api/admin', '/internal/'],
+        disallow: ['/admin', '/about/admin', '/api/admin', '/internal/'],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

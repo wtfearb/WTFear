@@ -106,6 +106,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       ? body.bottleneckDescription
       : typeof body.systemBottleneck === 'string'
       ? body.systemBottleneck
+      : typeof body.description === 'string'
+      ? body.description
       : '';
 
     const rawTimelineStr = typeof body.targetTimeline === 'string' ? body.targetTimeline.trim() : 'immediate';
@@ -179,18 +181,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       );
     }
 
-    const trimmedBottleneck = rawBottleneck.trim();
-    if (trimmedBottleneck.length < 10) {
-      return NextResponse.json(
-        {
-          ok: false,
-          error: 'BOTTLENECK_TOO_SHORT',
-          message: 'Please provide a brief note (at least 10 characters) describing what you need reviewed.',
-        },
-        { status: 400 }
-      );
-    }
-    if (trimmedBottleneck.length > 3000) {
+    const rawProvidedNote = rawBottleneck.trim();
+    if (rawProvidedNote.length > 3000) {
       return NextResponse.json(
         {
           ok: false,
@@ -200,6 +192,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         { status: 400 }
       );
     }
+    const trimmedBottleneck = rawProvidedNote || 'No additional description provided.';
 
     const incomingSessionId =
       typeof body.sessionId === 'string'

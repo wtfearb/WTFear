@@ -104,12 +104,12 @@ export function MobileNavDrawer({
             type="button"
             onClick={() => {
               onClose();
-              trackClientEvent('cta_click', 'Mobile Nav: Book an Audit');
+              trackClientEvent('cta_click', 'Mobile Nav: Book a Demo');
               onOpenAuditModal();
             }}
             className="w-full bg-[#0A0A0C] hover:bg-[#1E2028] text-white rounded-[2px] font-sans text-[13px] font-semibold py-2.5 px-4 transition-colors cursor-pointer"
           >
-            Book an Audit &rarr;
+            Book a Demo &rarr;
           </button>
           <div className="text-center font-mono text-xs text-[var(--color-ink-muted)]">
             <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-[#0A0A0C] transition-colors">

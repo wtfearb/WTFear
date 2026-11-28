@@ -79,26 +79,26 @@ export function Header(): React.ReactElement {
           </nav>
 
           {/* Right Primary CTAs (Desktop + Mobile) & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
-            {/* Desktop 1-click Audit CTA */}
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            {/* Desktop 1-click Demo CTA */}
             <button
               type="button"
-              onClick={() => handleAuditClick('Header Desktop: Book an Audit')}
+              onClick={() => handleAuditClick('Header Desktop: Book a Demo')}
               className="hidden lg:inline-flex items-center gap-2 bg-[#0A0A0C] hover:bg-[#1E2028] text-white font-sans text-[13px] font-medium px-4 py-2 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
             >
-              <span>Book an Audit</span>
+              <span>Book a Demo</span>
               <span className="text-[#C83E1B]" aria-hidden="true">
                 &rarr;
               </span>
             </button>
 
-            {/* Mobile 1-tap Compact Audit CTA right next to hamburger */}
+            {/* Mobile 1-tap Compact Demo CTA right next to hamburger */}
             <button
               type="button"
-              onClick={() => handleAuditClick('Header Mobile: Book Audit')}
-              className="inline-flex lg:hidden items-center bg-[#0A0A0C] hover:bg-[#1E2028] text-white text-[12px] font-medium px-3 py-1.5 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
+              onClick={() => handleAuditClick('Header Mobile: Book a Demo')}
+              className="inline-flex lg:hidden items-center bg-[#0A0A0C] hover:bg-[#1E2028] text-white text-[12px] font-medium px-2.5 sm:px-3 py-1.5 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
             >
-              Book Audit
+              Book a Demo
             </button>
 
             {/* Mobile Hamburger Button */}

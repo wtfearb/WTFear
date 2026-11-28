@@ -10,18 +10,19 @@ interface AuditBookingModalProps {
   readonly onClose: () => void;
 }
 
-const AUDIT_FOCUS_AREAS = [
+const DEMO_TOPICS = [
   'AI & RAG',
   'SaaS / Web App',
   'Backend & Scale',
-  'Full-Stack Audit',
+  'Custom Topic',
 ] as const;
 
-type AuditFocusArea = (typeof AUDIT_FOCUS_AREAS)[number];
+type DemoTopic = (typeof DEMO_TOPICS)[number];
 
 interface AuditSubmissionData {
   readonly ok: boolean;
   readonly referenceId: string;
+  readonly topicLabel: string;
   readonly visitorEmailSent: boolean;
   readonly studioEmailSent: boolean;
 }
@@ -32,16 +33,18 @@ export function AuditBookingModal({
 }: AuditBookingModalProps): React.ReactElement | null {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [focusArea, setFocusArea] = useState<AuditFocusArea>('Full-Stack Audit');
+  const [selectedTopic, setSelectedTopic] = useState<DemoTopic>('AI & RAG');
+  const [customTopic, setCustomTopic] = useState('');
   const [message, setMessage] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submissionResult, setSubmissionResult] = useState<AuditSubmissionData | null>(null);
 
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const customTopicInputRef = useRef<HTMLInputElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
 
-  // Focus trap & Escape handler
+  // Focus trap & silent Escape handler
   useEffect(() => {
     if (isOpen) {
       triggerRef.current = document.activeElement as HTMLElement;
@@ -64,7 +67,7 @@ export function AuditBookingModal({
     }
   }, [isOpen, onClose]);
 
-  // Reset form state when modal opens
+  // Reset transient error/confirmation state when modal opens
   useEffect(() => {
     if (isOpen) {
       setErrorMsg(null);
@@ -72,24 +75,30 @@ export function AuditBookingModal({
     }
   }, [isOpen]);
 
+  // Auto-focus custom topic input cleanly when selected
+  useEffect(() => {
+    if (isOpen && selectedTopic === 'Custom Topic') {
+      customTopicInputRef.current?.focus();
+    }
+  }, [isOpen, selectedTopic]);
+
   if (!isOpen) return null;
+
+  const resolvedTopic =
+    selectedTopic === 'Custom Topic'
+      ? customTopic.trim() || 'Custom Topic'
+      : selectedTopic;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
-
-    const trimmedMsg = message.trim();
-    if (trimmedMsg.length < 10) {
-      setErrorMsg('Please briefly describe your system or bottleneck (at least 10 characters).');
-      return;
-    }
-
     setIsSubmitting(true);
 
     try {
       const sessionId = getVisitorSessionId();
       const sourcePage =
         typeof window !== 'undefined' ? window.location.pathname : '/';
+      const trimmedDescription = message.trim();
 
       const res = await fetch('/api/audit', {
         method: 'POST',
@@ -103,9 +112,9 @@ export function AuditBookingModal({
           name: name.trim() || undefined,
           email: email.trim(),
           workEmail: email.trim(),
-          focusArea,
-          bottleneckDescription: trimmedMsg,
-          systemBottleneck: trimmedMsg,
+          focusArea: resolvedTopic,
+          bottleneckDescription: trimmedDescription || undefined,
+          systemBottleneck: trimmedDescription || undefined,
           targetTimeline: 'immediate',
           sessionId,
         }),
@@ -114,7 +123,7 @@ export function AuditBookingModal({
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.message || 'Audit intake failed. Please try again.');
+        throw new Error(data.message || 'Demo request failed. Please try again.');
       }
 
       const ref =
@@ -126,6 +135,7 @@ export function AuditBookingModal({
       setSubmissionResult({
         ok: true,
         referenceId: ref,
+        topicLabel: resolvedTopic,
         visitorEmailSent: Boolean(data.visitorEmailSent),
         studioEmailSent: Boolean(data.studioEmailSent),
       });
@@ -139,7 +149,7 @@ export function AuditBookingModal({
   return (
     <div
       role="presentation"
-      className="fixed inset-0 z-50 bg-[#0C0D10]/75 flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-[#0C0D10]/75 flex items-center justify-center p-3 sm:p-4 overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -147,23 +157,23 @@ export function AuditBookingModal({
       <div
         role="dialog"
         aria-modal="true"
-        aria-labelledby="audit-modal-title"
-        className="w-full max-w-[500px] bg-[#FFFFFF] border border-[#E2E2E8] border-t-2 border-t-[#C83E1B] rounded-[2px] overflow-hidden my-auto"
+        aria-labelledby="demo-modal-title"
+        className="w-full max-w-[460px] max-h-[90dvh] overflow-y-auto bg-[#FFFFFF] border border-[#E2E2E8] border-t-2 border-t-[#C83E1B] rounded-[2px] my-auto shadow-xl"
       >
-        {/* 1. COMPACT HEADER */}
-        <div className="bg-[#FFFFFF] px-6 py-5 border-b border-[#E2E2E8] flex items-start justify-between gap-4">
+        {/* 1. CLEAN HEADER */}
+        <div className="bg-[#FFFFFF] px-6 pt-6 pb-4 border-b border-[#E2E2E8] flex items-start justify-between gap-4">
           <div>
             <div className="text-[11px] font-mono font-bold uppercase tracking-[0.12em] text-[#C83E1B]">
-              &bull; ARCHITECTURE AUDIT
+              &bull; BOOK A DEMO
             </div>
             <h2
-              id="audit-modal-title"
+              id="demo-modal-title"
               className="text-[22px] font-semibold tracking-tight text-[#0A0A0C] mt-1"
             >
-              Book an Architecture Audit
+              Book a Demo
             </h2>
-            <p className="text-[13px] text-[#5A5D6A] mt-0.5">
-              Share what you&apos;re building&mdash;our engineers reply directly.
+            <p className="text-[13px] text-[#5A5D6A] mt-1">
+              Tell us what you&apos;re building&mdash;our engineers reply directly.
             </p>
           </div>
           <button
@@ -178,7 +188,7 @@ export function AuditBookingModal({
           </button>
         </div>
 
-        {/* 2. BODY (CONFIRMATION OR SIMPLIFIED FORM) */}
+        {/* 2. BODY (CONFIRMATION OR EFFORTLESS FORM) */}
         {submissionResult ? (
           <div className="bg-[#FFFFFF] px-6 py-6 space-y-5">
             <div className="flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#C83E1B]">
@@ -188,7 +198,7 @@ export function AuditBookingModal({
 
             <div>
               <h3 className="font-sans font-semibold text-xl text-[#0A0A0C] tracking-tight">
-                Audit Request Confirmed.
+                Demo Request Confirmed.
               </h3>
               <p className="font-sans text-[13.5px] text-[#3F414A] mt-2 leading-relaxed">
                 {submissionResult.visitorEmailSent
@@ -198,20 +208,22 @@ export function AuditBookingModal({
             </div>
 
             <div className="p-3.5 rounded-[2px] border border-[#E2E2E8] bg-[#F9F9FB] font-mono text-[11.5px] space-y-1.5">
-              <div className="flex justify-between">
-                <span className="text-[#5A5D6A]">FOCUS AREA</span>
-                <span className="font-bold text-[#0A0A0C]">{focusArea}</span>
+              <div className="flex justify-between gap-2">
+                <span className="text-[#5A5D6A]">TOPIC</span>
+                <span className="font-bold text-[#0A0A0C] truncate">
+                  {submissionResult.topicLabel}
+                </span>
               </div>
-              <div className="flex justify-between">
+              <div className="flex justify-between gap-2">
                 <span className="text-[#5A5D6A]">EMAIL</span>
-                <span className="font-bold text-[#0A0A0C]">{email}</span>
+                <span className="font-bold text-[#0A0A0C] truncate">{email}</span>
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#E2E2E8]">
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 pt-4 border-t border-[#E2E2E8]">
               <a
                 href={`mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
-                  `WTFearB Audit [REF: ${submissionResult.referenceId}]`
+                  `WTFearB Demo [REF: ${submissionResult.referenceId}]`
                 )}`}
                 className="text-[11px] font-mono text-[#5A5D6A] hover:text-[#0A0A0C] underline whitespace-nowrap"
               >
@@ -220,42 +232,42 @@ export function AuditBookingModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-4 py-2 rounded-[2px] text-[13px] font-sans font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                className="bg-[#0A0A0C] hover:bg-[#1E2028] text-[#FFFFFF] px-5 py-2.5 rounded-[2px] text-[13px] font-sans font-medium whitespace-nowrap cursor-pointer transition-colors"
               >
                 Done
               </button>
             </div>
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="px-6 py-5 space-y-4">
+          <form onSubmit={handleSubmit} className="px-6 pt-5 pb-6 space-y-4">
             {/* Row 1 — Name & Email */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label
-                  htmlFor="modal-audit-name"
+                  htmlFor="modal-demo-name"
                   className="font-sans text-[12px] font-medium text-[#3F414A] block"
                 >
-                  Your Name <span className="text-[#898E99] font-normal">(optional)</span>
+                  Name <span className="text-[#898E99] font-normal">(optional)</span>
                 </label>
                 <input
-                  id="modal-audit-name"
+                  id="modal-demo-name"
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
-                  placeholder="Alex Morgan"
+                  placeholder="Your name"
                   className="mt-1.5 w-full h-10 px-3 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C]"
                 />
               </div>
 
               <div>
                 <label
-                  htmlFor="modal-audit-email"
+                  htmlFor="modal-demo-email"
                   className="font-sans text-[12px] font-medium text-[#3F414A] block"
                 >
                   Email <span className="text-[#C83E1B]">*</span>
                 </label>
                 <input
-                  id="modal-audit-email"
+                  id="modal-demo-email"
                   type="email"
                   required
                   value={email}
@@ -266,19 +278,19 @@ export function AuditBookingModal({
               </div>
             </div>
 
-            {/* Row 2 — Topic Selector (Compact 2x2 grid) */}
+            {/* Row 2 — Topic Selector with Custom Topic Input */}
             <div>
               <label className="font-sans text-[12px] font-medium text-[#3F414A] block">
                 Topic
               </label>
               <div className="mt-1.5 grid grid-cols-2 gap-2">
-                {AUDIT_FOCUS_AREAS.map((area) => {
-                  const isSelected = focusArea === area;
+                {DEMO_TOPICS.map((topic) => {
+                  const isSelected = selectedTopic === topic;
                   return (
                     <button
-                      key={area}
+                      key={topic}
                       type="button"
-                      onClick={() => setFocusArea(area)}
+                      onClick={() => setSelectedTopic(topic)}
                       className={
                         isSelected
                           ? 'bg-[#0A0A0C] text-[#FFFFFF] border border-[#0A0A0C] rounded-[2px] px-3 py-2 text-[12.5px] font-medium flex items-center gap-2 cursor-pointer text-left transition-colors'
@@ -290,29 +302,43 @@ export function AuditBookingModal({
                           isSelected ? 'bg-[#C83E1B]' : 'bg-[#E2E2E8]'
                         }`}
                       />
-                      <span className="whitespace-nowrap">{area}</span>
+                      <span className="whitespace-nowrap">{topic}</span>
                     </button>
                   );
                 })}
               </div>
+
+              {selectedTopic === 'Custom Topic' && (
+                <div className="mt-2.5">
+                  <input
+                    ref={customTopicInputRef}
+                    type="text"
+                    value={customTopic}
+                    onChange={(e) => setCustomTopic(e.target.value)}
+                    placeholder="Enter your custom topic (e.g., Mobile App, CRM Sync)..."
+                    aria-label="Custom topic"
+                    maxLength={80}
+                    className="w-full h-10 px-3 bg-[#FFFFFF] border border-[#0A0A0C] focus:border-[#C83E1B] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C] placeholder:text-[#8E92A0] transition-colors"
+                  />
+                </div>
+              )}
             </div>
 
-            {/* Row 3 — Short Message */}
+            {/* Row 3 — Optional Short Description */}
             <div>
               <label
-                htmlFor="modal-audit-message"
+                htmlFor="modal-demo-description"
                 className="font-sans text-[12px] font-medium text-[#3F414A] block"
               >
-                How can we help? <span className="text-[#C83E1B]">*</span>
+                Short Description <span className="text-[#898E99] font-normal">(Optional)</span>
               </label>
               <textarea
-                id="modal-audit-message"
-                required
+                id="modal-demo-description"
                 rows={3}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Tell us briefly what you want to build or improve..."
-                className="mt-1.5 w-full px-3 py-2 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C] resize-none"
+                placeholder="Share a quick note about your idea, timeline, or goals..."
+                className="mt-1.5 w-full px-3 py-2 bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] text-[13px] text-[#0A0A0C] placeholder:text-[#8E92A0] resize-none"
               />
             </div>
 
@@ -322,30 +348,32 @@ export function AuditBookingModal({
               </div>
             )}
 
-            {/* Single-Line Footer */}
-            <div className="flex items-center justify-between gap-3 pt-4 border-t border-[#E2E2E8]">
+            {/* Clean Responsive Footer */}
+            <div className="pt-4 border-t border-[#E2E2E8] flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
               <a
                 href={`mailto:${STUDIO_EMAIL}`}
-                className="text-[12px] font-sans text-[#5A5D6A] hover:text-[#0A0A0C] whitespace-nowrap truncate transition-colors"
+                className="text-[11px] font-mono text-[#5A5D6A] hover:text-[#0A0A0C] whitespace-nowrap transition-colors"
               >
                 Replies from {STUDIO_EMAIL}
               </a>
 
-              <div className="flex items-center gap-3 shrink-0">
+              <div className="flex items-center justify-end gap-3 shrink-0">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="text-[13px] font-medium text-[#5A5D6A] hover:text-[#0A0A0C] px-2.5 py-2 cursor-pointer transition-colors"
+                  className="text-[13px] font-medium text-[#5A5D6A] hover:text-[#0A0A0C] px-3 py-2 cursor-pointer transition-colors"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="whitespace-nowrap bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-4 py-2 rounded-[2px] text-[13px] font-sans font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
+                  className="bg-[#0A0A0C] hover:bg-[#1E2028] text-white px-5 py-2.5 rounded-[2px] text-[13px] font-medium whitespace-nowrap inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60 transition-colors"
                 >
-                  <span>{isSubmitting ? 'Booking...' : 'Book Audit'}</span>
-                  <span className="text-[#C83E1B]">&rarr;</span>
+                  <span>{isSubmitting ? 'Booking...' : 'Book Demo'}</span>
+                  <span className="text-[#C83E1B]" aria-hidden="true">
+                    &rarr;
+                  </span>
                 </button>
               </div>
             </div>

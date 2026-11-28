@@ -65,9 +65,6 @@ export function ContactFormClient({
         typeof window !== 'undefined' ? window.location.pathname : '/contact';
 
       const resolvedBottleneck = scopeDescription.trim();
-      if (resolvedBottleneck.length < 15) {
-        throw new Error('Please describe your technical scope in at least 15 characters.');
-      }
 
       const res = await fetch('/api/audit', {
         method: 'POST',
@@ -82,8 +79,10 @@ export function ContactFormClient({
           workEmail: email.trim(),
           email: email.trim(),
           companyDomain: organization.trim() || (email.includes('@') ? email.split('@')[1] : ''),
-          bottleneckDescription: `[Track: ${selectedTrack}${name ? ` | Client: ${name}` : ''}] ${resolvedBottleneck}`,
-          systemBottleneck: resolvedBottleneck,
+          bottleneckDescription: resolvedBottleneck
+            ? `[Track: ${selectedTrack}${name ? ` | Client: ${name}` : ''}] ${resolvedBottleneck}`
+            : undefined,
+          systemBottleneck: resolvedBottleneck || undefined,
           targetTimeline: selectedTrack === 'Architecture Audit' ? 'immediate' : 'within_month',
           calculatorSnapshotJson: hasScopePrefill
             ? {
@@ -324,21 +323,20 @@ export function ContactFormClient({
           />
         </div>
 
-        {/* Row 3: System Scope & Bottleneck */}
+        {/* Row 3: Short Description (Optional) */}
         <div>
           <label
             htmlFor="contact-scope"
             className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#3F414A] block mb-2"
           >
-            SYSTEM SCOPE &amp; TECHNICAL BOTTLENECK <span className="text-[#C83E1B]">*</span>
+            SHORT DESCRIPTION (OPTIONAL)
           </label>
           <textarea
             id="contact-scope"
-            required
             rows={5}
             value={scopeDescription}
             onChange={(e) => setScopeDescription(e.target.value)}
-            placeholder="Describe the system you are building, current infrastructure constraints, or desired outcomes..."
+            placeholder="Share a quick note about your idea, timeline, or goals..."
             className="w-full bg-[#FFFFFF] border border-[#E2E2E8] focus:border-[#0A0A0C] focus:outline-none rounded-[2px] px-3.5 py-2.5 font-sans text-[14px] text-[#0A0A0C] placeholder:text-[#8E92A0] transition-colors resize-y"
           />
         </div>

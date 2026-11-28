@@ -42,7 +42,7 @@ export function Footer(): React.ReactElement {
   };
 
   const handleFooterAuditClick = () => {
-    trackClientEvent('cta_click', 'Footer: Book an Audit');
+    trackClientEvent('cta_click', 'Footer: Book a Demo');
     openModal();
   };
 
@@ -50,9 +50,9 @@ export function Footer(): React.ReactElement {
     <footer className="w-full bg-[#0C0D10] border-t-[1.5px] border-[#C83E1B] text-[#FFFFFF]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
         {/* MAIN 3-COLUMN REGION */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-0">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10 md:gap-0">
           {/* LEFT COLUMN — BRAND IDENTITY */}
-          <div className="lg:col-span-5 lg:pr-10">
+          <div className="lg:col-span-5 md:pr-6 lg:pr-10">
             {/* Brand Lockup Row */}
             <div className="flex flex-wrap items-center gap-3 mb-5">
               <img
@@ -88,7 +88,7 @@ export function Footer(): React.ReactElement {
           </div>
 
           {/* MIDDLE COLUMN — EXPLORE */}
-          <div className="lg:col-span-3 lg:px-10 lg:border-l lg:border-[#343740] pt-8 lg:pt-0 border-t border-[#343740] lg:border-t-0">
+          <div className="lg:col-span-3 md:px-6 lg:px-10 md:border-l md:border-[#343740] pt-8 md:pt-0 border-t border-[#343740] md:border-t-0">
             <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
               EXPLORE
             </div>
@@ -115,82 +115,82 @@ export function Footer(): React.ReactElement {
           </div>
 
           {/* RIGHT COLUMN — CONNECT */}
-          <div className="lg:col-span-4 lg:pl-10 lg:border-l lg:border-[#343740] pt-8 lg:pt-0 border-t border-[#343740] lg:border-t-0">
+          <div className="lg:col-span-4 md:pl-6 lg:pl-10 md:border-l md:border-[#343740] pt-8 md:pt-0 border-t border-[#343740] md:border-t-0 min-w-0">
             <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
               CONNECT
             </div>
 
             <div className="space-y-3">
               {/* Row 1: Studio Email */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${STUDIO_EMAIL}`}
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
                 >
                   {STUDIO_EMAIL}
                 </a>
               </div>
 
               {/* Row 2: Support Email */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={`mailto:${SUPPORT_EMAIL}`}
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
                 >
                   {SUPPORT_EMAIL}
                 </a>
               </div>
 
               {/* Row 3: WhatsApp */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
                 >
                   {WHATSAPP_NUMBER_DISPLAY}
                 </a>
               </div>
 
               {/* Row 4: LinkedIn */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <LinkedInIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
                 >
                   WTFearB on LinkedIn
                 </a>
               </div>
 
               {/* Row 5: X */}
-              <div className="flex items-center gap-3 text-[13.5px] leading-snug">
+              <div className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
                 <XIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
                 <a
                   href={X_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors whitespace-nowrap"
+                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
                 >
                   @wtfearb on X
                 </a>
               </div>
             </div>
 
-            {/* Bottom 1-click Audit Modal Action */}
+            {/* Bottom 1-click Demo Modal Action */}
             <div className="mt-5 pt-3 border-t border-[#242731]">
               <button
                 type="button"
                 onClick={handleFooterAuditClick}
                 className="group inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold text-[#C83E1B] pb-1 border-b border-[#C83E1B] hover:text-[#E0532E] hover:border-[#E0532E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
               >
-                <span>Book an Audit</span>
+                <span>Book a Demo</span>
                 <span
                   className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
                   aria-hidden="true"
@@ -268,7 +268,7 @@ export function Footer(): React.ReactElement {
         </div>
 
         {/* Machine-Readable & Feeds (Hidden visually for humans, preserved in DOM for AI search crawlers) */}
-        <div className="sr-only" aria-hidden="false">
+        <div className="sr-only overflow-hidden w-px h-px" aria-hidden="false">
           <nav aria-label="Machine Feeds">
             <Link href="/llms.txt">/llms.txt (AI Crawler Context)</Link>
             <Link href="/llms-full.txt">/llms-full.txt (Technical Corpus)</Link>
