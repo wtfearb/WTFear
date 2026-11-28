@@ -16,11 +16,11 @@ import {
 } from '../seed-data';
 import { isClickEventType, parseDeviceSummary } from '../telemetry/ua-parser';
 
-// Determine if live database credentials exist
-const databaseUrl = process.env.DATABASE_URL?.trim();
+// Determine if live database credentials exist (supports DATABASE_URL or Vercel Neon POSTGRES_URL)
+const databaseUrl = (process.env.DATABASE_URL || process.env.POSTGRES_URL)?.trim();
 export const isDatabaseConfigured = Boolean(databaseUrl && databaseUrl.length > 0);
 
-// Initialize Drizzle client if DATABASE_URL is present
+// Initialize Drizzle client if connection URL is present
 const neonSql = isDatabaseConfigured ? neon(databaseUrl!) : null;
 export const db = neonSql ? drizzle(neonSql, { schema }) : null;
 
@@ -548,6 +548,29 @@ export async function checkDatabaseConnection(): Promise<boolean> {
     return true;
   } catch {
     return false;
+  }
+}
+
+export async function checkDatabaseHealth(): Promise<{
+  status: 'connected' | 'unconfigured' | 'error';
+  latencyMs?: number;
+}> {
+  if (!db) {
+    return { status: 'unconfigured' };
+  }
+  const start = Date.now();
+  try {
+    await db.execute(sql`SELECT 1`);
+    return {
+      status: 'connected',
+      latencyMs: Math.max(0, Date.now() - start),
+    };
+  } catch (err) {
+    console.error('[DB Health Check Error]', err);
+    return {
+      status: 'error',
+      latencyMs: Math.max(0, Date.now() - start),
+    };
   }
 }
 

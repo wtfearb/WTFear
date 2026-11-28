@@ -94,19 +94,9 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except for the ones starting with:
-     * - api (some edge routes may handle headers separately, but we can match everything except static files)
-     * - _next/static (static files)
-     * - _next/image (image optimization files)
-     * - favicon.ico (favicon file)
-     * - robots.txt, sitemap.xml, llms.txt
+     * Match all request paths except static asset optimization bundles and root favicon.
+     * Prefetch exclusions are intentionally removed so /admin/* and /api/admin/* are always gated.
      */
-    {
-      source: '/((?!_next/static|_next/image|favicon.ico).*)',
-      missing: [
-        { type: 'header', key: 'next-router-prefetch' },
-        { type: 'header', key: 'purpose', value: 'prefetch' },
-      ],
-    },
+    '/((?!_next/static|_next/image|favicon.ico).*)',
   ],
 };

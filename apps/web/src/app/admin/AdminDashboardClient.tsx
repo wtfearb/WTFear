@@ -1283,12 +1283,12 @@ export function AdminDashboardClient({
             <div className="border border-[#272A34] bg-[#14161B] p-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               <div className="flex items-center gap-2 overflow-x-auto">
                 <span className="text-xs text-[#717482] uppercase mr-1">Status:</span>
-                {['ALL', 'NEW', 'REVIEWED', 'CONTACTED', 'ARCHIVED'].map((st) => (
+                {['ALL', 'new', 'reviewed', 'scheduled', 'archived'].map((st) => (
                   <button
                     key={st}
                     type="button"
                     onClick={() => setLeadStatusFilter(st)}
-                    className={`px-3 py-1 text-xs font-semibold border ${
+                    className={`px-3 py-1 text-xs font-semibold uppercase border ${
                       leadStatusFilter === st
                         ? 'border-[#C83E1B] bg-[#C83E1B] text-white'
                         : 'border-[#272A34] bg-[#0C0D10] text-[#717482] hover:text-white'
@@ -1374,14 +1374,14 @@ export function AdminDashboardClient({
                           </td>
                           <td className="p-3 whitespace-nowrap">
                             <select
-                              value={lead.status}
+                              value={lead.status.toLowerCase()}
                               onChange={(e) => handleLeadStatusChange(lead.id, e.target.value)}
                               className="px-2.5 py-1 border border-[#272A34] bg-[#0C0D10] text-xs text-white focus:outline-none focus:border-[#C83E1B]"
                             >
-                              <option value="NEW">NEW</option>
-                              <option value="REVIEWED">REVIEWED</option>
-                              <option value="CONTACTED">CONTACTED</option>
-                              <option value="ARCHIVED">ARCHIVED</option>
+                              <option value="new">NEW</option>
+                              <option value="reviewed">REVIEWED</option>
+                              <option value="scheduled">SCHEDULED</option>
+                              <option value="archived">ARCHIVED</option>
                             </select>
                           </td>
                           <td className="p-3 max-w-sm">

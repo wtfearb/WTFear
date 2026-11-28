@@ -3,9 +3,18 @@ import type { NextRequest } from 'next/server';
 
 export async function GET(req: NextRequest): Promise<ImageResponse> {
   const { searchParams } = new URL(req.url);
-  const title = searchParams.get('title') ?? 'Ship Governed AI Agents & Production Software in Weekly Sprints';
-  const badge = searchParams.get('badge') ?? 'PRODUCT & AI ENGINEERING STUDIO';
-  const duration = searchParams.get('duration') ?? '2-Week Rapid Sprints · 100% IP Ownership';
+  const title = (
+    searchParams.get('title')?.trim() ||
+    'Ship Governed AI Agents & Production Software in Weekly Sprints'
+  ).slice(0, 120);
+  const badge = (
+    searchParams.get('badge')?.trim() ||
+    'PRODUCT & AI ENGINEERING STUDIO'
+  ).slice(0, 40);
+  const duration = (
+    searchParams.get('duration')?.trim() ||
+    '2-Week Rapid Sprints · 100% IP Ownership'
+  ).slice(0, 40);
 
   return new ImageResponse(
     (

@@ -8,6 +8,15 @@ import {
 } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
 import { parseDeviceSummary } from '@/lib/telemetry/ua-parser';
+import {
+  checkRateLimit,
+  getClientIp,
+  parseJsonBodyWithLimit,
+  rateLimitExceededResponse,
+} from '@/lib/security/rate-limit';
+
+const RFC_EMAIL_REGEX =
+  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
 const GENERIC_EMAIL_DOMAINS = new Set([
   'gmail.com',
@@ -63,56 +72,115 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const traceId = req.headers.get('traceparent') || crypto.randomUUID();
 
   try {
-    const body = await req.json();
-    const rawEmail = (body.workEmail || body.email || '') as string;
-    const rawBottleneck = (body.bottleneckDescription || body.systemBottleneck || '') as string;
-    const rawTimeline = (body.targetTimeline || 'immediate') as
-      | 'immediate'
-      | 'month'
-      | 'within_month'
-      | 'exploring';
-    const rawDomain = (body.companyDomain || body.organization || '') as string;
+    // 1. Per-IP Rate Limiting: max 5 audit bookings per 10 minutes
+    const clientIp = getClientIp(req);
+    const rateCheck = checkRateLimit(`audit:${clientIp}`, 5, 10 * 60 * 1000);
+    if (!rateCheck.allowed) {
+      return rateLimitExceededResponse(rateCheck.retryAfterSec);
+    }
+
+    // 2. Bounded Payload Size Check (16KB)
+    const parsedBody = await parseJsonBodyWithLimit(req, 16 * 1024);
+    if (!parsedBody.ok) return parsedBody.response;
+
+    const body = parsedBody.data;
+
+    // 3. Honeypot Trap Check
+    const honeypotFields = ['website', 'honeypot', '_gotcha', '_hp'];
+    for (const field of honeypotFields) {
+      const val = body[field];
+      if (typeof val === 'string' && val.trim().length > 0) {
+        return NextResponse.json(
+          { ok: false, error: 'INVALID_REQUEST', message: 'Submission rejected.' },
+          { status: 400 }
+        );
+      }
+    }
+
+    const rawEmail = typeof body.workEmail === 'string'
+      ? body.workEmail
+      : typeof body.email === 'string'
+      ? body.email
+      : '';
+    const rawBottleneck = typeof body.bottleneckDescription === 'string'
+      ? body.bottleneckDescription
+      : typeof body.systemBottleneck === 'string'
+      ? body.systemBottleneck
+      : '';
+
+    const rawTimelineStr = typeof body.targetTimeline === 'string' ? body.targetTimeline.trim() : 'immediate';
+    const rawTimeline = (['immediate', 'month', 'within_month', 'exploring'].includes(rawTimelineStr)
+      ? rawTimelineStr
+      : 'immediate') as 'immediate' | 'month' | 'within_month' | 'exploring';
+
+    const meta =
+      body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata)
+        ? (body.metadata as Record<string, unknown>)
+        : null;
+
+    const rawDomain =
+      typeof body.companyDomain === 'string'
+        ? body.companyDomain
+        : typeof body.organization === 'string'
+        ? body.organization
+        : '';
+
     const rawFocusArea = (
-      body.focusArea ||
-      body.engagementTrack ||
-      body.metadata?.engagementTrack ||
+      (typeof body.focusArea === 'string' && body.focusArea.trim()) ||
+      (typeof body.engagementTrack === 'string' && body.engagementTrack.trim()) ||
+      (typeof meta?.engagementTrack === 'string' && meta.engagementTrack.trim()) ||
       'Full-Stack Audit'
-    ) as string;
-    const rawSystemStage = (body.systemStage || 'Architecture Audit') as string;
-    const rawSource = (body.source || (body.metadata ? 'contact' : 'modal')) as
-      | 'modal'
-      | 'contact';
+    ).slice(0, 80);
+
+    const rawSystemStage = (
+      (typeof body.systemStage === 'string' && body.systemStage.trim()) ||
+      'Architecture Audit'
+    ).slice(0, 120);
+
+    const rawSource = (
+      body.source === 'contact' || (meta && body.source !== 'modal') ? 'contact' : 'modal'
+    ) as 'modal' | 'contact';
+
     const rawSourcePage = (
-      body.sourcePage ||
-      body.metadata?.sourcePage ||
+      (typeof body.sourcePage === 'string' && body.sourcePage.trim()) ||
+      (typeof meta?.sourcePage === 'string' && meta.sourcePage.trim()) ||
       (rawSource === 'modal' ? '/' : '/contact')
-    ) as string;
-    const rawName = (body.name || body.metadata?.name || undefined) as string | undefined;
+    ).slice(0, 300);
+
+    const rawName =
+      typeof body.name === 'string'
+        ? body.name
+        : typeof meta?.name === 'string'
+        ? meta.name
+        : undefined;
     const trimmedName = rawName?.trim() || undefined;
 
-    const incomingSessionId = (
-      body.sessionId ||
-      req.headers.get('x-session-id') ||
-      undefined
-    ) as string | undefined;
-    const sessionToken = incomingSessionId
-      ? incomingSessionId.slice(0, 64)
-      : `sid_${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}`;
-
-    const calculatorSnapshotJson = (body.calculatorSnapshotJson ||
-      (body.calculatorScope ? { scope: body.calculatorScope } : undefined)) as
-      | Record<string, unknown>
-      | undefined;
-
-    // 1. Validation Invariants
-    if (!rawEmail || !rawEmail.includes('@')) {
+    // 4. Strict Validation Invariants & Length Caps
+    const emailNormalized = rawEmail.trim().toLowerCase();
+    if (!emailNormalized || emailNormalized.length > 254 || !RFC_EMAIL_REGEX.test(emailNormalized)) {
       return NextResponse.json(
-        { ok: false, error: 'INVALID_EMAIL', message: 'A valid email address is required.' },
+        { ok: false, error: 'INVALID_EMAIL', message: 'A valid email address (max 254 chars) is required.' },
         { status: 400 }
       );
     }
 
-    if (!rawBottleneck || rawBottleneck.trim().length < 10) {
+    if (trimmedName && trimmedName.length > 120) {
+      return NextResponse.json(
+        { ok: false, error: 'NAME_TOO_LONG', message: 'Name cannot exceed 120 characters.' },
+        { status: 400 }
+      );
+    }
+
+    const trimmedDomainInput = rawDomain.trim().toLowerCase();
+    if (trimmedDomainInput.length > 200) {
+      return NextResponse.json(
+        { ok: false, error: 'ORG_TOO_LONG', message: 'Organization cannot exceed 200 characters.' },
+        { status: 400 }
+      );
+    }
+
+    const trimmedBottleneck = rawBottleneck.trim();
+    if (trimmedBottleneck.length < 10) {
       return NextResponse.json(
         {
           ok: false,
@@ -122,14 +190,39 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         { status: 400 }
       );
     }
+    if (trimmedBottleneck.length > 3000) {
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'BOTTLENECK_TOO_LONG',
+          message: 'Description cannot exceed 3000 characters.',
+        },
+        { status: 400 }
+      );
+    }
 
-    const emailNormalized = rawEmail.trim().toLowerCase();
-    const domainFromEmail = emailNormalized.split('@')[1];
-    const resolvedDomain = rawDomain?.trim().toLowerCase() || domainFromEmail;
+    const incomingSessionId =
+      typeof body.sessionId === 'string'
+        ? body.sessionId
+        : req.headers.get('x-session-id') || undefined;
+    const sessionToken = incomingSessionId
+      ? incomingSessionId.trim().slice(0, 64)
+      : `sid_${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}`;
 
-    // 2. Deterministic Lead Scoring & Tier Assignment
+    const calculatorSnapshotJson =
+      body.calculatorSnapshotJson &&
+      typeof body.calculatorSnapshotJson === 'object' &&
+      !Array.isArray(body.calculatorSnapshotJson)
+        ? (body.calculatorSnapshotJson as Record<string, unknown>)
+        : typeof body.calculatorScope === 'string'
+        ? { scope: body.calculatorScope.slice(0, 200) }
+        : undefined;
+
+    const domainFromEmail = emailNormalized.split('@')[1] || '';
+    const resolvedDomain = (trimmedDomainInput || domainFromEmail).slice(0, 200);
+
+    // 5. Deterministic Lead Scoring & Tier Assignment
     let leadScore = 0;
-
     const isCorporate = !GENERIC_EMAIL_DOMAINS.has(resolvedDomain);
     leadScore += isCorporate ? 35 : 10;
 
@@ -141,12 +234,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       leadScore += 10;
     }
 
-    const lowerBottleneck = rawBottleneck.toLowerCase();
+    const lowerBottleneck = trimmedBottleneck.toLowerCase();
     let keywordHits = 0;
     for (const kw of TECHNICAL_KEYWORDS) {
       if (lowerBottleneck.includes(kw)) keywordHits += 1;
     }
-    const depthScore = Math.min(30, keywordHits * 10 + (rawBottleneck.length > 50 ? 10 : 5));
+    const depthScore = Math.min(30, keywordHits * 10 + (trimmedBottleneck.length > 50 ? 10 : 5));
     leadScore += depthScore;
 
     const leadTier: LeadTier = leadScore >= 70 ? 'TIER_1_FAST_TRACK' : 'TIER_2_NURTURE';
@@ -154,7 +247,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const refSuffix = crypto.randomUUID().slice(0, 4).toUpperCase();
     const referenceId = `WTFB-${new Date().getFullYear()}-${refSuffix}`;
 
-    // 3. Ensure canonical Visitor Session exists & capture edge metadata
+    // 6. Ensure canonical Visitor Session exists & capture salted IP hash
     const rawCountry =
       safeDecode(req.headers.get('x-vercel-ip-country')) ||
       safeDecode(req.headers.get('cf-ipcountry'));
@@ -164,12 +257,12 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       ? `${rawCity}${rawRegion && rawRegion !== rawCity ? `, ${rawRegion}` : ''}`.slice(0, 64)
       : rawRegion?.slice(0, 64);
 
-    const rawIp =
-      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ||
-      req.headers.get('cf-connecting-ip') ||
-      '127.0.0.1';
     const userAgent = req.headers.get('user-agent') || undefined;
-    const ipHash = await sha256Hash(rawIp);
+    const ipSalt =
+      process.env.IP_HASH_SALT ||
+      process.env.ADMIN_SESSION_SECRET ||
+      'local-dev-salt';
+    const ipHash = await sha256Hash(`${ipSalt}:${clientIp}`);
 
     const resolvedSession = await upsertVisitorSession(
       {
@@ -189,7 +282,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       false
     );
 
-    // 4. Persist Audit Lead linked to canonical session.id
+    // 7. Persist Audit Lead linked to canonical session.id (lowercase 'new' status)
     const enrichedSnapshot = {
       ...(calculatorSnapshotJson || {}),
       referenceId,
@@ -206,16 +299,16 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       workEmail: emailNormalized,
       companyDomain: resolvedDomain,
       targetTimeline: rawTimeline,
-      bottleneckDescription: rawBottleneck.trim(),
+      bottleneckDescription: trimmedBottleneck,
       calculatorSnapshotJson: enrichedSnapshot,
       leadScore,
       qualificationTier: leadTier,
-      status: 'NEW',
+      status: 'new',
       adminNotes: `[Ref: ${referenceId}] ${trimmedName ? `Name: ${trimmedName} | ` : ''}Focus: ${rawFocusArea} | Lead score: ${leadScore}`,
       createdAt: new Date(),
     });
 
-    // 5. Record linked 'audit_submit' event in activity_events for full Visitor Journey timeline
+    // 8. Record linked 'audit_submit' event in activity_events
     await recordActivityEvent({
       id: crypto.randomUUID(),
       sessionId: resolvedSession.id,
@@ -233,7 +326,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       createdAt: new Date(),
     });
 
-    // 6. Dual Transactional Email Routing (Resend -> SMTP fallback)
+    // 9. Dual Transactional Email Routing (Resend -> SMTP fallback)
     const emailDispatch = await sendAuditEmails({
       referenceId,
       email: emailNormalized,
@@ -241,7 +334,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       organization: resolvedDomain,
       focusArea: rawFocusArea,
       systemStage: rawSystemStage,
-      bottleneckDescription: rawBottleneck.trim(),
+      bottleneckDescription: trimmedBottleneck,
       source: rawSource,
       sourcePage: rawSourcePage,
       sessionId: resolvedSession.id,
@@ -252,47 +345,41 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       leadTier === 'TIER_1_FAST_TRACK'
         ? `https://cal.com/wtfear/architecture-audit?email=${encodeURIComponent(
             emailNormalized
-          )}&notes=${encodeURIComponent(rawBottleneck.slice(0, 150))}`
+          )}&notes=${encodeURIComponent(trimmedBottleneck.slice(0, 150))}`
         : 'https://cal.com/wtfear/architecture-audit';
 
-    const responsePayload = {
-      ok: true,
-      success: true,
-      referenceId,
-      studioEmailSent: emailDispatch.studioEmailSent,
-      visitorEmailSent: emailDispatch.visitorEmailSent,
-      emailDispatched: emailDispatch.emailDispatched,
-      leadId,
-      sessionId: resolvedSession.id,
-      leadTier,
-      leadScore,
-      bookingUrl,
-      message:
-        leadTier === 'TIER_1_FAST_TRACK'
-          ? 'Priority review approved. A Principal Systems Engineer has received your technical brief.'
-          : 'Audit intake recorded. Our principal engineers will review your system scope.',
-      traceId,
-    };
-
-    return NextResponse.json(responsePayload, {
-      status: 200,
-      headers: {
-        'Content-Type': 'application/json',
-        'X-Lead-Tier': leadTier,
-        'X-Trace-Id': traceId,
+    return NextResponse.json(
+      {
+        ok: true,
+        success: true,
+        referenceId,
+        studioEmailSent: emailDispatch.studioEmailSent,
+        visitorEmailSent: emailDispatch.visitorEmailSent,
+        emailDispatched: emailDispatch.emailDispatched,
+        leadId,
+        sessionId: resolvedSession.id,
+        leadTier,
+        leadScore,
+        bookingUrl,
+        message:
+          leadTier === 'TIER_1_FAST_TRACK'
+            ? 'Priority review approved. A Principal Systems Engineer has received your technical brief.'
+            : 'Audit intake recorded. Our principal engineers will review your system scope.',
+        traceId,
       },
-    });
+      {
+        status: 200,
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Lead-Tier': leadTier,
+          'X-Trace-Id': traceId,
+        },
+      }
+    );
   } catch (error: unknown) {
     console.error('[API /audit] Processing error:', error);
     return NextResponse.json(
-      {
-        ok: false,
-        error: 'INGRESS_ERROR',
-        message:
-          error instanceof Error
-            ? error.message
-            : 'Internal error processing audit intake.',
-      },
+      { ok: false, error: 'Internal server error' },
       { status: 500 }
     );
   }
