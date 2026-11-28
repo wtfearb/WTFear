@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 
 export async function GET(): Promise<Response> {
   const content = `# WTFearB — Systems Engineering Studio
@@ -17,7 +17,8 @@ export async function GET(): Promise<Response> {
   - Website: ${SITE_URL}
   - GitHub: https://github.com/wtfear and https://github.com/wtfearb
   - LinkedIn: https://www.linkedin.com/company/wtfearb/
-  - Direct Engineering Contact: wtfearb@gmail.com
+  - Direct Engineering Contact: ${STUDIO_EMAIL}
+  - Client Support & Assistance: ${SUPPORT_EMAIL}
 
 ## Core Engineering Capabilities & Disciplines
 
@@ -59,7 +60,8 @@ export async function GET(): Promise<Response> {
 ## Contact & Direct Engineering Audit
 
 - Website: ${SITE_URL}
-- Email: wtfearb@gmail.com
+- Email: ${STUDIO_EMAIL}
+- Support: ${SUPPORT_EMAIL}
 - Audit & Project Inquiry: ${SITE_URL}/contact?intent=audit
 `;
 

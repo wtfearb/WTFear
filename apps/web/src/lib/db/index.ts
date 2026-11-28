@@ -6,7 +6,7 @@
 
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { eq, desc } from 'drizzle-orm';
+import { eq, desc, asc, or, inArray, sql } from 'drizzle-orm';
 import * as schema from './schema';
 import {
   SEED_PORTFOLIO_PROJECTS,
@@ -14,6 +14,7 @@ import {
   DEFAULT_SITE_SETTINGS,
   type SiteSettings,
 } from '../seed-data';
+import { isClickEventType, parseDeviceSummary } from '../telemetry/ua-parser';
 
 // Determine if live database credentials exist
 const databaseUrl = process.env.DATABASE_URL?.trim();
@@ -27,11 +28,37 @@ export interface EnrichedActivityEvent extends schema.ActivityEvent {
   country?: string;
   city?: string;
   deviceType?: string;
+  deviceSummary?: string;
+  sessionToken?: string;
+}
+
+export interface VisitorSessionSummary {
+  id: string;
+  sessionToken: string;
+  identifiedEmail: string | null;
+  identifiedName: string | null;
+  country: string | null;
+  city: string | null;
+  deviceType: string | null;
+  deviceSummary: string;
+  userAgent: string | null;
+  referrer: string | null;
+  utmSource: string | null;
+  entryPath: string;
+  lastPath: string;
+  pageViewsCount: number;
+  clicksCount: number;
+  eventsCount: number;
+  startedAt: Date;
+  lastSeenAt: Date;
+  events: schema.ActivityEvent[];
 }
 
 export interface TelemetryMetrics {
+  totalVisitors: number;
   totalSessions: number;
   totalPageViews: number;
+  totalClicks: number;
   totalSandboxRuns: number;
   totalCalculatorInteractions: number;
   totalAuditSubmissions: number;
@@ -93,184 +120,43 @@ class InMemoryDatabase {
       updatedAt: new Date(pr.updatedAt),
     }));
 
-    // Seed realistic sample sessions & telemetry events for instant preview visualization
-    const sampleSessions: schema.VisitorSession[] = [
-      {
-        id: 'sess_us_sf_01',
-        sessionToken: 'tok_sf_enterprise_982',
-        ipHash: 'e3b0c44298fc1c149afbf4c8996fb924',
-        country: 'United States',
-        city: 'San Francisco, CA',
-        deviceType: 'desktop',
-        userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)',
-        referrer: 'https://news.ycombinator.com',
-        utmSource: 'hackernews',
-        entryPath: '/',
-        lastPath: '/blueprints/ai-triage',
-        pageViewsCount: 4,
-        startedAt: new Date(Date.now() - 42 * 60 * 1000),
-        lastSeenAt: new Date(Date.now() - 3 * 60 * 1000),
-      },
-      {
-        id: 'sess_uk_lon_02',
-        sessionToken: 'tok_lon_fintech_419',
-        ipHash: '5e884898da28047151d0e56f8dc62927',
-        country: 'United Kingdom',
-        city: 'London',
-        deviceType: 'desktop',
-        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)',
-        referrer: 'https://github.com/wtfearb',
-        utmSource: 'github',
-        entryPath: '/projects',
-        lastPath: '/audit',
-        pageViewsCount: 6,
-        startedAt: new Date(Date.now() - 110 * 60 * 1000),
-        lastSeenAt: new Date(Date.now() - 8 * 60 * 1000),
-      },
-      {
-        id: 'sess_de_ber_03',
-        sessionToken: 'tok_ber_infra_112',
-        ipHash: '4b227777d4dd1fc61c6f884f48641d02',
-        country: 'Germany',
-        city: 'Berlin',
-        deviceType: 'mobile',
-        userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X)',
-        referrer: 'https://twitter.com',
-        utmSource: 'twitter',
-        entryPath: '/',
-        lastPath: '/#pricing',
-        pageViewsCount: 3,
-        startedAt: new Date(Date.now() - 180 * 60 * 1000),
-        lastSeenAt: new Date(Date.now() - 25 * 60 * 1000),
-      },
-    ];
-
-    for (const s of sampleSessions) {
-      this.sessions.set(s.sessionToken, s);
-    }
-
-    this.events = [
-      {
-        id: 'evt_01',
-        sessionId: 'sess_us_sf_01',
-        eventType: 'page_view',
-        path: '/',
-        targetLabel: 'Homepage Monograph',
-        payloadJson: { referrer: 'https://news.ycombinator.com' },
-        createdAt: new Date(Date.now() - 42 * 60 * 1000),
-      },
-      {
-        id: 'evt_02',
-        sessionId: 'sess_us_sf_01',
-        eventType: 'sandbox_change',
-        path: '/#sandbox',
-        targetLabel: 'Confidence: 0.88, Grounding: 0.82',
-        payloadJson: { confidenceThreshold: 0.88, groundingScore: 0.82, status: 'RESOLVED_AUTONOMOUSLY' },
-        createdAt: new Date(Date.now() - 35 * 60 * 1000),
-      },
-      {
-        id: 'evt_03',
-        sessionId: 'sess_us_sf_01',
-        eventType: 'blueprint_inspect',
-        path: '/blueprints/ai-triage',
-        targetLabel: 'Governed Support & Ops Triage Agent',
-        payloadJson: { blueprintId: 'ai-triage', category: 'AI AGENTS' },
-        createdAt: new Date(Date.now() - 15 * 60 * 1000),
-      },
-      {
-        id: 'evt_04',
-        sessionId: 'sess_uk_lon_02',
-        eventType: 'calculator_change',
-        path: '/#pricing',
-        targetLabel: 'Model: sprint, Complexity: governed_ai',
-        payloadJson: { model: 'sprint', complexity: 'governed_ai', evalHarness: true, estimatedUsd: 8300 },
-        createdAt: new Date(Date.now() - 22 * 60 * 1000),
-      },
-      {
-        id: 'evt_05',
-        sessionId: 'sess_uk_lon_02',
-        eventType: 'project_click',
-        path: '/projects/sentinel-rag-triage',
-        targetLabel: 'Sentinel RAG Triage Engine',
-        payloadJson: { slug: 'sentinel-rag-triage', industry: 'Enterprise SaaS' },
-        createdAt: new Date(Date.now() - 12 * 60 * 1000),
-      },
-      {
-        id: 'evt_06',
-        sessionId: 'sess_uk_lon_02',
-        eventType: 'audit_submit',
-        path: '/audit',
-        targetLabel: '15-Min Architecture Audit',
-        payloadJson: { workEmail: 'alex.vane@apexfintech.co.uk', timeline: '2-week-sprint' },
-        createdAt: new Date(Date.now() - 8 * 60 * 1000),
-      },
-    ];
-
-    // Seed sample audit leads
-    this.leads = [
-      {
-        id: 'lead_seed_01',
-        sessionId: 'sess_uk_lon_02',
-        workEmail: 'alex.vane@apexfintech.co.uk',
-        companyDomain: 'apexfintech.co.uk',
-        targetTimeline: '2-week-sprint',
-        bottleneckDescription: 'Multi-tenant RAG pipeline hallucinates fee structures when processing cross-border FX contracts; need deterministic Pydantic citation gates and pgvector HNSW hybrid search.',
-        calculatorSnapshotJson: {
-          model: 'sprint',
-          complexity: 'governed_ai',
-          includeEvalHarness: true,
-          priceRangeUsd: { min: 6500, max: 8500 },
-        },
-        leadScore: 92,
-        qualificationTier: 'HIGH_INTENT',
-        status: 'NEW',
-        adminNotes: 'High-intent lead. SOW candidate for upcoming Monday sprint slot.',
-        createdAt: new Date(Date.now() - 8 * 60 * 1000),
-      },
-      {
-        id: 'lead_seed_02',
-        sessionId: 'sess_us_sf_01',
-        workEmail: 'cto@nexuslogistics.io',
-        companyDomain: 'nexuslogistics.io',
-        targetTimeline: '4-week-mvp',
-        bottleneckDescription: 'Need a sub-15ms edge webhook ingestion spine with Redis Streams and automated DLQ replay to replace legacy Zapier pipeline.',
-        calculatorSnapshotJson: {
-          model: 'mvp',
-          complexity: 'distributed',
-          includeEvalHarness: true,
-          priceRangeUsd: { min: 14000, max: 24000 },
-        },
-        leadScore: 85,
-        qualificationTier: 'TIER_1',
-        status: 'REVIEWED',
-        adminNotes: 'Reviewed architecture monograph. Emailed calendar invite.',
-        createdAt: new Date(Date.now() - 36 * 60 * 1000),
-      },
-    ];
+    // Visitor sessions, activity events, and audit leads start strictly empty (zero mock/placeholder data)
+    this.sessions.clear();
+    this.events = [];
+    this.leads = [];
   }
 
   // Session operations
-  upsertSession(data: schema.NewVisitorSession): schema.VisitorSession {
-    const existing = this.sessions.get(data.sessionToken);
+  upsertSession(
+    data: schema.NewVisitorSession,
+    incrementPageView = false
+  ): schema.VisitorSession {
+    const existing =
+      this.sessions.get(data.sessionToken) ||
+      Array.from(this.sessions.values()).find((s) => s.id === data.sessionToken);
     const now = new Date();
 
     if (existing) {
       const updated: schema.VisitorSession = {
         ...existing,
-        lastPath: data.lastPath,
-        pageViewsCount: existing.pageViewsCount + 1,
+        lastPath: data.lastPath || existing.lastPath,
+        pageViewsCount: incrementPageView
+          ? existing.pageViewsCount + 1
+          : existing.pageViewsCount,
         lastSeenAt: now,
         country: data.country || existing.country,
         city: data.city || existing.city,
         deviceType: data.deviceType || existing.deviceType,
         userAgent: data.userAgent || existing.userAgent,
+        referrer: existing.referrer || data.referrer || null,
+        utmSource: existing.utmSource || data.utmSource || null,
       };
-      this.sessions.set(data.sessionToken, updated);
+      this.sessions.set(existing.sessionToken, updated);
       return updated;
     }
 
     const created: schema.VisitorSession = {
-      id: data.id || crypto.randomUUID(),
+      id: data.id || data.sessionToken || crypto.randomUUID(),
       sessionToken: data.sessionToken,
       ipHash: data.ipHash || null,
       country: data.country || null,
@@ -281,16 +167,19 @@ class InMemoryDatabase {
       utmSource: data.utmSource || null,
       entryPath: data.entryPath,
       lastPath: data.lastPath,
-      pageViewsCount: data.pageViewsCount ?? 1,
+      pageViewsCount: incrementPageView ? 1 : data.pageViewsCount ?? 0,
       startedAt: data.startedAt ? new Date(data.startedAt) : now,
       lastSeenAt: data.lastSeenAt ? new Date(data.lastSeenAt) : now,
     };
-    this.sessions.set(data.sessionToken, created);
+    this.sessions.set(created.sessionToken, created);
     return created;
   }
 
   getSession(token: string): schema.VisitorSession | undefined {
-    return this.sessions.get(token);
+    return (
+      this.sessions.get(token) ||
+      Array.from(this.sessions.values()).find((s) => s.id === token)
+    );
   }
 
   getSessions(limit = 100): schema.VisitorSession[] {
@@ -324,6 +213,10 @@ class InMemoryDatabase {
         country: session?.country || undefined,
         city: session?.city || undefined,
         deviceType: session?.deviceType || undefined,
+        deviceSummary: session
+          ? parseDeviceSummary(session.userAgent, session.deviceType)
+          : undefined,
+        sessionToken: session?.sessionToken,
       };
     });
   }
@@ -442,35 +335,36 @@ class InMemoryDatabase {
   }
 
   getMetrics(): TelemetryMetrics {
-    const totalSessions = Math.max(this.sessions.size, 1);
+    const totalVisitors = this.sessions.size;
     let totalPageViews = 0;
-    for (const s of this.sessions.values()) {
-      totalPageViews += s.pageViewsCount;
-    }
-
+    let totalClicks = 0;
     let totalSandboxRuns = 0;
     let totalCalculatorInteractions = 0;
-    let totalAuditSubmissions = this.leads.length;
+    const totalAuditSubmissions = this.leads.length;
 
     const pageCountMap = new Map<string, number>();
     const labelCountMap = new Map<string, number>();
     const calcCountMap = new Map<string, number>();
 
     for (const evt of this.events) {
+      if (evt.eventType === 'page_view') {
+        totalPageViews++;
+        if (evt.path) {
+          pageCountMap.set(evt.path, (pageCountMap.get(evt.path) || 0) + 1);
+        }
+      }
+      if (isClickEventType(evt.eventType)) {
+        totalClicks++;
+        if (evt.targetLabel) {
+          labelCountMap.set(evt.targetLabel, (labelCountMap.get(evt.targetLabel) || 0) + 1);
+        }
+      }
       if (evt.eventType === 'sandbox_change') totalSandboxRuns++;
       if (evt.eventType === 'calculator_change') {
         totalCalculatorInteractions++;
         if (evt.targetLabel) {
           calcCountMap.set(evt.targetLabel, (calcCountMap.get(evt.targetLabel) || 0) + 1);
         }
-      }
-      if (evt.eventType === 'audit_submit') totalAuditSubmissions++;
-
-      if (evt.path) {
-        pageCountMap.set(evt.path, (pageCountMap.get(evt.path) || 0) + 1);
-      }
-      if (evt.targetLabel) {
-        labelCountMap.set(evt.targetLabel, (labelCountMap.get(evt.targetLabel) || 0) + 1);
       }
     }
 
@@ -490,16 +384,76 @@ class InMemoryDatabase {
       .slice(0, 5);
 
     return {
-      totalSessions,
-      totalPageViews: Math.max(totalPageViews, totalSessions),
+      totalVisitors,
+      totalSessions: totalVisitors,
+      totalPageViews,
+      totalClicks,
       totalSandboxRuns,
       totalCalculatorInteractions,
       totalAuditSubmissions,
-      recentEvents: this.getEvents(50),
+      recentEvents: this.getEvents(100),
       topViewedPages,
       topInspectedItems,
       topCalculatorConfigs,
     };
+  }
+
+  getSessionSummaries(limit = 50): VisitorSessionSummary[] {
+    const sessionsList = this.getSessions(limit);
+    return sessionsList.map((s) => {
+      const sessionEvents = this.events
+        .filter((e) => e.sessionId === s.id || e.sessionId === s.sessionToken)
+        .sort((a, b) => new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+
+      const matchingLead = this.leads.find(
+        (l) => l.sessionId === s.id || l.sessionId === s.sessionToken
+      );
+      const auditEvt = sessionEvents.find((e) => e.eventType === 'audit_submit');
+      const auditPayload =
+        auditEvt?.payloadJson && typeof auditEvt.payloadJson === 'object'
+          ? (auditEvt.payloadJson as Record<string, unknown>)
+          : null;
+      const snap =
+        matchingLead?.calculatorSnapshotJson &&
+        typeof matchingLead.calculatorSnapshotJson === 'object'
+          ? (matchingLead.calculatorSnapshotJson as Record<string, unknown>)
+          : null;
+
+      const identifiedEmail =
+        matchingLead?.workEmail ||
+        (auditPayload?.email ? String(auditPayload.email) : null);
+      const identifiedName =
+        (snap?.name ? String(snap.name) : null) ||
+        (auditPayload?.name ? String(auditPayload.name) : null);
+
+      const pageViewsCount = Math.max(
+        s.pageViewsCount,
+        sessionEvents.filter((e) => e.eventType === 'page_view').length
+      );
+      const clicksCount = sessionEvents.filter((e) => isClickEventType(e.eventType)).length;
+
+      return {
+        id: s.id,
+        sessionToken: s.sessionToken,
+        identifiedEmail,
+        identifiedName,
+        country: s.country,
+        city: s.city,
+        deviceType: s.deviceType,
+        deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
+        userAgent: s.userAgent,
+        referrer: s.referrer,
+        utmSource: s.utmSource,
+        entryPath: s.entryPath,
+        lastPath: s.lastPath,
+        pageViewsCount,
+        clicksCount,
+        eventsCount: sessionEvents.length,
+        startedAt: s.startedAt,
+        lastSeenAt: s.lastSeenAt,
+        events: sessionEvents,
+      };
+    });
   }
 }
 
@@ -728,39 +682,50 @@ export async function updatePricingConfig(
 }
 
 export async function upsertVisitorSession(
-  session: schema.NewVisitorSession
+  session: schema.NewVisitorSession,
+  incrementPageView = false
 ): Promise<schema.VisitorSession> {
   if (db) {
     try {
       const existing = await db
         .select()
         .from(schema.visitorSessions)
-        .where(eq(schema.visitorSessions.sessionToken, session.sessionToken))
+        .where(
+          or(
+            eq(schema.visitorSessions.sessionToken, session.sessionToken),
+            eq(schema.visitorSessions.id, session.sessionToken)
+          )
+        )
         .limit(1);
 
       if (existing.length > 0) {
         const [updated] = await db
           .update(schema.visitorSessions)
           .set({
-            lastPath: session.lastPath,
-            pageViewsCount: existing[0].pageViewsCount + 1,
+            lastPath: session.lastPath || existing[0].lastPath,
+            pageViewsCount: incrementPageView
+              ? existing[0].pageViewsCount + 1
+              : existing[0].pageViewsCount,
             lastSeenAt: new Date(),
             country: session.country || existing[0].country,
             city: session.city || existing[0].city,
             deviceType: session.deviceType || existing[0].deviceType,
             userAgent: session.userAgent || existing[0].userAgent,
+            referrer: existing[0].referrer || session.referrer || null,
+            utmSource: existing[0].utmSource || session.utmSource || null,
           })
-          .where(eq(schema.visitorSessions.sessionToken, session.sessionToken))
+          .where(eq(schema.visitorSessions.id, existing[0].id))
           .returning();
         return updated;
       }
 
+      const canonicalId = session.id || session.sessionToken || crypto.randomUUID();
       const [created] = await db
         .insert(schema.visitorSessions)
         .values({
           ...session,
-          id: session.id || crypto.randomUUID(),
-          pageViewsCount: 1,
+          id: canonicalId,
+          pageViewsCount: incrementPageView ? 1 : (session.pageViewsCount ?? 0),
           startedAt: new Date(),
           lastSeenAt: new Date(),
         })
@@ -770,7 +735,7 @@ export async function upsertVisitorSession(
       console.warn('[DB] Failed to upsert session to Neon, using memory store fallback:', err);
     }
   }
-  return memoryStore.upsertSession(session);
+  return memoryStore.upsertSession(session, incrementPageView);
 }
 
 export async function getVisitorSessions(limit = 100): Promise<schema.VisitorSession[]> {
@@ -810,11 +775,244 @@ export async function recordActivityEvent(
 }
 
 export async function getActivityEvents(limit = 100): Promise<EnrichedActivityEvent[]> {
+  if (db) {
+    try {
+      const eventsRows = await db
+        .select()
+        .from(schema.activityEvents)
+        .orderBy(desc(schema.activityEvents.createdAt))
+        .limit(limit);
+
+      if (eventsRows.length === 0) return [];
+
+      const sessionIds = Array.from(new Set(eventsRows.map((e) => e.sessionId)));
+      const sessionRows = await db
+        .select()
+        .from(schema.visitorSessions)
+        .where(inArray(schema.visitorSessions.id, sessionIds));
+
+      const sessionMap = new Map(sessionRows.map((s) => [s.id, s]));
+
+      return eventsRows.map((evt) => {
+        const s = sessionMap.get(evt.sessionId);
+        return {
+          ...evt,
+          country: s?.country || undefined,
+          city: s?.city || undefined,
+          deviceType: s?.deviceType || undefined,
+          deviceSummary: s ? parseDeviceSummary(s.userAgent, s.deviceType) : undefined,
+          sessionToken: s?.sessionToken,
+        };
+      });
+    } catch (err) {
+      console.warn('[DB] Failed to fetch activity events from Neon:', err);
+    }
+  }
   return memoryStore.getEvents(limit);
 }
 
 export async function getTelemetryMetrics(): Promise<TelemetryMetrics> {
+  if (db) {
+    try {
+      const [
+        visitorCountRows,
+        leadCountRows,
+        eventTypeCounts,
+        topPagesRows,
+        clickLabelRows,
+        topCalcsRows,
+        recentEvents,
+      ] = await Promise.all([
+        db
+          .select({ count: sql<number>`count(*)::int` })
+          .from(schema.visitorSessions),
+        db
+          .select({ count: sql<number>`count(*)::int` })
+          .from(schema.auditLeads),
+        db
+          .select({
+            eventType: schema.activityEvents.eventType,
+            count: sql<number>`count(*)::int`,
+          })
+          .from(schema.activityEvents)
+          .groupBy(schema.activityEvents.eventType),
+        db
+          .select({
+            path: schema.activityEvents.path,
+            count: sql<number>`count(*)::int`,
+          })
+          .from(schema.activityEvents)
+          .where(eq(schema.activityEvents.eventType, 'page_view'))
+          .groupBy(schema.activityEvents.path)
+          .orderBy(desc(sql`count(*)`))
+          .limit(5),
+        db
+          .select({
+            label: schema.activityEvents.targetLabel,
+            count: sql<number>`count(*)::int`,
+          })
+          .from(schema.activityEvents)
+          .where(
+            inArray(schema.activityEvents.eventType, [
+              'cta_click',
+              'nav_click',
+              'element_click',
+              'project_click',
+              'blueprint_inspect',
+              'modal_open',
+              'email_copy',
+            ])
+          )
+          .groupBy(schema.activityEvents.targetLabel)
+          .orderBy(desc(sql`count(*)`))
+          .limit(5),
+        db
+          .select({
+            label: schema.activityEvents.targetLabel,
+            count: sql<number>`count(*)::int`,
+          })
+          .from(schema.activityEvents)
+          .where(eq(schema.activityEvents.eventType, 'calculator_change'))
+          .groupBy(schema.activityEvents.targetLabel)
+          .orderBy(desc(sql`count(*)`))
+          .limit(5),
+        getActivityEvents(100),
+      ]);
+
+      const totalVisitors = visitorCountRows[0]?.count ?? 0;
+      const totalAuditSubmissions = leadCountRows[0]?.count ?? 0;
+
+      let totalPageViews = 0;
+      let totalClicks = 0;
+      let totalSandboxRuns = 0;
+      let totalCalculatorInteractions = 0;
+
+      for (const row of eventTypeCounts) {
+        if (row.eventType === 'page_view') totalPageViews += row.count;
+        if (isClickEventType(row.eventType)) totalClicks += row.count;
+        if (row.eventType === 'sandbox_change') totalSandboxRuns += row.count;
+        if (row.eventType === 'calculator_change')
+          totalCalculatorInteractions += row.count;
+      }
+
+      return {
+        totalVisitors,
+        totalSessions: totalVisitors,
+        totalPageViews,
+        totalClicks,
+        totalSandboxRuns,
+        totalCalculatorInteractions,
+        totalAuditSubmissions,
+        recentEvents,
+        topViewedPages: topPagesRows.map((r) => ({
+          path: r.path,
+          count: r.count,
+        })),
+        topInspectedItems: clickLabelRows
+          .filter((r) => Boolean(r.label))
+          .map((r) => ({
+            label: String(r.label),
+            count: r.count,
+          })),
+        topCalculatorConfigs: topCalcsRows
+          .filter((r) => Boolean(r.label))
+          .map((r) => ({
+            label: String(r.label),
+            count: r.count,
+          })),
+      };
+    } catch (err) {
+      console.warn('[DB] Failed to fetch Neon telemetry metrics, falling back:', err);
+    }
+  }
   return memoryStore.getMetrics();
+}
+
+export async function getVisitorSessionSummaries(
+  limit = 50
+): Promise<VisitorSessionSummary[]> {
+  if (db) {
+    try {
+      const sessionsList = await db
+        .select()
+        .from(schema.visitorSessions)
+        .orderBy(desc(schema.visitorSessions.lastSeenAt))
+        .limit(limit);
+
+      if (sessionsList.length === 0) return [];
+
+      const sessionIds = sessionsList.map((s) => s.id);
+      const [eventsList, leadsList] = await Promise.all([
+        db
+          .select()
+          .from(schema.activityEvents)
+          .where(inArray(schema.activityEvents.sessionId, sessionIds))
+          .orderBy(asc(schema.activityEvents.createdAt)),
+        db
+          .select()
+          .from(schema.auditLeads)
+          .orderBy(desc(schema.auditLeads.createdAt))
+          .limit(200),
+      ]);
+
+      return sessionsList.map((s) => {
+        const sessionEvents = eventsList.filter((e) => e.sessionId === s.id);
+        const matchingLead = leadsList.find(
+          (l) => l.sessionId === s.id || l.sessionId === s.sessionToken
+        );
+        const auditEvt = sessionEvents.find((e) => e.eventType === 'audit_submit');
+        const auditPayload =
+          auditEvt?.payloadJson && typeof auditEvt.payloadJson === 'object'
+            ? (auditEvt.payloadJson as Record<string, unknown>)
+            : null;
+        const snap =
+          matchingLead?.calculatorSnapshotJson &&
+          typeof matchingLead.calculatorSnapshotJson === 'object'
+            ? (matchingLead.calculatorSnapshotJson as Record<string, unknown>)
+            : null;
+
+        const identifiedEmail =
+          matchingLead?.workEmail ||
+          (auditPayload?.email ? String(auditPayload.email) : null);
+        const identifiedName =
+          (snap?.name ? String(snap.name) : null) ||
+          (auditPayload?.name ? String(auditPayload.name) : null);
+
+        const pageViewsCount = Math.max(
+          s.pageViewsCount,
+          sessionEvents.filter((e) => e.eventType === 'page_view').length
+        );
+        const clicksCount = sessionEvents.filter((e) =>
+          isClickEventType(e.eventType)
+        ).length;
+
+        return {
+          id: s.id,
+          sessionToken: s.sessionToken,
+          identifiedEmail,
+          identifiedName,
+          country: s.country,
+          city: s.city,
+          deviceType: s.deviceType,
+          deviceSummary: parseDeviceSummary(s.userAgent, s.deviceType),
+          userAgent: s.userAgent,
+          referrer: s.referrer,
+          utmSource: s.utmSource,
+          entryPath: s.entryPath,
+          lastPath: s.lastPath,
+          pageViewsCount,
+          clicksCount,
+          eventsCount: sessionEvents.length,
+          startedAt: s.startedAt,
+          lastSeenAt: s.lastSeenAt,
+          events: sessionEvents,
+        };
+      });
+    } catch (err) {
+      console.warn('[DB] Failed to fetch visitor session summaries from Neon:', err);
+    }
+  }
+  return memoryStore.getSessionSummaries(limit);
 }
 
 export async function createAuditLead(lead: schema.NewAuditLead): Promise<schema.AuditLead> {

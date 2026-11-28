@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { trackClientEvent } from '../TelemetryTracker';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 interface MobileNavDrawerProps {
   readonly isOpen: boolean;
@@ -108,7 +109,9 @@ export function MobileNavDrawer({
             Book an Architecture Audit &rarr;
           </button>
           <div className="text-center font-mono text-xs text-[var(--color-ink-muted)]">
-            wtfearb@gmail.com
+            <a href={`mailto:${STUDIO_EMAIL}`} className="hover:text-[#0A0A0C] transition-colors">
+              {STUDIO_EMAIL}
+            </a>
           </div>
         </div>
       </div>

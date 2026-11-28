@@ -209,64 +209,66 @@ export function BlueprintSchematicViewfinder({
       {/* 4 Connected Nodes */}
       <div className="grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-stretch">
         {/* Node 1 */}
-        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3 shadow-2xs flex flex-col justify-between">
-          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A]">STAGE 01</span>
-          <div className="mt-2">
-            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-tight">
+        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3.5 sm:p-4 flex flex-col justify-between">
+          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A] leading-normal">STAGE 01</span>
+          <div className="mt-2.5 pt-0.5">
+            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-snug">
               PRODUCERS
             </span>
-            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1 leading-snug">
+            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1.5 leading-snug">
               Signed Webhooks &amp; Edge Ingestion
             </span>
           </div>
-          <span className="font-mono text-[9px] text-[#5A5D6A] mt-2 block">&lt; 12ms</span>
+          <span className="font-mono text-[9px] text-[#5A5D6A] mt-3 block">&lt; 12ms</span>
         </div>
 
         {/* Node 2 (Highlighted Gate) */}
-        <div className="bg-[#FFFFFF] border-2 border-[#C83E1B] rounded-[2px] p-3 shadow-2xs flex flex-col justify-between relative">
-          <div className="flex items-center justify-between">
-            <span className="font-mono text-[9.5px] font-bold text-[#C83E1B]">STAGE 02 // QUEUE</span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#C83E1B]" />
+        <div className="bg-[#FFFFFF] border-2 border-[#C83E1B] rounded-[2px] p-3.5 sm:p-4 flex flex-col justify-between relative">
+          <div className="flex items-start justify-between gap-2 pt-0.5">
+            <span className="font-mono text-[9.5px] font-bold text-[#C83E1B] leading-normal">
+              STAGE 02 // QUEUE
+            </span>
+            <span className="w-1.5 h-1.5 rounded-full bg-[#C83E1B] mt-1 shrink-0" />
           </div>
-          <div className="mt-2">
-            <span className="font-mono text-[11px] font-bold text-[#C83E1B] block leading-tight">
+          <div className="mt-2.5 pt-0.5">
+            <span className="font-mono text-[11px] font-bold text-[#C83E1B] block leading-normal">
               IDEMPOTENT QUEUE
             </span>
-            <span className="font-sans text-[11px] text-[#3F414A] block mt-1 leading-snug font-medium">
+            <span className="font-sans text-[11px] text-[#3F414A] block mt-1.5 leading-snug font-medium">
               Redis Streams + 24h Lock Key
             </span>
           </div>
-          <span className="font-mono text-[9px] text-[#C83E1B] font-bold mt-2 block">
+          <span className="font-mono text-[9px] text-[#C83E1B] font-bold mt-3 block">
             DEDUPLICATE
           </span>
         </div>
 
         {/* Node 3 */}
-        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3 shadow-2xs flex flex-col justify-between">
-          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A]">STAGE 03</span>
-          <div className="mt-2">
-            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-tight">
+        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3.5 sm:p-4 flex flex-col justify-between">
+          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A] leading-normal">STAGE 03</span>
+          <div className="mt-2.5 pt-0.5">
+            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-snug">
               WORKERS &amp; DLQ
             </span>
-            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1 leading-snug">
+            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1.5 leading-snug">
               Atomic Outbox &amp; Jittered Retry
             </span>
           </div>
-          <span className="font-mono text-[9px] text-[#5A5D6A] mt-2 block">&lt; 35ms</span>
+          <span className="font-mono text-[9px] text-[#5A5D6A] mt-3 block">&lt; 35ms</span>
         </div>
 
         {/* Node 4 */}
-        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3 shadow-2xs flex flex-col justify-between">
-          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A]">STAGE 04</span>
-          <div className="mt-2">
-            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-tight">
+        <div className="bg-[#FFFFFF] border border-[#E2E2E8] rounded-[2px] p-3.5 sm:p-4 flex flex-col justify-between">
+          <span className="font-mono text-[9.5px] font-bold text-[#5A5D6A] leading-normal">STAGE 04</span>
+          <div className="mt-2.5 pt-0.5">
+            <span className="font-mono text-[11px] font-bold text-[#0A0A0C] block leading-snug">
               OTEL TRACES
             </span>
-            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1 leading-snug">
+            <span className="font-sans text-[11px] text-[#5A5D6A] block mt-1.5 leading-snug">
               Distributed Context &amp; P1 Alerts
             </span>
           </div>
-          <span className="font-mono text-[9px] text-[#5A5D6A] mt-2 block">&lt; 200ms</span>
+          <span className="font-mono text-[9px] text-[#5A5D6A] mt-3 block">&lt; 200ms</span>
         </div>
       </div>
     </div>

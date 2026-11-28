@@ -5,6 +5,7 @@ import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ContactFormClient } from '@/components/forms/ContactFormClient';
 import { CopyEmailButton } from '@/components/forms/CopyEmailButton';
+import { STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Contact WTFearB Principal Engineers',
@@ -270,14 +271,30 @@ export default async function ContactPage({
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
                         DIRECT ELECTRONIC MAIL
                       </span>
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 flex-wrap">
                         <a
-                          href="mailto:wtfearb@gmail.com"
+                          href={`mailto:${STUDIO_EMAIL}`}
                           className="font-sans text-[14px] font-bold text-[#0A0A0C] border-b border-[#C83E1B] pb-0.5 hover:text-[#C83E1B] transition-colors"
                         >
-                          wtfearb@gmail.com
+                          {STUDIO_EMAIL}
                         </a>
-                        <CopyEmailButton email="wtfearb@gmail.com" />
+                        <CopyEmailButton email={STUDIO_EMAIL} />
+                      </div>
+                    </div>
+
+                    {/* Row 2: Support & Client Assistance */}
+                    <div className="py-4 grid grid-cols-1 sm:grid-cols-[160px_1fr] gap-2 sm:gap-3 items-center">
+                      <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
+                        SUPPORT &amp; CLIENT ASSISTANCE
+                      </span>
+                      <div className="flex items-center gap-3 flex-wrap">
+                        <a
+                          href={`mailto:${SUPPORT_EMAIL}`}
+                          className="font-sans text-[14px] font-bold text-[#0A0A0C] border-b border-[#C83E1B] pb-0.5 hover:text-[#C83E1B] transition-colors break-all"
+                        >
+                          {SUPPORT_EMAIL}
+                        </a>
+                        <CopyEmailButton email={SUPPORT_EMAIL} />
                       </div>
                     </div>
 

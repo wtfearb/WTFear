@@ -1,5 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 export function ProjectsCtaSection(): React.ReactElement {
   return (
@@ -32,10 +33,10 @@ export function ProjectsCtaSection(): React.ReactElement {
               </Link>
 
               <a
-                href="mailto:wtfearb@gmail.com"
+                href={`mailto:${STUDIO_EMAIL}`}
                 className="font-mono text-[13px] font-bold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors underline decoration-[#D5D7E0] hover:decoration-[#C83E1B]"
               >
-                wtfearb@gmail.com
+                {STUDIO_EMAIL}
               </a>
             </div>
           </div>

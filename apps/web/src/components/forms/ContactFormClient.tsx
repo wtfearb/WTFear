@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { trackClientEvent } from '../TelemetryTracker';
+import { trackClientEvent, getVisitorSessionId } from '../TelemetryTracker';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 export interface ContactFormClientProps {
   readonly initialEngagement?: string;
@@ -49,6 +50,7 @@ export function ContactFormClient({
   const [scopeDescription, setScopeDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [visitorEmailSent, setVisitorEmailSent] = useState(false);
   const [submissionId, setSubmissionId] = useState<string>('');
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
@@ -58,10 +60,9 @@ export function ContactFormClient({
     setErrorMessage(null);
 
     try {
-      const sessionId =
-        typeof window !== 'undefined'
-          ? localStorage.getItem('wtfear_session_id') || `sess_${Date.now()}`
-          : `sess_${Date.now()}`;
+      const sessionId = getVisitorSessionId();
+      const sourcePage =
+        typeof window !== 'undefined' ? window.location.pathname : '/contact';
 
       const resolvedBottleneck = scopeDescription.trim();
       if (resolvedBottleneck.length < 15) {
@@ -75,6 +76,9 @@ export function ContactFormClient({
           'x-session-id': sessionId,
         },
         body: JSON.stringify({
+          sessionId,
+          sourcePage,
+          name: name.trim() || undefined,
           workEmail: email.trim(),
           email: email.trim(),
           companyDomain: organization.trim() || (email.includes('@') ? email.split('@')[1] : ''),
@@ -87,15 +91,18 @@ export function ContactFormClient({
                 complexity: initialComplexity,
                 validation: initialValidation,
                 track: selectedTrack,
+                name: name.trim() || undefined,
               }
             : {
                 track: selectedTrack,
+                name: name.trim() || undefined,
               },
           source: 'contact',
           metadata: {
             name: name.trim(),
             organization: organization.trim(),
             engagementTrack: selectedTrack,
+            sourcePage,
             initialEngagement: initialEngagement || undefined,
             initialComplexity: initialComplexity || undefined,
             initialValidation: initialValidation || undefined,
@@ -113,6 +120,7 @@ export function ContactFormClient({
         (data.referenceId as string) ||
         (data.leadId ? `WTFB-2026-${(data.leadId as string).slice(0, 4).toUpperCase()}` : `WTFB-${Date.now()}`);
       setSubmissionId(ref);
+      setVisitorEmailSent(Boolean(data.visitorEmailSent));
       setIsSuccess(true);
 
       trackClientEvent('cta_click', 'Technical Brief Transmitted', {
@@ -148,7 +156,9 @@ export function ContactFormClient({
           Technical Brief Transmitted
         </h3>
         <p className="font-sans text-[14px] sm:text-[15px] leading-relaxed text-[#3F414A] mb-6">
-          Your system scope has been routed directly to our principal product and AI engineers. We review problem statements, data boundaries, and feasibility without sales intermediaries.
+          {visitorEmailSent
+            ? `We've sent a confirmation email to ${email} and routed your system scope directly to our principal engineers at ${STUDIO_EMAIL}.`
+            : `Your system scope is saved with our principal product and AI engineers. You can also reach us directly at ${STUDIO_EMAIL}.`}
         </p>
 
         <div className="p-4 rounded-[4px] border border-[#E2E2E8] bg-[#F9F9FB] space-y-2.5 font-mono text-xs mb-6">
@@ -168,7 +178,7 @@ export function ContactFormClient({
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
           <a
-            href={`mailto:wtfearb@gmail.com?subject=${mailtoSubject}&body=${mailtoBody}`}
+            href={`mailto:${STUDIO_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`}
             className="flex-1 inline-flex items-center justify-center px-4 py-3 bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] rounded-[2px] font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors"
           >
             Open Direct Email Thread &rarr;

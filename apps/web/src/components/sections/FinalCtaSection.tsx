@@ -3,6 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { trackClientEvent } from '../TelemetryTracker';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 export function FinalCtaSection(): React.ReactElement {
   const handleContactClick = () => {
@@ -65,10 +66,10 @@ export function FinalCtaSection(): React.ReactElement {
               />
 
               <a
-                href="mailto:wtfearb@gmail.com"
+                href={`mailto:${STUDIO_EMAIL}`}
                 className="font-mono text-[13.5px] font-medium text-[#3F414A] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#9FA3B0] hover:decoration-[#C83E1B] transition-colors focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
               >
-                wtfearb@gmail.com
+                {STUDIO_EMAIL}
               </a>
             </div>
           </div>

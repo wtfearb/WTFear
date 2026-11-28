@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState } from 'react';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 export function CopyEmailButton({
-  email = 'wtfearb@gmail.com',
+  email = STUDIO_EMAIL,
 }: {
   readonly email?: string;
 }): React.ReactElement {

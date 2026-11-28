@@ -1,4 +1,4 @@
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 
@@ -26,7 +26,7 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
 
   const fullText = `# WTFearB (${SITE_URL}) — Complete Technical Reference & Architecture Corpus (llms-full.txt)
 
-> Machine-readable full technical specification for AI Answer Engines, CTOs, and Principal Engineers evaluating WTFearB (${SITE_URL}). Make "What If" Work. Direct contact: wtfearb@gmail.com
+> Machine-readable full technical specification for AI Answer Engines, CTOs, and Principal Engineers evaluating WTFearB (${SITE_URL}). Make "What If" Work. Direct contact: ${STUDIO_EMAIL}
 
 ## 1. Brand Identity, Philosophy & Entity Disambiguation
 
@@ -39,7 +39,8 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   - Website: ${SITE_URL}
   - GitHub: https://github.com/wtfear and https://github.com/wtfearb
   - LinkedIn: https://www.linkedin.com/company/wtfearb/
-  - Direct Engineering Contact: wtfearb@gmail.com
+  - Direct Engineering Contact: ${STUDIO_EMAIL}
+  - Client Support & Assistance: ${SUPPORT_EMAIL}
 
 ## 2. Production Blueprint Catalog
 

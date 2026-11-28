@@ -1,34 +1,142 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type {
   PortfolioProject,
   PricingConfig,
   AuditLead,
+  ActivityEvent,
 } from '@/lib/db/schema';
-import type { TelemetryMetrics } from '@/lib/db';
+import type { TelemetryMetrics, VisitorSessionSummary } from '@/lib/db';
 import type { SiteSettings } from '@/lib/seed-data';
+import { isClickEventType } from '@/lib/telemetry/ua-parser';
 
 interface AdminDashboardClientProps {
   initialMetrics: TelemetryMetrics;
+  initialSessions: VisitorSessionSummary[];
   initialLeads: AuditLead[];
   initialProjects: PortfolioProject[];
   initialPricing: PricingConfig[];
   initialSettings: SiteSettings;
   isLiveDatabase?: boolean;
+  initialSyncedAt?: string;
 }
 
 type TabType = 'telemetry' | 'leads' | 'projects' | 'pricing';
 
+function formatReferrerHost(referrer: string | null): string {
+  if (!referrer) return 'Direct';
+  try {
+    const url = new URL(referrer);
+    return url.hostname.replace(/^www\./, '');
+  } catch {
+    return referrer.slice(0, 32);
+  }
+}
+
+function formatEventDisplay(evt: ActivityEvent): {
+  badgeLabel: string;
+  badgeClass: string;
+  detailText: string;
+} {
+  const payload =
+    evt.payloadJson && typeof evt.payloadJson === 'object'
+      ? (evt.payloadJson as Record<string, unknown>)
+      : null;
+
+  if (evt.eventType === 'audit_submit') {
+    const email = payload?.email ? String(payload.email) : evt.targetLabel || 'Unknown';
+    const name = payload?.name ? ` (${String(payload.name)})` : '';
+    const focus = payload?.focusArea ? ` · Focus: ${String(payload.focusArea)}` : '';
+    return {
+      badgeLabel: 'AUDIT BOOKED',
+      badgeClass: 'border-emerald-500/60 bg-emerald-950/50 text-emerald-300',
+      detailText: `Submitted audit as ${email}${name}${focus}`,
+    };
+  }
+
+  if (evt.eventType === 'page_view') {
+    const title = payload?.title ? ` — ${String(payload.title)}` : '';
+    return {
+      badgeLabel: 'PAGE VIEW',
+      badgeClass: 'border-sky-500/40 bg-sky-950/30 text-sky-300',
+      detailText: `Viewed ${evt.path}${title}`,
+    };
+  }
+
+  if (evt.eventType === 'scroll_depth') {
+    const milestone = payload?.milestone ?? '?';
+    return {
+      badgeLabel: `SCROLL ${milestone}%`,
+      badgeClass: 'border-purple-500/40 bg-purple-950/30 text-purple-300',
+      detailText: `Reached ${milestone}% scroll depth on ${evt.path}`,
+    };
+  }
+
+  if (evt.eventType === 'page_exit') {
+    const durationSec = Math.round(Number(payload?.durationMs || 0) / 1000);
+    const maxScroll = Number(payload?.maxScrollPct || 0);
+    return {
+      badgeLabel: 'TIME ON PAGE',
+      badgeClass: 'border-[#3F414A] bg-[#0C0D10] text-[#C4C7D4]',
+      detailText: `Viewed ${evt.path} for ${durationSec}s (max scroll ${maxScroll}%)`,
+    };
+  }
+
+  if (evt.eventType === 'sandbox_change') {
+    return {
+      badgeLabel: 'AI SANDBOX',
+      badgeClass: 'border-orange-500/50 bg-orange-950/40 text-orange-300',
+      detailText: evt.targetLabel || 'Adjusted AI Governance sandbox parameters',
+    };
+  }
+
+  if (evt.eventType === 'calculator_change') {
+    return {
+      badgeLabel: 'PRICING CALC',
+      badgeClass: 'border-amber-500/50 bg-amber-950/40 text-amber-300',
+      detailText: evt.targetLabel || 'Updated engagement calculator',
+    };
+  }
+
+  if (isClickEventType(evt.eventType)) {
+    const label = evt.targetLabel || (payload?.label ? String(payload.label) : evt.path);
+    const href = payload?.href ? ` → ${String(payload.href)}` : '';
+    const subTag =
+      evt.eventType === 'modal_open'
+        ? 'CLICK · MODAL'
+        : evt.eventType === 'project_click'
+        ? 'CLICK · PROJECT'
+        : evt.eventType === 'blueprint_inspect'
+        ? 'CLICK · BLUEPRINT'
+        : evt.eventType === 'email_copy'
+        ? 'CLICK · COPY EMAIL'
+        : 'CLICK';
+    return {
+      badgeLabel: subTag,
+      badgeClass: 'border-amber-500/50 bg-amber-950/30 text-amber-300',
+      detailText: `Clicked "${label}"${href}`,
+    };
+  }
+
+  return {
+    badgeLabel: evt.eventType.toUpperCase(),
+    badgeClass: 'border-[#272A34] bg-[#0C0D10] text-[#9B9EAD]',
+    detailText: evt.targetLabel || evt.path,
+  };
+}
+
 export function AdminDashboardClient({
   initialMetrics,
+  initialSessions,
   initialLeads,
   initialProjects,
   initialPricing,
   initialSettings,
   isLiveDatabase = false,
+  initialSyncedAt,
 }: AdminDashboardClientProps): React.ReactElement {
   const router = useRouter();
 
@@ -37,10 +145,21 @@ export function AdminDashboardClient({
 
   // State
   const [metrics, setMetrics] = useState<TelemetryMetrics>(initialMetrics);
+  const [sessions, setSessions] = useState<VisitorSessionSummary[]>(initialSessions);
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(
+    initialSessions[0]?.id || null
+  );
   const [leads, setLeads] = useState<AuditLead[]>(initialLeads);
   const [projects, setProjects] = useState<PortfolioProject[]>(initialProjects);
   const [pricing, setPricing] = useState<PricingConfig[]>(initialPricing);
   const [settings, setSettings] = useState<SiteSettings>(initialSettings);
+  const [isRefreshing, setIsRefreshing] = useState(false);
+  const [lastUpdatedLabel, setLastUpdatedLabel] = useState<string>('');
+
+  useEffect(() => {
+    const ts = initialSyncedAt ? new Date(initialSyncedAt) : new Date();
+    setLastUpdatedLabel(ts.toLocaleTimeString());
+  }, [initialSyncedAt]);
 
   // Status feedback toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -87,15 +206,24 @@ export function AdminDashboardClient({
   };
 
   const refreshAllData = async () => {
+    setIsRefreshing(true);
     try {
       const [telRes, leadRes, projRes, prcRes] = await Promise.all([
-        fetch('/api/admin/telemetry').then((r) => r.json()),
-        fetch('/api/admin/leads').then((r) => r.json()),
-        fetch('/api/admin/projects').then((r) => r.json()),
-        fetch('/api/admin/pricing').then((r) => r.json()),
+        fetch('/api/admin/telemetry', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/admin/leads', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/admin/projects', { cache: 'no-store' }).then((r) => r.json()),
+        fetch('/api/admin/pricing', { cache: 'no-store' }).then((r) => r.json()),
       ]);
 
       if (telRes.metrics) setMetrics(telRes.metrics);
+      if (Array.isArray(telRes.sessions)) {
+        setSessions(telRes.sessions);
+        if (telRes.sessions.length > 0 && !telRes.sessions.some((s: VisitorSessionSummary) => s.id === selectedSessionId)) {
+          setSelectedSessionId(telRes.sessions[0].id);
+        } else if (telRes.sessions.length === 0) {
+          setSelectedSessionId(null);
+        }
+      }
       if (leadRes.leads) setLeads(leadRes.leads);
       if (projRes.projects) setProjects(projRes.projects);
       if (projRes.settings) setSettings(projRes.settings);
@@ -103,9 +231,12 @@ export function AdminDashboardClient({
         setPricing(prcRes.pricing);
         setPricingFormData(prcRes.pricing);
       }
-      showToast('Telemetry and records synchronized with production');
+      setLastUpdatedLabel(new Date().toLocaleTimeString());
+      showToast('Live telemetry & database records synchronized');
     } catch {
       showToast('Failed to refresh data');
+    } finally {
+      setIsRefreshing(false);
     }
   };
 
@@ -623,7 +754,7 @@ export function AdminDashboardClient({
                 </span>
               </div>
               <p className="text-[11px] text-[#717482] mt-0.5">
-                Session Active &bull; Neon Serverless Postgres &bull; Telemetry Engine v4.0
+                Session Active &bull; Neon Serverless Postgres &bull; {lastUpdatedLabel ? `Last synced: ${lastUpdatedLabel}` : 'Live Sync Ready'}
               </p>
             </div>
           </div>
@@ -632,9 +763,10 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={refreshAllData}
-              className="px-3 py-1.5 border border-[#272A34] bg-[#0C0D10] text-[#C4C7D4] hover:text-white hover:border-[#3F414A] transition-colors"
+              disabled={isRefreshing}
+              className="px-3 py-1.5 border border-[#272A34] bg-[#0C0D10] text-[#C4C7D4] hover:text-white hover:border-[#3F414A] transition-colors cursor-pointer disabled:opacity-50"
             >
-              ↻ Refresh Sync
+              {isRefreshing ? '↻ Syncing...' : '↻ Refresh Live Data'}
             </button>
             <Link
               href="/"
@@ -646,7 +778,7 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={handleLogout}
-              className="px-3 py-1.5 border border-red-500/30 bg-red-950/20 text-red-300 hover:bg-red-950/40 transition-colors"
+              className="px-3 py-1.5 border border-red-500/30 bg-red-950/20 text-red-300 hover:bg-red-950/40 transition-colors cursor-pointer"
             >
               [ESC / Logout]
             </button>
@@ -656,8 +788,8 @@ export function AdminDashboardClient({
         {/* Navigation Tabs */}
         <div className="mx-auto max-w-[var(--max-w-editorial)] mt-6 flex overflow-x-auto gap-2 border-b border-[#272A34] pb-px">
           {[
-            { id: 'telemetry' as TabType, label: '01 // Live Telemetry & Visitor Activity' },
-            { id: 'leads' as TabType, label: `02 // Audit Leads CRM (${leads.length})` },
+            { id: 'telemetry' as TabType, label: `01 // Live Telemetry & Journeys (${sessions.length})` },
+            { id: 'leads' as TabType, label: `02 // Audit Bookings CRM (${leads.length})` },
             { id: 'projects' as TabType, label: `03 // Portfolio Projects CMS (${projects.length})` },
             { id: 'pricing' as TabType, label: '04 // Pricing & Calculator Controller' },
           ].map((tab) => (
@@ -680,213 +812,467 @@ export function AdminDashboardClient({
       {/* MAIN TAB CONTENT */}
       <main className="flex-1 mx-auto max-w-[var(--max-w-editorial)] w-full px-4 sm:px-6 lg:px-8 py-8">
         {/* ================================================================== */}
-        {/* TAB 01: LIVE TELEMETRY & VISITOR ACTIVITY                          */}
+        {/* TAB 01: LIVE TELEMETRY & VISITOR JOURNEY INSPECTOR                 */}
         {/* ================================================================== */}
-        {activeTab === 'telemetry' && (
-          <div className="space-y-8">
-            {/* KPI Strip */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-              <div className="border border-[#272A34] bg-[#14161B] p-4">
-                <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
-                  VISITOR SESSIONS
-                </span>
-                <span className="text-2xl font-bold text-white mt-1 block">
-                  {metrics.totalSessions}
-                </span>
-                <span className="text-[10px] text-emerald-400 mt-1 block">Real-time IP deduplicated</span>
-              </div>
-              <div className="border border-[#272A34] bg-[#14161B] p-4">
-                <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
-                  PAGE VIEWS
-                </span>
-                <span className="text-2xl font-bold text-white mt-1 block">
-                  {metrics.totalPageViews}
-                </span>
-                <span className="text-[10px] text-[#9B9EAD] mt-1 block">Aggregated telemetry</span>
-              </div>
-              <div className="border border-[#272A34] bg-[#14161B] p-4">
-                <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
-                  SANDBOX RUNS
-                </span>
-                <span className="text-2xl font-bold text-[#C83E1B] mt-1 block">
-                  {metrics.totalSandboxRuns}
-                </span>
-                <span className="text-[10px] text-[#9B9EAD] mt-1 block">Dual-slider simulator</span>
-              </div>
-              <div className="border border-[#272A34] bg-[#14161B] p-4">
-                <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
-                  CALCULATOR INTERACTIONS
-                </span>
-                <span className="text-2xl font-bold text-white mt-1 block">
-                  {metrics.totalCalculatorInteractions}
-                </span>
-                <span className="text-[10px] text-[#9B9EAD] mt-1 block">Scope &amp; price recalcs</span>
-              </div>
-              <div className="border border-[#272A34] bg-[#14161B] p-4">
-                <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
-                  AUDIT SUBMISSIONS
-                </span>
-                <span className="text-2xl font-bold text-emerald-400 mt-1 block">
-                  {metrics.totalAuditSubmissions}
-                </span>
-                <span className="text-[10px] text-emerald-400 mt-1 block">Qualified architecture leads</span>
-              </div>
-            </div>
-
-            {/* Aggregated Analytics 3-Column */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {/* Top Viewed Routes */}
-              <div className="border border-[#272A34] bg-[#14161B] p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Top Viewed Routes
-                  </span>
-                  <span className="text-[10px] text-[#717482]">Path traffic</span>
-                </div>
-                <div className="space-y-2">
-                  {metrics.topViewedPages.length === 0 ? (
-                    <div className="text-xs text-[#717482]">No pageview records yet.</div>
-                  ) : (
-                    metrics.topViewedPages.map((item) => (
-                      <div key={item.path} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
-                        <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.path}</span>
-                        <span className="text-white font-bold">{item.count} views</span>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              {/* Top Inspected Blueprints & Projects */}
-              <div className="border border-[#272A34] bg-[#14161B] p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Top Inspected Items
-                  </span>
-                  <span className="text-[10px] text-[#717482]">Interactions</span>
-                </div>
-                <div className="space-y-2">
-                  {metrics.topInspectedItems.length === 0 ? (
-                    <div className="text-xs text-[#717482]">No inspection events yet.</div>
-                  ) : (
-                    metrics.topInspectedItems.map((item) => (
-                      <div key={item.label} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
-                        <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.label}</span>
-                        <span className="text-[#C83E1B] font-bold">{item.count} clicks</span>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-
-              {/* Top Calculator Configurations */}
-              <div className="border border-[#272A34] bg-[#14161B] p-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
-                  <span className="text-xs font-bold text-white uppercase tracking-wider">
-                    Top Calculator Configs
-                  </span>
-                  <span className="text-[10px] text-[#717482]">Selected tiers</span>
-                </div>
-                <div className="space-y-2">
-                  {metrics.topCalculatorConfigs.length === 0 ? (
-                    <div className="text-xs text-[#717482]">No calculator events yet.</div>
-                  ) : (
-                    metrics.topCalculatorConfigs.map((item) => (
-                      <div key={item.label} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
-                        <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.label}</span>
-                        <span className="text-emerald-400 font-bold">{item.count} calcs</span>
-                      </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            </div>
-
-            {/* Live Activity Stream Table */}
-            <div className="border border-[#272A34] bg-[#14161B] p-6">
-              <div className="flex items-center justify-between pb-4 border-b border-[#272A34]">
+        {activeTab === 'telemetry' && (() => {
+          const selectedSession = sessions.find((s) => s.id === selectedSessionId) || null;
+          return (
+            <div className="space-y-8">
+              {/* Top Section Toolbar with Refresh & Timestamp */}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-                    Live Visitor Activity Stream
-                  </h3>
+                  <h2 className="text-xs font-bold uppercase tracking-widest text-white">
+                    REAL-TIME VISITOR TELEMETRY &amp; CONVERSION JOURNEYS
+                  </h2>
                   <p className="text-[11px] text-[#717482] mt-0.5">
-                    Real-time chronological events recorded via /api/telemetry
+                    Strictly sourced from Neon Postgres tables (`visitor_sessions`, `activity_events`, `audit_leads`). Zero placeholder metrics.
                   </p>
                 </div>
-                <span className="text-xs text-[#9B9EAD]">
-                  Showing latest {metrics.recentEvents.length} events
-                </span>
+                <div className="flex items-center gap-3">
+                  {lastUpdatedLabel && (
+                    <span className="text-[11px] text-[#717482]">
+                      Synced: {lastUpdatedLabel}
+                    </span>
+                  )}
+                  <button
+                    type="button"
+                    onClick={refreshAllData}
+                    disabled={isRefreshing}
+                    className="px-3.5 py-1.5 border border-[#C83E1B]/50 bg-[#0C0D10] text-white hover:border-[#C83E1B] text-xs font-semibold cursor-pointer disabled:opacity-50 transition-colors"
+                  >
+                    {isRefreshing ? 'Refreshing...' : '↻ Refresh Live Data'}
+                  </button>
+                </div>
               </div>
 
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full text-left text-xs border-collapse">
-                  <thead>
-                    <tr className="border-b border-[#272A34] bg-[#0C0D10] text-[#717482]">
-                      <th className="p-3 font-semibold uppercase">Timestamp</th>
-                      <th className="p-3 font-semibold uppercase">Visitor Location &amp; Device</th>
-                      <th className="p-3 font-semibold uppercase">Event Type</th>
-                      <th className="p-3 font-semibold uppercase">Route Path</th>
-                      <th className="p-3 font-semibold uppercase">Target / Action</th>
-                      <th className="p-3 font-semibold uppercase text-right">Payload</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-[#272A34]/60">
-                    {metrics.recentEvents.map((evt) => (
-                      <tr key={evt.id} className="hover:bg-[#1B1D24] transition-colors">
-                        <td className="p-3 text-[#9B9EAD] whitespace-nowrap">
-                          {new Date(evt.createdAt).toLocaleTimeString()}
-                        </td>
-                        <td className="p-3 whitespace-nowrap">
-                          <div className="text-white font-medium">
-                            {evt.country || 'Global'}{evt.city ? `, ${evt.city}` : ''}
-                          </div>
-                          <div className="text-[10px] text-[#717482]">
-                            {evt.deviceType || 'desktop'}
-                          </div>
-                        </td>
-                        <td className="p-3 whitespace-nowrap">
-                          <span
-                            className={`px-2 py-0.5 text-[10px] font-bold border ${
-                              evt.eventType === 'audit_submit'
-                                ? 'border-emerald-500/50 bg-emerald-950/40 text-emerald-300'
-                                : evt.eventType === 'calculator_change'
-                                ? 'border-amber-500/50 bg-amber-950/40 text-amber-300'
-                                : evt.eventType === 'sandbox_change'
-                                ? 'border-orange-500/50 bg-orange-950/40 text-orange-300'
-                                : 'border-[#272A34] bg-[#0C0D10] text-[#9B9EAD]'
-                            }`}
-                          >
-                            {evt.eventType}
+              {/* KPI Strip (Strictly 0 when empty) */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+                <div className="border border-[#272A34] bg-[#14161B] p-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
+                    TOTAL VISITORS
+                  </span>
+                  <span className="text-2xl font-bold text-white mt-1 block">
+                    {metrics.totalVisitors}
+                  </span>
+                  <span className="text-[10px] text-emerald-400 mt-1 block">
+                    Persistent session records
+                  </span>
+                </div>
+                <div className="border border-[#272A34] bg-[#14161B] p-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
+                    PAGE VIEWS
+                  </span>
+                  <span className="text-2xl font-bold text-white mt-1 block">
+                    {metrics.totalPageViews}
+                  </span>
+                  <span className="text-[10px] text-[#9B9EAD] mt-1 block">
+                    Recorded route views
+                  </span>
+                </div>
+                <div className="border border-[#272A34] bg-[#14161B] p-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
+                    TOTAL CLICKS
+                  </span>
+                  <span className="text-2xl font-bold text-amber-400 mt-1 block">
+                    {metrics.totalClicks}
+                  </span>
+                  <span className="text-[10px] text-[#9B9EAD] mt-1 block">
+                    CTAs, nav, buttons &amp; links
+                  </span>
+                </div>
+                <div className="border border-[#272A34] bg-[#14161B] p-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
+                    AUDIT BOOKINGS
+                  </span>
+                  <span className="text-2xl font-bold text-emerald-400 mt-1 block">
+                    {metrics.totalAuditSubmissions}
+                  </span>
+                  <span className="text-[10px] text-emerald-400 mt-1 block">
+                    Stored in `audit_leads`
+                  </span>
+                </div>
+                <div className="border border-[#272A34] bg-[#14161B] p-4">
+                  <span className="text-[10px] uppercase tracking-widest text-[#717482] block font-semibold">
+                    SANDBOX / CALC
+                  </span>
+                  <span className="text-2xl font-bold text-[#C83E1B] mt-1 block">
+                    {metrics.totalSandboxRuns + metrics.totalCalculatorInteractions}
+                  </span>
+                  <span className="text-[10px] text-[#9B9EAD] mt-1 block">
+                    Interactive tool runs
+                  </span>
+                </div>
+              </div>
+
+              {/* Visitor Sessions & Full Journey Inspector */}
+              <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+                {/* Left/Main Table: Visitor Sessions */}
+                <div className="xl:col-span-7 border border-[#272A34] bg-[#14161B] p-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-4">
+                    <div>
+                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                        Visitor Sessions ({sessions.length})
+                      </h3>
+                      <p className="text-[11px] text-[#717482] mt-0.5">
+                        Click any session row to inspect that visitor&apos;s complete activity timeline
+                      </p>
+                    </div>
+                  </div>
+
+                  {sessions.length === 0 ? (
+                    <div className="py-12 text-center border border-dashed border-[#272A34] bg-[#0C0D10]/60 text-xs text-[#717482]">
+                      No visitor sessions recorded yet
+                    </div>
+                  ) : (
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-xs border-collapse">
+                        <thead>
+                          <tr className="border-b border-[#272A34] bg-[#0C0D10] text-[#717482]">
+                            <th className="p-2.5 font-semibold uppercase">Session &amp; Identity</th>
+                            <th className="p-2.5 font-semibold uppercase">Location &amp; Device</th>
+                            <th className="p-2.5 font-semibold uppercase">Referrer</th>
+                            <th className="p-2.5 font-semibold uppercase text-center">Pages</th>
+                            <th className="p-2.5 font-semibold uppercase text-center">Clicks</th>
+                            <th className="p-2.5 font-semibold uppercase text-right">Last Active</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-[#272A34]/60">
+                          {sessions.map((sess) => {
+                            const isSelected = sess.id === selectedSessionId;
+                            return (
+                              <tr
+                                key={sess.id}
+                                onClick={() => setSelectedSessionId(sess.id)}
+                                className={`cursor-pointer transition-colors ${
+                                  isSelected
+                                    ? 'bg-[#C83E1B]/15 border-l-2 border-l-[#C83E1B]'
+                                    : 'hover:bg-[#1B1D24]'
+                                }`}
+                              >
+                                <td className="p-2.5">
+                                  {sess.identifiedEmail ? (
+                                    <div>
+                                      <span className="inline-block px-1.5 py-0.5 text-[10px] font-bold bg-emerald-950/60 border border-emerald-500/40 text-emerald-300">
+                                        {sess.identifiedEmail}
+                                      </span>
+                                      {sess.identifiedName && (
+                                        <div className="text-[11px] text-white font-semibold mt-0.5">
+                                          {sess.identifiedName}
+                                        </div>
+                                      )}
+                                      <div className="text-[10px] text-[#717482] mt-0.5 font-mono">
+                                        {sess.sessionToken.slice(0, 14)}...
+                                      </div>
+                                    </div>
+                                  ) : (
+                                    <div>
+                                      <div className="text-white font-mono text-[11px]">
+                                        {sess.sessionToken.slice(0, 16)}...
+                                      </div>
+                                      <div className="text-[10px] text-[#717482]">Anonymous Visitor</div>
+                                    </div>
+                                  )}
+                                </td>
+                                <td className="p-2.5">
+                                  <div className="text-white text-[11px] font-medium">
+                                    {sess.city || sess.country
+                                      ? `${sess.city || ''}${sess.city && sess.country ? ', ' : ''}${sess.country || ''}`
+                                      : 'Unknown Location'}
+                                  </div>
+                                  <div className="text-[10px] text-[#9B9EAD]">
+                                    {sess.deviceSummary}
+                                  </div>
+                                </td>
+                                <td className="p-2.5 text-[11px] text-[#C4C7D4] max-w-[110px] truncate">
+                                  {formatReferrerHost(sess.referrer)}
+                                </td>
+                                <td className="p-2.5 text-center font-bold text-white">
+                                  {sess.pageViewsCount}
+                                </td>
+                                <td className="p-2.5 text-center font-bold text-amber-400">
+                                  {sess.clicksCount}
+                                </td>
+                                <td className="p-2.5 text-right whitespace-nowrap text-[11px] text-[#9B9EAD]">
+                                  {new Date(sess.lastSeenAt).toLocaleTimeString()}
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  )}
+                </div>
+
+                {/* Right Panel: Visitor Activity Timeline Inspector */}
+                <div className="xl:col-span-5 border border-[#272A34] border-t-2 border-t-[#C83E1B] bg-[#14161B] p-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-4">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#C83E1B] block">
+                        JOURNEY INSPECTOR
+                      </span>
+                      <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                        Visitor Activity Timeline
+                      </h3>
+                    </div>
+                    {selectedSession && (
+                      <span className="text-[10px] px-2 py-0.5 bg-[#0C0D10] border border-[#272A34] text-[#9B9EAD]">
+                        {selectedSession.events.length} Events
+                      </span>
+                    )}
+                  </div>
+
+                  {!selectedSession ? (
+                    <div className="py-12 text-center border border-dashed border-[#272A34] bg-[#0C0D10]/60 text-xs text-[#717482]">
+                      {sessions.length === 0
+                        ? 'No visitor sessions recorded yet'
+                        : 'Select any visitor session row on the left to inspect its full journey.'}
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {/* Selected Visitor Meta Summary */}
+                      <div className="p-3 border border-[#272A34] bg-[#0C0D10] text-[11px] space-y-1.5">
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#717482]">IDENTITY:</span>
+                          <span className="font-bold text-white truncate">
+                            {selectedSession.identifiedEmail
+                              ? `${selectedSession.identifiedEmail}${selectedSession.identifiedName ? ` (${selectedSession.identifiedName})` : ''}`
+                              : `Anonymous (${selectedSession.sessionToken.slice(0, 14)}...)`}
                           </span>
-                        </td>
-                        <td className="p-3 text-[#C4C7D4] whitespace-nowrap">{evt.path}</td>
-                        <td className="p-3 text-white max-w-xs truncate">{evt.targetLabel || '—'}</td>
-                        <td className="p-3 text-right whitespace-nowrap">
-                          {evt.payloadJson ? (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setInspectModalData({
-                                  title: `Activity Event Payload: ${evt.eventType}`,
-                                  json: evt.payloadJson,
-                                })
-                              }
-                              className="px-2 py-1 border border-[#272A34] bg-[#0C0D10] text-[#00E599] hover:border-[#00E599] text-[10px]"
-                            >
-                              Inspect JSON
-                            </button>
-                          ) : (
-                            <span className="text-[10px] text-[#5A5D6A]">Empty</span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                        </div>
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#717482]">DEVICE:</span>
+                          <span className="text-[#C4C7D4]">{selectedSession.deviceSummary}</span>
+                        </div>
+                        <div className="flex justify-between gap-2">
+                          <span className="text-[#717482]">JOURNEY PATH:</span>
+                          <span className="text-[#C83E1B] truncate">
+                            {selectedSession.entryPath} &rarr; {selectedSession.lastPath}
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Chronological Events List */}
+                      {selectedSession.events.length === 0 ? (
+                        <div className="py-8 text-center text-xs text-[#717482]">
+                          No granular events recorded for this session yet.
+                        </div>
+                      ) : (
+                        <div className="max-h-[440px] overflow-y-auto space-y-2.5 pr-1">
+                          {selectedSession.events.map((evt, idx) => {
+                            const display = formatEventDisplay(evt);
+                            return (
+                              <div
+                                key={evt.id}
+                                className="p-3 border border-[#272A34] bg-[#0C0D10] space-y-1.5"
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[10px] text-[#5A5D6A] font-bold">
+                                      #{String(idx + 1).padStart(2, '0')}
+                                    </span>
+                                    <span
+                                      className={`px-1.5 py-0.5 text-[9.5px] font-bold border ${display.badgeClass}`}
+                                    >
+                                      {display.badgeLabel}
+                                    </span>
+                                  </div>
+                                  <span className="text-[10px] text-[#717482]">
+                                    {new Date(evt.createdAt).toLocaleTimeString()}
+                                  </span>
+                                </div>
+
+                                <div className="text-xs text-white leading-snug">
+                                  {display.detailText}
+                                </div>
+
+                                <div className="flex items-center justify-between pt-1">
+                                  <span className="text-[10px] text-[#717482] font-mono">
+                                    Path: {evt.path}
+                                  </span>
+                                  {Boolean(evt.payloadJson) && (
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setInspectModalData({
+                                          title: `Event Detail: ${display.badgeLabel}`,
+                                          json: evt.payloadJson,
+                                        })
+                                      }
+                                      className="text-[10px] text-[#00E599] hover:underline cursor-pointer"
+                                    >
+                                      [JSON]
+                                    </button>
+                                  )}
+                                </div>
+                              </div>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Aggregated Analytics 3-Column */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {/* Top Viewed Routes */}
+                <div className="border border-[#272A34] bg-[#14161B] p-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      Top Viewed Routes
+                    </span>
+                    <span className="text-[10px] text-[#717482]">Page views</span>
+                  </div>
+                  <div className="space-y-2">
+                    {metrics.topViewedPages.length === 0 ? (
+                      <div className="text-xs text-[#717482]">No pageview records yet.</div>
+                    ) : (
+                      metrics.topViewedPages.map((item) => (
+                        <div key={item.path} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
+                          <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.path}</span>
+                          <span className="text-white font-bold">{item.count} views</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {/* Top Clicked Targets */}
+                <div className="border border-[#272A34] bg-[#14161B] p-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      Top Clicked Elements
+                    </span>
+                    <span className="text-[10px] text-[#717482]">CTAs &amp; links</span>
+                  </div>
+                  <div className="space-y-2">
+                    {metrics.topInspectedItems.length === 0 ? (
+                      <div className="text-xs text-[#717482]">No click events yet.</div>
+                    ) : (
+                      metrics.topInspectedItems.map((item) => (
+                        <div key={item.label} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
+                          <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.label}</span>
+                          <span className="text-[#C83E1B] font-bold">{item.count} clicks</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+
+                {/* Top Calculator Configurations */}
+                <div className="border border-[#272A34] bg-[#14161B] p-5">
+                  <div className="flex items-center justify-between pb-3 border-b border-[#272A34] mb-3">
+                    <span className="text-xs font-bold text-white uppercase tracking-wider">
+                      Top Calculator Configs
+                    </span>
+                    <span className="text-[10px] text-[#717482]">Selected tiers</span>
+                  </div>
+                  <div className="space-y-2">
+                    {metrics.topCalculatorConfigs.length === 0 ? (
+                      <div className="text-xs text-[#717482]">No calculator events yet.</div>
+                    ) : (
+                      metrics.topCalculatorConfigs.map((item) => (
+                        <div key={item.label} className="flex items-center justify-between text-xs py-1 border-b border-[#272A34]/50">
+                          <span className="text-[#C4C7D4] truncate max-w-[180px]">{item.label}</span>
+                          <span className="text-emerald-400 font-bold">{item.count} calcs</span>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Live Activity Stream Table */}
+              <div className="border border-[#272A34] bg-[#14161B] p-6">
+                <div className="flex items-center justify-between pb-4 border-b border-[#272A34]">
+                  <div>
+                    <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                      Live Visitor Activity Stream
+                    </h3>
+                    <p className="text-[11px] text-[#717482] mt-0.5">
+                      Real-time chronological events recorded across all visitor sessions
+                    </p>
+                  </div>
+                  <span className="text-xs text-[#9B9EAD]">
+                    {metrics.recentEvents.length} events shown
+                  </span>
+                </div>
+
+                <div className="mt-4 overflow-x-auto">
+                  {metrics.recentEvents.length === 0 ? (
+                    <div className="py-12 text-center text-xs text-[#717482]">
+                      No activity events recorded yet
+                    </div>
+                  ) : (
+                    <table className="w-full text-left text-xs border-collapse">
+                      <thead>
+                        <tr className="border-b border-[#272A34] bg-[#0C0D10] text-[#717482]">
+                          <th className="p-3 font-semibold uppercase">Timestamp</th>
+                          <th className="p-3 font-semibold uppercase">Visitor Location &amp; Device</th>
+                          <th className="p-3 font-semibold uppercase">Event Badge</th>
+                          <th className="p-3 font-semibold uppercase">Route Path</th>
+                          <th className="p-3 font-semibold uppercase">Activity Details</th>
+                          <th className="p-3 font-semibold uppercase text-right">Payload</th>
+                        </tr>
+                      </thead>
+                      <tbody className="divide-y divide-[#272A34]/60">
+                        {metrics.recentEvents.map((evt) => {
+                          const display = formatEventDisplay(evt);
+                          return (
+                            <tr key={evt.id} className="hover:bg-[#1B1D24] transition-colors">
+                              <td className="p-3 text-[#9B9EAD] whitespace-nowrap">
+                                {new Date(evt.createdAt).toLocaleTimeString()}
+                              </td>
+                              <td className="p-3 whitespace-nowrap">
+                                <div className="text-white font-medium">
+                                  {evt.city || evt.country
+                                    ? `${evt.city || ''}${evt.city && evt.country ? ', ' : ''}${evt.country || ''}`
+                                    : 'Unknown Location'}
+                                </div>
+                                <div className="text-[10px] text-[#717482]">
+                                  {evt.deviceSummary || evt.deviceType || 'Desktop'}
+                                </div>
+                              </td>
+                              <td className="p-3 whitespace-nowrap">
+                                <span
+                                  className={`px-2 py-0.5 text-[10px] font-bold border ${display.badgeClass}`}
+                                >
+                                  {display.badgeLabel}
+                                </span>
+                              </td>
+                              <td className="p-3 text-[#C4C7D4] whitespace-nowrap">{evt.path}</td>
+                              <td className="p-3 text-white max-w-xs truncate">{display.detailText}</td>
+                              <td className="p-3 text-right whitespace-nowrap">
+                                {evt.payloadJson ? (
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setInspectModalData({
+                                        title: `Activity Event Payload: ${display.badgeLabel}`,
+                                        json: evt.payloadJson,
+                                      })
+                                    }
+                                    className="px-2 py-1 border border-[#272A34] bg-[#0C0D10] text-[#00E599] hover:border-[#00E599] text-[10px] cursor-pointer"
+                                  >
+                                    Inspect JSON
+                                  </button>
+                                ) : (
+                                  <span className="text-[10px] text-[#5A5D6A]">Empty</span>
+                                )}
+                              </td>
+                            </tr>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          );
+        })()}
 
         {/* ================================================================== */}
         {/* TAB 02: ARCHITECTURE AUDIT LEADS CRM                               */}
@@ -938,7 +1324,9 @@ export function AdminDashboardClient({
               <div className="mt-4 overflow-x-auto">
                 {filteredLeads.length === 0 ? (
                   <div className="py-12 text-center text-xs text-[#717482]">
-                    No leads match the current filters.
+                    {leads.length === 0
+                      ? 'No audit bookings yet'
+                      : 'No leads match the current filters.'}
                   </div>
                 ) : (
                   <table className="w-full text-left text-xs border-collapse">

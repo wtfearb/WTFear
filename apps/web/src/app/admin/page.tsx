@@ -6,12 +6,15 @@ import { redirect } from 'next/navigation';
 import { ADMIN_COOKIE_NAME, verifyAdminToken } from '@/lib/auth/admin-auth';
 import {
   getTelemetryMetrics,
+  getVisitorSessionSummaries,
   getAuditLeads,
   getPortfolioProjects,
   getPricingConfigs,
   getSiteSettings,
   ensureDatabaseSeeded,
   checkDatabaseConnection,
+  type TelemetryMetrics,
+  type VisitorSessionSummary,
 } from '@/lib/db';
 import { AdminDashboardClient } from './AdminDashboardClient';
 
@@ -33,7 +36,20 @@ export default async function AdminPage(): Promise<React.ReactElement> {
     redirect('/admin/login');
   }
 
-  let metrics;
+  let metrics: TelemetryMetrics = {
+    totalVisitors: 0,
+    totalSessions: 0,
+    totalPageViews: 0,
+    totalClicks: 0,
+    totalSandboxRuns: 0,
+    totalCalculatorInteractions: 0,
+    totalAuditSubmissions: 0,
+    recentEvents: [],
+    topViewedPages: [],
+    topInspectedItems: [],
+    topCalculatorConfigs: [],
+  };
+  let sessions: VisitorSessionSummary[] = [];
   let leads: Awaited<ReturnType<typeof getAuditLeads>> = [];
   let projects: Awaited<ReturnType<typeof getPortfolioProjects>> = [];
   let pricing: Awaited<ReturnType<typeof getPricingConfigs>> = [];
@@ -44,8 +60,9 @@ export default async function AdminPage(): Promise<React.ReactElement> {
     await ensureDatabaseSeeded();
     isLiveDatabase = await checkDatabaseConnection();
 
-    [metrics, leads, projects, pricing, siteSettings] = await Promise.all([
+    [metrics, sessions, leads, projects, pricing, siteSettings] = await Promise.all([
       getTelemetryMetrics(),
+      getVisitorSessionSummaries(50),
       getAuditLeads(100),
       getPortfolioProjects(false),
       getPricingConfigs(false),
@@ -53,18 +70,19 @@ export default async function AdminPage(): Promise<React.ReactElement> {
     ]);
   } catch (err) {
     console.error('[Admin Page Data Fetch Error]', err);
-    metrics = await getTelemetryMetrics();
     siteSettings = await getSiteSettings();
   }
 
   return (
     <AdminDashboardClient
       initialMetrics={metrics}
+      initialSessions={sessions}
       initialLeads={leads}
       initialProjects={projects}
       initialPricing={pricing}
       initialSettings={siteSettings}
       isLiveDatabase={isLiveDatabase}
+      initialSyncedAt={new Date().toISOString()}
     />
   );
 }

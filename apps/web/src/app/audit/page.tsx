@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ContactFormClient } from '@/components/forms/ContactFormClient';
+import { STUDIO_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Architecture Review & Project Inquiry',
@@ -120,10 +121,10 @@ export default function AuditPage(): React.ReactElement {
                   </p>
                   <div className="pt-2">
                     <a
-                      href="mailto:wtfearb@gmail.com"
+                      href={`mailto:${STUDIO_EMAIL}`}
                       className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-signal)] hover:underline"
                     >
-                      <span>wtfearb@gmail.com</span>
+                      <span>{STUDIO_EMAIL}</span>
                       <span aria-hidden="true">&rarr;</span>
                     </a>
                   </div>

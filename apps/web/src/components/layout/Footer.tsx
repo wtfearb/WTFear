@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 
 const EXPLORE_LINKS = [
   { label: 'Services', href: '/services' },
@@ -55,10 +56,10 @@ export function Footer(): React.ReactElement {
               </span>
               <span className="h-3.5 w-px bg-[#343740]" aria-hidden="true" />
               <a
-                href="mailto:wtfearb@gmail.com"
+                href={`mailto:${STUDIO_EMAIL}`}
                 className="font-mono text-[13.5px] text-[#FFFFFF] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#C83E1B] transition-colors focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
               >
-                wtfearb@gmail.com
+                {STUDIO_EMAIL}
               </a>
             </div>
           </div>
@@ -112,10 +113,21 @@ export function Footer(): React.ReactElement {
                   <path d="M2 5l6 4 6-4" />
                 </svg>
                 <a
-                  href="mailto:wtfearb@gmail.com"
+                  href={`mailto:${STUDIO_EMAIL}`}
                   className="font-sans text-[14px] text-[#FFFFFF] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors break-all"
                 >
-                  wtfearb@gmail.com
+                  {STUDIO_EMAIL}
+                </a>
+              </div>
+
+              {/* Support Email Subtle Line */}
+              <div className="flex items-center gap-2 font-mono text-[11.5px] text-[#898E99]">
+                <span>Support:</span>
+                <a
+                  href={`mailto:${SUPPORT_EMAIL}`}
+                  className="text-[#B7BBC4] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors break-all"
+                >
+                  {SUPPORT_EMAIL}
                 </a>
               </div>
 

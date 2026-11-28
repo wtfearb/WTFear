@@ -267,7 +267,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
           {/* -----------------------------------------------------------------------
               Monograph 01: Governed AI Triage (Text Left / Schematic Right)
              ----------------------------------------------------------------------- */}
-          <div id="bp-ai-triage" className="scroll-mt-28 py-16 lg:py-20">
+          <div id="bp-ai-triage" className="scroll-mt-36 py-16 lg:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {/* Narrative (6 cols) */}
@@ -338,7 +338,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
           {/* -----------------------------------------------------------------------
               Monograph 02: Multi-Tenant SaaS Portal (Schematic Left / Text Right)
              ----------------------------------------------------------------------- */}
-          <div id="bp-saas-portal" className="scroll-mt-28 py-16 lg:py-20">
+          <div id="bp-saas-portal" className="scroll-mt-36 py-16 lg:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {/* Schematic (6 cols, desktop order 1) */}
@@ -409,7 +409,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
           {/* -----------------------------------------------------------------------
               Monograph 03: Event-Driven Sync Spine (Text Left / Schematic Right)
              ----------------------------------------------------------------------- */}
-          <div id="bp-event-spine" className="scroll-mt-28 py-16 lg:py-20">
+          <div id="bp-event-spine" className="scroll-mt-36 py-16 lg:py-20">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
                 {/* Narrative (6 cols) */}
@@ -483,7 +483,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
            ========================================================================= */}
         <section
           id="bp-matrix"
-          className="scroll-mt-28 bg-[#0C0D10] border-t-2 border-t-[#C83E1B] py-16 lg:py-20 text-[#FFFFFF]"
+          className="scroll-mt-36 bg-[#0C0D10] border-t-2 border-t-[#C83E1B] py-16 lg:py-20 text-[#FFFFFF]"
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-10">
@@ -530,7 +530,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       {aiTriage.verificationGate}
                     </td>
                     <td className="py-4 px-4 sm:px-6 font-mono text-[11px] text-[#A6A9B6]">
-                      {aiTriage.stack.slice(0, 4).join(' &bull; ')}
+                      {aiTriage.stack.slice(0, 4).join(' • ')}
                     </td>
                   </tr>
 
@@ -554,7 +554,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       {saasPortal.verificationGate}
                     </td>
                     <td className="py-4 px-4 sm:px-6 font-mono text-[11px] text-[#A6A9B6]">
-                      {saasPortal.stack.slice(0, 4).join(' &bull; ')}
+                      {saasPortal.stack.slice(0, 4).join(' • ')}
                     </td>
                   </tr>
 
@@ -578,7 +578,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       {eventSpine.verificationGate}
                     </td>
                     <td className="py-4 px-4 sm:px-6 font-mono text-[11px] text-[#A6A9B6]">
-                      {eventSpine.stack.slice(0, 4).join(' &bull; ')}
+                      {eventSpine.stack.slice(0, 4).join(' • ')}
                     </td>
                   </tr>
                 </tbody>

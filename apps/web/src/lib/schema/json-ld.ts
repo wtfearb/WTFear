@@ -3,7 +3,13 @@
  * @version 3.1.0
  */
 
-import { SITE_URL } from '@/lib/site-config';
+import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
+
+export interface ContactPointJsonLd {
+  readonly '@type': 'ContactPoint';
+  readonly email: string;
+  readonly contactType: string;
+}
 
 export interface OrganizationJsonLd {
   readonly '@type': 'Organization';
@@ -11,17 +17,14 @@ export interface OrganizationJsonLd {
   readonly name: string;
   readonly alternateName: readonly string[];
   readonly url: string;
+  readonly email?: string;
   readonly logo: string;
   readonly slogan?: string;
   readonly description: string;
   readonly sameAs: readonly string[];
   readonly knowsAbout?: readonly string[];
   readonly areaServed: readonly string[];
-  readonly contactPoint: {
-    readonly '@type': 'ContactPoint';
-    readonly email: string;
-    readonly contactType: string;
-  };
+  readonly contactPoint: ContactPointJsonLd | readonly ContactPointJsonLd[];
 }
 
 export function generateRootJsonLd(): Record<string, unknown> {
@@ -63,11 +66,19 @@ export function generateRootJsonLd(): Record<string, unknown> {
           'PostgreSQL & pgvector',
         ],
         areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
-        contactPoint: {
-          '@type': 'ContactPoint',
-          email: 'wtfearb@gmail.com',
-          contactType: 'technical sales & architecture audit',
-        },
+        email: STUDIO_EMAIL,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: STUDIO_EMAIL,
+            contactType: 'technical sales & architecture audit',
+          },
+          {
+            '@type': 'ContactPoint',
+            email: SUPPORT_EMAIL,
+            contactType: 'customer support',
+          },
+        ],
       },
       {
         '@type': 'WebSite',
@@ -328,11 +339,19 @@ export function generateAboutJsonLd(): Record<string, unknown> {
           'PostgreSQL & pgvector',
         ],
         areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
-        contactPoint: {
-          '@type': 'ContactPoint',
-          email: 'wtfearb@gmail.com',
-          contactType: 'technical sales & architecture audit',
-        },
+        email: STUDIO_EMAIL,
+        contactPoint: [
+          {
+            '@type': 'ContactPoint',
+            email: STUDIO_EMAIL,
+            contactType: 'technical sales & architecture audit',
+          },
+          {
+            '@type': 'ContactPoint',
+            email: SUPPORT_EMAIL,
+            contactType: 'customer support',
+          },
+        ],
       },
     ],
   };
