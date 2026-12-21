@@ -164,7 +164,7 @@ export default async function CompareDetailPage({
                 Ready to diagnose your system bottleneck with a Principal Engineer?
               </h3>
               <p className="font-mono text-xs text-[var(--color-ink-muted)] mt-1">
-                Zero sales reps. Direct 15-minute architecture audit.
+                Zero sales reps. Direct 30-minute architecture audit.
               </p>
             </div>
             <Link

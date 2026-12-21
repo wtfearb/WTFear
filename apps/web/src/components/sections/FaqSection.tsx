@@ -49,7 +49,7 @@ const FAQS: readonly FaqItem[] = [
   {
     question: 'How quickly can we get started and what is the first step?',
     answer:
-      'The first step is a focused 15-minute architecture review or project discussion where we examine your technical bottleneck, clarify constraints, and outline a practical engineering approach before any commercial commitment.',
+      'The first step is a focused 30-minute architecture review or project discussion where we examine your technical bottleneck, clarify constraints, and outline a practical engineering approach before any commercial commitment.',
   },
 ];
 

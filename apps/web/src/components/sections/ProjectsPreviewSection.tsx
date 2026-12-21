@@ -98,7 +98,7 @@ export async function ProjectsPreviewSection(): Promise<React.ReactElement> {
             <p className="text-sm text-[#596171] leading-relaxed max-w-xl mx-auto">
               We are finalizing live interactive sandboxes, sanitized architectural diagrams, and
               verified telemetry logs for each production engagement. In the meantime, you can
-              inspect our live blueprints or schedule a 15-minute architecture audit.
+              inspect our live blueprints or schedule a 30-minute architecture audit.
             </p>
             <div className="pt-4 flex justify-center gap-4">
               <Link

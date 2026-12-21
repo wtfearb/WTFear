@@ -45,7 +45,7 @@ export const HOW_WE_WORK: readonly { readonly step: string; readonly detail: str
   {
     step: 'Understand',
     detail:
-      'A 15-minute call about your what if: the problem, the people it affects and what has to be true for it to work.',
+      'A 30-minute call about your what if: the problem, the people it affects and what has to be true for it to work.',
   },
   {
     step: 'Design',
@@ -85,7 +85,7 @@ const OWNERSHIP_FAQ: ServiceFaq = {
 const START_FAQ: ServiceFaq = {
   question: 'How do we start?',
   answer:
-    'Start with a 15-minute call with WTFearB. We look at the problem, the limits you are working within and a practical way to build it, before any commercial commitment.',
+    'Start with a 30-minute call with WTFearB. We look at the problem, the limits you are working within and a practical way to build it, before any commercial commitment.',
 };
 
 export const SERVICE_PAGES: readonly ServicePage[] = [
@@ -97,7 +97,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB builds AI agents that handle one clear business task, grounded in your own data, with checks on every answer and a hand-off to a person when it is unsure.',
     h1: 'AI agent development',
-    lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 15-minute call about the task you want the agent to handle.',
+    lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
     goodFitHeading: 'Tasks we have built agents for',
     goodFit: [
@@ -151,7 +151,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB automates the repetitive steps between the tools your business already uses, like your CRM, documents and calendar, and adds AI where a step needs reading or writing.',
     h1: 'AI automation for business',
-    lead: 'WTFearB automates the repetitive steps between the tools your business already uses, such as your CRM, documents and calendar, and adds AI where a step needs reading, sorting or writing. It suits teams that lose time to copy-and-paste work and manual hand-offs, and the first step is a 15-minute call where you walk us through the process.',
+    lead: 'WTFearB automates the repetitive steps between the tools your business already uses, such as your CRM, documents and calendar, and adds AI where a step needs reading, sorting or writing. It suits teams that lose time to copy-and-paste work and manual hand-offs, and the first step is a 30-minute call where you walk us through the process.',
     serviceType: 'Business process automation',
     goodFitHeading: 'Work that is worth automating',
     goodFit: [
@@ -205,7 +205,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see, with tests and support after launch.',
     h1: 'MVP, prototype and SaaS development',
-    lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 15-minute call about what the first version has to do.',
+    lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 30-minute call about what the first version has to do.',
     serviceType: 'Software product development',
     goodFitHeading: 'What we build',
     goodFit: [
@@ -260,7 +260,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB builds fast business websites and web apps with search and AI visibility set up from the start, a clear way to get in touch, and maintenance after launch.',
     h1: 'Website and web app development',
-    lead: 'WTFearB builds fast business websites and web apps with search engine and AI visibility set up from the start. It is for businesses that want a site people can find on Google and in AI answers and that makes it easy to get in touch, and the first step is a 15-minute call about who the site needs to reach.',
+    lead: 'WTFearB builds fast business websites and web apps with search engine and AI visibility set up from the start. It is for businesses that want a site people can find on Google and in AI answers and that makes it easy to get in touch, and the first step is a 30-minute call about who the site needs to reach.',
     serviceType: 'Website development',
     goodFitHeading: 'What we build',
     goodFit: [

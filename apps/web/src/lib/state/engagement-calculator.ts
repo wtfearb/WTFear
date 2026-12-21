@@ -23,8 +23,8 @@ interface ModelBaseConfig {
 
 const MODEL_CONFIGS: Record<EngagementModelType, ModelBaseConfig> = {
   audit: {
-    label: '15-Minute Architecture Audit',
-    cadence: '15-Minute Direct Engineering Session',
+    label: '30-Minute Architecture Audit',
+    cadence: '30-Minute Direct Engineering Session',
     baseMin: 0,
     baseMax: 0,
     defaultDeliverables: [

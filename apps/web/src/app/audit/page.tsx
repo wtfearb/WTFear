@@ -60,7 +60,7 @@ export default function AuditPage(): React.ReactElement {
 
             <div className="max-w-3xl">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-signal)] font-semibold">
-                Principal Systems Engineering Review &bull; 15 Minutes
+                Principal Systems Engineering Review &bull; 30 Minutes
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-ink-primary)] mt-3">
                 Book an Architecture Audit.

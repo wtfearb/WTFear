@@ -237,7 +237,7 @@ export default async function ServiceDetailPage({
           <section className="mt-14 border-2 border-[var(--color-ink-primary)] bg-[var(--color-surface-elevated)] p-8">
             <h2 className="text-xl font-bold">Have a complex problem worth solving?</h2>
             <p className="mt-2 text-sm text-[var(--color-ink-secondary)]">
-              Tell us your what if. Start with a 15-minute call, or write to{' '}
+              Tell us your what if. Start with a 30-minute call, or write to{' '}
               <a href={`mailto:${STUDIO_EMAIL}`} className="underline">
                 {STUDIO_EMAIL}
               </a>

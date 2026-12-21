@@ -124,7 +124,7 @@ export default function CompareIndexPage(): React.ReactElement {
               Evaluate Your Specific Architecture with Our Team.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[var(--color-ink-secondary)] max-w-xl mx-auto">
-              Book a 15-Minute Architecture Audit. We will analyze your engineering roadmap and give you an honest technical assessment.
+              Book a 30-Minute Architecture Audit. We will analyze your engineering roadmap and give you an honest technical assessment.
             </p>
             <div className="mt-6">
               <Link

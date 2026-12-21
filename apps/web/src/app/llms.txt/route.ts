@@ -44,7 +44,7 @@ ${servicePageLines}
 
 ## How a project runs
 
-1. Understand: a 15-minute call about the problem and what has to be true for it to work.
+1. Understand: a 30-minute call about the problem and what has to be true for it to work.
 2. Design: map the flow and the system, and agree milestones and acceptance criteria before building.
 3. Build: repository access from the start, working demos along the way and automated checks on the code.
 4. Launch and maintain: deploy, hand over the code with documentation and run notes, then technical support and improvements.
