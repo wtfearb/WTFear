@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { getVisitorSessionId } from '../TelemetryTracker';
-import { STUDIO_EMAIL } from '@/lib/site-config';
+import { getVisitorSessionId, trackClientEvent } from '../TelemetryTracker';
+import { BOOKING_LABEL, BOOKING_URL, STUDIO_EMAIL, bookingUrlFor } from '@/lib/site-config';
 import { CloseIcon } from '../icons/ContactIcons';
 
 interface AuditBookingModalProps {
@@ -175,6 +175,18 @@ export function AuditBookingModal({
             <p className="text-[13px] text-[#5A5D6A] mt-1">
               Tell us what you&apos;re building&mdash;our engineers reply directly.
             </p>
+            <p className="text-[13px] text-[#5A5D6A] mt-2">
+              Prefer to pick a time?{' '}
+              <a
+                href={BOOKING_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackClientEvent('cta_click', 'Booking modal: form header')}
+                className="font-medium text-[#0A0A0C] underline hover:text-[#C83E1B]"
+              >
+                {BOOKING_LABEL} &#8599;
+              </a>
+            </p>
           </div>
           <button
             ref={closeBtnRef}
@@ -198,13 +210,25 @@ export function AuditBookingModal({
 
             <div>
               <h3 className="font-sans font-semibold text-xl text-[#0A0A0C] tracking-tight">
-                Demo Request Confirmed.
+                Request received.
               </h3>
               <p className="font-sans text-[13.5px] text-[#3F414A] mt-2 leading-relaxed">
                 {submissionResult.visitorEmailSent
                   ? `We've sent a confirmation email to ${email} and notified our engineering team at ${STUDIO_EMAIL}.`
                   : `Your request is saved with our engineering team. You can also reach us directly at ${STUDIO_EMAIL}.`}
               </p>
+              <p className="font-sans text-[13.5px] text-[#3F414A] mt-2 leading-relaxed">
+                Want to talk sooner? Pick a time that suits you on our calendar.
+              </p>
+              <a
+                href={bookingUrlFor({ email: email.trim(), name: name.trim() || undefined })}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackClientEvent('cta_click', 'Booking modal: after request')}
+                className="mt-3 inline-flex items-center gap-1.5 bg-[#C83E1B] hover:bg-[#A9341A] text-[#FFFFFF] px-5 py-2.5 rounded-[2px] text-[13px] font-sans font-medium whitespace-nowrap transition-colors"
+              >
+                {BOOKING_LABEL} &#8599;
+              </a>
             </div>
 
             <div className="p-3.5 rounded-[2px] border border-[#E2E2E8] bg-[#F9F9FB] font-mono text-[11.5px] space-y-1.5">

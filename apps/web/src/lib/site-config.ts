@@ -7,3 +7,18 @@ export const WHATSAPP_URL =
   "https://wa.me/919346416627?text=Hi%20WTFearB%2C%20I'd%20like%20to%20discuss%20a%20project%20or%20book%20a%20demo.";
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/wtfearb/';
 export const X_URL = 'https://x.com/wtfearb';
+
+// One booking link for every "book a call" button and link on the site.
+// Override per environment with NEXT_PUBLIC_BOOKING_URL if the calendar ever moves.
+export const BOOKING_URL = (
+  process.env.NEXT_PUBLIC_BOOKING_URL || 'https://calendly.com/wtfearb/30min'
+).replace(/\/$/, '');
+export const BOOKING_LABEL = 'Book a 30-minute call';
+
+/** Booking link with the visitor's details filled in on the Calendly page. */
+export function bookingUrlFor(details: { email?: string; name?: string } = {}): string {
+  const url = new URL(BOOKING_URL);
+  if (details.email) url.searchParams.set('email', details.email);
+  if (details.name) url.searchParams.set('name', details.name);
+  return url.toString();
+}

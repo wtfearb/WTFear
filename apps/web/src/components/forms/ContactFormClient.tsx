@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { trackClientEvent, getVisitorSessionId } from '../TelemetryTracker';
-import { STUDIO_EMAIL } from '@/lib/site-config';
+import { BOOKING_LABEL, STUDIO_EMAIL, bookingUrlFor } from '@/lib/site-config';
 
 export interface ContactFormClientProps {
   readonly initialEngagement?: string;
@@ -176,6 +176,14 @@ export function ContactFormClient({
         </div>
 
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
+          <a
+            href={bookingUrlFor({ email })}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-1 inline-flex items-center justify-center px-4 py-3 bg-[#C83E1B] hover:bg-[#A9341A] text-[#FFFFFF] rounded-[2px] font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors"
+          >
+            {BOOKING_LABEL} &#8599;
+          </a>
           <a
             href={`mailto:${STUDIO_EMAIL}?subject=${mailtoSubject}&body=${mailtoBody}`}
             className="flex-1 inline-flex items-center justify-center px-4 py-3 bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] rounded-[2px] font-mono text-[12px] font-bold uppercase tracking-[0.08em] transition-colors"

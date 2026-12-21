@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  BOOKING_URL,
   LINKEDIN_URL,
   SITE_URL,
   STUDIO_EMAIL,
@@ -10,6 +11,7 @@ import {
   WHATSAPP_NUMBER_E164,
   WHATSAPP_URL,
   X_URL,
+  bookingUrlFor,
 } from '@/lib/site-config';
 
 describe('canonical contact & entity configuration (site-config.ts)', () => {
@@ -36,5 +38,14 @@ describe('canonical contact & entity configuration (site-config.ts)', () => {
       'utf8'
     );
     expect(rawConfig.toLowerCase()).not.toContain('wtfearb@gmail.com');
+  });
+
+  it('points every booking link at the live Calendly page, not the retired cal.com one', () => {
+    expect(BOOKING_URL).toBe('https://calendly.com/wtfearb/30min');
+    expect(BOOKING_URL).not.toContain('cal.com/');
+    const prefilled = new URL(bookingUrlFor({ email: 'a@b.co', name: 'Ann Lee' }));
+    expect(prefilled.origin + prefilled.pathname).toBe(BOOKING_URL);
+    expect(prefilled.searchParams.get('email')).toBe('a@b.co');
+    expect(prefilled.searchParams.get('name')).toBe('Ann Lee');
   });
 });

@@ -7,6 +7,7 @@ import {
   recordActivityEvent,
 } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
+import { bookingUrlFor } from '@/lib/site-config';
 import { parseDeviceSummary } from '@/lib/telemetry/ua-parser';
 import {
   checkRateLimit,
@@ -336,12 +337,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       isSupport: rawFocusArea.toLowerCase().includes('support'),
     });
 
-    const bookingUrl =
-      leadTier === 'TIER_1_FAST_TRACK'
-        ? `https://cal.com/wtfear/architecture-audit?email=${encodeURIComponent(
-            emailNormalized
-          )}&notes=${encodeURIComponent(trimmedBottleneck.slice(0, 150))}`
-        : 'https://cal.com/wtfear/architecture-audit';
+    const bookingUrl = bookingUrlFor({
+      email: emailNormalized,
+      name: trimmedName,
+    });
 
     return NextResponse.json(
       {

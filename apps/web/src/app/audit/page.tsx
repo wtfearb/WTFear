@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { ContactFormClient } from '@/components/forms/ContactFormClient';
-import { STUDIO_EMAIL } from '@/lib/site-config';
+import { BOOKING_LABEL, BOOKING_URL, STUDIO_EMAIL } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Architecture Review & Project Inquiry',
@@ -60,7 +60,7 @@ export default function AuditPage(): React.ReactElement {
 
             <div className="max-w-3xl">
               <span className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-signal)] font-semibold">
-                Principal Systems Engineering Review &bull; 15 Minutes
+                Principal Systems Engineering Review &bull; 30 Minutes
               </span>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-ink-primary)] mt-3">
                 Book an Architecture Audit.
@@ -111,11 +111,16 @@ export default function AuditPage(): React.ReactElement {
                     </div>
                     <div>
                       <span className="font-mono text-xs text-[var(--color-ink-muted)] block">
-                        TURNAROUND
+                        BOOK DIRECTLY
                       </span>
-                      <p className="font-mono text-xs text-[var(--color-ink-primary)] mt-0.5">
-                        Direct scheduling link provided within 4 business hours
-                      </p>
+                      <a
+                        href={BOOKING_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-block font-mono text-xs font-semibold text-[var(--color-accent-signal)] hover:underline mt-0.5"
+                      >
+                        {BOOKING_LABEL} &#8599;
+                      </a>
                     </div>
                   </div>
                 </div>

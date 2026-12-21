@@ -12,6 +12,8 @@ import {
   XIcon,
 } from '@/components/icons/ContactIcons';
 import {
+  BOOKING_LABEL,
+  BOOKING_URL,
   LINKEDIN_URL,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
@@ -288,6 +290,24 @@ export default async function ContactPage({
                   </span>
 
                   <div className="divide-y divide-[#E2E2E8] border-t border-[#E2E2E8]">
+                    {/* Row 0: Book a call */}
+                    <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
+                      <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
+                        BOOK A CALL
+                      </span>
+                      <div>
+                        <a
+                          href={BOOKING_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 font-sans text-[13.5px] font-semibold text-[#0A0A0C] hover:text-[#C83E1B] transition-colors"
+                        >
+                          <span className="border-b border-[#C83E1B] pb-0.5">{BOOKING_LABEL}</span>
+                          <span className="text-[#C83E1B]">↗</span>
+                        </a>
+                      </div>
+                    </div>
+
                     {/* Row 1: Primary Email */}
                     <div className="py-3.5 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-2 sm:gap-3 items-center">
                       <span className="font-mono text-[11px] font-semibold text-[#5A5D6A]">
