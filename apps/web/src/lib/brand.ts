@@ -1,0 +1,60 @@
+/**
+ * One set of brand facts, used by the Organization schema, FAQ schema,
+ * llms.txt and llms-full.txt so every surface says the same thing.
+ *
+ * Only facts that are already on the site or confirmed by the founder belong here.
+ * Company legal name, founder, founding year, address and prices are left out
+ * until they are confirmed (see docs/IMPLEMENTATION_PLAN.md, questionnaire B and C).
+ */
+import {
+  LINKEDIN_URL,
+  SITE_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  WHATSAPP_NUMBER_DISPLAY,
+  X_URL,
+} from '@/lib/site-config';
+
+export const BRAND_NAME = 'WTFearB';
+export const BRAND_FULL_NAME = 'What The Fear Brains';
+export const BRAND_TAGLINE = 'Make your what if work.';
+
+export const BRAND_MEANING =
+  'WTFearB stands for "What The Fear Brains". "What if" is the question that stops people from starting and scaling; WTFearB works with clients to push the limits and make their what if work.';
+
+export const BRAND_SUMMARY =
+  'WTFearB (What The Fear Brains) is a technology agency that builds AI agents, AI automation, MVPs and prototypes, websites, web apps and management systems, and offers technical support and maintenance after launch.';
+
+export const BRAND_ALTERNATE_NAMES: readonly string[] = [BRAND_FULL_NAME, 'WTFear', 'WTFearB Tech'];
+
+export const BRAND_SAME_AS: readonly string[] = [
+  'https://github.com/wtfearb',
+  'https://github.com/wtfear',
+  LINKEDIN_URL,
+  X_URL,
+  'https://dev.to/wtfearb',
+];
+
+export const BRAND_SERVICES: readonly string[] = [
+  'AI agents and chatbots',
+  'AI automation and workflow integrations',
+  'MVP, prototype and SaaS development',
+  'Website and web app development',
+  'Management systems and internal tools',
+  'White-label products',
+  'Technical support and maintenance',
+];
+
+export const BRAND_CONTACT = {
+  website: SITE_URL,
+  email: STUDIO_EMAIL,
+  supportEmail: SUPPORT_EMAIL,
+  whatsapp: WHATSAPP_NUMBER_DISPLAY,
+  contactPage: `${SITE_URL}/contact`,
+} as const;
+
+/** The first FAQ answer every FAQPage on the site carries. */
+export const BRAND_NAME_FAQ = {
+  question: 'What does WTFearB stand for?',
+  answer: BRAND_MEANING,
+} as const;

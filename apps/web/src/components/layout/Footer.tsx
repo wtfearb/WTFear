@@ -1,7 +1,5 @@
 'use client';
 
-import React from 'react';
-import Link from 'next/link';
 import {
   LINKEDIN_URL,
   STUDIO_EMAIL,
@@ -10,20 +8,21 @@ import {
   WHATSAPP_URL,
   X_URL,
 } from '@/lib/site-config';
-import { useAuditModal } from '../modals/AuditModalProvider';
+import Link from 'next/link';
+import type React from 'react';
 import { trackClientEvent } from '../TelemetryTracker';
-import {
-  LinkedInIcon,
-  MailIcon,
-  WhatsAppIcon,
-  XIcon,
-} from '../icons/ContactIcons';
+import { LinkedInIcon, MailIcon, WhatsAppIcon, XIcon } from '../icons/ContactIcons';
+import { useAuditModal } from '../modals/AuditModalProvider';
 
 const EXPLORE_LINKS = [
   { label: 'Services', href: '/services' },
+  { label: 'AI agents', href: '/services/ai-agents' },
+  { label: 'AI automation', href: '/services/ai-automation' },
+  { label: 'MVP & SaaS development', href: '/services/mvp-development' },
+  { label: 'Websites & web apps', href: '/services/website-development' },
   { label: 'Engineering Blueprints', href: '/blueprints' },
   { label: 'Playbooks & Guides', href: '/playbooks' },
-  { label: 'Projects & Case Studies', href: '/projects' },
+  { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
   { label: 'Contact', href: '/contact' },
 ] as const;
@@ -61,9 +60,7 @@ export function Footer(): React.ReactElement {
                 className="h-6 sm:h-7 w-auto block"
               />
               <span className="h-4 w-px bg-[#343740] mx-1" aria-hidden="true" />
-              <span className="font-sans text-[14px] text-[#B7BBC4]">
-                Make “What If” Work.
-              </span>
+              <span className="font-sans text-[14px] text-[#B7BBC4]">Make “What If” Work.</span>
             </div>
 
             {/* Company Description */}

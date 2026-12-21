@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
-import { generateRootJsonLd } from '@/lib/schema/json-ld';
-import { AuditModalProvider } from '@/components/modals/AuditModalProvider';
 import { TelemetryTracker } from '@/components/TelemetryTracker';
+import { AuditModalProvider } from '@/components/modals/AuditModalProvider';
+import { generateRootJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
+import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -88,9 +90,7 @@ export const metadata: Metadata = {
       { url: '/WTFB-light-32x32.png', sizes: '32x32', type: 'image/png' },
       { url: '/WTFB-light-16x16.png', sizes: '16x16', type: 'image/png' },
     ],
-    apple: [
-      { url: '/WTFB-light-180x180.png', sizes: '180x180', type: 'image/png' },
-    ],
+    apple: [{ url: '/WTFB-light-180x180.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/site.webmanifest',
 };
@@ -105,15 +105,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
       <head>
-        <script type="application/ld+json">
-          {JSON.stringify(jsonLd)}
-        </script>
+        <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
       <body className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased selection:bg-[var(--color-accent-signal)] selection:text-white overflow-x-clip">
         <AuditModalProvider>
           <TelemetryTracker />
           {children}
         </AuditModalProvider>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

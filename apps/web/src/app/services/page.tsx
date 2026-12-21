@@ -1,11 +1,12 @@
-import React from 'react';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { ServicesGovernanceWorkbench } from '@/components/services/ServicesGovernanceWorkbench';
+import { ViewfinderSchematic } from '@/components/services/ViewfinderSchematic';
+import { SERVICE_PAGES } from '@/lib/content/service-pages';
+import { generateServicesJsonLd } from '@/lib/schema/json-ld';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { ViewfinderSchematic } from '@/components/services/ViewfinderSchematic';
-import { ServicesGovernanceWorkbench } from '@/components/services/ServicesGovernanceWorkbench';
-import { generateServicesJsonLd } from '@/lib/schema/json-ld';
+import type React from 'react';
 
 export const metadata: Metadata = {
   title: 'AI Automation, Agentic AI & SaaS Engineering',
@@ -73,7 +74,10 @@ export default function ServicesPage(): React.ReactElement {
 
                 {/* Eyebrow */}
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-[#C83E1B] flex items-center gap-2 mb-3">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#C83E1B] inline-block" aria-hidden="true" />
+                  <span
+                    className="w-1.5 h-1.5 rounded-full bg-[#C83E1B] inline-block"
+                    aria-hidden="true"
+                  />
                   <span>ENGINEERING CAPABILITIES // FULL-STACK SYSTEMS</span>
                 </div>
 
@@ -84,7 +88,8 @@ export default function ServicesPage(): React.ReactElement {
 
                 {/* Lead Paragraph */}
                 <p className="font-sans text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#3F414A] max-w-xl">
-                  End-to-end systems engineering—from governed AI pipelines and custom software to distributed backends and enterprise B2B platforms.
+                  End-to-end systems engineering—from governed AI pipelines and custom software to
+                  distributed backends and enterprise B2B platforms.
                 </p>
 
                 {/* 3-Column Hairline Metadata Strip */}
@@ -223,6 +228,36 @@ export default function ServicesPage(): React.ReactElement {
           </div>
         </section>
 
+        {/* Focused service pages (one buyer question each) */}
+        <section
+          className="bg-[#FFFFFF] border-b border-[#E2E2E8]"
+          aria-labelledby="service-pages-heading"
+        >
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <h2
+              id="service-pages-heading"
+              className="font-sans font-bold text-[22px] tracking-tight text-[#0A0A0C]"
+            >
+              Look into your what if
+            </h2>
+            <ul className="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {SERVICE_PAGES.map((s) => (
+                <li key={s.slug}>
+                  <Link
+                    href={`/services/${s.slug}`}
+                    className="block h-full border border-[#E2E2E8] bg-[#F9F9FB] p-5 hover:border-[#C83E1B] transition-colors"
+                  >
+                    <span className="font-sans font-bold text-[15px] text-[#0A0A0C]">{s.h1}</span>
+                    <span className="mt-2 block font-sans text-[13.5px] leading-[1.55] text-[#3F414A]">
+                      {s.metaDescription}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* =========================================================================
             2. DISCIPLINE JUMP BAR
            ========================================================================= */}
@@ -237,7 +272,9 @@ export default function ServicesPage(): React.ReactElement {
                 className="py-1 px-2 hover:text-[#C83E1B] transition-colors flex items-center gap-1.5 truncate"
               >
                 <span className="font-mono font-bold text-[#C83E1B]">01 //</span>
-                <span className="font-sans font-semibold text-[#0A0A0C]">Governed AI &amp; RAG</span>
+                <span className="font-sans font-semibold text-[#0A0A0C]">
+                  Governed AI &amp; RAG
+                </span>
               </a>
               <a
                 href="#discipline-02"
@@ -298,7 +335,8 @@ export default function ServicesPage(): React.ReactElement {
                     Governed AI Engineering &amp; RAG Systems
                   </h2>
                   <p className="font-sans text-[14.5px] leading-[1.65] text-[#3F414A] mb-6">
-                    Production-ready AI systems with structured retrieval, evaluation, and guardrails.
+                    Production-ready AI systems with structured retrieval, evaluation, and
+                    guardrails.
                   </p>
 
                   <div className="space-y-2.5">
@@ -415,11 +453,7 @@ export default function ServicesPage(): React.ReactElement {
                 {/* Right (7 cols): Schematic */}
                 <div className="lg:col-span-7">
                   <ViewfinderSchematic
-                    steps={[
-                      'TENANT PORTALS',
-                      'RBAC & POLICY LAYER',
-                      'ISOLATED TENANT PARTITIONS',
-                    ]}
+                    steps={['TENANT PORTALS', 'RBAC & POLICY LAYER', 'ISOLATED TENANT PARTITIONS']}
                   />
                 </div>
               </div>
@@ -447,12 +481,15 @@ export default function ServicesPage(): React.ReactElement {
                 id="discipline-04"
                 className="scroll-mt-24 py-5 border-b border-[#E2E2E8] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
               >
-                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">04 //</span>
+                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">
+                  04 //
+                </span>
                 <h3 className="md:col-span-4 font-sans text-[15px] font-bold text-[#0A0A0C]">
                   Backend &amp; Distributed Event Pipelines
                 </h3>
                 <p className="md:col-span-7 font-sans text-[13.5px] leading-[1.6] text-[#3F414A]">
-                  High-throughput APIs, async queue workers, idempotent state machines, and OpenTelemetry observability.
+                  High-throughput APIs, async queue workers, idempotent state machines, and
+                  OpenTelemetry observability.
                 </p>
               </div>
 
@@ -462,12 +499,15 @@ export default function ServicesPage(): React.ReactElement {
                 id="discipline-05"
                 className="scroll-mt-24 py-5 border-b border-[#E2E2E8] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
               >
-                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">05 //</span>
+                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">
+                  05 //
+                </span>
                 <h3 className="md:col-span-4 font-sans text-[15px] font-bold text-[#0A0A0C]">
                   Workflow Automation &amp; System Integrations
                 </h3>
                 <p className="md:col-span-7 font-sans text-[13.5px] leading-[1.6] text-[#3F414A]">
-                  Deterministic ERP/CRM synchronization, human-in-the-loop approval gates, and resilient webhook engines.
+                  Deterministic ERP/CRM synchronization, human-in-the-loop approval gates, and
+                  resilient webhook engines.
                 </p>
               </div>
 
@@ -477,12 +517,15 @@ export default function ServicesPage(): React.ReactElement {
                 id="discipline-06"
                 className="scroll-mt-24 py-5 border-b border-[#E2E2E8] grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
               >
-                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">06 //</span>
+                <span className="md:col-span-1 font-mono text-[12px] font-bold text-[#C83E1B]">
+                  06 //
+                </span>
                 <h3 className="md:col-span-4 font-sans text-[15px] font-bold text-[#0A0A0C]">
                   Architecture &amp; Technical Consulting
                 </h3>
                 <p className="md:col-span-7 font-sans text-[13.5px] leading-[1.6] text-[#3F414A]">
-                  System topology audits, AI feasibility reviews, database latency tuning, and build-vs-buy monographs.
+                  System topology audits, AI feasibility reviews, database latency tuning, and
+                  build-vs-buy monographs.
                 </p>
               </div>
             </div>
@@ -588,7 +631,8 @@ export default function ServicesPage(): React.ReactElement {
                     Have a Complex System to Build?
                   </h2>
                   <p className="font-sans text-[14px] leading-[1.6] text-[#3F414A] max-w-md">
-                    Share your technical scope, architecture constraints, or workflow bottleneck directly with our principal engineers.
+                    Share your technical scope, architecture constraints, or workflow bottleneck
+                    directly with our principal engineers.
                   </p>
                 </div>
 

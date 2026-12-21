@@ -4,13 +4,17 @@
  */
 
 import {
-  LINKEDIN_URL,
-  SITE_URL,
-  STUDIO_EMAIL,
-  SUPPORT_EMAIL,
-  WHATSAPP_NUMBER_E164,
-  X_URL,
-} from '@/lib/site-config';
+  BRAND_ALTERNATE_NAMES,
+  BRAND_FULL_NAME,
+  BRAND_NAME,
+  BRAND_NAME_FAQ,
+  BRAND_SAME_AS,
+  BRAND_SERVICES,
+  BRAND_SUMMARY,
+  BRAND_TAGLINE,
+} from '@/lib/brand';
+import { SERVICE_PAGES, type ServicePage } from '@/lib/content/service-pages';
+import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER_E164 } from '@/lib/site-config';
 
 export interface ContactPointJsonLd {
   readonly '@type': 'ContactPoint';
@@ -36,95 +40,129 @@ export interface OrganizationJsonLd {
   readonly contactPoint: ContactPointJsonLd | readonly ContactPointJsonLd[];
 }
 
+/**
+ * The one Organization node for the whole site. Only facts that are on the site or
+ * confirmed by the founder. Legal name, founder, founding date, address and prices are
+ * added once they are confirmed (docs/IMPLEMENTATION_PLAN.md questionnaire B and C).
+ */
+export function organizationNode(): Record<string, unknown> {
+  const baseUrl = SITE_URL;
+  return {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': `${baseUrl}/#organization`,
+    name: BRAND_NAME,
+    alternateName: BRAND_ALTERNATE_NAMES,
+    url: baseUrl,
+    logo: `${baseUrl}/WTFB-light-512x512.png`,
+    image: `${baseUrl}/WTFB-light-512x512.png`,
+    slogan: BRAND_TAGLINE,
+    description: BRAND_SUMMARY,
+    sameAs: BRAND_SAME_AS,
+    knowsAbout: BRAND_SERVICES,
+    areaServed: ['India', 'Worldwide'],
+    email: STUDIO_EMAIL,
+    telephone: WHATSAPP_NUMBER_E164,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        email: STUDIO_EMAIL,
+        telephone: WHATSAPP_NUMBER_E164,
+        contactType: 'sales',
+        availableLanguage: ['English'],
+      },
+      {
+        '@type': 'ContactPoint',
+        email: SUPPORT_EMAIL,
+        telephone: WHATSAPP_NUMBER_E164,
+        contactType: 'customer support',
+        availableLanguage: ['English'],
+      },
+    ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: `${BRAND_NAME} services`,
+      itemListElement: SERVICE_PAGES.map((s) => ({
+        '@type': 'Offer',
+        itemOffered: { '@id': `${baseUrl}/services/${s.slug}#service` },
+      })),
+    },
+  };
+}
+
+export function serviceNode(page: ServicePage): Record<string, unknown> {
+  const baseUrl = SITE_URL;
+  return {
+    '@type': 'Service',
+    '@id': `${baseUrl}/services/${page.slug}#service`,
+    name: page.name,
+    serviceType: page.serviceType,
+    url: `${baseUrl}/services/${page.slug}`,
+    description: page.lead,
+    provider: { '@id': `${baseUrl}/#organization` },
+    areaServed: ['India', 'Worldwide'],
+  };
+}
+
+/** Linked graph for one service page: WebPage, Breadcrumb, Service and FAQPage. */
+export function generateServicePageJsonLd(page: ServicePage): Record<string, unknown> {
+  const baseUrl = SITE_URL;
+  const url = `${baseUrl}/services/${page.slug}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${url}#webpage`,
+        url,
+        name: page.title,
+        description: page.metaDescription,
+        isPartOf: { '@id': `${baseUrl}/#website` },
+        about: { '@id': `${url}#service` },
+        dateModified: page.updated,
+        publisher: { '@id': `${baseUrl}/#organization` },
+        breadcrumb: { '@id': `${url}#breadcrumb` },
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${url}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+          { '@type': 'ListItem', position: 2, name: 'Services', item: `${baseUrl}/services` },
+          { '@type': 'ListItem', position: 3, name: page.h1, item: url },
+        ],
+      },
+      serviceNode(page),
+      {
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: page.faq.map((f) => ({
+          '@type': 'Question',
+          name: f.question,
+          acceptedAnswer: { '@type': 'Answer', text: f.answer },
+        })),
+      },
+    ],
+  };
+}
+
 export function generateRootJsonLd(): Record<string, unknown> {
   const baseUrl = SITE_URL;
 
   return {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'Organization',
-        '@id': `${baseUrl}/#organization`,
-        name: 'WTFearB',
-        alternateName: [
-          'WTFear',
-          'WTFearB Studio',
-          'WTFearB Engineering',
-          'WTFearB Tech',
-          'What The Fear Boss',
-          'What The Fear Business',
-        ],
-        url: baseUrl,
-        logo: `${baseUrl}/WTFB-light-512x512.png`,
-        slogan: 'Make What If Work.',
-        description:
-          'WTFearB is a custom AI software development and business automation agency specializing in governed multi-agent AI systems, LLM & RAG engineering, custom ERPs/CRMs, and enterprise SaaS platforms.',
-        sameAs: [
-          'https://github.com/wtfear',
-          'https://github.com/wtfearb',
-          LINKEDIN_URL,
-          X_URL,
-          'https://dev.to/wtfearb',
-        ],
-        knowsAbout: [
-          'Multi-Agent AI Systems',
-          'Governed RAG Architecture',
-          'Custom B2B SaaS Engineering',
-          'Distributed Event Pipelines',
-          'Enterprise Workflow Automation',
-          'Next.js & TypeScript Systems',
-          'Python & FastAPI AI Backends',
-          'PostgreSQL & pgvector',
-        ],
-        areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
-        email: STUDIO_EMAIL,
-        telephone: WHATSAPP_NUMBER_E164,
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            email: STUDIO_EMAIL,
-            telephone: WHATSAPP_NUMBER_E164,
-            contactType: 'technical sales & architecture audit',
-          },
-          {
-            '@type': 'ContactPoint',
-            email: SUPPORT_EMAIL,
-            telephone: WHATSAPP_NUMBER_E164,
-            contactType: 'customer support',
-          },
-        ],
-      },
+      organizationNode(),
       {
         '@type': 'WebSite',
         '@id': `${baseUrl}/#website`,
         url: baseUrl,
-        name: 'wtfear — Product & AI Engineering Studio',
+        name: BRAND_NAME,
+        alternateName: BRAND_FULL_NAME,
         publisher: {
           '@id': `${baseUrl}/#organization`,
         },
       },
-      {
-        '@type': 'Service',
-        '@id': `${baseUrl}/#service-ai-agents`,
-        name: 'Governed AI Agent Engineering',
-        serviceType: 'AI Engineering & Production RAG Systems',
-        provider: {
-          '@id': `${baseUrl}/#organization`,
-        },
-        description:
-          'Design and implementation of hallucination-proof AI agents with pgvector HNSW + ParadeDB BM25 (pg_search) / Lexical FTS (ts_rank_cd) RRF, Pydantic v2 validation gates, and 50-case CI evaluation harnesses.',
-      },
-      {
-        '@type': 'Service',
-        '@id': `${baseUrl}/#service-mvp`,
-        name: 'Fixed-Scope Production MVP',
-        serviceType: 'Full-Stack Software Engineering',
-        provider: {
-          '@id': `${baseUrl}/#organization`,
-        },
-        description:
-          'End-to-end multi-tenant SaaS application engineering with Next.js 15 App Router, TypeScript 5.7, PostgreSQL 16 RLS, and sub-second Core Web Vitals.',
-      },
+      ...SERVICE_PAGES.map((s) => serviceNode(s)),
     ],
   };
 }
@@ -274,8 +312,7 @@ export function generateServicesJsonLd(): Record<string, unknown> {
             position: 6,
             name: 'Architecture & Technical Consulting',
             url: `${baseUrl}/services#architecture-consulting`,
-            description:
-              'Make informed technical decisions before committing to a build.',
+            description: 'Make informed technical decisions before committing to a build.',
           },
         ],
       },
@@ -320,58 +357,7 @@ export function generateAboutJsonLd(): Record<string, unknown> {
           '@id': `${baseUrl}/#organization`,
         },
       },
-      {
-        '@type': 'Organization',
-        '@id': `${baseUrl}/#organization`,
-        name: 'WTFearB',
-        alternateName: [
-          'WTFear',
-          'WTFearB Studio',
-          'WTFearB Engineering',
-          'WTFearB Tech',
-          'What The Fear Boss',
-          'What The Fear Business',
-        ],
-        url: baseUrl,
-        logo: `${baseUrl}/WTFB-light-512x512.png`,
-        slogan: 'Make What If Work.',
-        description:
-          'WTFearB is a custom AI software development and business automation agency specializing in governed multi-agent AI systems, LLM & RAG engineering, custom ERPs/CRMs, and enterprise SaaS platforms.',
-        sameAs: [
-          'https://github.com/wtfear',
-          'https://github.com/wtfearb',
-          LINKEDIN_URL,
-          X_URL,
-          'https://dev.to/wtfearb',
-        ],
-        knowsAbout: [
-          'Multi-Agent AI Systems',
-          'Governed RAG Architecture',
-          'Custom B2B SaaS Engineering',
-          'Distributed Event Pipelines',
-          'Enterprise Workflow Automation',
-          'Next.js & TypeScript Systems',
-          'Python & FastAPI AI Backends',
-          'PostgreSQL & pgvector',
-        ],
-        areaServed: ['Global', 'India', 'Hyderabad', 'United States', 'Europe'],
-        email: STUDIO_EMAIL,
-        telephone: WHATSAPP_NUMBER_E164,
-        contactPoint: [
-          {
-            '@type': 'ContactPoint',
-            email: STUDIO_EMAIL,
-            telephone: WHATSAPP_NUMBER_E164,
-            contactType: 'technical sales & architecture audit',
-          },
-          {
-            '@type': 'ContactPoint',
-            email: SUPPORT_EMAIL,
-            telephone: WHATSAPP_NUMBER_E164,
-            contactType: 'customer support',
-          },
-        ],
-      },
+      organizationNode(),
     ],
   };
 }
@@ -385,10 +371,10 @@ export function generateFaqJsonLd(
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What does WTFearB stand for?',
+        name: BRAND_NAME_FAQ.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'WTFearB stands for "What The Fear, Boss / Business / Buddy." Guided by the tagline "Make What If Work," WTFearB eliminates operational bottlenecks through governed multi-agent AI systems, custom software, and enterprise SaaS engineering.',
+          text: BRAND_NAME_FAQ.answer,
         },
       },
       ...items.map((item) => ({
@@ -413,9 +399,7 @@ export interface TechArticleJsonLdInput {
   readonly keywords?: readonly string[];
 }
 
-export function generateTechArticleJsonLd(
-  input: TechArticleJsonLdInput
-): Record<string, unknown> {
+export function generateTechArticleJsonLd(input: TechArticleJsonLdInput): Record<string, unknown> {
   const baseUrl = SITE_URL;
   const normalizedPath = input.path.startsWith('/') ? input.path : `/${input.path}`;
   const articleUrl = `${baseUrl}${normalizedPath}`;
@@ -435,9 +419,7 @@ export function generateTechArticleJsonLd(
     datePublished: input.datePublished ?? '2026-03-01',
     dateModified: input.dateModified ?? '2026-03-20',
     proficiencyLevel: input.proficiencyLevel ?? 'Expert',
-    ...(input.keywords && input.keywords.length > 0
-      ? { keywords: input.keywords.join(', ') }
-      : {}),
+    ...(input.keywords && input.keywords.length > 0 ? { keywords: input.keywords.join(', ') } : {}),
     author: {
       '@type': 'Organization',
       '@id': `${baseUrl}/#organization`,

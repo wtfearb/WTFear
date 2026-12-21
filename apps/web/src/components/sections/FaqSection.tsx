@@ -1,6 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import { BRAND_NAME_FAQ } from '@/lib/brand';
+import type React from 'react';
+import { useState } from 'react';
 
 interface FaqItem {
   readonly question: string;
@@ -19,7 +21,8 @@ const FAQS: readonly FaqItem[] = [
       'We partner with startup founders, CTOs, and growing enterprises building new digital products, modernizing legacy software, or deploying practical AI workflows—ranging from focused architecture reviews and engineering sprints to full-scope MVP builds and ongoing support.',
   },
   {
-    question: 'How do you ensure AI agents and RAG systems do not hallucinate or take harmful actions?',
+    question:
+      'How do you ensure AI agents and RAG systems do not hallucinate or take harmful actions?',
     answer:
       'We design AI workflows around hybrid retrieval (combining vector similarity with lexical search), strict schema validation, confidence and grounding thresholds, and clear human-in-the-loop escalation paths rather than relying on unverified raw prompts.',
   },
@@ -60,10 +63,10 @@ export function FaqSection(): React.ReactElement {
     mainEntity: [
       {
         '@type': 'Question',
-        name: 'What does WTFearB stand for?',
+        name: BRAND_NAME_FAQ.question,
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'WTFearB stands for "What The Fear, Boss / Business / Buddy." Guided by the tagline "Make What If Work," WTFearB eliminates operational bottlenecks through governed multi-agent AI systems, custom software, and enterprise SaaS engineering.',
+          text: BRAND_NAME_FAQ.answer,
         },
       },
       ...FAQS.map((faq) => ({
@@ -152,7 +155,10 @@ export function FaqSection(): React.ReactElement {
                     {/* Toggle Icon: Minus sign when open; Plus sign with 90deg rotate + scale on collapsed hover */}
                     <div className="w-5 h-5 flex items-center justify-center shrink-0">
                       {isOpen ? (
-                        <span className="font-mono text-[18px] font-bold text-[#C83E1B] select-none leading-none" aria-hidden="true">
+                        <span
+                          className="font-mono text-[18px] font-bold text-[#C83E1B] select-none leading-none"
+                          aria-hidden="true"
+                        >
                           &minus;
                         </span>
                       ) : (
