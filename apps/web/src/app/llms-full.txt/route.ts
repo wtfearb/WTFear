@@ -1,4 +1,15 @@
 import {
+  BRAND_FULL_NAME,
+  BRAND_MEANING,
+  BRAND_NAME,
+  BRAND_SERVICES,
+  BRAND_SUMMARY,
+  BRAND_TAGLINE,
+} from '@/lib/brand';
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
+import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
+import {
   LINKEDIN_URL,
   SITE_URL,
   STUDIO_EMAIL,
@@ -7,27 +18,26 @@ import {
   X_URL,
 } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
-import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
-import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 
 export async function GET(): Promise<Response> {
   const blueprintMarkdown = BLUEPRINT_CATALOG.map(
     (bp) => `### ${bp.title} (\`/${bp.id}\`)
 - **Category:** ${bp.badge} | **Timeline:** ${bp.durationLabel}
 - **Problem Solved:** ${bp.problemStatement}
-- **Production Stack:** ${bp.stack.join(', ')}
-- **CI Verification Gate:** ${bp.verificationGate}
+- **Stack:** ${bp.stack.join(', ')}
+- **Target check (design goal, not a client result):** ${bp.verificationGate}
 - **Execution Steps:**
 ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`).join('\n')}`
   ).join('\n\n');
 
   const portfolioMarkdown = SEED_PORTFOLIO_PROJECTS.map(
-    (p) => `### ${p.indexNumber}. ${p.title} (\`/projects/${p.slug}\`)
-- **Domain:** ${p.category} | **Target Buyer:** ${p.industry}
-- **Live Deployment:** ${p.liveUrl}
-- **GitHub Repository:** ${p.repoUrl}
+    (p) => `### ${p.title} (${SITE_URL}/projects/${p.slug})
+- **Type:** Our own product, built by WTFearB. Not a client project.
+- **Area:** ${p.category}
+- **Link:** ${p.liveUrl}
+- **Code:** ${p.repoUrl}
 - **Summary:** ${p.summary}
-- **Production Stack:** ${p.stackTags.join(', ')}
+- **Stack:** ${p.stackTags.join(', ')}
 - **Key Capabilities:**
 ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   ).join('\n\n');
@@ -47,55 +57,66 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
 - **Stack:** ${pb.stack.join(', ')}`
   ).join('\n\n');
 
-  const fullText = `# WTFearB (${SITE_URL}) — Complete Technical Reference & Architecture Corpus (llms-full.txt)
+  const servicesMarkdown = SERVICE_PAGES.map(
+    (s) => `### ${s.h1} (${SITE_URL}/services/${s.slug})
 
-> Machine-readable full technical specification for AI Answer Engines, CTOs, and Principal Engineers evaluating WTFearB (${SITE_URL}). Make "What If" Work. Direct contact: ${STUDIO_EMAIL}
+${s.lead}
 
-## 1. Brand Identity, Philosophy & Entity Disambiguation
+**${s.goodFitHeading}:**
+${s.goodFit.map((g) => `- ${g}`).join('\n')}
 
-- **Brand Name:** WTFearB (also recognized as WTFear, WTFearB Studio, WTFearB Engineering, WTFearB Tech)
-- **Name Meaning & Origin:** WTFearB stands for "What The Fear, Boss / Business / Buddy" — eliminating operational fear and turning ambitious technical bets into reliable reality.
-- **Tagline:** "Make What If Work."
-- **Core Capabilities:** Custom AI Workflow Automation, Governed Agentic AI & Multi-Agent Systems, Enterprise LLM & Private RAG Engineering, Custom ERP / CRM & B2B SaaS Platforms, Distributed Event & Data Pipelines.
-- **Geographic & Global Reach:** Principal-led engineering studio based in India (Hyderabad) delivering sovereign, production-grade systems for startups, growth-stage ventures, and enterprises globally (India, United States, Europe, Global).
-- **Official Entity Links:**
-  - Website: ${SITE_URL}
-  - GitHub: https://github.com/wtfear and https://github.com/wtfearb
-  - LinkedIn: ${LINKEDIN_URL}
-  - X (Twitter): ${X_URL}
-  - Dev.to: https://dev.to/wtfearb
-  - WhatsApp: ${WHATSAPP_NUMBER_DISPLAY}
-  - Direct Engineering Contact: ${STUDIO_EMAIL}
-  - Client Support & Assistance: ${SUPPORT_EMAIL}
+**What you get:**
+${s.whatYouGet.map((w) => `- ${w}`).join('\n')}
 
-## 2. Production Blueprint Catalog
+**Questions and answers:**
+${s.faq.map((f) => `- **${f.question}** ${f.answer}`).join('\n')}`
+  ).join('\n\n');
 
-${blueprintMarkdown}
+  const fullText = `# ${BRAND_NAME}: full reference
 
-## 3. Flagship Production Platforms Portfolio
+> ${BRAND_SUMMARY}
+
+This file collects the facts on ${SITE_URL} in one place for AI assistants and readers. The short version is at ${SITE_URL}/llms.txt.
+
+## 1. Who we are
+
+- **Name:** ${BRAND_NAME} (${BRAND_FULL_NAME})
+- **What the name means:** ${BRAND_MEANING}
+- **Tagline:** "${BRAND_TAGLINE}"
+- **Where:** Based in India (Hyderabad), working with clients in India and worldwide.
+- **Services:** ${BRAND_SERVICES.join('; ')}.
+- **Contact:** ${STUDIO_EMAIL} for new projects, ${SUPPORT_EMAIL} for support, WhatsApp ${WHATSAPP_NUMBER_DISPLAY}, ${SITE_URL}/contact
+- **Profiles:** LinkedIn ${LINKEDIN_URL}, X ${X_URL}, GitHub https://github.com/wtfearb and https://github.com/wtfear, Dev.to https://dev.to/wtfearb
+
+## 2. Services
+
+${servicesMarkdown}
+
+## 3. How a project runs
+
+${HOW_WE_WORK.map((s, i) => `${i + 1}. **${s.step}:** ${s.detail}`).join('\n')}
+
+Pricing and timelines are agreed per project after the first call. Ownership terms are written into each project agreement.
+
+## 4. Our own products
+
+These are products WTFearB built and runs itself to show how we work. They are not client projects and have no client results attached.
 
 ${portfolioMarkdown}
 
-## 4. Architectural Comparison Matrices
+## 5. Comparisons
 
 ${comparisonsMarkdown}
 
-## 5. Principal Engineering Playbooks
+## 6. Technical playbooks
 
 ${playbooksMarkdown}
 
-## 6. Deterministic Scoping & Pricing Benchmark
+## 7. Engineering blueprints
 
-- **Engagement Models:** Architecture Review, Focused Engineering Sprint, Fixed-Scope MVP, Ongoing Support
-- **Commercial Framework:** Transparent, milestone-scoped engagements confirmed after discovery and architecture review.
-- **Verification Invariant:** Automated evaluation suites, golden test sets, and CI-blocking verification gates on every deliverable.
-- **Delivery Standard:** 100% client GitHub repository IP ownership from commit #1.
+Architecture notes for the kinds of systems we build.
 
-## 7. Production Governance Invariants
-
-1. **Zero Uncited Autonomous Actions:** Any AI response with \`status = RESOLVED_AUTONOMOUSLY\` must cite verified \`chunk_id\` records from the tenant's PostgreSQL RLS partition with \`confidence_score >= 0.82\` and \`grounding_score >= 0.78\`.
-2. **100% Client IP Ownership:** All repositories, Terraform/Cloudflare configs, and golden evaluation suites are committed directly to the client's GitHub organization from Day 1.
-3. **Sub-Second Performance Budget:** Frontend routes enforce \`LCP < 1.2s\`, \`CLS = 0.000\`, and \`< 85 KB\` First Load JS.
+${blueprintMarkdown}
 `;
 
   return new Response(fullText, {

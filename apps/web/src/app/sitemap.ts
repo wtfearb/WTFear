@@ -1,8 +1,9 @@
-import type { MetadataRoute } from 'next';
-import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
-import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { SERVICE_PAGES } from '@/lib/content/service-pages';
+import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { SITE_URL } from '@/lib/site-config';
+import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
+import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
@@ -19,6 +20,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/compare`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
     { url: `${baseUrl}/playbooks`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
   ];
+
+  const servicePageRoutes: MetadataRoute.Sitemap = SERVICE_PAGES.map((s) => ({
+    url: `${baseUrl}/services/${s.slug}`,
+    lastModified: new Date('2026-12-21T00:00:00.000Z'),
+    changeFrequency: 'monthly',
+    priority: 0.95,
+  }));
 
   const comparisonRoutes: MetadataRoute.Sitemap = COMPARISON_LIST.map((item) => ({
     url: `${baseUrl}/compare/${item.slug}`,
@@ -50,6 +58,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     ...coreRoutes,
+    ...servicePageRoutes,
     ...comparisonRoutes,
     ...playbookRoutes,
     ...blueprintRoutes,
