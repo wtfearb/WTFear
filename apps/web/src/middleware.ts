@@ -49,14 +49,14 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
   }
 
   // Build strict Content-Security-Policy that supports Next.js SSG client hydration,
-  // Cloudflare Turnstile, Cal.com embeds, and Vercel Analytics/Speed Insights.
+  // Cloudflare Turnstile, Calendly booking, and Vercel Analytics/Speed Insights.
   // In production, 'unsafe-eval' is strictly forbidden.
   const scriptSources = [
     "'self'",
     "'unsafe-inline'",
     ...(isProduction ? [] : ["'unsafe-eval'"]),
     'https://challenges.cloudflare.com',
-    'https://cal.com',
+    'https://assets.calendly.com',
     'https://va.vercel-scripts.com',
   ].join(' ');
 
@@ -69,8 +69,8 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     object-src 'none';
     base-uri 'self';
     form-action 'self';
-    frame-src 'self' https://challenges.cloudflare.com https://cal.com;
-    connect-src 'self' https://challenges.cloudflare.com https://cal.com https://vitals.vercel-insights.com;
+    frame-src 'self' https://challenges.cloudflare.com https://calendly.com;
+    connect-src 'self' https://challenges.cloudflare.com https://calendly.com https://vitals.vercel-insights.com;
     upgrade-insecure-requests;
   `.replace(/\s{2,}/g, ' ').trim();
 
