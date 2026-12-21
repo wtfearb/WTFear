@@ -13,11 +13,11 @@ import {
 
 export async function GET(): Promise<Response> {
   const comparisonLines = COMPARISON_LIST.map(
-    (c) => `- [${c.title}](${SITE_URL}/compare/${c.slug}): ${c.summary}`
+    (c) => `- [${c.title}](${SITE_URL}/compare/${c.slug})`
   ).join('\n');
 
   const playbookLines = PLAYBOOKS_LIST.map(
-    (pb) => `- [${pb.title}](${SITE_URL}/playbooks/${pb.slug}): ${pb.summary}`
+    (pb) => `- [${pb.title}](${SITE_URL}/playbooks/${pb.slug})`
   ).join('\n');
 
   const servicePageLines = SERVICE_PAGES.map(
