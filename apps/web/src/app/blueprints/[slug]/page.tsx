@@ -1,5 +1,6 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
 import { generateBlueprintJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
@@ -192,12 +193,11 @@ export default async function BlueprintPage({
                   Shipped directly to your GitHub organization with 100% IP transfer on day 1.
                 </p>
                 <div className="pt-2">
-                  <Link
-                    href="/#pricing"
-                    className="block text-center bg-[var(--color-ink-primary)] text-white py-3 px-4 font-mono text-xs font-semibold hover:bg-[var(--color-accent-signal)] transition-colors"
-                  >
-                    CALCULATE SPRINT SCOPE &rarr;
-                  </Link>
+                  <DiscussButton
+                    source={`blueprint:${blueprint.id}`}
+                    variant="ink"
+                    className="w-full"
+                  />
                 </div>
               </div>
 
