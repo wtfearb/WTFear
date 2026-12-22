@@ -46,11 +46,14 @@ export interface AuditSubmissionRequest {
   readonly turnstileToken?: string;
 }
 
+/** What POST /api/audit returns to the browser. Lead score and tier stay server-side. */
 export interface AuditSubmissionResponse {
+  readonly ok: boolean;
   readonly success: boolean;
-  readonly leadId: string;
-  readonly leadTier: LeadTier;
-  readonly leadScore: number;
+  readonly referenceId: string;
+  readonly studioEmailSent: boolean;
+  readonly visitorEmailSent: boolean;
+  readonly emailDispatched: boolean;
   readonly bookingUrl: string;
   readonly message: string;
   readonly traceId?: string;
