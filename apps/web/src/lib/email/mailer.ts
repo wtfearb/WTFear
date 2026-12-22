@@ -1,5 +1,11 @@
+import {
+  BOOKING_LABEL,
+  SITE_URL,
+  STUDIO_EMAIL,
+  SUPPORT_EMAIL,
+  bookingUrlFor,
+} from '@/lib/site-config';
 import nodemailer from 'nodemailer';
-import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL } from '@/lib/site-config';
 
 export interface AuditEmailPayload {
   readonly referenceId: string;
@@ -14,6 +20,8 @@ export interface AuditEmailPayload {
   readonly sessionId?: string;
   readonly isSupport?: boolean;
   readonly timestamp?: string;
+  /** True when the lead is safely stored. Without it, the visitor's receipt waits on the studio email. */
+  readonly leadSaved?: boolean;
 }
 
 interface SingleEmailParams {
@@ -144,26 +152,25 @@ async function sendSingleEmail(params: SingleEmailParams): Promise<EmailDispatch
   };
 }
 
-export async function sendAuditEmails(
-  payload: AuditEmailPayload
-): Promise<AuditEmailResult> {
+export async function sendAuditEmails(payload: AuditEmailPayload): Promise<AuditEmailResult> {
   const timestamp = payload.timestamp || new Date().toISOString();
   const studioInbox = process.env.STUDIO_INBOX_EMAIL || STUDIO_EMAIL;
   const supportInbox = process.env.SUPPORT_INBOX_EMAIL || SUPPORT_EMAIL;
 
-  const focusArea = payload.focusArea || 'Architecture Audit';
+  const focusArea = payload.focusArea || 'Not chosen';
   const visitorLabel = payload.name || payload.email;
   const sourcePage = payload.sourcePage || (payload.source === 'modal' ? '/' : '/contact');
   const sessionIdLabel = payload.sessionId || 'Direct Session';
+  const bookingUrl = bookingUrlFor({ email: payload.email, name: payload.name });
   const adminUrl = `${SITE_URL}/about/admin`;
 
   // 1. Studio / Team Notification Email
-  const studioSubject = `[WTFearB Audit] New Booking — ${focusArea} (${visitorLabel})`;
-  const studioText = `WTFearB — Inbound Architecture Audit Booking
+  const studioSubject = `[WTFearB] New what if: ${focusArea} (${visitorLabel})`;
+  const studioText = `WTFearB: a new "Discuss your what if" message
 
 Reference ID: ${payload.referenceId}
 Timestamp: ${timestamp}
-Origin Form: ${payload.source === 'modal' ? 'Architecture Audit Modal' : '/contact Form'}
+Sent from: ${payload.source === 'modal' ? 'Discuss your what if popup' : '/contact form'}
 Source Page: ${sourcePage}
 Session ID: ${sessionIdLabel}
 
@@ -172,9 +179,9 @@ ${payload.name ? `- Visitor Name: ${payload.name}` : '- Visitor Name: (Not provi
 - Visitor Email: ${payload.email}
 ${payload.organization ? `- Domain / Org: ${payload.organization}` : ''}
 
-BOOKING DETAILS:
-- Focus Area: ${focusArea}
-- Message / Bottleneck:
+WHAT IT IS ABOUT:
+- Topics: ${focusArea}
+- In a sentence:
 ${payload.bottleneckDescription}
 
 Review full visitor journey in Command Center:
@@ -191,10 +198,10 @@ ${adminUrl}
 <body style="margin: 0; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #F9F9FB; color: #0A0A0C;">
   <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E2E8; border-top: 3px solid #C83E1B; padding: 32px;">
     <div style="font-family: monospace; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #C83E1B; margin-bottom: 8px;">
-      WTFEARB // NEW AUDIT BOOKING
+      WTFEARB // NEW WHAT IF
     </div>
     <h2 style="font-size: 22px; font-weight: 800; margin: 0 0 16px 0; color: #0A0A0C;">
-      Inbound Architecture Audit
+      Someone wants to discuss their what if
     </h2>
     <div style="font-family: monospace; font-size: 12px; background: #0C0D10; color: #FFFFFF; padding: 12px 16px; margin-bottom: 24px;">
       <span style="color: #C83E1B;">REF //</span> <strong>${escapeHtml(payload.referenceId)}</strong> &nbsp;|&nbsp; <span>${escapeHtml(timestamp)}</span>
@@ -214,7 +221,7 @@ ${adminUrl}
         <td style="padding: 8px 0; font-weight: bold; color: #0A0A0C;"><a href="mailto:${escapeHtml(payload.email)}" style="color: #0A0A0C; text-decoration: underline;">${escapeHtml(payload.email)}</a></td>
       </tr>
       <tr>
-        <td style="padding: 8px 0; color: #717684; font-family: monospace; font-size: 11px;">FOCUS AREA:</td>
+        <td style="padding: 8px 0; color: #717684; font-family: monospace; font-size: 11px;">TOPICS:</td>
         <td style="padding: 8px 0; font-weight: bold; color: #C83E1B;">${escapeHtml(focusArea)}</td>
       </tr>
       <tr>
@@ -228,7 +235,7 @@ ${adminUrl}
     </table>
 
     <div style="font-family: monospace; font-size: 11px; font-weight: bold; text-transform: uppercase; color: #3F414A; margin-bottom: 8px;">
-      MESSAGE / BOTTLENECK:
+      IN A SENTENCE:
     </div>
     <div style="background: #F9F9FB; border: 1px solid #E2E2E8; padding: 16px; font-size: 13.5px; line-height: 1.6; color: #0A0A0C; white-space: pre-wrap;">${escapeHtml(payload.bottleneckDescription)}</div>
 
@@ -247,24 +254,24 @@ ${adminUrl}
 `;
 
   // 2. Visitor Confirmation Email
-  const visitorSubject = 'Your WTFearB Architecture Audit is Booked';
+  const visitorSubject = 'We got your what if';
   const greetingName = payload.name ? `Hello ${payload.name},` : 'Hello,';
   const visitorText = `WTFearB — Make "What If" Work.
 
 ${greetingName}
 
-We have received your architecture audit request (Reference ID: ${payload.referenceId}).
+Thanks for telling us your what if. We have it (reference ${payload.referenceId}) and will reply to you at this address.
 
-SUBMISSION SUMMARY:
-- Focus Area: ${focusArea}
-- Your Note: ${payload.bottleneckDescription}
+WHAT YOU SENT:
+- About: ${focusArea}
+- In a sentence: ${payload.bottleneckDescription}
 
 WHAT HAPPENS NEXT:
-A principal systems & AI engineer will review your system notes directly and follow up with you from ${STUDIO_EMAIL}. No sales intermediaries.
+We read it and reply from ${STUDIO_EMAIL}. Want to talk sooner? Book a 30-minute call: ${bookingUrl}
 
 Need to update your request or need support? Email ${SUPPORT_EMAIL}.
 
-— WTFearB Engineering Studio
+WTFearB (What The Fear Brains)
 ${SITE_URL}
 `;
 
@@ -278,13 +285,13 @@ ${SITE_URL}
 <body style="margin: 0; padding: 24px; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #F9F9FB; color: #0A0A0C;">
   <div style="max-width: 600px; margin: 0 auto; background: #FFFFFF; border: 1px solid #E2E2E8; border-top: 3px solid #C83E1B; padding: 32px;">
     <div style="font-family: monospace; font-size: 11px; font-weight: bold; text-transform: uppercase; letter-spacing: 0.1em; color: #C83E1B; margin-bottom: 8px;">
-      &bull; ARCHITECTURE AUDIT BOOKED
+      &bull; WE GOT YOUR WHAT IF
     </div>
     <h2 style="font-size: 24px; font-weight: 800; margin: 0 0 12px 0; color: #0A0A0C; letter-spacing: -0.02em;">
-      Your WTFearB Architecture Audit is Booked
+      We got your what if
     </h2>
     <p style="font-size: 14px; line-height: 1.6; color: #3F414A; margin: 0 0 20px 0;">
-      ${escapeHtml(greetingName)} Thank you for reaching out. Our principal engineers have received your notes and will follow up directly from <a href="mailto:${STUDIO_EMAIL}" style="color: #C83E1B; font-weight: 600; text-decoration: none;">${STUDIO_EMAIL}</a>.
+      ${escapeHtml(greetingName)} Thanks for telling us your what if. We will reply from <a href="mailto:${STUDIO_EMAIL}" style="color: #C83E1B; font-weight: 600; text-decoration: none;">${STUDIO_EMAIL}</a>.
     </p>
 
     <div style="background: #0C0D10; color: #FFFFFF; padding: 12px 16px; font-family: monospace; font-size: 12px; margin-bottom: 24px;">
@@ -293,19 +300,23 @@ ${SITE_URL}
 
     <div style="background: #F9F9FB; border: 1px solid #E2E2E8; padding: 16px 20px; margin-bottom: 24px;">
       <div style="font-family: monospace; font-size: 11px; font-weight: bold; text-transform: uppercase; color: #717684; margin-bottom: 10px;">
-        SUBMISSION SUMMARY
+        WHAT YOU SENT
       </div>
       <table style="width: 100%; border-collapse: collapse; font-size: 13px;">
         <tr>
-          <td style="padding: 6px 0; color: #717684; font-family: monospace; font-size: 11px; width: 120px;">FOCUS AREA:</td>
+          <td style="padding: 6px 0; color: #717684; font-family: monospace; font-size: 11px; width: 120px;">ABOUT:</td>
           <td style="padding: 6px 0; font-weight: bold; color: #C83E1B;">${escapeHtml(focusArea)}</td>
         </tr>
         <tr>
-          <td style="padding: 6px 0; color: #717684; font-family: monospace; font-size: 11px; vertical-align: top;">NOTES:</td>
+          <td style="padding: 6px 0; color: #717684; font-family: monospace; font-size: 11px; vertical-align: top;">IN A SENTENCE:</td>
           <td style="padding: 6px 0; color: #0A0A0C; white-space: pre-wrap;">${escapeHtml(payload.bottleneckDescription)}</td>
         </tr>
       </table>
     </div>
+
+    <p style="margin: 0 0 24px 0;">
+      <a href="${escapeHtml(bookingUrl)}" style="display: inline-block; background: #141414; color: #FFFFFF; text-decoration: none; padding: 12px 20px; font-size: 14px; font-weight: bold;">${BOOKING_LABEL}</a>
+    </p>
 
     <div style="padding-top: 20px; border-top: 1px solid #E2E2E8; font-size: 12px; line-height: 1.6; color: #717684;">
       <p style="margin: 0 0 8px 0; color: #0A0A0C; font-weight: 600;">
@@ -315,7 +326,7 @@ ${SITE_URL}
         Need to update your request or need support? Email <a href="mailto:${SUPPORT_EMAIL}" style="color: #C83E1B; text-decoration: none;">${SUPPORT_EMAIL}</a>.
       </p>
       <p style="margin: 0;">
-        Engineering Inquiries: <a href="mailto:${STUDIO_EMAIL}" style="color: #0A0A0C; text-decoration: none;">${STUDIO_EMAIL}</a> &bull; <a href="${SITE_URL}" style="color: #0A0A0C;">www.wtfearb.tech</a>
+        New projects: <a href="mailto:${STUDIO_EMAIL}" style="color: #0A0A0C; text-decoration: none;">${STUDIO_EMAIL}</a> &bull; <a href="${SITE_URL}" style="color: #0A0A0C;">www.wtfearb.tech</a>
       </p>
     </div>
   </div>
@@ -323,7 +334,9 @@ ${SITE_URL}
 </html>
 `;
 
-  const [studioRes, visitorRes] = await Promise.allSettled([
+  // The studio copy goes first. The visitor's "we have it" receipt goes only once
+  // the lead is stored or the studio has it, so it never promises what we can't keep.
+  const [studioRes] = await Promise.allSettled([
     sendSingleEmail({
       to: studioInbox,
       cc: payload.isSupport ? supportInbox : undefined,
@@ -332,14 +345,20 @@ ${SITE_URL}
       text: studioText,
       replyTo: payload.email,
     }),
-    sendSingleEmail({
-      to: payload.email,
-      subject: visitorSubject,
-      html: visitorHtml,
-      text: visitorText,
-      replyTo: studioInbox,
-    }),
   ]);
+  const studioDelivered = studioRes.status === 'fulfilled' && studioRes.value.success;
+  const [visitorRes] =
+    payload.leadSaved || studioDelivered
+      ? await Promise.allSettled([
+          sendSingleEmail({
+            to: payload.email,
+            subject: visitorSubject,
+            html: visitorHtml,
+            text: visitorText,
+            replyTo: studioInbox,
+          }),
+        ])
+      : [undefined];
 
   const errors: string[] = [];
   let studioEmailSent = false;
@@ -354,7 +373,9 @@ ${SITE_URL}
     errors.push(`Studio email rejected: ${String(studioRes.reason)}`);
   }
 
-  if (visitorRes.status === 'fulfilled') {
+  if (!visitorRes) {
+    errors.push('Visitor confirmation held back: lead neither saved nor sent to the studio');
+  } else if (visitorRes.status === 'fulfilled') {
     visitorEmailSent = visitorRes.value.success;
     if (!visitorRes.value.success && visitorRes.value.error) {
       errors.push(`Visitor confirmation failed: ${visitorRes.value.error}`);

@@ -1,11 +1,11 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { SITE_URL } from '@/lib/site-config';
+import { Header } from '@/components/layout/Header';
 import { COMPARISONS } from '@/lib/content/aeo-catalog';
 import { generateTechArticleJsonLd } from '@/lib/schema/json-ld';
+import { SITE_URL } from '@/lib/site-config';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export function generateStaticParams(): { slug: string }[] {
   return Object.keys(COMPARISONS).map((slug) => ({ slug }));
@@ -72,7 +72,7 @@ export default async function CompareDetailPage({
       />
       <Header />
 
-      <main className="flex-1 py-12 md:py-20">
+      <main id="main-content" className="flex-1 py-12 md:py-20">
         <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
           <nav
             className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"
@@ -86,9 +86,7 @@ export default async function CompareDetailPage({
               Compare
             </Link>
             <span className="mx-2">/</span>
-            <span className="text-[var(--color-ink-primary)] font-bold">
-              {comp.slug}
-            </span>
+            <span className="text-[var(--color-ink-primary)] font-bold">{comp.slug}</span>
           </nav>
 
           <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-signal)] font-bold mb-2">
@@ -117,10 +115,7 @@ export default async function CompareDetailPage({
             <table className="w-full text-left font-mono text-xs border-collapse">
               <thead>
                 <tr className="border-b border-[var(--color-border-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
-                  <th
-                    scope="col"
-                    className="p-4 font-bold uppercase tracking-wider w-1/4"
-                  >
+                  <th scope="col" className="p-4 font-bold uppercase tracking-wider w-1/4">
                     Comparison Dimension
                   </th>
                   <th

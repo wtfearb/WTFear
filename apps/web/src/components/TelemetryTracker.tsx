@@ -1,8 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { usePathname } from 'next/navigation';
+import { redactHref } from '@/lib/telemetry/redact-href';
 import type { ActivityEventType } from '@/lib/telemetry/ua-parser';
+import { usePathname } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { CONSENT_EVENT, readConsent } from './site/ConsentBanner';
 
 export type { ActivityEventType };
 
@@ -23,7 +25,9 @@ function syncAttributionFromUrl(): VisitorAttribution {
   if (typeof window === 'undefined') return {};
   try {
     const existingRaw = window.sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
-    const stored: VisitorAttribution = existingRaw ? (JSON.parse(existingRaw) as VisitorAttribution) : {};
+    const stored: VisitorAttribution = existingRaw
+      ? (JSON.parse(existingRaw) as VisitorAttribution)
+      : {};
     const urlParams = new URLSearchParams(window.location.search);
 
     const next: VisitorAttribution = {
@@ -58,9 +62,7 @@ export function getVisitorSessionId(): string {
     let token = window.localStorage.getItem(SESSION_STORAGE_KEY);
     if (!token) {
       const legacy = window.sessionStorage.getItem(LEGACY_SESSION_KEY);
-      token =
-        legacy ||
-        `sid_${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}`;
+      token = legacy || `sid_${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}`;
       window.localStorage.setItem(SESSION_STORAGE_KEY, token);
     }
     return token;
@@ -108,20 +110,22 @@ function dispatchTelemetryPayload(
   if (isAdminRoutePath(path) || isAdminRoutePath(window.location.pathname)) {
     return;
   }
+  // The site's own visitor tracker runs only after "Allow analytics" (ConsentBanner).
+  if (readConsent() !== 'all') return;
 
   try {
     const sessionToken = getVisitorSessionId();
     const entryPath = getClientEntryPath();
     const referrer = document.referrer || undefined;
+    // Re-read stored consent: the cached state can outlive a cleared choice.
+    if (readConsent() !== 'all') return;
     const attribution = syncAttributionFromUrl();
     const utmSource =
       (attribution.lead ? `lead:${attribution.lead}` : attribution.utmSource) ||
       (attribution.ref ? `ref:${attribution.ref}` : undefined);
 
     const mergedPayload =
-      Object.keys(attribution).length > 0
-        ? { ...(payload || {}), attribution }
-        : payload;
+      Object.keys(attribution).length > 0 ? { ...(payload || {}), attribution } : payload;
 
     const body = {
       sessionId: sessionToken,
@@ -147,7 +151,11 @@ function dispatchTelemetryPayload(
       return;
     }
 
-    if (typeof navigator !== 'undefined' && 'sendBeacon' in navigator && eventType !== 'page_view') {
+    if (
+      typeof navigator !== 'undefined' &&
+      'sendBeacon' in navigator &&
+      eventType !== 'page_view'
+    ) {
       const blob = new Blob([jsonStr], { type: 'application/json' });
       const sent = navigator.sendBeacon('/api/telemetry', blob);
       if (sent) return;
@@ -178,18 +186,19 @@ export async function trackClientEvent(
   const currentPath = window.location.pathname;
   if (isAdminRoutePath(currentPath)) return;
 
-  if (!options?.internalAuto && eventType !== 'page_view' && eventType !== 'scroll_depth' && eventType !== 'page_exit') {
+  if (
+    !options?.internalAuto &&
+    eventType !== 'page_view' &&
+    eventType !== 'scroll_depth' &&
+    eventType !== 'page_exit'
+  ) {
     lastManualClickEventAt = Date.now();
   }
 
   dispatchTelemetryPayload(currentPath, eventType, targetLabel, payload, false);
 }
 
-function classifyClickEvent(
-  el: HTMLElement,
-  label: string,
-  href: string
-): ActivityEventType {
+function classifyClickEvent(el: HTMLElement, label: string, href: string): ActivityEventType {
   const lowerLabel = label.toLowerCase();
   const tagName = el.tagName.toLowerCase();
 
@@ -200,13 +209,10 @@ function classifyClickEvent(
   ) {
     return 'email_copy';
   }
-  if (
-    (lowerLabel.includes('book') && lowerLabel.includes('audit')) ||
-    el.dataset.track === 'audit-modal'
-  ) {
+  if (lowerLabel.includes('discuss your what if') || el.dataset.track === 'audit-modal') {
     return 'modal_open';
   }
-  if (href.startsWith('/projects/')) {
+  if (href.startsWith('/work/') || href.startsWith('/projects/')) {
     return 'project_click';
   }
   if (href.startsWith('/blueprints/')) {
@@ -231,10 +237,19 @@ function classifyClickEvent(
 export function TelemetryTracker(): null {
   const pathname = usePathname();
   const lastTrackedPath = useRef<string | null>(null);
+  const [allowed, setAllowed] = useState(false);
+
+  // Nothing is stored or sent until the visitor chooses "Allow analytics".
+  useEffect(() => {
+    setAllowed(readConsent() === 'all');
+    const onConsent = (e: Event) => setAllowed((e as CustomEvent<string>).detail === 'all');
+    window.addEventListener(CONSENT_EVENT, onConsent);
+    return () => window.removeEventListener(CONSENT_EVENT, onConsent);
+  }, []);
 
   // 1. Page views, Scroll depth milestones, and Time-on-Page (page_exit)
   useEffect(() => {
-    if (!pathname || isAdminRoutePath(pathname)) return;
+    if (!allowed || !pathname || isAdminRoutePath(pathname)) return;
 
     const currentRoute = pathname;
     const pageStartMs = Date.now();
@@ -348,11 +363,11 @@ export function TelemetryTracker(): null {
         flushExit();
       }
     };
-  }, [pathname]);
+  }, [pathname, allowed]);
 
   // 2. Global Click Delegation across <a>, <button>, and [data-track]
   useEffect(() => {
-    if (!pathname || isAdminRoutePath(pathname)) return;
+    if (!allowed || !pathname || isAdminRoutePath(pathname)) return;
 
     const handleDocumentClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -379,7 +394,10 @@ export function TelemetryTracker(): null {
 
       // Brief defer lets explicit React onClick trackClientEvent fire first if instrumented
       window.setTimeout(() => {
-        if (lastManualClickEventAt >= clickTimestamp - 20 && lastManualClickEventAt <= clickTimestamp + 50) {
+        if (
+          lastManualClickEventAt >= clickTimestamp - 20 &&
+          lastManualClickEventAt <= clickTimestamp + 50
+        ) {
           return;
         }
         dispatchTelemetryPayload(
@@ -389,7 +407,7 @@ export function TelemetryTracker(): null {
           {
             path: currentPath,
             label: rawText,
-            href: href || undefined,
+            href: href ? redactHref(href) : undefined,
             tagName,
           },
           true
@@ -401,7 +419,7 @@ export function TelemetryTracker(): null {
     return () => {
       document.removeEventListener('click', handleDocumentClick, { capture: true });
     };
-  }, [pathname]);
+  }, [pathname, allowed]);
 
   return null;
 }

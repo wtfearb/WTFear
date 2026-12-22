@@ -8,6 +8,7 @@ import {
 } from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
+import { STORY_PROJECTS } from '@/lib/content/work';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import {
   LINKEDIN_URL,
@@ -31,7 +32,7 @@ ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`
   ).join('\n\n');
 
   const portfolioMarkdown = SEED_PORTFOLIO_PROJECTS.map(
-    (p) => `### ${p.title} (${SITE_URL}/projects/${p.slug})
+    (p) => `### ${p.title} (${SITE_URL}/work)
 - **Type:** Our own product, built by WTFearB. Not a client project.
 - **Area:** ${p.category}
 - **Link:** ${p.liveUrl}
@@ -42,6 +43,18 @@ ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`
 ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   ).join('\n\n');
 
+  const storiesMarkdown = STORY_PROJECTS.map(
+    (p) => `### ${p.name} (${SITE_URL}/work/${p.slug})
+- **Type:** ${p.ownership === 'client' ? 'Client work' : 'Our own product'}${p.status ? ` (${p.status})` : ''}
+- **The what if:** ${p.whatIf}
+- **What we built:** ${p.solution}
+${p.built.map((b) => `  - ${b.title}: ${b.detail}`).join('\n')}
+- **Result:**
+${p.result.map((r) => `  - ${r}`).join('\n')}
+- **Languages:** ${p.languages.join(', ')}
+- **Tools:** ${p.tools.join(', ')}${p.links.live ? `\n- **Live:** ${p.links.live}` : ''}`
+  ).join('\n\n');
+
   const comparisonsMarkdown = COMPARISON_LIST.map(
     (c) => `### ${c.title} (\`/compare/${c.slug}\`)
 - **Question:** ${c.questionHeading}
@@ -50,7 +63,7 @@ ${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
   ).join('\n\n');
 
   const playbooksMarkdown = PLAYBOOKS_LIST.map(
-    (pb) => `### ${pb.title} (\`/playbooks/${pb.slug}\`)
+    (pb) => `### ${pb.title} (\`/insights/${pb.slug}\`)
 - **Target Latency:** ${pb.targetLatency}
 - **Question:** ${pb.questionHeading}
 - **Answer:** ${pb.answerFirst}
@@ -98,7 +111,11 @@ ${HOW_WE_WORK.map((s, i) => `${i + 1}. **${s.step}:** ${s.detail}`).join('\n')}
 
 Pricing and timelines are agreed per project after the first call. Ownership terms are written into each project agreement.
 
-## 4. Our own products
+## 4. Work: client work and stories
+
+${storiesMarkdown}
+
+## 4b. Our other own products
 
 These are products WTFearB built and runs itself to show how we work. They are not client projects and have no client results attached.
 

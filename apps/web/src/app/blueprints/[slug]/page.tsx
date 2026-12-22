@@ -1,11 +1,12 @@
-import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import Link from 'next/link';
-import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
-import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
+import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
 import { generateBlueprintJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
+import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
 
 export function generateStaticParams(): { slug: BlueprintId }[] {
   return BLUEPRINT_CATALOG.map((bp) => ({ slug: bp.id }));
@@ -95,21 +96,24 @@ export default async function BlueprintPage({
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
-      <script type="application/ld+json">
-        {JSON.stringify(jsonLd)}
-      </script>
-      <script type="application/ld+json">
-        {JSON.stringify(breadcrumbJsonLd)}
-      </script>
+      <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
+      <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       <Header />
 
-      <main className="flex-1 py-12 md:py-20">
+      <main id="main-content" className="flex-1 py-12 md:py-20">
         <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
           {/* Breadcrumb */}
-          <nav className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]" aria-label="Breadcrumb">
-            <Link href="/" className="hover:text-[var(--color-ink-primary)]">Home</Link>
+          <nav
+            className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"
+            aria-label="Breadcrumb"
+          >
+            <Link href="/" className="hover:text-[var(--color-ink-primary)]">
+              Home
+            </Link>
             <span className="mx-2">/</span>
-            <Link href="/blueprints" className="hover:text-[var(--color-ink-primary)]">Blueprints</Link>
+            <Link href="/blueprints" className="hover:text-[var(--color-ink-primary)]">
+              Blueprints
+            </Link>
             <span className="mx-2">/</span>
             <span className="text-[var(--color-ink-primary)] font-bold">{blueprint.id}</span>
           </nav>
@@ -152,7 +156,9 @@ export default async function BlueprintPage({
                           STEP {step.stepIndex} // {step.title}
                         </span>
                         {step.latencyTarget && (
-                          <span className="text-[var(--color-ink-muted)]">{step.latencyTarget}</span>
+                          <span className="text-[var(--color-ink-muted)]">
+                            {step.latencyTarget}
+                          </span>
                         )}
                       </div>
                       <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
@@ -187,12 +193,11 @@ export default async function BlueprintPage({
                   Shipped directly to your GitHub organization with 100% IP transfer on day 1.
                 </p>
                 <div className="pt-2">
-                  <Link
-                    href="/#pricing"
-                    className="block text-center bg-[var(--color-ink-primary)] text-white py-3 px-4 font-mono text-xs font-semibold hover:bg-[var(--color-accent-signal)] transition-colors"
-                  >
-                    CALCULATE SPRINT SCOPE &rarr;
-                  </Link>
+                  <DiscussButton
+                    source={`blueprint:${blueprint.id}`}
+                    variant="ink"
+                    className="w-full"
+                  />
                 </div>
               </div>
 
@@ -200,7 +205,10 @@ export default async function BlueprintPage({
                 <div className="font-mono text-xs uppercase text-[var(--color-ink-muted)] font-semibold">
                   Production Stack
                 </div>
-                <ul aria-label="Technology stack" className="flex flex-wrap gap-2 font-mono text-xs list-none m-0 p-0">
+                <ul
+                  aria-label="Technology stack"
+                  className="flex flex-wrap gap-2 font-mono text-xs list-none m-0 p-0"
+                >
                   {blueprint.stack.map((item) => (
                     <li
                       key={item}

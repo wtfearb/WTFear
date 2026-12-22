@@ -1151,7 +1151,13 @@ export async function getVisitorSessionSummaries(
   return memoryStore.getSessionSummaries(limit);
 }
 
-export async function createAuditLead(lead: schema.NewAuditLead): Promise<schema.AuditLead> {
+/**
+ * Saves a lead and says whether it reached Neon (durable) or only this
+ * instance's memory, which a restart loses.
+ */
+export async function saveAuditLead(
+  lead: schema.NewAuditLead
+): Promise<{ lead: schema.AuditLead; durable: boolean }> {
   if (db) {
     try {
       const [created] = await db
@@ -1162,12 +1168,16 @@ export async function createAuditLead(lead: schema.NewAuditLead): Promise<schema
           createdAt: new Date(),
         })
         .returning();
-      return created;
+      return { lead: created, durable: true };
     } catch (err) {
       console.warn('[DB] Failed to persist audit lead to Neon, using memory store fallback:', err);
     }
   }
-  return memoryStore.createLead(lead);
+  return { lead: memoryStore.createLead(lead), durable: false };
+}
+
+export async function createAuditLead(lead: schema.NewAuditLead): Promise<schema.AuditLead> {
+  return (await saveAuditLead(lead)).lead;
 }
 
 export async function getAuditLeads(limit = 100): Promise<schema.AuditLead[]> {

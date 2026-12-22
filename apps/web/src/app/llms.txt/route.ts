@@ -1,7 +1,7 @@
 import { BRAND_MEANING, BRAND_NAME, BRAND_SUMMARY, BRAND_TAGLINE } from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { SERVICE_PAGES } from '@/lib/content/service-pages';
-import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
+import { WORK_PROJECTS } from '@/lib/content/work';
 import {
   LINKEDIN_URL,
   SITE_URL,
@@ -17,17 +17,29 @@ export async function GET(): Promise<Response> {
   ).join('\n');
 
   const playbookLines = PLAYBOOKS_LIST.map(
-    (pb) => `- [${pb.title}](${SITE_URL}/playbooks/${pb.slug})`
+    (pb) => `- [${pb.title}](${SITE_URL}/insights/${pb.slug})`
   ).join('\n');
 
   const servicePageLines = SERVICE_PAGES.map(
     (s) => `- [${s.h1}](${SITE_URL}/services/${s.slug}): ${s.lead}`
   ).join('\n');
 
-  const ownProductLines = SEED_PORTFOLIO_PROJECTS.map(
-    (p) =>
-      `- [${p.title.split(' — ')[0]}](${SITE_URL}/projects/${p.slug}): ${p.category}. Link: ${p.liveUrl}`
-  ).join('\n');
+  const storyUrl = (slug: string) => `${SITE_URL}/work/${slug}`;
+  const clientLines = WORK_PROJECTS.filter((p) => p.ownership === 'client')
+    .map(
+      (p) =>
+        `- [${p.name}](${storyUrl(p.slug)}): ${p.purpose} Result: ${p.outcome ?? 'see the story page'}`
+    )
+    .join('\n');
+
+  const ownProductLines = WORK_PROJECTS.filter((p) => p.ownership === 'own')
+    .map((p) => {
+      const where = p.slug === 'instaauto' ? storyUrl(p.slug) : `${SITE_URL}/work`;
+      const link = p.links.live ? ` Live demo: ${p.links.live}` : '';
+      const status = p.status ? ` (${p.status})` : '';
+      return `- [${p.name}](${where})${status}: ${p.purpose}${link}`;
+    })
+    .join('\n');
 
   const content = `# ${BRAND_NAME}
 
@@ -42,18 +54,23 @@ Tagline: "${BRAND_TAGLINE}" Based in India (Hyderabad) and working with clients 
 ${servicePageLines}
 - [All services](${SITE_URL}/services): The full list of what WTFearB builds and supports.
 
-## How a project runs
+## How a project runs: from questions to solutions
 
-1. Understand: a 30-minute call about the problem and what has to be true for it to work.
-2. Design: map the flow and the system, and agree milestones and acceptance criteria before building.
-3. Build: repository access from the start, working demos along the way and automated checks on the code.
-4. Launch and maintain: deploy, hand over the code with documentation and run notes, then technical support and improvements.
+1. Discover and diagnose: map the problem, the people involved and what success looks like.
+2. Plan and scope: agree what will be built, in what order, the timeline and the cost.
+3. Build and verify: regular demos, access to the work as it grows, testing before anything ships.
+4. Launch and hand over: deploy, train the team, hand over code and documentation.
+5. Maintain and improve: updates, fixes and improvements after launch.
 
 Pricing and timelines are agreed per project after the first call.
 
+## Client work
+
+${clientLines}
+
 ## Our own products
 
-These are products WTFearB built and runs itself. They are not client projects and have no client results attached.
+These are products WTFearB built and runs itself. They are labelled "Our product" on the site. INSTAAUTO is set up per client and runs for one client who is not named; the others have no client results attached.
 
 ${ownProductLines}
 

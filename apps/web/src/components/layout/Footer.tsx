@@ -1,5 +1,6 @@
-'use client';
-
+import { BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
+import { HERO } from '@/lib/content/home';
+import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import {
   LINKEDIN_URL,
   STUDIO_EMAIL,
@@ -10,258 +11,141 @@ import {
 } from '@/lib/site-config';
 import Link from 'next/link';
 import type React from 'react';
-import { trackClientEvent } from '../TelemetryTracker';
-import { LinkedInIcon, MailIcon, WhatsAppIcon, XIcon } from '../icons/ContactIcons';
-import { useAuditModal } from '../modals/AuditModalProvider';
 
-const EXPLORE_LINKS = [
-  { label: 'Services', href: '/services' },
-  { label: 'AI agents', href: '/services/ai-agents' },
-  { label: 'AI automation', href: '/services/ai-automation' },
-  { label: 'MVP & SaaS development', href: '/services/mvp-development' },
-  { label: 'Websites & web apps', href: '/services/website-development' },
+const COMPANY_LINKS: readonly { readonly label: string; readonly href: string }[] = [
+  { label: 'Work', href: '/work' },
+  { label: 'How we work', href: '/#how-we-work' },
   { label: 'Engineering Blueprints', href: '/blueprints' },
-  { label: 'Playbooks & Guides', href: '/playbooks' },
-  { label: 'Projects', href: '/projects' },
   { label: 'About', href: '/about' },
+  { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' },
-] as const;
+];
 
-export function Footer(): React.ReactElement {
-  const { openModal } = useAuditModal();
+const LEGAL_LINKS: readonly { readonly label: string; readonly href: string }[] = [
+  { label: 'Privacy Policy', href: '/privacy' },
+  { label: 'Terms of Service', href: '/terms' },
+  { label: 'Cookie Policy', href: '/cookies' },
+  { label: 'Sitemap', href: '/sitemap.xml' },
+];
 
-  const handleScrollToTop = () => {
-    if (typeof window !== 'undefined') {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      window.scrollTo({
-        top: 0,
-        behavior: prefersReducedMotion ? 'auto' : 'smooth',
-      });
-    }
-  };
-
-  const handleFooterAuditClick = () => {
-    trackClientEvent('cta_click', 'Footer: Book a Demo');
-    openModal();
-  };
-
+function ColumnHeading({ children }: { children: React.ReactNode }): React.ReactElement {
   return (
-    <footer className="w-full bg-[#0C0D10] border-t-[1.5px] border-[#C83E1B] text-[#FFFFFF]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-10">
-        {/* MAIN 3-COLUMN REGION */}
-        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-12 gap-10 md:gap-0">
-          {/* LEFT COLUMN — BRAND IDENTITY */}
-          <div className="lg:col-span-5 md:pr-6 lg:pr-10">
-            {/* Brand Lockup Row */}
-            <div className="flex flex-wrap items-center gap-3 mb-5">
-              <img
-                src="/brand/wtfearb-wordmark-dark.svg"
-                alt="WTFearB"
-                className="h-6 sm:h-7 w-auto block"
-              />
-              <span className="h-4 w-px bg-[#343740] mx-1" aria-hidden="true" />
-              <span className="font-sans text-[14px] text-[#B7BBC4]">Make “What If” Work.</span>
-            </div>
+    <h2 className="mb-4 text-[0.875rem] font-bold uppercase tracking-[0.08em] text-[#A1A1AA]">
+      {children}
+    </h2>
+  );
+}
 
-            {/* Company Description */}
-            <p className="font-sans text-[14.5px] leading-[1.6] text-[#B7BBC4] max-w-md mb-7">
-              Software development and practical AI automation for businesses with problems worth
-              solving.
+const linkClass =
+  'ring-brand text-[#E4E4E7] no-underline hover:text-white hover:underline hover:underline-offset-4';
+
+/** Organised footer (REQUIREMENTS section 7). Server component: no script. */
+export function Footer(): React.ReactElement {
+  const year = new Date().getFullYear();
+  return (
+    <footer className="on-night border-t border-[#3F3F46] pb-24 pt-16 sm:pb-10">
+      <div className="wrap">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div className="col-span-2 flex flex-col gap-4 lg:col-span-1">
+            <img
+              src="/brand/wtfearb-wordmark-dark.svg"
+              alt={BRAND_NAME}
+              width={145}
+              height={28}
+              loading="lazy"
+              className="h-[28px] w-auto self-start"
+            />
+            <p className="m-0 text-[1.25rem] font-bold">{BRAND_TAGLINE}</p>
+            <p className="m-0 max-w-[34ch] text-[1rem] text-[var(--color-night-body)]">
+              {HERO.agenda}
             </p>
-
-            {/* Direct Enquiries Row */}
-            <div className="flex flex-wrap items-center gap-4 pt-1">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#898E99]">
-                DIRECT ENQUIRIES
-              </span>
-              <span className="h-3.5 w-px bg-[#343740]" aria-hidden="true" />
-              <a
-                href={`mailto:${STUDIO_EMAIL}`}
-                className="font-mono text-[13.5px] text-[#FFFFFF] hover:text-[#C83E1B] underline underline-offset-4 decoration-[#C83E1B] transition-colors focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
-              >
-                {STUDIO_EMAIL}
-              </a>
-            </div>
+            <p className="m-0 text-[1rem] text-[var(--color-night-body)]">Hyderabad, India</p>
           </div>
 
-          {/* MIDDLE COLUMN — EXPLORE */}
-          <div className="lg:col-span-3 md:px-6 lg:px-10 md:border-l md:border-[#343740] pt-8 md:pt-0 border-t border-[#343740] md:border-t-0">
-            <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
-              EXPLORE
-            </div>
-            <nav aria-label="Footer navigation">
-              <ul className="space-y-3">
-                {EXPLORE_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      className="group inline-flex items-center gap-2 font-sans text-[14px] text-[#E2E4EC] hover:text-[#C83E1B] transition-colors"
-                    >
-                      <span>{link.label}</span>
-                      <span
-                        className="text-[#C83E1B] transition-transform duration-200 motion-safe:group-hover:translate-x-1"
-                        aria-hidden="true"
-                      >
-                        &rarr;
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+          <nav aria-label="Services">
+            <ColumnHeading>Services</ColumnHeading>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {SERVICE_GROUPS.map((g) => (
+                <li key={g.id}>
+                  <Link href={`/services#${g.id}`} className={linkClass}>
+                    {g.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-          {/* RIGHT COLUMN — CONNECT */}
-          <div className="lg:col-span-4 md:pl-6 lg:pl-10 md:border-l md:border-[#343740] pt-8 md:pt-0 border-t border-[#343740] md:border-t-0 min-w-0">
-            <div className="font-mono text-[11.5px] font-bold uppercase tracking-[0.1em] text-[#FFFFFF] mb-5">
-              CONNECT
-            </div>
+          <nav aria-label="Company">
+            <ColumnHeading>Company</ColumnHeading>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              {COMPANY_LINKS.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className={linkClass}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
 
-            <ul className="space-y-3 list-none m-0 p-0">
-              {/* Row 1: Studio Email */}
-              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
-                <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
-                <a
-                  href={`mailto:${STUDIO_EMAIL}`}
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
-                >
+          <div className="col-span-2 lg:col-span-1">
+            <ColumnHeading>Connect</ColumnHeading>
+            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+              <li>
+                <a href={`mailto:${STUDIO_EMAIL}`} className={linkClass}>
                   {STUDIO_EMAIL}
                 </a>
               </li>
-
-              {/* Row 2: Support Email */}
-              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
-                <MailIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
-                <a
-                  href={`mailto:${SUPPORT_EMAIL}`}
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
-                >
+              <li>
+                <a href={`mailto:${SUPPORT_EMAIL}`} className={linkClass}>
                   {SUPPORT_EMAIL}
                 </a>
               </li>
-
-              {/* Row 3: WhatsApp */}
-              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
-                <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+              <li>
                 <a
                   href={WHATSAPP_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
+                  className={linkClass}
                 >
-                  {WHATSAPP_NUMBER_DISPLAY}
+                  WhatsApp {WHATSAPP_NUMBER_DISPLAY}
                 </a>
               </li>
-
-              {/* Row 4: LinkedIn */}
-              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
-                <LinkedInIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
+              <li>
                 <a
                   href={LINKEDIN_URL}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
+                  className={linkClass}
                 >
-                  WTFearB on LinkedIn
+                  LinkedIn
                 </a>
               </li>
-
-              {/* Row 5: X */}
-              <li className="flex items-center gap-3 text-[13.5px] leading-snug min-w-0">
-                <XIcon className="w-4 h-4 shrink-0 text-[#C83E1B]" />
-                <a
-                  href={X_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-sans text-[#E2E4EC] hover:text-[#FFFFFF] underline underline-offset-4 decoration-[#343740] hover:decoration-[#C83E1B] transition-colors truncate"
-                >
-                  @wtfearb on X
+              <li>
+                <a href={X_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  X
                 </a>
               </li>
             </ul>
-
-            {/* Bottom 1-click Demo Modal Action */}
-            <div className="mt-5 pt-3 border-t border-[#242731]">
-              <button
-                type="button"
-                onClick={handleFooterAuditClick}
-                className="group inline-flex items-center gap-2 font-sans text-[14.5px] font-semibold text-[#C83E1B] pb-1 border-b border-[#C83E1B] hover:text-[#E0532E] hover:border-[#E0532E] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C83E1B]"
-              >
-                <span>Book a Demo</span>
-                <span
-                  className="transition-transform duration-200 motion-safe:group-hover:translate-x-1"
-                  aria-hidden="true"
-                >
-                  &rarr;
-                </span>
-              </button>
-            </div>
           </div>
         </div>
 
-        {/* BOTTOM FOOTER BAR */}
-        <div className="mt-12 pt-6 border-t border-[#343740] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-          <div className="font-mono text-[12px] text-[#898E99]">
-            &copy; {new Date().getFullYear()} WTFearB. Make “What If” Work.
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 font-mono text-[12px] text-[#B7BBC4]">
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
-            >
-              <span>LinkedIn</span>
-              <span className="text-[#C83E1B]" aria-hidden="true">
-                &#8599;
-              </span>
-            </a>
-
-            <span className="h-3 w-px bg-[#343740]" aria-hidden="true" />
-
-            <a
-              href={X_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
-            >
-              <span>X</span>
-              <span className="text-[#C83E1B]" aria-hidden="true">
-                &#8599;
-              </span>
-            </a>
-
-            <span className="h-3 w-px bg-[#343740]" aria-hidden="true" />
-
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors"
-            >
-              <span>WhatsApp</span>
-              <span className="text-[#C83E1B]" aria-hidden="true">
-                &#8599;
-              </span>
-            </a>
-
-            <span className="h-3 w-px bg-[#343740]" aria-hidden="true" />
-
-            <button
-              type="button"
-              onClick={handleScrollToTop}
-              className="group inline-flex items-center gap-1 hover:text-[#C83E1B] transition-colors cursor-pointer"
-            >
-              <span>Back to top</span>
-              <span
-                className="text-[#C83E1B] transition-transform duration-200 motion-safe:group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              >
-                &uarr;
-              </span>
-            </button>
-          </div>
+        <div className="mt-14 flex flex-col gap-4 border-t border-[#3F3F46] pt-6 text-[0.9375rem] text-[#A1A1AA] md:flex-row md:items-center md:justify-between">
+          <p className="m-0">
+            &copy; {year} {BRAND_NAME}. [to confirm: registered company name]
+          </p>
+          <ul className="m-0 flex list-none flex-wrap gap-x-6 gap-y-2 p-0">
+            {LEGAL_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  className="ring-brand text-[#D4D4D8] hover:text-white hover:underline"
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

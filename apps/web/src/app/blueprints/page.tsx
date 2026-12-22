@@ -1,11 +1,31 @@
-import React from 'react';
+import { BlueprintSchematicViewfinder } from '@/components/blueprints/BlueprintSchematicViewfinder';
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
+import { generateBlueprintsCatalogJsonLd } from '@/lib/schema/json-ld';
+import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
-import { generateBlueprintsCatalogJsonLd } from '@/lib/schema/json-ld';
-import { BlueprintSchematicViewfinder } from '@/components/blueprints/BlueprintSchematicViewfinder';
+import type React from 'react';
+
+const ENGINEERING_PRINCIPLES: readonly { readonly title: string; readonly detail: string }[] = [
+  {
+    title: 'End to end',
+    detail: 'One team from the first question to the system running in production and after.',
+  },
+  {
+    title: 'Client-owned',
+    detail: 'Clear ownership, documented code and a handover your team can work with.',
+  },
+  {
+    title: 'Human-led',
+    detail: 'Automation and AI do the repetitive work; people approve the decisions that matter.',
+  },
+  {
+    title: 'Built to evolve',
+    detail: 'Systems designed to change as the business grows, not to be rebuilt.',
+  },
+];
 
 export const metadata: Metadata = {
   title: 'AI & Distributed Engineering Blueprints',
@@ -57,7 +77,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
       {/* Global Navigation */}
       <Header />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* =========================================================================
             1. ASYMMETRIC SPLIT HERO + BLUEPRINT VERIFICATION MODEL
            ========================================================================= */}
@@ -88,7 +108,9 @@ export default function BlueprintsIndexPage(): React.ReactElement {
 
                 {/* Lead Paragraph */}
                 <p className="font-sans text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#3F414A] max-w-xl">
-                  Production-tested system blueprints for governed AI agents, multi-tenant B2B portals, and event-driven backends—documented with clear boundaries, failure modes, and evaluation gates.
+                  Production-tested system blueprints for governed AI agents, multi-tenant B2B
+                  portals, and event-driven backends—documented with clear boundaries, failure
+                  modes, and evaluation gates.
                 </p>
 
                 {/* 3-Column Hairline Metadata Strip */}
@@ -249,14 +271,18 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                 className="py-1 px-3 hover:text-[#C83E1B] transition-colors flex items-center gap-1.5 truncate"
               >
                 <span className="font-mono font-bold text-[#5A5D6A]">02 //</span>
-                <span className="font-sans font-semibold text-[#0A0A0C]">Multi-Tenant SaaS Portal</span>
+                <span className="font-sans font-semibold text-[#0A0A0C]">
+                  Multi-Tenant SaaS Portal
+                </span>
               </a>
               <a
                 href="#bp-event-spine"
                 className="py-1 px-3 hover:text-[#C83E1B] transition-colors flex items-center gap-1.5 truncate"
               >
                 <span className="font-mono font-bold text-[#5A5D6A]">03 //</span>
-                <span className="font-sans font-semibold text-[#0A0A0C]">Event-Driven Sync Spine</span>
+                <span className="font-sans font-semibold text-[#0A0A0C]">
+                  Event-Driven Sync Spine
+                </span>
               </a>
               <a
                 href="#bp-matrix"
@@ -272,6 +298,29 @@ export default function BlueprintsIndexPage(): React.ReactElement {
         {/* =========================================================================
             3. THREE ALTERNATING EDITORIAL BLUEPRINT MONOGRAPHS
            ========================================================================= */}
+        {/* Engineering principles, moved here from the homepage (REQUIREMENTS 6.5) */}
+        <section
+          aria-labelledby="principles-title"
+          className="border-b border-[#E2E2E8] bg-[var(--color-paper)] py-16"
+        >
+          <div className="wrap">
+            <h2 id="principles-title" className="display-lg m-0">
+              Our engineering principles
+            </h2>
+            <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-8 p-0 md:grid-cols-2 lg:grid-cols-4">
+              {ENGINEERING_PRINCIPLES.map((pr) => (
+                <li
+                  key={pr.title}
+                  className="flex flex-col gap-2 border-t-2 border-[var(--color-ink)] pb-6 pt-5"
+                >
+                  <h3 className="m-0 text-[1.3125rem] font-bold">{pr.title}</h3>
+                  <p className="prose-body m-0">{pr.detail}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="bg-[#F9F9FB] divide-y divide-[#E2E2E8] border-b border-[#E2E2E8]">
           {/* -----------------------------------------------------------------------
               Monograph 01: Governed AI Triage (Text Left / Schematic Right)
@@ -309,7 +358,10 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
+                    <ul
+                      aria-label="Technology stack"
+                      className="flex flex-wrap gap-1.5 list-none m-0 p-0"
+                    >
                       {aiTriage.stack.map((tech) => (
                         <li
                           key={tech}
@@ -331,7 +383,8 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       <span className="text-[#C83E1B]">&rarr;</span>
                     </Link>
                     <span className="font-mono text-[12px] text-[#5A5D6A]">
-                      {aiTriage.checklist.length} Verification Checks &bull; {aiTriage.durationLabel}
+                      {aiTriage.checklist.length} Verification Checks &bull;{' '}
+                      {aiTriage.durationLabel}
                     </span>
                   </div>
                 </div>
@@ -385,7 +438,10 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
+                    <ul
+                      aria-label="Technology stack"
+                      className="flex flex-wrap gap-1.5 list-none m-0 p-0"
+                    >
                       {saasPortal.stack.map((tech) => (
                         <li
                           key={tech}
@@ -407,7 +463,8 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       <span className="text-[#C83E1B]">&rarr;</span>
                     </Link>
                     <span className="font-mono text-[12px] text-[#5A5D6A]">
-                      {saasPortal.checklist.length} Verification Checks &bull; {saasPortal.durationLabel}
+                      {saasPortal.checklist.length} Verification Checks &bull;{' '}
+                      {saasPortal.durationLabel}
                     </span>
                   </div>
                 </div>
@@ -451,7 +508,10 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <span className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-[#5A5D6A] block mb-2">
                       CORE ARCHITECTURE STACK
                     </span>
-                    <ul aria-label="Technology stack" className="flex flex-wrap gap-1.5 list-none m-0 p-0">
+                    <ul
+                      aria-label="Technology stack"
+                      className="flex flex-wrap gap-1.5 list-none m-0 p-0"
+                    >
                       {eventSpine.stack.map((tech) => (
                         <li
                           key={tech}
@@ -473,7 +533,8 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       <span className="text-[#C83E1B]">&rarr;</span>
                     </Link>
                     <span className="font-mono text-[12px] text-[#5A5D6A]">
-                      {eventSpine.checklist.length} Verification Checks &bull; {eventSpine.durationLabel}
+                      {eventSpine.checklist.length} Verification Checks &bull;{' '}
+                      {eventSpine.durationLabel}
                     </span>
                   </div>
                 </div>
@@ -503,7 +564,8 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                 Matching the Blueprint to the Constraint.
               </h2>
               <p className="font-sans text-[14.5px] leading-[1.65] text-[#A6A9B6]">
-                Comparing reference architectures across real-world business constraints, primary bottleneck resolutions, and verification gating.
+                Comparing reference architectures across real-world business constraints, primary
+                bottleneck resolutions, and verification gating.
               </p>
             </div>
 
@@ -512,10 +574,18 @@ export default function BlueprintsIndexPage(): React.ReactElement {
               <table className="w-full text-left border-collapse text-[13px]">
                 <thead>
                   <tr className="border-b border-[#242731] bg-[#0A0A0C]/60 text-[#8C90A0] font-mono text-[11px] font-bold uppercase tracking-wider">
-                    <th scope="col" className="py-3.5 px-4 sm:px-6">BLUEPRINT</th>
-                    <th scope="col" className="py-3.5 px-4 sm:px-6">PRIMARY BOTTLENECK SOLVED</th>
-                    <th scope="col" className="py-3.5 px-4 sm:px-6">KEY GOVERNANCE / RELIABILITY GATE</th>
-                    <th scope="col" className="py-3.5 px-4 sm:px-6">RECOMMENDED STACK</th>
+                    <th scope="col" className="py-3.5 px-4 sm:px-6">
+                      BLUEPRINT
+                    </th>
+                    <th scope="col" className="py-3.5 px-4 sm:px-6">
+                      PRIMARY BOTTLENECK SOLVED
+                    </th>
+                    <th scope="col" className="py-3.5 px-4 sm:px-6">
+                      KEY GOVERNANCE / RELIABILITY GATE
+                    </th>
+                    <th scope="col" className="py-3.5 px-4 sm:px-6">
+                      RECOMMENDED STACK
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#242731] text-[#E2E2E8]">
@@ -613,23 +683,18 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     Need a Blueprint Tailored to Your Stack?
                   </h2>
                   <p className="font-sans text-[14px] leading-[1.6] text-[#3F414A] max-w-md">
-                    Share your current topology, latency constraints, or AI governance requirements directly with our principal engineers.
+                    Share your current topology, latency constraints, or AI governance requirements
+                    directly with our principal engineers.
                   </p>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <DiscussButton source="blueprints" variant="ink" />
                   <Link
-                    href="/contact?intent=audit"
-                    className="bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-5 py-3 rounded-[2px] font-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <span>Start a Technical Conversation</span>
-                    <span className="text-[#C83E1B]">&rarr;</span>
-                  </Link>
-                  <Link
-                    href="/projects"
+                    href="/work"
                     className="bg-[#FFFFFF] hover:bg-[#F9F9FB] text-[#0A0A0C] border border-[#E2E2E8] hover:border-[#0A0A0C] px-5 py-3 rounded-[2px] font-sans text-[13px] font-semibold transition-colors cursor-pointer"
                   >
-                    Explore Flagship Projects
+                    See our work
                   </Link>
                 </div>
               </div>

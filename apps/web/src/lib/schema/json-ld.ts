@@ -14,6 +14,7 @@ import {
   BRAND_TAGLINE,
 } from '@/lib/brand';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/content/service-pages';
+import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER_E164 } from '@/lib/site-config';
 
 export interface ContactPointJsonLd {
@@ -230,6 +231,7 @@ export function generateBlueprintsCatalogJsonLd(): Record<string, unknown> {
 
 export function generateServicesJsonLd(): Record<string, unknown> {
   const baseUrl = SITE_URL;
+  const services = SERVICE_GROUPS.flatMap((g) => g.services.map((svc) => ({ group: g, svc })));
 
   return {
     '@context': 'https://schema.org',
@@ -238,83 +240,32 @@ export function generateServicesJsonLd(): Record<string, unknown> {
         '@type': 'WebPage',
         '@id': `${baseUrl}/services#webpage`,
         url: `${baseUrl}/services`,
-        name: 'Disciplines We Own & Deliver | WTFearB',
+        name: 'Services: look into your what if | WTFearB',
         description:
-          'Software, AI and systems engineering shaped around real business problems. Disciplines: Governed AI, Custom Software, SaaS Portals, Distributed Systems, Workflow Automation, and Technical Strategy.',
+          'Websites, apps, MVPs, prototypes, management systems, AI automation, AI agents, white-label and SaaS products, search and AI visibility, and technical support and maintenance.',
         isPartOf: {
           '@id': `${baseUrl}/#website`,
         },
         breadcrumb: {
           '@type': 'BreadcrumbList',
           itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: `${baseUrl}/`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Services',
-              item: `${baseUrl}/services`,
-            },
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+            { '@type': 'ListItem', position: 2, name: 'Services', item: `${baseUrl}/services` },
           ],
         },
       },
       {
         '@type': 'ItemList',
-        '@id': `${baseUrl}/services#disciplines`,
-        name: 'Engineering Disciplines We Own & Deliver',
-        itemListElement: [
-          {
-            '@type': 'Service',
-            position: 1,
-            name: 'Governed AI Engineering & RAG Systems',
-            url: `${baseUrl}/services#ai-engineering`,
-            description:
-              'AI agents, retrieval and knowledge workflows designed around useful business tasks, evidence and appropriate human oversight.',
-          },
-          {
-            '@type': 'Service',
-            position: 2,
-            name: 'Custom Software & Systems Engineering',
-            url: `${baseUrl}/services#custom-software`,
-            description:
-              'Purpose-built applications and internal systems shaped around the way teams actually work.',
-          },
-          {
-            '@type': 'Service',
-            position: 3,
-            name: 'SaaS & Enterprise B2B Portals',
-            url: `${baseUrl}/services#saas-b2b`,
-            description:
-              'Customer-facing products and portals with thoughtful access boundaries and maintainable foundations.',
-          },
-          {
-            '@type': 'Service',
-            position: 4,
-            name: 'Backend & Distributed Event Pipelines',
-            url: `${baseUrl}/services#backend-distributed`,
-            description:
-              'Backend services, event flows and integrations that keep connected applications working together.',
-          },
-          {
-            '@type': 'Service',
-            position: 5,
-            name: 'Workflow Automation & System Integrations',
-            url: `${baseUrl}/services#workflow-automation`,
-            description:
-              'Connect repetitive processes and reduce manual handoffs across the tools a business already uses.',
-          },
-          {
-            '@type': 'Service',
-            position: 6,
-            name: 'Architecture & Technical Consulting',
-            url: `${baseUrl}/services#architecture-consulting`,
-            description: 'Make informed technical decisions before committing to a build.',
-          },
-        ],
+        '@id': `${baseUrl}/services#list`,
+        name: 'WTFearB services',
+        itemListElement: services.map(({ group, svc }, i) => ({
+          '@type': 'Service',
+          position: i + 1,
+          name: svc.name,
+          url: svc.page ? `${baseUrl}${svc.page}` : `${baseUrl}/services#${group.id}`,
+          description: svc.whatYouGet,
+          provider: { '@id': `${baseUrl}/#organization` },
+        })),
       },
     ],
   };
@@ -330,9 +281,8 @@ export function generateAboutJsonLd(): Record<string, unknown> {
         '@type': 'AboutPage',
         '@id': `${baseUrl}/about#webpage`,
         url: `${baseUrl}/about`,
-        name: 'About WTFearB — Studio Monograph & Operating Architecture',
-        description:
-          'WTFearB is a principal-led Product and AI Engineering Studio built for teams solving complex operational and technical problems—without agency bloat or fragile AI wrappers.',
+        name: 'About WTFearB (What The Fear Brains)',
+        description: BRAND_SUMMARY,
         isPartOf: {
           '@id': `${baseUrl}/#website`,
         },

@@ -4,9 +4,9 @@
  * blueprint, project, playbook, and comparison slugs mapped strictly on the server.
  */
 
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
-import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 
 export interface OgCardSpec {
   readonly slug: string;
@@ -18,57 +18,69 @@ export interface OgCardSpec {
 const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'home',
-    title: 'Ship Governed AI Agents & Production Software in Weekly Sprints',
-    badge: 'PRODUCT & AI ENGINEERING STUDIO',
-    duration: '2-Week Rapid Sprints · 100% IP Ownership',
+    title: "Make 'what if' work.",
+    badge: 'WTFEARB · WHAT THE FEAR BRAINS',
+    duration: 'AI automation · AI agents · Websites, apps and MVPs',
   },
   {
     slug: 'services',
-    title: 'Custom AI Workflow Automation, Agentic AI & SaaS Engineering',
-    badge: 'SERVICES & CAPABILITIES',
-    duration: 'Milestone-Scoped · 100% Client IP',
+    title: 'Look into your what if: build, automate, grow visibility, support',
+    badge: 'SERVICES',
+    duration: 'From questions to solutions, including maintenance',
+  },
+  {
+    slug: 'work',
+    title: 'Work that speaks through execution',
+    badge: 'CLIENT WORK AND OUR PRODUCTS',
+    duration: 'Each project labelled, with languages and links',
   },
   {
     slug: 'blueprints',
-    title: 'Observable Reference Architectures & Engineering Blueprints',
+    title: 'Engineering Blueprints: principles and reference architectures',
     badge: 'ENGINEERING BLUEPRINTS',
-    duration: 'Schema, Eval & Replay Gates',
+    duration: 'The engineering depth behind our work',
   },
   {
     slug: 'projects',
-    title: '10 Flagship AI, ERP, Voice & SaaS Engineering Platforms',
-    badge: 'SYSTEMS PORTFOLIO',
-    duration: 'Reference Architectures & Live Platforms',
+    title: 'Work that speaks through execution',
+    badge: 'CLIENT WORK AND OUR PRODUCTS',
+    duration: 'Each project labelled, with languages and links',
   },
   {
     slug: 'about',
-    title: 'Principal-Led Product & AI Engineering Studio',
-    badge: 'STUDIO & METHODOLOGY',
-    duration: 'Make "What If" Work',
+    title: 'Why WTFearB exists: the fear behind every what if',
+    badge: 'ABOUT',
+    duration: 'Hyderabad, India',
   },
   {
     slug: 'contact',
-    title: 'Engage WTFearB Principal Systems Engineers',
-    badge: 'DIRECT TECHNICAL SCOPING',
-    duration: 'hello@wtfearb.tech · Direct Response',
+    title: 'Discuss your what if',
+    badge: 'CONTACT',
+    duration: 'WhatsApp · Email · 30-minute call',
   },
   {
     slug: 'audit',
-    title: 'Architecture Review & Technical Bottleneck Diagnosis',
-    badge: 'ARCHITECTURE AUDIT',
-    duration: 'Deterministic Scoping · Senior Pod',
+    title: 'Discuss your what if',
+    badge: 'CONTACT',
+    duration: 'WhatsApp · Email · 30-minute call',
+  },
+  {
+    slug: 'insights',
+    title: 'Insights: buyer guides and technical playbooks',
+    badge: 'INSIGHTS',
+    duration: 'Plain answers to the questions buyers ask',
   },
   {
     slug: 'playbooks',
-    title: 'Principal Engineering Playbooks & Technical Guides',
-    badge: 'ENGINEERING PLAYBOOKS',
-    duration: 'RAG Governance, RLS & Modernization',
+    title: 'Insights: buyer guides and technical playbooks',
+    badge: 'INSIGHTS',
+    duration: 'Plain answers to the questions buyers ask',
   },
   {
     slug: 'compare',
-    title: 'Architectural Tradeoffs & Engagement Comparisons',
-    badge: 'COMPARISON MATRICES',
-    duration: 'WTFearB Pods vs Legacy Options',
+    title: 'Comparisons: your options, side by side',
+    badge: 'COMPARISONS',
+    duration: 'Trade-offs in plain words',
   },
 ];
 
