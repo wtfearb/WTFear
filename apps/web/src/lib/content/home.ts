@@ -40,7 +40,7 @@ export interface ProblemTile {
 
 export const PROBLEMS = {
   heading: 'From frustrated problems to structured solutions.',
-  intro: 'Most people who reach out are stuck on one of these. Find yours.',
+  intro: 'Find the one that sounds like you.',
   tiles: [
     {
       title: 'Digital visibility',
@@ -70,7 +70,7 @@ export const PROBLEMS = {
       title: 'Custom SaaS MVPs',
       frustration: '\u201cI have a product idea and no team to build the first version.\u201d',
       solution:
-        'A focused first version with the core features, ready for real users and built to grow.',
+        'A first version with the features that matter most, ready for real users.',
       href: '/services#build',
     },
     {
@@ -109,7 +109,7 @@ export const CAPABILITIES = {
     {
       name: 'AI engineering and agents',
       what: 'Assistants that answer, sort and act inside the tools you already use, with a person approving what matters.',
-      forWho: 'Teams drowning in repeat questions, tickets or leads.',
+      forWho: 'Teams answering the same questions, tickets or leads all day.',
       example:
         'A WhatsApp assistant that answers common questions and hands the rest to your staff.',
       firstStep: 'A short call to pick one task worth automating first.',
@@ -125,7 +125,7 @@ export const CAPABILITIES = {
     },
     {
       name: 'SaaS and B2B applications',
-      what: 'Products other businesses pay for: accounts, billing, dashboards and admin, built to scale.',
+      what: 'Products other businesses pay for: accounts, billing, dashboards and admin.',
       forWho: 'Founders turning an idea or a service into a product.',
       example: 'A first version with sign-up, payments and the one feature customers pay for.',
       firstStep: 'Agree the smallest version that proves the idea.',
@@ -133,7 +133,7 @@ export const CAPABILITIES = {
     },
     {
       name: 'Backend and data systems',
-      what: 'The parts users never see: databases, APIs, payments and integrations that keep working under load.',
+      what: 'The parts users never see: databases, APIs, payments and the links between your tools.',
       forWho: 'Apps that are slow, fragile or hard to change.',
       example: 'Payments, printing and WhatsApp updates tied into one reliable order flow.',
       firstStep: 'A review of what you have and where it breaks.',
@@ -141,7 +141,7 @@ export const CAPABILITIES = {
     },
     {
       name: 'Workflow automation and integrations',
-      what: 'Your tools talking to each other, so data moves on its own and nothing falls through the cracks.',
+      what: 'Your tools talking to each other, so data moves on its own instead of by copy and paste.',
       forWho: 'Teams doing the same copy-paste work every day.',
       example: 'An Instagram comment that turns into a DM and a checkout link within seconds.',
       firstStep: 'List the three tasks your team repeats most.',
@@ -166,7 +166,7 @@ export const APPROACH = {
   steps: [
     {
       title: 'We connect and understand your problem.',
-      detail: 'We listen first: your business, your customers and where it hurts today.',
+      detail: 'We listen first: your business, your customers and what is slowing you down.',
     },
     {
       title: 'We research and plan around your interests.',
@@ -175,7 +175,7 @@ export const APPROACH = {
     {
       title: 'We deliver faster.',
       detail:
-        'Small, working pieces early and often, so you see progress instead of waiting for a big reveal.',
+        'Small, working pieces early and often, so you see progress as it happens, not only at the end.',
     },
     {
       title: 'We maintain it.',

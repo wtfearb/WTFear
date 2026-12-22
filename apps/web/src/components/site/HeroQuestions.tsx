@@ -59,7 +59,7 @@ export function HeroQuestions({ questions }: { questions: readonly string[] }): 
       onMouseLeave={() => setHovered(false)}
     >
       <div className="mb-1 flex items-center justify-between gap-4">
-        <p className="eyebrow m-0">Questions we hear every week</p>
+        <p className="eyebrow m-0">Questions people bring us</p>
         <button
           type="button"
           onClick={() => setStopped((v) => !v)}
