@@ -121,8 +121,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             (typeof meta?.engagementTrack === 'string' && meta.engagementTrack.trim()) ||
             'Full-Stack Audit'
           ).slice(0, 80);
-    const isSupportRequest =
-      rawDomains.length > 0 ? rawDomains.includes('support') : /\bsupport\b/i.test(rawFocusArea);
+    // Only the popup's support topic routes a lead to the support inbox.
+    const isSupportRequest = rawDomains.includes('support');
 
     const rawSystemStage = (
       (typeof body.systemStage === 'string' && body.systemStage.trim()) ||

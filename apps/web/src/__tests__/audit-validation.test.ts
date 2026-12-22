@@ -120,8 +120,10 @@ describe('POST /api/audit validation & booking contract', () => {
     expect(padded.leadScore).toBe(plain.leadScore);
   });
 
-  it('does not treat a free-text topic that only mentions "supported" as a support request', async () => {
-    await POST(makeAuditRequest({ email: 'c@acme.io', focusArea: 'Supported payment gateways' }));
+  it('routes to support only when the support topic is chosen, not on free text', async () => {
+    await POST(
+      makeAuditRequest({ email: 'c@acme.io', focusArea: 'Support our data pipeline costs' })
+    );
     const call = sendAuditEmailsMock.mock.calls[0] as unknown as [Record<string, unknown>];
     expect(call[0].isSupport).toBe(false);
   });
