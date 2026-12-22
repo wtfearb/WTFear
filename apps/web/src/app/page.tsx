@@ -5,7 +5,6 @@ import { Faq } from '@/components/site/Faq';
 import { FearName } from '@/components/site/FearName';
 import { FinalCall } from '@/components/site/FinalCall';
 import { HeroPile } from '@/components/site/HeroPile';
-import { Illus } from '@/components/site/Illus';
 import { ProblemRows } from '@/components/site/ProblemRows';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
@@ -49,6 +48,7 @@ export default function HomePage(): React.ReactElement {
               <h1 id="hero-title" style={{ marginTop: 20 }}>
                 Make <span className="accent">&lsquo;What If&rsquo;</span> Work.
               </h1>
+              <p className="offer">{HERO.offer}</p>
               <p className="lede">
                 {HERO.agenda} {HERO.lede}
               </p>
@@ -171,9 +171,9 @@ export default function HomePage(): React.ReactElement {
                   <span>Live</span>
                 </p>
                 <ol className="flowline" aria-label="The five parts of the system">
-                  {FLOW.map((f) => (
+                  {FLOW.map((f, i) => (
                     <li key={f}>
-                      <span className={f === 'Kitchen' ? 'on' : undefined}>{f}</span>
+                      <span className={i === 0 ? 'on' : undefined}>{f}</span>
                     </li>
                   ))}
                 </ol>
@@ -236,7 +236,6 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">What we can build</span>
                 <h2 id="cap-title" className="h2">
                   {CAPABILITIES.heading}
                   <br />
@@ -245,46 +244,17 @@ export default function HomePage(): React.ReactElement {
               </div>
               <p className="side-note">{CAPABILITIES.subline}</p>
             </div>
-            <div className="cap-grid">
-              <aside className="scope" aria-label="What every project gets">
-                <p className="scope-title">Every project, any size</p>
-                <Illus name="layers" variant="dark" className="illus-dark" />
-                <ul>
-                  {CAPABILITIES.scope.map((s) => (
-                    <li key={s.title}>
-                      <Illus name={s.illus} variant="icon" className="scope-icon" />
-                      <div>
-                        <b>{s.title}</b>
-                        <span>{s.detail}</span>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-                <p className="scope-foot">One team plans it, builds it and supports it.</p>
-              </aside>
-              <ul className="cards c2">
-                {CAPABILITIES.items.map((c) => (
-                  <li key={c.label} className="card cap">
-                    <div className="cap-head">
-                      <div>
-                        <span className="label">{c.label}</span>
-                        <h3 className="h3">{c.title}</h3>
-                      </div>
-                      <Illus name={c.illus} className="cap-thumb" />
-                    </div>
+            <ul className="cap-list">
+              {CAPABILITIES.items.map((c) => (
+                <li key={c.label} className="cap-row">
+                  <div className="cap-name">
+                    <span className="label">{c.label}</span>
+                    <h3 className="h3">{c.title}</h3>
+                  </div>
+                  <div className="cap-body">
                     <p>{c.what}</p>
-                    <dl>
-                      <dt>For</dt>
-                      <dd>{c.forWho}</dd>
-                      <dt>For example</dt>
-                      <dd>{c.example}</dd>
-                    </dl>
-                    <p className="tags">
-                      {c.tags.map((t) => (
-                        <span key={t} className="tag">
-                          {t}
-                        </span>
-                      ))}
+                    <p className="cap-for">
+                      <b>For</b> {c.forWho}
                     </p>
                     <div className="foot-row">
                       <DiscussButton
@@ -297,10 +267,10 @@ export default function HomePage(): React.ReactElement {
                         Service details<span className="visually-hidden">: {c.label}</span>
                       </Link>
                     </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
+                  </div>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
@@ -314,7 +284,6 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">How a project runs</span>
                 <h2 id="process-title" className="h2">
                   {PROCESS.heading}
                 </h2>
@@ -330,7 +299,6 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">Ways to work together</span>
                 <h2 id="engage-title" className="h2">
                   {ENGAGEMENT.heading}
                 </h2>
@@ -338,17 +306,15 @@ export default function HomePage(): React.ReactElement {
               <p className="side-note">{ENGAGEMENT.intro}</p>
             </div>
             <div className="engage">
-              <ul className="options">
-                {ENGAGEMENT.options.map((o, i) => (
-                  <li key={o.name} className={`opt${i === 3 ? ' mark' : ''}`}>
-                    <h3>
-                      {o.kicker}
-                      <small>{o.name}</small>
-                    </h3>
+              <ol className="engage-rows">
+                {ENGAGEMENT.options.map((o) => (
+                  <li key={o.name}>
+                    <h3>{o.kicker}</h3>
+                    <span className="engage-name">{o.name}</span>
                     <p>{o.bestFor}</p>
                   </li>
                 ))}
-              </ul>
+              </ol>
               <aside className="summary" aria-labelledby="pricing-title">
                 <p className="summary-title" id="pricing-title">
                   How pricing works

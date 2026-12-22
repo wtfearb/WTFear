@@ -3039,3 +3039,180 @@
     animation: none;
   }
 }
+
+/* ---------- red team round 2 (2026-12-22): fewer boxes, plainer offer ---------- */
+/* Hero: the plain offer under the brand line. */
+.hero .offer {
+  margin: 18px 0 0;
+  max-width: 34rem;
+  font: 700 clamp(1.125rem, 1rem + 0.5vw, 1.375rem) / 1.35 var(--sans);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero .offer + .lede {
+  margin-top: 10px;
+}
+
+/* Section notes: reading font, no box. */
+.side-note {
+  border: 0;
+  padding: 0;
+  max-width: 34rem;
+  font: 400 17px / 1.6 var(--sans);
+  color: var(--muted);
+}
+
+/* Restaurant flow: the order's path as steps with arrows, not tabs. */
+.flowline {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 18px;
+}
+.flowline li {
+  position: relative;
+}
+.flowline span,
+.flowline span.on {
+  border: 0;
+  border-bottom: 2px solid var(--dark-line);
+  background: none;
+  padding: 4px 0 8px;
+  text-align: left;
+  font: 600 12px / 1.3 var(--mono);
+  color: var(--dark-muted);
+  cursor: default;
+}
+.flowline span.on {
+  border-bottom-color: var(--accent);
+  color: #fff;
+}
+.flowline li:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -15px;
+  top: 3px;
+  font-size: 12px;
+  color: var(--dark-muted);
+}
+@keyframes flow-step {
+  0% {
+    background: none;
+    border-color: var(--dark-line);
+    color: var(--dark-muted);
+  }
+  45%,
+  100% {
+    background: none;
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+
+/* Services: a list of six rows, name on the left, what it is on the right. */
+.cap-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.cap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px 48px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.cap-name .label {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 13px / 1.3 var(--sans);
+  color: var(--accent);
+}
+.cap-name .h3 {
+  margin: 0;
+}
+.cap-body p {
+  margin: 0;
+  color: var(--ink-2);
+}
+.cap-body .cap-for {
+  margin-top: 8px;
+  color: var(--muted);
+}
+.cap-body .cap-for b {
+  color: var(--ink);
+  font-weight: 600;
+}
+.cap-body .foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin-top: 8px;
+}
+
+/* Ways to work together: rows, no cards. */
+.engage-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.engage-rows li {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 4px 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid var(--line);
+}
+.engage-rows h3 {
+  margin: 0;
+  font: 700 18px / 1.3 var(--sans);
+}
+.engage-rows .engage-name {
+  grid-column: 1;
+  font: 400 14px / 1.4 var(--sans);
+  color: var(--muted);
+}
+.engage-rows p {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  margin: 0;
+  color: var(--ink-2);
+}
+@media (max-width: 900px) {
+  .engage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .summary {
+    position: static;
+  }
+}
+@media (max-width: 640px) {
+  .cap-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding: 22px 0;
+  }
+  .engage-rows li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .engage-rows p {
+    grid-column: 1;
+    grid-row: auto;
+    margin-top: 6px;
+  }
+  .side-note {
+    font-size: 16px;
+  }
+  .flowline {
+    gap: 14px;
+  }
+  .flowline span,
+  .flowline span.on {
+    font-size: 11px;
+  }
+  .flowline li:not(:last-child)::after {
+    right: -12px;
+  }
+}

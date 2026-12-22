@@ -5,7 +5,7 @@
  * Nothing here is a client claim: proof lives in lib/content/work.ts.
  */
 import type { IllusKey } from '../illus';
-import type { DiscussDomainId } from './discuss';
+import { DISCUSS_REPLY_TIME, type DiscussDomainId } from './discuss';
 
 export const HERO = {
   headline: 'Make \u2018What If\u2019 Work.',
@@ -13,7 +13,9 @@ export const HERO = {
   lede: 'Bring us the question that\u2019s holding you back, in your own words.',
   secondaryLabel: 'See our work',
   secondaryHref: '/work',
-  reply: 'Serves Hyderabad. Priced by scope, agreed on a 30-minute call.',
+  /** The plain offer under the headline: what we do, for whom, where. */
+  offer: 'Websites, automations and custom software for businesses in Hyderabad.',
+  reply: `We usually reply within ${DISCUSS_REPLY_TIME}. Priced by scope, agreed on a 30-minute call.`,
 } as const;
 
 /**
