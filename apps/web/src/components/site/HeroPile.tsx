@@ -10,12 +10,20 @@ const FIRST_MS = 1200;
 const N = HERO_QUESTIONS.length;
 
 /** Where card `i` sits when `top` is the card on top of the pile. */
-function posOf(i: number, top: number): 'top' | 'under-1' | 'under-2' | 'out' {
+type Pos = 'top' | 'under-1' | 'under-2' | 'gone' | 'waiting';
+
+/**
+ * Where a card sits, counted back from the newest. Like a toast stack: the newest question is
+ * in front, the two before it sit behind, the one before those fades out at the back, and the
+ * rest wait, unseen, above the pile until it is their turn to drop onto the front.
+ */
+function posOf(i: number, top: number): Pos {
   const d = (top - i + N) % N;
   if (d === 0) return 'top';
   if (d === 1) return 'under-1';
   if (d === 2) return 'under-2';
-  return 'out';
+  if (d === 3) return 'gone';
+  return 'waiting';
 }
 
 /**
@@ -126,7 +134,7 @@ export function HeroPile(): React.ReactElement {
       <noscript>
         <style>
           {
-            '.pile-slot{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.pile-list{gap:12px}.pile-ctrl{display:none}'
+            '.pile-slot{grid-area:auto!important;opacity:1!important;visibility:visible!important;transform:none!important}.pile-list{gap:12px}.pile-ctrl{display:none}.pile-card>*{visibility:visible!important}'
           }
         </style>
       </noscript>

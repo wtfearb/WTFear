@@ -2476,20 +2476,16 @@
 .pile-list {
   list-style: none;
   margin: 0;
-  padding: 0 0 18px;
+  /* Room for the two cards behind (14px each) and the shadow. */
+  padding: 0 0 40px;
   display: grid;
 }
+/* Modelled on a toast stack (Sonner): each card behind sits 14px lower and 5% smaller,
+   scaled from its bottom edge so exactly 14px of it shows. No tilt, no bounce. */
 .pile-slot {
   grid-area: 1 / 1;
-  --tilt: -2deg;
-  transition: transform 520ms cubic-bezier(0.2, 0.9, 0.25, 1.05), opacity 320ms ease-out, visibility
-    0s linear;
-}
-.pile-slot:nth-child(even) {
-  --tilt: 2.5deg;
-}
-.pile-slot:nth-child(3n) {
-  --tilt: -1deg;
+  transform-origin: 50% 100%;
+  transition: transform 400ms ease, opacity 400ms ease, visibility 0s;
 }
 .pile-slot[data-pos="top"] {
   z-index: 3;
@@ -2497,19 +2493,27 @@
 }
 .pile-slot[data-pos="under-1"] {
   z-index: 2;
-  transform: translateY(9px) rotate(var(--tilt)) scale(0.97);
+  transform: translateY(14px) scale(0.95);
 }
 .pile-slot[data-pos="under-2"] {
   z-index: 1;
-  transform: translateY(18px) rotate(calc(var(--tilt) * -1)) scale(0.94);
-  opacity: 0.7;
+  transform: translateY(28px) scale(0.9);
 }
-.pile-slot[data-pos="out"] {
-  z-index: 4;
+/* The oldest slips further back and fades, behind everything. */
+.pile-slot[data-pos="gone"] {
+  z-index: 0;
+  transform: translateY(42px) scale(0.85);
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-70px) rotate(var(--tilt));
-  transition: opacity 200ms ease-out, visibility 0s linear 200ms, transform 0s linear 200ms;
+  transition: transform 400ms ease, opacity 400ms ease, visibility 0s linear 400ms;
+}
+/* Waiting above, unseen; moved there instantly, then dropped onto the front. */
+.pile-slot[data-pos="waiting"] {
+  z-index: 4;
+  transform: translateY(-20px);
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
 }
 .pile-card {
   height: 100%;
@@ -2517,7 +2521,7 @@
   border: 1px solid var(--line);
   border-radius: 12px;
   padding: 18px 20px;
-  box-shadow: 0 1px 0 var(--line);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 .pile-slot:not([data-pos="top"]) .pile-card > * {
   visibility: hidden;
