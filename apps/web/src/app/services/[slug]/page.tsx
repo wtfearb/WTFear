@@ -1,13 +1,24 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
+import { Faq } from '@/components/site/Faq';
+import { FinalCall } from '@/components/site/FinalCall';
 import { HOW_WE_WORK, SERVICE_PAGES, SERVICE_PAGES_BY_SLUG } from '@/lib/content/service-pages';
 import { generateServicePageJsonLd } from '@/lib/schema/json-ld';
-import { SITE_URL, STUDIO_EMAIL, WHATSAPP_URL } from '@/lib/site-config';
+import { SITE_URL, WHATSAPP_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export const dynamicParams = false;
+
+/** Which popup domain each service page pre-selects. */
+const DOMAIN_BY_SLUG: Readonly<Record<string, string>> = {
+  'ai-agents': 'ai-agents',
+  'ai-automation': 'ai-automation',
+  'mvp-development': 'mvp',
+  'website-development': 'website',
+};
 
 export function generateStaticParams(): { slug: string }[] {
   return SERVICE_PAGES.map((s) => ({ slug: s.slug }));
@@ -56,8 +67,16 @@ export default async function ServiceDetailPage({
   const jsonLd = generateServicePageJsonLd(page);
   const otherServices = SERVICE_PAGES.filter((s) => s.slug !== page.slug);
 
+  const domains = DOMAIN_BY_SLUG[page.slug] ? [DOMAIN_BY_SLUG[page.slug]] : [];
+  const updatedLabel = new Date(`${page.updated}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
+    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
       <script
         type="application/ld+json"
         // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from our own content, with < escaped
@@ -65,210 +84,153 @@ export default async function ServiceDetailPage({
       />
       <Header />
 
-      <main className="flex-1 py-12 md:py-20">
-        <article className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
-          <nav
-            className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/" className="hover:text-[var(--color-ink-primary)]">
-              Home
-            </Link>
-            <span className="mx-2" aria-hidden="true">
-              /
-            </span>
-            <Link href="/services" className="hover:text-[var(--color-ink-primary)]">
-              Services
-            </Link>
-            <span className="mx-2" aria-hidden="true">
-              /
-            </span>
-            <span className="font-bold text-[var(--color-ink-primary)]" aria-current="page">
-              {page.h1}
-            </span>
-          </nav>
+      <main id="main-content" className="flex-1">
+        <article>
+          <header className="pt-10 md:pt-16">
+            <div className="wrap">
+              <nav aria-label="Breadcrumb" className="mb-10 text-[0.9375rem]">
+                <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[var(--color-body)]">
+                  <li>
+                    <Link href="/services" className="link-underline ring-brand">
+                      Services
+                    </Link>
+                    <span aria-hidden="true"> /</span>
+                  </li>
+                  <li aria-current="page" className="text-[var(--color-ink)]">
+                    {page.name}
+                  </li>
+                </ol>
+              </nav>
+              <h1 className="display-xl m-0 max-w-[16ch]">{page.h1}</h1>
+              <p className="lede m-0 mt-6 max-w-[48ch]">{page.lead}</p>
+              <p className="m-0 mt-4 text-[0.9375rem] text-[var(--color-body)]">
+                By WTFearB · Updated <time dateTime={page.updated}>{updatedLabel}</time>
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <DiscussButton source={`service-${page.slug}`} domains={domains} size="lg" />
+                <a
+                  href={WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline ring-brand text-[1.0625rem] font-semibold"
+                >
+                  Message us on WhatsApp
+                </a>
+              </div>
+            </div>
+          </header>
 
-          <h1 className="max-w-4xl text-3xl font-bold tracking-tight sm:text-5xl">{page.h1}</h1>
-          <p className="mt-5 max-w-3xl border-l-2 border-[var(--color-accent-signal)] pl-4 text-base leading-relaxed text-[var(--color-ink-secondary)] sm:text-lg">
-            {page.lead}
-          </p>
+          <section aria-label="Fit and deliverables" className="section">
+            <div className="wrap grid grid-cols-1 gap-12 md:grid-cols-2">
+              <div className="border-t-2 border-[var(--color-ink)] pt-6">
+                <h2 className="display-md m-0">{page.goodFitHeading}</h2>
+                <ul className="prose-body m-0 mt-5 flex flex-col gap-3 pl-5">
+                  {page.goodFit.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border-t-2 border-[var(--color-ink)] pt-6">
+                <h2 className="display-md m-0">What you get</h2>
+                <ul className="prose-body m-0 mt-5 flex flex-col gap-3 pl-5">
+                  {page.whatYouGet.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </section>
 
-          <p className="mt-4 font-mono text-xs text-[var(--color-ink-muted)]">
-            By WTFearB · Updated{' '}
-            <time dateTime={page.updated}>
-              {new Date(`${page.updated}T00:00:00Z`).toLocaleDateString('en-GB', {
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric',
-                timeZone: 'UTC',
-              })}
-            </time>
-          </p>
+          <section aria-labelledby="service-process" className="section on-night">
+            <div className="wrap">
+              <h2 id="service-process" className="display-lg m-0">
+                From questions to solutions
+              </h2>
+              <ol className="m-0 mt-12 grid list-none grid-cols-1 p-0 md:grid-cols-2 lg:grid-cols-4">
+                {HOW_WE_WORK.map((s, i) => (
+                  <li
+                    key={s.step}
+                    className="flex flex-col gap-3 border-t border-[#52525B] py-6 md:pr-6"
+                  >
+                    <span className="text-[0.875rem] font-bold uppercase tracking-[0.08em] text-[#A1A1AA]">
+                      Step {i + 1}
+                    </span>
+                    <h3 className="m-0 text-[1.25rem] font-bold">{s.step}</h3>
+                    <p className="m-0 text-[1rem] leading-relaxed text-[var(--color-night-body)]">
+                      {s.detail}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </section>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center bg-[var(--color-accent-signal)] px-6 py-3 font-mono text-xs font-semibold text-white transition-colors hover:brightness-110"
-            >
-              Discuss your what if
-            </Link>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center border border-[var(--color-border-hairline)] px-6 py-3 font-mono text-xs font-semibold text-[var(--color-ink-primary)] hover:bg-[var(--color-surface-subtle)]"
-            >
-              Message us on WhatsApp
-            </a>
+          {page.ownProducts.length > 0 ? (
+            <section aria-labelledby="own-products" className="section">
+              <div className="wrap">
+                <h2 id="own-products" className="display-lg m-0">
+                  Built by us
+                </h2>
+                <p className="prose-body m-0 mt-4 max-w-[56ch]">
+                  These are our own products, built and run by WTFearB. They are not client
+                  projects.
+                </p>
+                <ul className="m-0 mt-10 grid list-none grid-cols-1 gap-x-10 p-0 md:grid-cols-2">
+                  {page.ownProducts.map((p) => (
+                    <li
+                      key={p.name}
+                      className="flex flex-col gap-3 border-t border-[var(--color-rule-strong)] py-6"
+                    >
+                      <span className="text-[0.875rem] font-bold">Our product</span>
+                      <h3 className="m-0 text-[1.375rem] font-bold">{p.name}</h3>
+                      <p className="prose-body m-0">{p.what}</p>
+                      <a
+                        href={p.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="link-underline ring-brand text-[1rem] font-semibold"
+                      >
+                        {p.projectPath === '/' ? 'Visit' : 'Try the live demo'}
+                        <span className="sr-only"> of {p.name} (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </section>
+          ) : null}
+
+          <div className="border-t border-[var(--color-rule)]">
+            <Faq items={page.faq} heading={`Questions about ${page.name.toLowerCase()}`} />
           </div>
 
-          <section className="mt-14 grid gap-10 md:grid-cols-2" aria-label="Fit and deliverables">
-            <div>
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">
-                {page.goodFitHeading}
-              </h2>
-              <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[var(--color-ink-secondary)]">
-                {page.goodFit.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--color-accent-signal)]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h2 className="text-xl font-bold tracking-tight sm:text-2xl">What you get</h2>
-              <ul className="mt-4 space-y-3 text-[15px] leading-relaxed text-[var(--color-ink-secondary)]">
-                {page.whatYouGet.map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <span
-                      className="mt-2 h-1.5 w-1.5 shrink-0 bg-[var(--color-accent-signal)]"
-                      aria-hidden="true"
-                    />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </section>
-
-          <section className="mt-14" aria-labelledby="how-we-work">
-            <h2 id="how-we-work" className="text-xl font-bold tracking-tight sm:text-2xl">
-              From your question to a working solution
-            </h2>
-            <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_WE_WORK.map((s, i) => (
-                <li
-                  key={s.step}
-                  className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-5"
-                >
-                  <span className="font-mono text-xs text-[var(--color-accent-signal)]">
-                    0{i + 1}
-                  </span>
-                  <h3 className="mt-1 font-bold">{s.step}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-                    {s.detail}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </section>
-
-          <section className="mt-14" aria-labelledby="own-products">
-            <h2 id="own-products" className="text-xl font-bold tracking-tight sm:text-2xl">
-              Built by us
-            </h2>
-            <p className="mt-2 text-sm text-[var(--color-ink-muted)]">
-              These are our own products, built and run by WTFearB. They are not client projects.
-            </p>
-            <ul className="mt-5 grid gap-4 sm:grid-cols-2">
-              {page.ownProducts.map((p) => (
-                <li
-                  key={p.name}
-                  className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-5"
-                >
-                  <h3 className="font-bold">{p.name}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--color-ink-secondary)]">
-                    {p.what}
-                  </p>
-                  <div className="mt-3 flex gap-4 font-mono text-xs">
-                    {p.projectPath !== '/' && (
-                      <Link
-                        href={p.projectPath}
-                        className="text-[var(--color-accent-signal)] hover:underline"
-                      >
-                        How it is built
-                      </Link>
-                    )}
-                    <a
-                      href={p.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[var(--color-accent-signal)] hover:underline"
+          <nav aria-label="Other services" className="pb-20">
+            <div className="wrap">
+              <h2 className="eyebrow m-0">Other services</h2>
+              <ul className="m-0 mt-4 flex list-none flex-wrap gap-3 p-0">
+                {otherServices.map((s) => (
+                  <li key={s.slug}>
+                    <Link
+                      href={`/services/${s.slug}`}
+                      className="ring-brand inline-flex min-h-[44px] items-center border border-[var(--color-rule-strong)] px-4 font-semibold hover:border-[var(--color-ink)]"
                     >
-                      {p.projectPath === '/' ? 'Visit' : 'Live demo'}
-                      <span className="sr-only"> of {p.name} (opens in a new tab)</span>
-                    </a>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </section>
-
-          <section className="mt-14" aria-labelledby="faq">
-            <h2 id="faq" className="text-xl font-bold tracking-tight sm:text-2xl">
-              Questions people ask about {page.name.toLowerCase()}
-            </h2>
-            <dl className="mt-5 divide-y divide-[var(--color-border-hairline)] border-y border-[var(--color-border-hairline)]">
-              {page.faq.map((f) => (
-                <div key={f.question} className="py-5">
-                  <dt className="font-bold">{f.question}</dt>
-                  <dd className="mt-2 text-[15px] leading-relaxed text-[var(--color-ink-secondary)]">
-                    {f.answer}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <section className="mt-14 border-2 border-[var(--color-ink-primary)] bg-[var(--color-surface-elevated)] p-8">
-            <h2 className="text-xl font-bold">Have a complex problem worth solving?</h2>
-            <p className="mt-2 text-sm text-[var(--color-ink-secondary)]">
-              Tell us your what if. Start with a 30-minute call, or write to{' '}
-              <a href={`mailto:${STUDIO_EMAIL}`} className="underline">
-                {STUDIO_EMAIL}
-              </a>
-              .
-            </p>
-            <Link
-              href="/contact"
-              className="mt-5 inline-flex items-center justify-center bg-[var(--color-accent-signal)] px-6 py-3 font-mono text-xs font-semibold text-white transition-colors hover:brightness-110"
-            >
-              Discuss your what if
-            </Link>
-          </section>
-
-          <nav className="mt-14" aria-label="Other services">
-            <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-ink-muted)]">
-              Other services
-            </h2>
-            <ul className="mt-3 flex flex-wrap gap-3">
-              {otherServices.map((s) => (
-                <li key={s.slug}>
+                      {s.h1}
+                    </Link>
+                  </li>
+                ))}
+                <li>
                   <Link
-                    href={`/services/${s.slug}`}
-                    className="inline-block border border-[var(--color-border-hairline)] px-4 py-2 text-sm hover:bg-[var(--color-surface-subtle)]"
+                    href="/services"
+                    className="ring-brand inline-flex min-h-[44px] items-center border border-[var(--color-rule-strong)] px-4 font-semibold hover:border-[var(--color-ink)]"
                   >
-                    {s.h1}
+                    All services
                   </Link>
                 </li>
-              ))}
-            </ul>
+              </ul>
+            </div>
           </nav>
         </article>
+        <FinalCall source={`service-${page.slug}-final`} />
       </main>
 
       <Footer />

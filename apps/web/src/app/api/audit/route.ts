@@ -1,63 +1,27 @@
-import { NextResponse } from 'next/server';
-import type { NextRequest } from 'next/server';
-import type { LeadTier } from '@wtfear/contracts';
-import {
-  createAuditLead,
-  upsertVisitorSession,
-  recordActivityEvent,
-} from '@/lib/db';
+import { createAuditLead, recordActivityEvent, upsertVisitorSession } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
-import { bookingUrlFor } from '@/lib/site-config';
-import { parseDeviceSummary } from '@/lib/telemetry/ua-parser';
 import {
   checkRateLimit,
   getClientIp,
   parseJsonBodyWithLimit,
   rateLimitExceededResponse,
 } from '@/lib/security/rate-limit';
+import { bookingUrlFor } from '@/lib/site-config';
+import { parseDeviceSummary } from '@/lib/telemetry/ua-parser';
+import type { LeadTier } from '@wtfear/contracts';
+import { NextResponse } from 'next/server';
+import type { NextRequest } from 'next/server';
 
-const RFC_EMAIL_REGEX =
-  /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
-
-const GENERIC_EMAIL_DOMAINS = new Set([
-  'gmail.com',
-  'yahoo.com',
-  'hotmail.com',
-  'outlook.com',
-  'icloud.com',
-  'aol.com',
-  'protonmail.com',
-  'disposable-mail.org',
-]);
-
-const TECHNICAL_KEYWORDS = [
-  'rag',
-  'pydantic',
-  'latency',
-  'postgres',
-  'pgvector',
-  'llm',
-  'agent',
-  'sprint',
-  'hallucination',
-  'hmac',
-  'scale',
-  'fastapi',
-  'next.js',
-  'kafka',
-  'redis',
-  'queue',
-  'drizzle',
-  'neon',
-  'distributed',
-  'rls',
-];
+const RFC_EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
 async function sha256Hash(message: string): Promise<string> {
   const msgBuffer = new TextEncoder().encode(message);
   const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
   const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
+  return hashArray
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('')
+    .slice(0, 32);
 }
 
 function safeDecode(val: string | null): string | undefined {
@@ -98,23 +62,28 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       }
     }
 
-    const rawEmail = typeof body.workEmail === 'string'
-      ? body.workEmail
-      : typeof body.email === 'string'
-      ? body.email
-      : '';
-    const rawBottleneck = typeof body.bottleneckDescription === 'string'
-      ? body.bottleneckDescription
-      : typeof body.systemBottleneck === 'string'
-      ? body.systemBottleneck
-      : typeof body.description === 'string'
-      ? body.description
-      : '';
+    const rawEmail =
+      typeof body.workEmail === 'string'
+        ? body.workEmail
+        : typeof body.email === 'string'
+          ? body.email
+          : '';
+    const rawBottleneck =
+      typeof body.bottleneckDescription === 'string'
+        ? body.bottleneckDescription
+        : typeof body.systemBottleneck === 'string'
+          ? body.systemBottleneck
+          : typeof body.description === 'string'
+            ? body.description
+            : '';
 
-    const rawTimelineStr = typeof body.targetTimeline === 'string' ? body.targetTimeline.trim() : 'immediate';
-    const rawTimeline = (['immediate', 'month', 'within_month', 'exploring'].includes(rawTimelineStr)
-      ? rawTimelineStr
-      : 'immediate') as 'immediate' | 'month' | 'within_month' | 'exploring';
+    const rawTimelineStr =
+      typeof body.targetTimeline === 'string' ? body.targetTimeline.trim() : 'immediate';
+    const rawTimeline = (
+      ['immediate', 'month', 'within_month', 'exploring'].includes(rawTimelineStr)
+        ? rawTimelineStr
+        : 'immediate'
+    ) as 'immediate' | 'month' | 'within_month' | 'exploring';
 
     const meta =
       body.metadata && typeof body.metadata === 'object' && !Array.isArray(body.metadata)
@@ -125,8 +94,17 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       typeof body.companyDomain === 'string'
         ? body.companyDomain
         : typeof body.organization === 'string'
-        ? body.organization
-        : '';
+          ? body.organization
+          : '';
+
+    // Domains chosen in the "Discuss your what if" popup (ids from lib/content/discuss.ts).
+    const rawDomains = Array.isArray(body.domains)
+      ? (body.domains as unknown[])
+          .filter((d): d is string => typeof d === 'string')
+          .map((d) => d.trim().slice(0, 40))
+          .filter(Boolean)
+          .slice(0, 12)
+      : [];
 
     const rawFocusArea = (
       (typeof body.focusArea === 'string' && body.focusArea.trim()) ||
@@ -154,15 +132,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       typeof body.name === 'string'
         ? body.name
         : typeof meta?.name === 'string'
-        ? meta.name
-        : undefined;
+          ? meta.name
+          : undefined;
     const trimmedName = rawName?.trim() || undefined;
 
     // 4. Strict Validation Invariants & Length Caps
     const emailNormalized = rawEmail.trim().toLowerCase();
-    if (!emailNormalized || emailNormalized.length > 254 || !RFC_EMAIL_REGEX.test(emailNormalized)) {
+    if (
+      !emailNormalized ||
+      emailNormalized.length > 254 ||
+      !RFC_EMAIL_REGEX.test(emailNormalized)
+    ) {
       return NextResponse.json(
-        { ok: false, error: 'INVALID_EMAIL', message: 'A valid email address (max 254 chars) is required.' },
+        {
+          ok: false,
+          error: 'INVALID_EMAIL',
+          message: 'A valid email address (max 254 chars) is required.',
+        },
         { status: 400 }
       );
     }
@@ -199,8 +185,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       typeof body.sessionId === 'string'
         ? body.sessionId
         : typeof body.sessionToken === 'string'
-        ? body.sessionToken
-        : req.headers.get('x-session-id') || undefined;
+          ? body.sessionToken
+          : req.headers.get('x-session-id') || undefined;
     const sessionToken = incomingSessionId
       ? incomingSessionId.trim().slice(0, 64)
       : `sid_${crypto.randomUUID().replace(/-/g, '').slice(0, 24)}`;
@@ -211,32 +197,26 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       !Array.isArray(body.calculatorSnapshotJson)
         ? (body.calculatorSnapshotJson as Record<string, unknown>)
         : typeof body.calculatorScope === 'string'
-        ? { scope: body.calculatorScope.slice(0, 200) }
-        : undefined;
+          ? { scope: body.calculatorScope.slice(0, 200) }
+          : undefined;
 
     const domainFromEmail = emailNormalized.split('@')[1] || '';
     const resolvedDomain = (trimmedDomainInput || domainFromEmail).slice(0, 200);
 
-    // 5. Deterministic Lead Scoring & Tier Assignment
-    let leadScore = 0;
-    const isCorporate = !GENERIC_EMAIL_DOMAINS.has(resolvedDomain);
-    leadScore += isCorporate ? 35 : 10;
-
+    // 5. Lead scoring on fit only (plan Phase 1 item 4): what they need, how soon,
+    // and how much they told us. The email provider plays no part. Kept for the
+    // admin view only; never sent back to the browser.
+    let leadScore = 40;
     if (rawTimeline === 'immediate') {
-      leadScore += 35;
+      leadScore += 25;
     } else if (rawTimeline === 'within_month' || rawTimeline === 'month') {
-      leadScore += 20;
+      leadScore += 15;
     } else {
-      leadScore += 10;
+      leadScore += 5;
     }
-
-    const lowerBottleneck = trimmedBottleneck.toLowerCase();
-    let keywordHits = 0;
-    for (const kw of TECHNICAL_KEYWORDS) {
-      if (lowerBottleneck.includes(kw)) keywordHits += 1;
-    }
-    const depthScore = Math.min(30, keywordHits * 10 + (trimmedBottleneck.length > 50 ? 10 : 5));
-    leadScore += depthScore;
+    leadScore += Math.min(15, rawDomains.length * 5);
+    if (rawProvidedNote.length > 40) leadScore += 10;
+    leadScore = Math.min(100, leadScore);
 
     const leadTier: LeadTier = leadScore >= 70 ? 'TIER_1_FAST_TRACK' : 'TIER_2_NURTURE';
     const leadId = crypto.randomUUID();
@@ -254,10 +234,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       : rawRegion?.slice(0, 64);
 
     const userAgent = req.headers.get('user-agent') || undefined;
-    const ipSalt =
-      process.env.IP_HASH_SALT ||
-      process.env.ADMIN_SESSION_SECRET ||
-      'local-dev-salt';
+    const ipSalt = process.env.IP_HASH_SALT || process.env.ADMIN_SESSION_SECRET || 'local-dev-salt';
     const ipHash = await sha256Hash(`${ipSalt}:${clientIp}`);
 
     const resolvedSession = await upsertVisitorSession(
@@ -287,6 +264,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       source: rawSource,
       sourcePage: rawSourcePage,
       ...(trimmedName ? { name: trimmedName } : {}),
+      ...(rawDomains.length > 0 ? { domains: rawDomains } : {}),
     };
 
     await createAuditLead({
@@ -350,31 +328,20 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         studioEmailSent: emailDispatch.studioEmailSent,
         visitorEmailSent: emailDispatch.visitorEmailSent,
         emailDispatched: emailDispatch.emailDispatched,
-        leadId,
-        sessionId: resolvedSession.id,
-        leadTier,
-        leadScore,
         bookingUrl,
-        message:
-          leadTier === 'TIER_1_FAST_TRACK'
-            ? 'Priority review approved. A Principal Systems Engineer has received your technical brief.'
-            : 'Audit intake recorded. Our principal engineers will review your system scope.',
+        message: `Thanks. We will reply to you at ${emailNormalized}.`,
         traceId,
       },
       {
         status: 200,
         headers: {
           'Content-Type': 'application/json',
-          'X-Lead-Tier': leadTier,
           'X-Trace-Id': traceId,
         },
       }
     );
   } catch (error: unknown) {
     console.error('[API /audit] Processing error:', error);
-    return NextResponse.json(
-      { ok: false, error: 'Internal server error' },
-      { status: 500 }
-    );
+    return NextResponse.json({ ok: false, error: 'Internal server error' }, { status: 500 });
   }
 }

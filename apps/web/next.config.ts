@@ -22,6 +22,15 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Redesign (docs/REQUIREMENTS.md 8.4): old addresses move permanently.
+      { source: '/projects', destination: '/work', permanent: true },
+      { source: '/projects/bangaru-vakili', destination: '/work/bangaru-vakili', permanent: true },
+      { source: '/projects/instaauto', destination: '/work/instaauto', permanent: true },
+      // In-house builds have no story page; their row on /work has the demo and code links.
+      { source: '/projects/:slug', destination: '/work', permanent: true },
+      { source: '/playbooks', destination: '/insights', permanent: true },
+      { source: '/playbooks/:slug', destination: '/insights/:slug', permanent: true },
+      { source: '/audit', destination: '/contact', permanent: true },
       {
         source: '/:path*',
         has: [

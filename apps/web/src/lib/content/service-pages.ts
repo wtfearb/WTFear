@@ -117,13 +117,13 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         name: 'CastorChat',
         what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
         demoUrl: 'https://castor-chat.vercel.app/',
-        projectPath: '/projects/castor-chat',
+        projectPath: '/work',
       },
       {
         name: 'VegaDocs',
         what: 'Answers questions from legal and compliance documents and cites the source page.',
         demoUrl: 'https://vegadocs.vercel.app/',
-        projectPath: '/projects/vega-docs',
+        projectPath: '/work',
       },
     ],
     faq: [
@@ -171,13 +171,13 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         name: 'CastorChat',
         what: 'Takes in WhatsApp messages, drafts replies and keeps the customer record in step.',
         demoUrl: 'https://castor-chat.vercel.app/',
-        projectPath: '/projects/castor-chat',
+        projectPath: '/work',
       },
       {
         name: 'NexusAudit',
         what: 'Checks public websites for security headers, speed and SEO gaps and writes up the fixes.',
         demoUrl: 'https://nexusaudit.vercel.app/',
-        projectPath: '/projects/nexus-audit',
+        projectPath: '/work',
       },
     ],
     faq: [
@@ -226,13 +226,13 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         name: 'PolarisERP',
         what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
         demoUrl: 'https://polaris-erp-wheat.vercel.app/',
-        projectPath: '/projects/polaris-erp',
+        projectPath: '/work',
       },
       {
         name: 'AltairCommerce',
         what: 'A multi-vendor marketplace with catalog filters, checkout and vendor commission splits.',
         demoUrl: 'https://altair-commerce.vercel.app/',
-        projectPath: '/projects/altair-commerce',
+        projectPath: '/work',
       },
     ],
     faq: [
@@ -278,7 +278,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ownProducts: [
       {
         name: 'wtfearb.tech',
-        what: 'This site. Google PageSpeed Insights scored it 100 for mobile performance on December 21, 2026.',
+        what: 'This site: designed, built and run by us, on Next.js and Vercel.',
         demoUrl: 'https://www.wtfearb.tech/',
         projectPath: '/',
       },

@@ -1,139 +1,131 @@
 'use client';
 
-import React, { useState } from 'react';
+import { WhatsAppIcon } from '@/components/icons/ContactIcons';
+import { DiscussButton } from '@/components/site/DiscussButton';
+import { WHATSAPP_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useAuditModal } from '../modals/AuditModalProvider';
-import { MobileNavDrawer } from './MobileNavDrawer';
-import { trackClientEvent } from '../TelemetryTracker';
+import type React from 'react';
+import { useEffect, useState } from 'react';
 
-interface NavItem {
-  readonly label: string;
-  readonly href: string;
-}
-
-const NAV_ITEMS: readonly NavItem[] = [
-  { label: 'Home', href: '/' },
+const NAV_ITEMS: readonly { readonly label: string; readonly href: string }[] = [
   { label: 'Services', href: '/services' },
-  { label: 'Engineering Blueprints', href: '/blueprints' },
-  { label: 'Projects', href: '/projects' },
+  { label: 'Work', href: '/work' },
+  { label: 'How we work', href: '/#how-we-work' },
   { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
 ];
 
-export function Header(): React.ReactElement {
-  const pathname = usePathname();
-  const { openModal } = useAuditModal();
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
+function isActive(pathname: string, href: string): boolean {
+  if (href.includes('#')) return false;
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
-  const handleAuditClick = (sourceLabel: string) => {
-    trackClientEvent('cta_click', sourceLabel);
-    openModal();
-  };
+/**
+ * Header: logo, four links and the one primary action (REQUIREMENTS section 4).
+ * On phones: logo and a menu button here, plus a sticky bottom bar with the
+ * primary action and WhatsApp one tap away.
+ */
+export function Header(): React.ReactElement {
+  const pathname = usePathname() || '/';
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [pathname]);
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full bg-[#FFFFFF]/95 backdrop-blur-md border-b border-[#E2E2E8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4 sm:gap-6">
-          {/* Left Brand Lockup - Prominent Logo */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[var(--color-ink)] focus:px-4 focus:py-3 focus:text-[var(--color-paper)]"
+      >
+        Skip to content
+      </a>
+      <header className="sticky top-0 z-40 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/95 backdrop-blur">
+        <div className="wrap flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
           <Link
             href="/"
-            className="flex items-center shrink-0 group py-1"
-            aria-label="WTFearB Home"
+            aria-label="WTFearB home"
+            className="ring-brand block shrink-0 py-2 leading-none"
           >
             <img
               src="/brand/wtfearb-wordmark-light.svg"
               alt="WTFearB"
-              className="h-7 sm:h-8 w-auto block transition-opacity group-hover:opacity-90"
+              width={155}
+              height={30}
+              className="block h-[26px] w-auto md:h-[30px]"
             />
           </Link>
 
-          {/* Center Navigation with Active Orange Bottom Bar */}
-          <nav className="hidden lg:block" aria-label="Primary navigation">
-            <ul className="flex items-center gap-8 list-none m-0 p-0">
-              {NAV_ITEMS.map((item) => {
-                const isActive =
-                  item.href === '/'
-                    ? pathname === '/'
-                    : pathname === item.href || pathname.startsWith(`${item.href}/`);
-
-                return (
-                  <li key={item.href}>
-                    <Link
-                      href={item.href}
-                      className={`font-sans text-[13.5px] transition-colors relative py-1.5 inline-block ${
-                        isActive
-                          ? 'font-semibold text-[#0A0A0C]'
-                          : 'font-medium text-[#4B4E59] hover:text-[#0A0A0C]'
-                      }`}
-                    >
-                      {item.label}
-                      {isActive && (
-                        <span
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#C83E1B]"
-                          aria-hidden="true"
-                        />
-                      )}
-                    </Link>
-                  </li>
-                );
-              })}
+          <nav aria-label="Main" className="hidden lg:block">
+            <ul className="m-0 flex list-none items-center gap-8 p-0 text-[1rem] font-medium">
+              {NAV_ITEMS.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+                    className={`ring-brand py-2 no-underline hover:underline hover:underline-offset-4 ${
+                      isActive(pathname, item.href) ? 'underline underline-offset-4' : ''
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          {/* Right Primary CTAs (Desktop + Mobile) & Mobile Menu Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Desktop 1-click Demo CTA */}
+          <div className="flex items-center gap-2">
+            <DiscussButton source="header" variant="ink" className="hidden sm:inline-flex" />
             <button
               type="button"
-              onClick={() => handleAuditClick('Header Desktop: Book a Demo')}
-              className="hidden lg:inline-flex items-center gap-2 bg-[#0A0A0C] hover:bg-[#1E2028] text-white font-sans text-[13px] font-medium px-4 py-2 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
+              className="ring-brand inline-flex min-h-[44px] items-center px-3 text-[1rem] font-semibold lg:hidden"
+              aria-expanded={menuOpen}
+              aria-controls="site-menu"
+              onClick={() => setMenuOpen((v) => !v)}
             >
-              <span>Book a Demo</span>
-              <span className="text-[#C83E1B]" aria-hidden="true">
-                &rarr;
-              </span>
-            </button>
-
-            {/* Mobile 1-tap Compact Demo CTA right next to hamburger */}
-            <button
-              type="button"
-              onClick={() => handleAuditClick('Header Mobile: Book a Demo')}
-              className="inline-flex lg:hidden items-center bg-[#0A0A0C] hover:bg-[#1E2028] text-white text-[12px] font-medium px-2.5 sm:px-3 py-1.5 rounded-[2px] whitespace-nowrap transition-colors cursor-pointer"
-            >
-              Book a Demo
-            </button>
-
-            {/* Mobile Hamburger Button */}
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="inline-flex lg:hidden w-8 h-8 items-center justify-center text-[#0A0A0C] border border-[#E2E2E8] hover:border-[#0A0A0C] hover:bg-[#F9F9FB] rounded-[2px] transition-colors cursor-pointer"
-              aria-expanded={mobileNavOpen}
-              aria-label="Open navigation menu"
-              title="Menu"
-            >
-              <svg
-                className="w-4 h-4"
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-                aria-hidden="true"
-              >
-                <path d="M2.5 4h11M2.5 8h11M2.5 12h11" />
-              </svg>
+              {menuOpen ? 'Close' : 'Menu'}
             </button>
           </div>
         </div>
+
+        {menuOpen ? (
+          <nav
+            id="site-menu"
+            aria-label="Main"
+            className="border-t border-[var(--color-rule)] lg:hidden"
+          >
+            <ul className="wrap m-0 flex list-none flex-col p-0 py-2">
+              {[...NAV_ITEMS, { label: 'Contact', href: '/contact' }].map((item) => (
+                <li key={item.href} className="border-b border-[var(--color-rule)] last:border-b-0">
+                  <Link
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+                    className="ring-brand flex min-h-[52px] items-center text-[1.25rem] font-semibold"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
       </header>
 
-      <MobileNavDrawer
-        isOpen={mobileNavOpen}
-        onClose={() => setMobileNavOpen(false)}
-        onOpenAuditModal={openModal}
-      />
+      {/* Sticky action bar on phones: the popup and WhatsApp, always one tap away. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--color-rule)] bg-[var(--color-paper)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
+        <DiscussButton source="mobile-bar" className="flex-1" />
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with WTFearB on WhatsApp"
+          className="btn btn-outline ring-brand w-12 shrink-0 px-0"
+        >
+          <WhatsAppIcon className="h-6 w-6" />
+        </a>
+      </div>
     </>
   );
 }

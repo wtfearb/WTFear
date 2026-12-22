@@ -1,8 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { OG_ALLOWLIST, isAllowedOgSlug, resolveOgCard } from '@/lib/og/og-registry';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
-import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { describe, expect, it } from 'vitest';
 
 describe('OG Image Slug Allowlist Security', () => {
   it('falls back cleanly to home card for unknown or spoofed slugs', () => {
@@ -29,7 +29,19 @@ describe('OG Image Slug Allowlist Security', () => {
   });
 
   it('resolves all core studio pages cleanly', () => {
-    const coreSlugs = ['home', 'services', 'blueprints', 'projects', 'about', 'contact', 'audit', 'playbooks', 'compare'];
+    const coreSlugs = [
+      'home',
+      'services',
+      'work',
+      'blueprints',
+      'projects',
+      'about',
+      'contact',
+      'audit',
+      'insights',
+      'playbooks',
+      'compare',
+    ];
     for (const slug of coreSlugs) {
       expect(isAllowedOgSlug(slug)).toBe(true);
       const card = resolveOgCard(slug);

@@ -1,5 +1,5 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { NextRequest } from 'next/server';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
   createAuditLeadMock,
@@ -54,6 +54,39 @@ function makeAuditRequest(
 describe('POST /api/audit validation & booking contract', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it('stores popup domains and never returns a lead score or tier to the browser', async () => {
+    const res = await POST(
+      makeAuditRequest({
+        email: 'owner@gmail.com',
+        domains: ['ai-automation', 'website'],
+        focusArea: 'AI automation, Website',
+        description: 'What if our orders came in on WhatsApp?',
+      })
+    );
+    const data = await res.json();
+
+    expect(res.status).toBe(200);
+    expect(data.leadScore).toBeUndefined();
+    expect(data.leadTier).toBeUndefined();
+    expect(res.headers.get('X-Lead-Tier')).toBeNull();
+    expect(data.message).toBe('Thanks. We will reply to you at owner@gmail.com.');
+
+    const lead = createAuditLeadMock.mock.calls[0][0] as Record<string, unknown>;
+    expect((lead.calculatorSnapshotJson as Record<string, unknown>).domains).toEqual([
+      'ai-automation',
+      'website',
+    ]);
+  });
+
+  it('scores a free email address the same as a company address', async () => {
+    await POST(makeAuditRequest({ email: 'a@gmail.com', domains: ['website'] }));
+    await POST(makeAuditRequest({ email: 'a@acme.io', domains: ['website'] }));
+    const [free, company] = createAuditLeadMock.mock.calls.map(
+      (c) => (c[0] as Record<string, unknown>).leadScore
+    );
+    expect(free).toBe(company);
   });
 
   it('accepts a valid booking payload with ONLY email (optional Short Description) and Custom Topic', async () => {

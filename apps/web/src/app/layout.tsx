@@ -1,17 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { Archivo, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { TelemetryTracker } from '@/components/TelemetryTracker';
-import { AuditModalProvider } from '@/components/modals/AuditModalProvider';
+import { ConsentBanner } from '@/components/site/ConsentBanner';
+import { DiscussProvider } from '@/components/site/DiscussProvider';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-const inter = Inter({
+// One variable family with a width axis for display and body (REQUIREMENTS section 2).
+const archivo = Archivo({
   subsets: ['latin'],
+  axes: ['wdth'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-archivo',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -20,39 +23,25 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 });
 
+const SITE_TITLE = 'WTFearB: AI automation, AI agents and custom software';
+const SITE_DESCRIPTION =
+  'WTFearB (What The Fear Brains) builds AI automations, AI agents, websites, apps, MVPs and management systems for businesses and founders, and keeps them running after launch. Hyderabad, India.';
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'WTFearB — Custom AI Software & Automation Agency',
+    default: SITE_TITLE,
     template: '%s | WTFearB',
   },
-  description:
-    'WTFearB engineers governed multi-agent AI systems, custom RAG pipelines, enterprise ERPs, and B2B SaaS platforms. Make What If Work with senior rigor.',
+  description: SITE_DESCRIPTION,
   applicationName: 'WTFearB',
-  authors: [{ name: 'WTFearB Engineering Pod', url: SITE_URL }],
-  keywords: [
-    'WTFearB',
-    'WTFearB agency',
-    'WTFearB tech',
-    'Make What If Work',
-    'custom AI workflow automation agency',
-    'agentic AI development agency',
-    'multi-agent system development',
-    'LLM engineering agency',
-    'custom RAG system for enterprise',
-    'custom ERP development agency',
-    'AI-powered CRM development',
-    'full-stack SaaS development studio',
-    'AI automation agency India',
-    'custom software development agency Hyderabad',
-  ],
+  authors: [{ name: 'WTFearB', url: SITE_URL }],
   alternates: {
     canonical: '/',
   },
   openGraph: {
-    title: 'WTFearB — Custom AI Software & Automation Agency',
-    description:
-      'WTFearB engineers governed multi-agent AI systems, custom RAG pipelines, enterprise ERPs, and B2B SaaS platforms. Make What If Work with senior rigor.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
     siteName: 'WTFearB',
     locale: 'en_US',
@@ -62,15 +51,14 @@ export const metadata: Metadata = {
         url: '/api/og?slug=home',
         width: 1200,
         height: 630,
-        alt: 'WTFearB Engineering Studio',
+        alt: 'WTFearB: make your what if work',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'WTFearB — Custom AI Software & Automation Agency',
-    description:
-      'WTFearB engineers governed multi-agent AI systems, custom RAG pipelines, enterprise ERPs, and B2B SaaS platforms. Make What If Work with senior rigor.',
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
     images: ['/api/og?slug=home'],
   },
   robots: {
@@ -103,15 +91,16 @@ export default function RootLayout({
   const jsonLd = generateRootJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
+    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
       <head>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
       <body className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased selection:bg-[var(--color-accent-signal)] selection:text-white overflow-x-clip">
-        <AuditModalProvider>
+        <DiscussProvider>
           <TelemetryTracker />
           {children}
-        </AuditModalProvider>
+          <ConsentBanner />
+        </DiscussProvider>
         <Analytics />
         <SpeedInsights />
       </body>
