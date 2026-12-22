@@ -12,7 +12,7 @@ import { BOOKING_LABEL, STUDIO_EMAIL, WHATSAPP_BASE_URL, bookingUrlFor } from '@
 import { track } from '@vercel/analytics';
 import Link from 'next/link';
 import type React from 'react';
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { readConsent } from './ConsentBanner';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -38,6 +38,7 @@ export function DiscussForm({
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const uid = useId();
   const Heading = headingLevel;
 
@@ -93,7 +94,7 @@ export function DiscussForm({
           description: note.trim(),
           source: 'modal',
           sourcePage: typeof window !== 'undefined' ? window.location.pathname : source,
-          website: '',
+          website: honeypotRef.current?.value ?? '',
           sessionId,
         }),
       });
@@ -209,6 +210,7 @@ export function DiscussForm({
       <input
         type="text"
         name="website"
+        ref={honeypotRef}
         tabIndex={-1}
         autoComplete="off"
         className="hidden"

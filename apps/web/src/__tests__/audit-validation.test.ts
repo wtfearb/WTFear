@@ -105,6 +105,27 @@ describe('POST /api/audit validation & booking contract', () => {
     expect(call[0].isSupport).toBe(true);
   });
 
+  it('drops repeated and unknown topics so they cannot pad the lead', async () => {
+    await POST(makeAuditRequest({ email: 'a@acme.io', domains: ['website'] }));
+    await POST(
+      makeAuditRequest({
+        email: 'b@acme.io',
+        domains: ['website', 'website', 'website', 'made-up', 'another-fake'],
+      })
+    );
+    const [plain, padded] = createAuditLeadMock.mock.calls.map(
+      (c) => c[0] as Record<string, unknown>
+    );
+    expect((padded.calculatorSnapshotJson as Record<string, unknown>).domains).toEqual(['website']);
+    expect(padded.leadScore).toBe(plain.leadScore);
+  });
+
+  it('does not treat a free-text topic that only mentions "supported" as a support request', async () => {
+    await POST(makeAuditRequest({ email: 'c@acme.io', focusArea: 'Supported payment gateways' }));
+    const call = sendAuditEmailsMock.mock.calls[0] as unknown as [Record<string, unknown>];
+    expect(call[0].isSupport).toBe(false);
+  });
+
   it('refuses to confirm when the lead was neither saved nor emailed', async () => {
     createAuditLeadMock.mockImplementationOnce(async (lead: Record<string, unknown>) => ({
       lead,

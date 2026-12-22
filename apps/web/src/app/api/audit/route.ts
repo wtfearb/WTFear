@@ -1,4 +1,4 @@
-import { domainLabels } from '@/lib/content/discuss';
+import { DISCUSS_DOMAINS, domainLabels } from '@/lib/content/discuss';
 import { recordActivityEvent, saveAuditLead, upsertVisitorSession } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
 import {
@@ -12,6 +12,8 @@ import { parseDeviceSummary } from '@/lib/telemetry/ua-parser';
 import type { LeadTier } from '@wtfear/contracts';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+
+const KNOWN_DOMAIN_IDS = new Set<string>(DISCUSS_DOMAINS.map((d) => d.id));
 
 const RFC_EMAIL_REGEX = /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)+$/;
 
@@ -102,9 +104,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const rawDomains = Array.isArray(body.domains)
       ? (body.domains as unknown[])
           .filter((d): d is string => typeof d === 'string')
-          .map((d) => d.trim().slice(0, 40))
-          .filter(Boolean)
-          .slice(0, 12)
+          .map((d) => d.trim())
+          // Only known ids, each once, so repeats or made-up topics can't pad the lead.
+          .filter((d, i, all) => KNOWN_DOMAIN_IDS.has(d) && all.indexOf(d) === i)
       : [];
 
     // With popup domains, topics come from their labels (all of them, no cut-off);
@@ -120,7 +122,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
             'Full-Stack Audit'
           ).slice(0, 80);
     const isSupportRequest =
-      rawDomains.includes('support') || rawFocusArea.toLowerCase().includes('support');
+      rawDomains.length > 0 ? rawDomains.includes('support') : /\bsupport\b/i.test(rawFocusArea);
 
     const rawSystemStage = (
       (typeof body.systemStage === 'string' && body.systemStage.trim()) ||
