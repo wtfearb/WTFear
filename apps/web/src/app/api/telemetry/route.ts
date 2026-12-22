@@ -6,6 +6,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { upsertVisitorSession, recordActivityEvent } from '@/lib/db';
+import { dailyKeyedHash } from '@/lib/security/keyed-hash';
 import { isSameSiteRequest } from '@/lib/security/same-origin';
 import {
   ALL_ACTIVITY_EVENT_TYPES,
@@ -66,8 +67,9 @@ async function resolveIpInfo(
 
   const normalizedIp = clientIp.replace(/^::ffff:/i, '');
   const now = Date.now();
-  // The cache is keyed by a hash so raw IP addresses are never kept in memory.
-  const cacheKey = await sha256Hash(`ipinfo:${normalizedIp}`);
+  // The cache is keyed by a salted, day-scoped HMAC so raw IP addresses are
+  // never kept in memory (an unsalted hash of an IPv4 address can be reversed).
+  const cacheKey = dailyKeyedHash(`ipinfo:${normalizedIp}`, now);
   const cached = ipInfoCache.get(cacheKey);
   if (cached && cached.expiresAt > now) {
     return {
@@ -149,9 +151,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
     // 0. Only this site's own pages may send telemetry, so another site can't
     // trigger an IP lookup or record a visit for someone who didn't allow it.
-    const requestHost =
-      req.headers.get('x-forwarded-host') || req.headers.get('host') || req.nextUrl.host;
-    if (!isSameSiteRequest(req.headers, requestHost)) {
+    if (!isSameSiteRequest(req.headers)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
     }
 

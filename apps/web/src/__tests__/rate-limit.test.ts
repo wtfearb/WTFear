@@ -51,6 +51,35 @@ describe('sliding-window rate limiter', () => {
     });
   });
 
+  it('never keeps a raw IP address, or the key it came in, in the store', () => {
+    const ip = '198.51.100.77';
+    checkRateLimit(`telemetry:${ip}`, 5, 60_000);
+    checkRateLimit(`audit:${ip}`, 5, 60_000);
+
+    const store = (globalThis as unknown as Record<string, Map<string, number[]>>)
+      .__wtfearRateLimitStore__;
+    const keys = [...store.keys()];
+    expect(keys.length).toBeGreaterThan(0);
+    for (const k of keys) {
+      expect(k).not.toContain(ip);
+      expect(k).not.toContain('telemetry:');
+      expect(k).not.toContain('audit:');
+      expect(k).toMatch(/^[0-9a-f]{64}$/);
+    }
+  });
+
+  it('keeps counting across midnight UTC, when the hash changes', () => {
+    vi.useFakeTimers();
+    const beforeMidnight = new Date('2026-12-22T23:59:50.000Z').getTime();
+    vi.setSystemTime(beforeMidnight);
+    const key = `telemetry:203.0.113.200:${crypto.randomUUID()}`;
+    expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
+    expect(checkRateLimit(key, 2, 60_000).allowed).toBe(true);
+
+    vi.setSystemTime(beforeMidnight + 20_000); // 00:00:10 the next day
+    expect(checkRateLimit(key, 2, 60_000).allowed).toBe(false);
+  });
+
   it('recovers capacity cleanly once the sliding window expires', () => {
     vi.useFakeTimers();
     const start = new Date('2026-11-28T10:00:00.000Z').getTime();
