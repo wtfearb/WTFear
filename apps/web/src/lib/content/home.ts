@@ -66,6 +66,8 @@ export const HERO_QUESTIONS: readonly {
 export const TURN = {
   heading: 'What The Fear Brains.',
   meaning: 'That\u2019s what WTFearB stands for.',
+  /** The fears struck through beside "Fear" in the name (never the word itself). */
+  fears: ['too technical', 'too expensive', 'too risky'],
   paragraphs: [
     'Every business has a what if. What if more people found us? What if this ran by itself? What if the idea actually worked? Too often that question turns into a reason to wait: it\u2019s too technical, too expensive, too risky.',
     'We exist to get past that fear with you. We listen to the problem in your words, show you what\u2019s possible, build it, and stay to keep it working.',

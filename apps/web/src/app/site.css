@@ -2582,3 +2582,97 @@
     animation: none;
   }
 }
+
+/* "What The Fear Brains": the name stacked, the fears beside "Fear" struck through once when the
+   section is first seen. Server HTML has no data-play, so it already shows the end state. */
+.fear {
+  margin: 20px 0 0;
+  font: 800 clamp(2.5rem, 1.5rem + 3.4vw, 4rem) / 1 var(--sans);
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+.fear-word {
+  display: block;
+}
+.fear-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.fear-list {
+  display: grid;
+  gap: 2px;
+  font: 500 16px / 1.35 var(--sans);
+  letter-spacing: 0;
+  color: var(--muted);
+}
+.fear-x {
+  position: relative;
+  text-decoration: none;
+  justify-self: start;
+}
+.fear-x::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 52%;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+@keyframes fear-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
+}
+@keyframes fear-strike {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes play-settle {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-play='ready'] .fear-x {
+  opacity: 0;
+  animation: play-settle 0s 3s both;
+}
+[data-play='ready'] .fear-x::after {
+  transform: scaleX(0);
+  animation: play-settle 0s 3s both;
+}
+[data-play='on'] .fear-x {
+  animation: fear-in 250ms var(--ease-out) both;
+  animation-delay: calc(var(--i) * 300ms);
+}
+[data-play='on'] .fear-x::after {
+  animation: fear-strike 300ms ease-in both;
+  animation-delay: calc(var(--i) * 300ms + 250ms);
+}
+@media (max-width: 767px) {
+  .fear-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .fear-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fear-x,
+  .fear-x::after,
+  [data-play] .fear-x,
+  [data-play] .fear-x::after {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

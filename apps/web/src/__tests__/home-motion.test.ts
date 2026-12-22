@@ -1,7 +1,8 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
+import { FearName } from '@/components/site/FearName';
 import { HeroPile } from '@/components/site/HeroPile';
-import { HERO_QUESTIONS } from '@/lib/content/home';
+import { HERO_QUESTIONS, TURN } from '@/lib/content/home';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -31,5 +32,23 @@ describe('HeroPile', () => {
     expect(css).toMatch(
       /max-width: 767px\)[\s\S]*?\.pile-slot:nth-child\(4\)\s*\{[^}]*display: none/
     );
+  });
+});
+
+describe('FearName', () => {
+  const html = renderToStaticMarkup(createElement(FearName));
+
+  it('renders the name and the three fears, struck', () => {
+    for (const w of ['What', 'The', 'Fear', 'Brains.']) expect(html).toContain(w);
+    expect(TURN.fears).toEqual(['too technical', 'too expensive', 'too risky']);
+    expect(html.match(/<s class="fear-x"/g)).toHaveLength(3);
+  });
+
+  it('never strikes the word Fear', () => {
+    expect(html).not.toMatch(/<s(\s[^>]*)?>Fear</);
+  });
+
+  it('ships in its end state without JavaScript', () => {
+    expect(html).not.toContain('data-play');
   });
 });

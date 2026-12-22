@@ -3,6 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import { FearName } from '@/components/site/FearName';
 import { HeroPile } from '@/components/site/HeroPile';
 import { Illus } from '@/components/site/Illus';
 import { ProcessStages } from '@/components/site/ProcessStages';
@@ -67,10 +68,7 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap turn">
             <div>
               <span className="badge">Why we exist</span>
-              <h2 id="turn-title" className="h2" style={{ marginTop: 20 }}>
-                {TURN.heading}
-              </h2>
-              <p className="turn-meaning">{TURN.meaning}</p>
+              <FearName />
             </div>
             <div>
               {TURN.paragraphs.map((p) => (
