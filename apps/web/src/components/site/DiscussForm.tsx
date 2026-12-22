@@ -38,6 +38,7 @@ export function DiscussForm({
   const [note, setNote] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [status, setStatus] = useState<Status>('idle');
+  const [reference, setReference] = useState<string | null>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
   const uid = useId();
   const Heading = headingLevel;
@@ -99,6 +100,8 @@ export function DiscussForm({
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
+      const data = (await res.json().catch(() => ({}))) as { referenceId?: unknown };
+      setReference(typeof data.referenceId === 'string' ? data.referenceId : null);
       setStatus('sent');
     } catch {
       setStatus('error');
@@ -111,6 +114,15 @@ export function DiscussForm({
         <Heading id={titleId} className="display-md">
           Thanks. We will reply to you at {email.trim()}.
         </Heading>
+        {reference ? (
+          <p className="prose-body">
+            Your reference is <strong>{reference}</strong>. You can quote it if you write to{' '}
+            <a href={`mailto:${STUDIO_EMAIL}`} className="link-underline">
+              {STUDIO_EMAIL}
+            </a>
+            .
+          </p>
+        ) : null}
         <p className="prose-body">
           Want to talk sooner? Pick a time that suits you for a 30-minute call.
         </p>
