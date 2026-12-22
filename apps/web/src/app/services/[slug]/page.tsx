@@ -12,14 +12,6 @@ import { notFound } from 'next/navigation';
 
 export const dynamicParams = false;
 
-/** Which popup domain each service page pre-selects. */
-const DOMAIN_BY_SLUG: Readonly<Record<string, string>> = {
-  'ai-agents': 'ai-agents',
-  'ai-automation': 'ai-automation',
-  'mvp-development': 'mvp',
-  'website-development': 'website',
-};
-
 export function generateStaticParams(): { slug: string }[] {
   return SERVICE_PAGES.map((s) => ({ slug: s.slug }));
 }
@@ -67,7 +59,7 @@ export default async function ServiceDetailPage({
   const jsonLd = generateServicePageJsonLd(page);
   const otherServices = SERVICE_PAGES.filter((s) => s.slug !== page.slug);
 
-  const domains = DOMAIN_BY_SLUG[page.slug] ? [DOMAIN_BY_SLUG[page.slug]] : [];
+  const domains = [page.domain];
   const updatedLabel = new Date(`${page.updated}T00:00:00Z`).toLocaleDateString('en-GB', {
     day: 'numeric',
     month: 'long',

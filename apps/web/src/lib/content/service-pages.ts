@@ -8,6 +8,9 @@
  * - Our own products are always labelled as our own products, never as client work.
  */
 
+import { SUPPORT_EMAIL } from '@/lib/site-config';
+import type { DiscussDomainId } from './discuss';
+
 export interface ServiceFaq {
   readonly question: string;
   readonly answer: string;
@@ -33,6 +36,8 @@ export interface ServicePage {
   /** First two sentences: what it is, who it is for, the first step. */
   readonly lead: string;
   readonly serviceType: string;
+  /** The popup domain this page's "Discuss your what if" button pre-selects. */
+  readonly domain: DiscussDomainId;
   readonly goodFitHeading: string;
   readonly goodFit: readonly string[];
   readonly whatYouGet: readonly string[];
@@ -95,10 +100,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     name: 'AI agent development',
     title: 'AI Agent Development Services',
     metaDescription:
-      'WTFearB builds AI agents that handle one clear business task, grounded in your own data, with checks on every answer and a hand-off to a person when it is unsure.',
+      'WTFearB builds AI agents that handle one clear business task, grounded in your own data, with checks on every answer and a hand-off to a person when unsure.',
     h1: 'AI agent development',
     lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
+    domain: 'ai-agents',
     goodFitHeading: 'Tasks we have built agents for',
     goodFit: [
       'Customer support on WhatsApp and chat, with the agent drafting the first reply and a person taking over when needed.',
@@ -149,10 +155,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     name: 'AI automation',
     title: 'AI Automation Services for Business',
     metaDescription:
-      'WTFearB automates the repetitive steps between the tools your business already uses, like your CRM, documents and calendar, and adds AI where a step needs reading or writing.',
+      'WTFearB automates the repetitive steps between your tools, like your CRM, documents and calendar, and adds AI where a step needs reading or writing.',
     h1: 'AI automation for business',
     lead: 'WTFearB automates the repetitive steps between the tools your business already uses, such as your CRM, documents and calendar, and adds AI where a step needs reading, sorting or writing. It suits teams that lose time to copy-and-paste work and manual hand-offs, and the first step is a 30-minute call where you walk us through the process.',
     serviceType: 'Business process automation',
+    domain: 'ai-automation',
     goodFitHeading: 'Work that is worth automating',
     goodFit: [
       'Moving the same information between your CRM, documents and calendar by hand.',
@@ -203,10 +210,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     name: 'MVP and SaaS development',
     title: 'MVP, Prototype and SaaS Development',
     metaDescription:
-      'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see, with tests and support after launch.',
+      'WTFearB designs and builds MVPs, prototypes and SaaS products, from the data model and sign-in to the screens users see, tested and supported after launch.',
     h1: 'MVP, prototype and SaaS development',
     lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 30-minute call about what the first version has to do.',
     serviceType: 'Software product development',
+    domain: 'mvp',
     goodFitHeading: 'What we build',
     goodFit: [
       'A clickable prototype to test an idea before building it.',
@@ -258,10 +266,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     name: 'Website and web app development',
     title: 'Website and Web App Development',
     metaDescription:
-      'WTFearB builds fast business websites and web apps with search and AI visibility set up from the start, a clear way to get in touch, and maintenance after launch.',
+      'WTFearB builds fast business websites and web apps with search and AI visibility built in, a clear way to get in touch, and maintenance after launch.',
     h1: 'Website and web app development',
     lead: 'WTFearB builds fast business websites and web apps with search engine and AI visibility set up from the start. It is for businesses that want a site people can find on Google and in AI answers and that makes it easy to get in touch, and the first step is a 30-minute call about who the site needs to reach.',
     serviceType: 'Website development',
+    domain: 'website',
     goodFitHeading: 'What we build',
     goodFit: [
       'Business websites that explain what you do and bring in enquiries.',
@@ -297,6 +306,191 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       COST_FAQ,
       TIMELINE_FAQ,
       OWNERSHIP_FAQ,
+      START_FAQ,
+    ],
+  },
+  {
+    updated: '2026-12-22',
+    slug: 'management-systems',
+    name: 'Management systems and CRMs',
+    title: 'Custom Management Systems and CRMs',
+    metaDescription:
+      'WTFearB builds management systems, CRMs and internal tools around how your business already works, so orders, customers, stock and billing live in one place.',
+    h1: 'Management systems and CRMs',
+    lead: 'WTFearB builds management systems, CRMs and internal tools shaped around how your business already works, so orders, customers, stock, staff and billing live in one place instead of in spreadsheets. It is for businesses that have outgrown spreadsheets, paper or tools that do not talk to each other, and the first step is a 30-minute call where we map how work moves through your business today.',
+    serviceType: 'Custom business software development',
+    domain: 'internal-tool',
+    goodFitHeading: 'What we build',
+    goodFit: [
+      'CRMs that keep every customer, enquiry and follow-up in one place.',
+      'Order, stock and billing systems, including counter and kitchen screens for restaurants.',
+      'Internal tools and dashboards for your own team.',
+      'Connections to the tools you already use, such as WhatsApp, payments and printers.',
+    ],
+    whatYouGet: [
+      'A map of how work moves through your business, before we suggest what to build.',
+      'Screens for each role, such as owner, counter staff or sales, with the right access for each.',
+      'Your existing records brought over from spreadsheets where they can be.',
+      'Training for your team and documentation at handover.',
+      'Support and improvements after launch.',
+    ],
+    ownProducts: [
+      {
+        name: 'PolarisERP',
+        what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
+        demoUrl: 'https://polaris-erp-wheat.vercel.app/',
+        projectPath: '/work',
+      },
+      {
+        name: 'AntaresERP',
+        what: 'Point of sale and stock across several warehouses, including offline checkout.',
+        demoUrl: 'https://antares-erp.vercel.app/',
+        projectPath: '/work',
+      },
+    ],
+    faq: [
+      {
+        question: 'Should I buy an off-the-shelf CRM or have one built?',
+        answer:
+          'If a ready-made tool fits how you work, it is often the simpler choice, and we will tell you so. A custom system makes sense when your process is what sets you apart, when you are paying for several tools that do not talk to each other, or when your team keeps working around the tool instead of with it.',
+      },
+      {
+        question: 'Can it work with WhatsApp, payments or printers?',
+        answer:
+          'Yes. The ordering system we built for Bangaru Vakili Family Restaurant sends customers WhatsApp updates on their orders, takes online payments through Cashfree and prints kitchen tickets and bills on two printers at the counter.',
+      },
+      COST_FAQ,
+      TIMELINE_FAQ,
+      OWNERSHIP_FAQ,
+      START_FAQ,
+    ],
+  },
+  {
+    updated: '2026-12-22',
+    slug: 'seo-and-ai-visibility',
+    name: 'Search and AI visibility',
+    title: 'SEO and AI Search Visibility',
+    metaDescription:
+      'WTFearB helps businesses get found on Google and described correctly in AI answers, by fixing the site, the business facts and the listings those tools read.',
+    h1: 'Search and AI visibility',
+    lead: 'WTFearB helps businesses get found on Google and described correctly in AI answers such as ChatGPT, Gemini and Google AI Overviews, by fixing the site, the business facts and the listings those tools read. It is for businesses that people cannot find online, or that AI tools leave out or describe wrongly, and the first step is a 30-minute call where we look at what search and AI tools show about you today.',
+    serviceType: 'Search engine optimization',
+    domain: 'visibility',
+    goodFitHeading: 'When this helps',
+    goodFit: [
+      'Your site does not show up for the searches your buyers make.',
+      'AI answers recommend other businesses, or get your details wrong.',
+      'Your name, address and services read differently on your site, on maps and in directories.',
+    ],
+    whatYouGet: [
+      'A plain review of what Google and AI tools show about you today.',
+      'Pages that each answer one question your buyers actually ask.',
+      'The technical setup search and AI tools rely on: page titles, structured data, a sitemap, an llms.txt file and AI crawlers allowed.',
+      'One consistent set of business facts across your site, your Google Business Profile and directories.',
+      'A plan for reviews and listings that point back to you, since AI tools often quote directories and review sites.',
+    ],
+    ownProducts: [],
+    faq: [
+      {
+        question: 'Can you guarantee a top Google ranking or a mention in ChatGPT?',
+        answer:
+          'No one honestly can. Google and each AI tool choose their own sources. What we can do is remove the reasons they skip you: missing or unclear pages, mixed-up business facts, a site they cannot read, and too few trusted listings and reviews.',
+      },
+      {
+        question: 'What is AI search visibility?',
+        answer:
+          'It is how often, and how correctly, AI tools such as ChatGPT, Gemini and Google AI Overviews mention your business when someone asks them a question you can answer. It is sometimes called GEO, generative engine optimisation.',
+      },
+      {
+        question: 'Do I need a new website?',
+        answer:
+          'Not always. Many fixes work on the site you already have: clearer pages, structured data and consistent business facts. If the site itself is holding you back, we will say so and explain why.',
+      },
+      COST_FAQ,
+      START_FAQ,
+    ],
+  },
+  {
+    updated: '2026-12-22',
+    slug: 'technical-support-and-maintenance',
+    name: 'Technical support and maintenance',
+    title: 'Technical Support and Maintenance',
+    metaDescription:
+      'WTFearB keeps websites, apps and automations running after launch: fixes, updates, security and small improvements, whether we built them or someone else did.',
+    h1: 'Technical support and maintenance',
+    lead: 'WTFearB keeps websites, apps and automations running after launch: we fix what breaks, keep software and security up to date, and improve what you have as your business changes. It is for businesses with something already live, whether we built it or someone else did, and the first step is a 30-minute call about what you have and what it runs on.',
+    serviceType: 'Software maintenance and support',
+    domain: 'support',
+    goodFitHeading: 'When this helps',
+    goodFit: [
+      'Something is broken or slow and nobody on your side knows why.',
+      'The person or agency who built it has moved on.',
+      'It works today, but nobody looks after updates, security or backups.',
+      'You want small improvements without starting a new project.',
+    ],
+    whatYouGet: [
+      'A look at what you have, how it is hosted and where the risks are, before we change anything.',
+      'Fixes, each with a plain note of what went wrong and what we changed.',
+      'Updates to software, packages and security settings.',
+      'Small improvements agreed with you, one at a time.',
+      `A support inbox, ${SUPPORT_EMAIL}, alongside WhatsApp.`,
+    ],
+    ownProducts: [],
+    faq: [
+      {
+        question: 'Can you support a site or app that another team built?',
+        answer:
+          'Yes. We start by reviewing how it is built and hosted, so we understand it before we change anything, and we tell you plainly what we find.',
+      },
+      {
+        question: 'How do I ask for help?',
+        answer: `Write to ${SUPPORT_EMAIL}, or use \u201cDiscuss your what if\u201d and choose technical support and maintenance. Tell us what is going wrong and since when.`,
+      },
+      COST_FAQ,
+      START_FAQ,
+    ],
+  },
+  {
+    updated: '2026-12-22',
+    slug: 'white-label-development',
+    name: 'White-label development for agencies',
+    title: 'White-Label Development for Agencies',
+    metaDescription:
+      'WTFearB builds websites, apps and AI automations that agencies in India and overseas deliver to their own clients, under the agency\u2019s brand.',
+    h1: 'White-label development for agencies',
+    lead: 'WTFearB builds websites, apps and AI automations that agencies deliver to their own clients under the agency\u2019s brand. It is for design, marketing and digital agencies in India and overseas that need a development partner, and the first step is a 30-minute call about the work you sell and how you want to deliver it.',
+    serviceType: 'White-label software development',
+    domain: 'saas',
+    goodFitHeading: 'When this helps',
+    goodFit: [
+      'You sell websites or apps but have no developers in-house.',
+      'Your clients ask for AI automation or AI agents and you want to offer it.',
+      'Your team is full and you need a partner for the extra work.',
+    ],
+    whatYouGet: [
+      'Work delivered under your brand, with you as the face of the project.',
+      'Websites, web and mobile apps, MVPs, management systems and AI automations.',
+      'Milestones agreed with you before any work starts.',
+      'Code and documentation handed over in the way you and your client agree.',
+      'Support and maintenance after launch, under your brand if you want it.',
+    ],
+    ownProducts: [],
+    faq: [
+      {
+        question: 'What does white-label development mean?',
+        answer:
+          'We build the work and you deliver it to your client under your own brand. Your client deals with you; we work behind the scenes as your development team.',
+      },
+      {
+        question: 'How are the price and the partnership share set?',
+        answer:
+          'Each project is priced on its own scope. For an ongoing partnership, we agree the share on a call before any work starts.',
+      },
+      {
+        question: 'Do you work with agencies outside India?',
+        answer:
+          'Yes. We are based in Hyderabad, India, and work with agencies and clients in India and overseas.',
+      },
       START_FAQ,
     ],
   },

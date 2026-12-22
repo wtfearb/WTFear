@@ -64,13 +64,14 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         domain: 'mvp',
       },
       {
-        name: 'Management systems and internal tools',
+        name: 'Management systems, CRMs and internal tools',
         problem:
           'The business runs on spreadsheets, paper or tools that do not talk to each other.',
         whatYouGet:
           'A system shaped around your work: orders, stock, staff, billing and reports in one place.',
         firstStep: 'We map how work moves through your business today.',
         domain: 'internal-tool',
+        page: '/services/management-systems',
       },
     ],
   },
@@ -110,14 +111,16 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
   {
     id: 'products',
     name: 'Products',
-    summary: 'Ready foundations you can launch faster, set up for your business.',
+    summary: 'Development you can sell under your own brand, and our own products set up for you.',
     services: [
       {
-        name: 'White-label products',
-        problem: 'You want to offer software under your own brand without building it from zero.',
-        whatYouGet: 'One of our products set up, branded and run for you.',
-        firstStep: 'Tell us what you want to offer and to whom.',
+        name: 'White-label development for agencies',
+        problem:
+          'Your agency sells websites, apps or automation, but you have no developers or your team is full.',
+        whatYouGet: 'Work built by us and delivered to your clients under your brand.',
+        firstStep: 'Tell us what you sell and how you want to deliver it.',
         domain: 'saas',
+        page: '/services/white-label-development',
       },
       {
         name: 'Our custom SaaS products',
@@ -141,6 +144,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
           'One consistent picture of your business across your site, maps and directories.',
         firstStep: 'We check what people and search tools see today.',
         domain: 'visibility',
+        page: '/services/seo-and-ai-visibility',
       },
       {
         name: 'Search engine visibility (SEO)',
@@ -149,6 +153,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
           'Pages that answer real buyer questions, a sound technical setup and a plan to grow.',
         firstStep: 'A review of your site and the searches worth winning.',
         domain: 'visibility',
+        page: '/services/seo-and-ai-visibility',
       },
       {
         name: 'AI search visibility (GEO)',
@@ -156,6 +161,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         whatYouGet: 'Clear facts and pages that AI tools can read, quote and recommend.',
         firstStep: 'We check which AI answers mention you today.',
         domain: 'visibility',
+        page: '/services/seo-and-ai-visibility',
       },
       {
         name: 'Media visibility',
@@ -177,6 +183,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         whatYouGet: 'A team that finds the cause, fixes it and explains what happened.',
         firstStep: 'Describe what is going wrong and since when.',
         domain: 'support',
+        page: '/services/technical-support-and-maintenance',
       },
       {
         name: 'Maintenance and improvements',
@@ -186,6 +193,7 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
           'Regular updates, monitoring and small improvements, so it keeps up with your business.',
         firstStep: 'Tell us what you have and what it runs on.',
         domain: 'support',
+        page: '/services/technical-support-and-maintenance',
       },
     ],
   },
