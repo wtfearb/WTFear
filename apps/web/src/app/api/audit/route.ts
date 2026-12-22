@@ -324,6 +324,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       sourcePage: rawSourcePage,
       sessionId: resolvedSession.id,
       isSupport: isSupportRequest,
+      leadSaved: durable,
     });
 
     // Only confirm to the visitor when the enquiry is safe somewhere a person

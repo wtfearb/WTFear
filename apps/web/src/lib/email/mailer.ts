@@ -20,6 +20,8 @@ export interface AuditEmailPayload {
   readonly sessionId?: string;
   readonly isSupport?: boolean;
   readonly timestamp?: string;
+  /** True when the lead is safely stored. Without it, the visitor's receipt waits on the studio email. */
+  readonly leadSaved?: boolean;
 }
 
 interface SingleEmailParams {
@@ -332,7 +334,9 @@ ${SITE_URL}
 </html>
 `;
 
-  const [studioRes, visitorRes] = await Promise.allSettled([
+  // The studio copy goes first. The visitor's "we have it" receipt goes only once
+  // the lead is stored or the studio has it, so it never promises what we can't keep.
+  const [studioRes] = await Promise.allSettled([
     sendSingleEmail({
       to: studioInbox,
       cc: payload.isSupport ? supportInbox : undefined,
@@ -341,14 +345,20 @@ ${SITE_URL}
       text: studioText,
       replyTo: payload.email,
     }),
-    sendSingleEmail({
-      to: payload.email,
-      subject: visitorSubject,
-      html: visitorHtml,
-      text: visitorText,
-      replyTo: studioInbox,
-    }),
   ]);
+  const studioDelivered = studioRes.status === 'fulfilled' && studioRes.value.success;
+  const [visitorRes] =
+    payload.leadSaved || studioDelivered
+      ? await Promise.allSettled([
+          sendSingleEmail({
+            to: payload.email,
+            subject: visitorSubject,
+            html: visitorHtml,
+            text: visitorText,
+            replyTo: studioInbox,
+          }),
+        ])
+      : [undefined];
 
   const errors: string[] = [];
   let studioEmailSent = false;
@@ -363,7 +373,9 @@ ${SITE_URL}
     errors.push(`Studio email rejected: ${String(studioRes.reason)}`);
   }
 
-  if (visitorRes.status === 'fulfilled') {
+  if (!visitorRes) {
+    errors.push('Visitor confirmation held back: lead neither saved nor sent to the studio');
+  } else if (visitorRes.status === 'fulfilled') {
     visitorEmailSent = visitorRes.value.success;
     if (!visitorRes.value.success && visitorRes.value.error) {
       errors.push(`Visitor confirmation failed: ${visitorRes.value.error}`);
