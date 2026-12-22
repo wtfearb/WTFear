@@ -3,7 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
-import { HeroQuestions } from '@/components/site/HeroQuestions';
+import { HeroPile } from '@/components/site/HeroPile';
 import { Illus } from '@/components/site/Illus';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
@@ -58,7 +58,7 @@ export default function HomePage(): React.ReactElement {
               </div>
               <p className="reply">{HERO.reply}</p>
             </div>
-            <HeroQuestions />
+            <HeroPile />
           </div>
         </section>
 
