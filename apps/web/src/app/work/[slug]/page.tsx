@@ -27,7 +27,7 @@ export async function generateMetadata({
   if (!project) return {};
   return pageMetadata({
     title: `${project.name}: ${OWNERSHIP_LABEL[project.ownership].toLowerCase()}`,
-    description: `${project.headline} ${project.purpose}`,
+    description: project.metaDescription,
     path: `/work/${project.slug}`,
     ogSlug: 'work',
   });

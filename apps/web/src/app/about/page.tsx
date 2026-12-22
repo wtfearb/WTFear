@@ -22,7 +22,7 @@ import type React from 'react';
 export const metadata: Metadata = pageMetadata({
   title: 'About WTFearB (What The Fear Brains)',
   description:
-    'Why WTFearB exists: "what if" is the question that stops people starting and businesses scaling. We push the limits with you so your what if works. Hyderabad, India.',
+    'Why WTFearB (What The Fear Brains) exists: “what if” stops people starting and businesses scaling. We work with you to make it work. Hyderabad.',
   path: '/about',
   ogSlug: 'about',
 });

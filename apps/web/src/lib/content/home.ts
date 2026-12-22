@@ -9,7 +9,7 @@ import type { DiscussDomainId } from './discuss';
 
 export const HERO = {
   headline: 'Make \u2018What If\u2019 Work.',
-  agenda: 'An agenda to grow people and their business in this era of fast-growing technology.',
+  agenda: 'We help people and their businesses grow, even as technology moves this fast.',
   lede: 'Bring us the question that\u2019s holding you back, in your own words.',
   secondaryLabel: 'See our work',
   secondaryHref: '/work',
@@ -70,7 +70,7 @@ export const TURN = {
     'Every business has a what if. What if more people found us? What if this ran by itself? What if the idea actually worked? Too often that question turns into a reason to wait: it\u2019s too technical, too expensive, too risky.',
     'We exist to get past that fear with you. We listen to the problem in your words, show you what\u2019s possible, build it, and stay to keep it working.',
   ],
-  promise: 'We together push the limits and make sure your what if works.',
+  promise: 'Together, we push past the limits and make your what if work.',
 } as const;
 
 /**
@@ -96,7 +96,7 @@ export interface ProblemTile {
 }
 
 export const PROBLEMS = {
-  heading: 'From frustrated problems to structured solutions.',
+  heading: 'From frustrating problems to structured solutions.',
   intro:
     'Six problems owners bring us, in their own words. Find yours: the next section shows one of them, solved and running.',
   tiles: [

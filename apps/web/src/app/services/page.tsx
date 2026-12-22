@@ -18,7 +18,7 @@ import type React from 'react';
 export const metadata: Metadata = pageMetadata({
   title: 'Services: AI automation, apps, websites and support',
   description:
-    'Look into your what if: websites, apps, MVPs, prototypes, management systems, AI automation and agents, white-label and SaaS products, search and AI visibility, and support after launch.',
+    'Websites, apps, MVPs, management systems, AI automation, search and AI visibility, and support after launch, from WTFearB in Hyderabad.',
   path: '/services',
   ogSlug: 'services',
 });
@@ -66,9 +66,7 @@ export default function ServicesPage(): React.ReactElement {
         <section className="page-head" aria-labelledby="services-title">
           <div className="wrap">
             <span className="badge">Services</span>
-            <h1 id="services-title">
-              Look into your what if<span className="q">?</span>
-            </h1>
+            <h1 id="services-title">Look into your what if.</h1>
             <p className="lede">
               Pick the part that&rsquo;s costing you customers or time. Each service says what it
               fixes, what you get and how to start. Most businesses begin with one and add the rest

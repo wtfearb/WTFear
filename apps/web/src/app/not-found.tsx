@@ -1,8 +1,14 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import type React from 'react';
+
+export const metadata: Metadata = {
+  title: 'Page not found',
+  robots: { index: false },
+};
 
 export default function NotFound(): React.ReactElement {
   return (

@@ -16,6 +16,14 @@ export function generateStaticParams(): { slug: string }[] {
   return SERVICE_PAGES.map((s) => ({ slug: s.slug }));
 }
 
+/** Lower-cases a service name for mid-sentence use, keeping acronyms such as AI, MVP and CRMs. */
+function sentenceCaseName(name: string): string {
+  return name
+    .split(' ')
+    .map((word, i) => (i === 0 && !/^[A-Z]{2,}/.test(word) ? word.toLowerCase() : word))
+    .join(' ');
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -193,7 +201,7 @@ export default async function ServiceDetailPage({
           ) : null}
 
           <div className="border-t border-[var(--color-rule)]">
-            <Faq items={page.faq} heading={`Questions about ${page.name.toLowerCase()}`} />
+            <Faq items={page.faq} heading={`Questions about ${sentenceCaseName(page.name)}`} />
           </div>
 
           <nav aria-label="Other services" className="pb-20">

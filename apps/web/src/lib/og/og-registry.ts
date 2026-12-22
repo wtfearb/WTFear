@@ -20,7 +20,7 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
     slug: 'home',
     title: "Make 'what if' work.",
     badge: 'WTFEARB · WHAT THE FEAR BRAINS',
-    duration: 'AI automation · AI agents · Websites, apps and MVPs',
+    duration: 'Websites, automation and custom software for businesses',
   },
   {
     slug: 'services',
@@ -50,7 +50,7 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
     slug: 'about',
     title: 'Why WTFearB exists: the fear behind every what if',
     badge: 'ABOUT',
-    duration: 'Hyderabad, India',
+    duration: 'What The Fear Brains',
   },
   {
     slug: 'contact',
@@ -96,7 +96,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
       slug: project.slug,
       title: project.title,
       badge: `PLATFORM ${String(project.indexNumber).padStart(2, '0')} · ${project.category.toUpperCase()}`,
-      duration: project.stackTags.slice(0, 3).join(' · '),
+      duration: 'Built in-house by WTFearB',
     };
   }
 
@@ -105,7 +105,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
       slug: bp.id,
       title: bp.title,
       badge: `BLUEPRINT · ${bp.badge}`,
-      duration: bp.durationLabel,
+      duration: 'How we design the systems we build',
     };
   }
 
@@ -114,7 +114,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
       slug: pb.slug,
       title: pb.title,
       badge: 'TECHNICAL GUIDE',
-      duration: pb.stack.slice(0, 3).join(' · '),
+      duration: 'A plain guide from WTFearB',
     };
   }
 

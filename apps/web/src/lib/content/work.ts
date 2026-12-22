@@ -26,6 +26,8 @@ export interface WorkProject {
   readonly status?: string;
   readonly headline: string;
   readonly purpose: string;
+  /** Search description, 160 characters at most. */
+  readonly metaDescription: string;
   readonly whatIf: string;
   readonly problem: string;
   readonly problemPoints: readonly string[];
@@ -51,6 +53,8 @@ const BANGARU_VAKILI: WorkProject = {
   headline: 'Their own ordering and delivery system, in English and Telugu.',
   purpose:
     'Online ordering, kitchen printing, riders and payments for a family restaurant in Nalgonda, Telangana.',
+  metaDescription:
+    'How WTFearB built Bangaru Vakili Family Restaurant its own ordering and delivery system in English and Telugu, with kitchen printing and online payments.',
   whatIf:
     'What if the restaurant could take delivery orders straight from its own customers, cook them in its own kitchen and send its own riders, without paying an aggregator\u2019s commission on every order?',
   problem:
@@ -165,9 +169,11 @@ const INSTAAUTO: WorkProject = {
   name: 'INSTAAUTO',
   ownership: 'own',
   status: 'Live for a client',
-  headline: 'Instagram comments that turn into conversations and sales, on autopilot.',
+  headline: 'Instagram comments that turn into conversations and sales, within seconds.',
   purpose:
     'Instagram automation for company pages, built straight on Instagram\u2019s official API with no third-party tool in between.',
+  metaDescription:
+    'INSTAAUTO turns Instagram comments into DMs and sales, built on Instagram\u2019s official API with no third-party tool, set up privately for each business.',
   whatIf:
     'What if every person who comments \u201cLINK\u201d under a reel got the link in their DMs within seconds, and could buy right there, without anyone typing a single reply?',
   problem:
@@ -376,6 +382,7 @@ function ownBuildToProject(b: OwnBuild): WorkProject {
     status: b.live ? 'Live demo' : 'Code only',
     headline: b.purpose,
     purpose: b.purpose,
+    metaDescription: `${b.name}, a product WTFearB built in-house: ${b.purpose}`,
     whatIf: '',
     problem: b.purpose,
     problemPoints: [],

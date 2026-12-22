@@ -1,6 +1,6 @@
+import { resolveOgCard } from '@/lib/og/og-registry';
 import { ImageResponse } from 'next/og';
 import type { NextRequest } from 'next/server';
-import { resolveOgCard } from '@/lib/og/og-registry';
 
 const CACHE_HEADERS = {
   'Cache-Control': 'public, max-age=86400, s-maxage=604800, immutable',
@@ -11,54 +11,52 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
   const card = resolveOgCard(searchParams.get('slug'));
 
   return new ImageResponse(
-    (
-      <div
-        style={{
-          height: '100%',
-          width: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          justifyContent: 'space-between',
-          backgroundColor: '#0C0D10',
-          color: '#F9F9FB',
-          padding: '64px',
-          border: '2px solid #262932',
-          fontFamily: 'sans-serif',
-        }}
-      >
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-          <span style={{ color: '#C83E1B', fontSize: 22, letterSpacing: '0.12em', fontWeight: 700 }}>
-            {card.badge.slice(0, 56)}
-          </span>
-          <span style={{ color: '#9CA3AF', fontSize: 20 }}>www.wtfearb.tech</span>
-        </div>
+    <div
+      style={{
+        height: '100%',
+        width: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        backgroundColor: '#FAFAFA',
+        color: '#141414',
+        padding: '72px',
+        fontFamily: 'sans-serif',
+      }}
+    >
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>WTFearB</span>
+        <span style={{ color: '#52525B', fontSize: 24 }}>www.wtfearb.tech</span>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column' }}>
+        <div style={{ width: 72, height: 8, backgroundColor: '#DC381F', marginBottom: 32 }} />
         <div
           style={{
-            fontSize: card.title.length > 70 ? 46 : 54,
-            fontWeight: 700,
-            lineHeight: 1.12,
+            fontSize: card.title.length > 60 ? 56 : 72,
+            fontWeight: 800,
+            lineHeight: 1.05,
             letterSpacing: '-0.03em',
-            maxWidth: '1020px',
+            maxWidth: '1000px',
           }}
         >
           {card.title.slice(0, 120)}
         </div>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            borderTop: '1px solid #262932',
-            paddingTop: '28px',
-            fontSize: 21,
-            color: '#9CA3AF',
-          }}
-        >
-          <span>{card.duration.slice(0, 64)}</span>
-          <span style={{ color: '#10B981' }}>LCP &lt; 1.2s · Golden Eval Gate · Next.js 15 + FastAPI</span>
-        </div>
       </div>
-    ),
+      <div
+        style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          borderTop: '2px solid #141414',
+          paddingTop: '28px',
+          fontSize: 24,
+          color: '#52525B',
+        }}
+      >
+        <span>{card.duration.slice(0, 64)}</span>
+        <span style={{ color: '#141414', fontWeight: 700 }}>Serves Hyderabad</span>
+      </div>
+    </div>,
     {
       width: 1200,
       height: 630,
