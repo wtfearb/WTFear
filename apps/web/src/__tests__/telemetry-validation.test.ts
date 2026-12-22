@@ -17,7 +17,10 @@ vi.mock('@/lib/db', () => ({
 import { POST } from '@/app/api/telemetry/route';
 
 let ipCounter = 100;
-function makeTelemetryRequest(payload: Record<string, unknown>): NextRequest {
+function makeTelemetryRequest(
+  payload: Record<string, unknown>,
+  extraHeaders: Record<string, string> = { 'sec-fetch-site': 'same-origin' }
+): NextRequest {
   const ip = `203.0.113.${ipCounter++}`;
   return new NextRequest('http://localhost/api/telemetry', {
     method: 'POST',
@@ -25,6 +28,7 @@ function makeTelemetryRequest(payload: Record<string, unknown>): NextRequest {
       'Content-Type': 'application/json',
       'x-forwarded-for': ip,
       'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/131.0.0.0',
+      ...extraHeaders,
     },
     body: JSON.stringify(payload),
   });
@@ -63,6 +67,21 @@ describe('POST /api/telemetry validation & route exclusion', () => {
 
     expect(upsertVisitorSessionMock).toHaveBeenCalledTimes(allowedEvents.length);
     expect(recordActivityEventMock).toHaveBeenCalledTimes(allowedEvents.length);
+  });
+
+  it('refuses requests from other sites with 403 and records nothing', async () => {
+    const payload = { sessionToken: 'tok_cross_site', currentPath: '/', eventType: 'page_view' };
+    const crossSite = await POST(
+      makeTelemetryRequest(payload, {
+        'sec-fetch-site': 'cross-site',
+        origin: 'https://attacker.example',
+      })
+    );
+    const noOrigin = await POST(makeTelemetryRequest(payload, {}));
+    expect(crossSite.status).toBe(403);
+    expect(noOrigin.status).toBe(403);
+    expect(upsertVisitorSessionMock).not.toHaveBeenCalled();
+    expect(recordActivityEventMock).not.toHaveBeenCalled();
   });
 
   it('rejects unknown event types with 400 and skips database writes', async () => {

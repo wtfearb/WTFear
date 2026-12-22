@@ -6,6 +6,7 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { upsertVisitorSession, recordActivityEvent } from '@/lib/db';
+import { isSameSiteRequest } from '@/lib/security/same-origin';
 import {
   ALL_ACTIVITY_EVENT_TYPES,
   classifyVisitorTraffic,
@@ -146,6 +147,14 @@ function safeDecodeHeader(val: string | null): string | undefined {
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   try {
+    // 0. Only this site's own pages may send telemetry, so another site can't
+    // trigger an IP lookup or record a visit for someone who didn't allow it.
+    const requestHost =
+      req.headers.get('x-forwarded-host') || req.headers.get('host') || req.nextUrl.host;
+    if (!isSameSiteRequest(req.headers, requestHost)) {
+      return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     // 1. Per-IP Rate Limiting: max 120 events per minute
     const clientIp = getClientIp(req);
     const rateCheck = checkRateLimit(`telemetry:${clientIp}`, 120, 60 * 1000);
