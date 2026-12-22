@@ -15,7 +15,6 @@ import type React from 'react';
 const COMPANY_LINKS: readonly { readonly label: string; readonly href: string }[] = [
   { label: 'Work', href: '/work' },
   { label: 'How we work', href: '/#how-we-work' },
-  { label: 'Engineering Blueprints', href: '/blueprints' },
   { label: 'About', href: '/about' },
   { label: 'Insights', href: '/insights' },
   { label: 'Contact', href: '/contact' },
@@ -98,7 +97,7 @@ export function Footer(): React.ReactElement {
         </div>
         <div className="foot-base">
           <p>
-            &copy; {year} {BRAND_NAME}. [to confirm: registered company name]
+            &copy; {year} {BRAND_NAME}. Hyderabad, India.
           </p>
           <nav aria-label="Legal">
             {LEGAL_LINKS.map((l) => (

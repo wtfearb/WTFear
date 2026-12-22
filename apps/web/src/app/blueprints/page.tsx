@@ -103,14 +103,14 @@ export default function BlueprintsIndexPage(): React.ReactElement {
 
                 {/* Headline */}
                 <h1 className="font-sans font-extrabold text-[#0A0A0C] text-[40px] sm:text-[48px] leading-[1.08] tracking-[-0.03em] mb-4">
-                  Observable Reference Architectures.
+                  How we design the systems we build.
                 </h1>
 
                 {/* Lead Paragraph */}
                 <p className="font-sans text-[15.5px] sm:text-[16.5px] leading-[1.6] text-[#3F414A] max-w-xl">
-                  Production-tested system blueprints for governed AI agents, multi-tenant B2B
-                  portals, and event-driven backends—documented with clear boundaries, failure
-                  modes, and evaluation gates.
+                  Reference designs we built and tested in-house for AI agents, multi-tenant
+                  business portals and event-driven backends, with their boundaries, failure
+                  modes and checks written down. They are our own work, not client projects.
                 </p>
 
                 {/* 3-Column Hairline Metadata Strip */}
@@ -120,7 +120,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                       CATALOG SCOPE
                     </span>
                     <span className="font-sans text-[13px] font-bold text-[#0A0A0C] block mt-1">
-                      3 Production Reference Systems
+                      3 in-house reference designs
                     </span>
                   </div>
                   <div className="sm:px-5">
@@ -557,7 +557,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
         >
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="max-w-3xl mb-10">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#C83E1B] block mb-2">
+              <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF7A5C] block mb-2">
                 04 // SYSTEM SELECTION GUIDE
               </span>
               <h2 className="font-sans font-extrabold text-[28px] sm:text-[34px] tracking-[-0.025em] text-[#FFFFFF] mb-3">
@@ -594,9 +594,9 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <td className="py-4 px-4 sm:px-6 font-medium text-white">
                       <Link
                         href={`/blueprints/${aiTriage.id}`}
-                        className="hover:text-[#C83E1B] transition-colors flex items-center gap-1.5"
+                        className="hover:text-[#FF7A5C] transition-colors flex items-center gap-1.5"
                       >
-                        <span className="font-mono text-[#C83E1B] text-[11px]">01 //</span>
+                        <span className="font-mono text-[#FF7A5C] text-[11px]">01 //</span>
                         <span className="font-bold underline decoration-[#242731] hover:decoration-[#C83E1B]">
                           {aiTriage.title}
                         </span>
@@ -618,9 +618,9 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <td className="py-4 px-4 sm:px-6 font-medium text-white">
                       <Link
                         href={`/blueprints/${saasPortal.id}`}
-                        className="hover:text-[#C83E1B] transition-colors flex items-center gap-1.5"
+                        className="hover:text-[#FF7A5C] transition-colors flex items-center gap-1.5"
                       >
-                        <span className="font-mono text-[#C83E1B] text-[11px]">02 //</span>
+                        <span className="font-mono text-[#FF7A5C] text-[11px]">02 //</span>
                         <span className="font-bold underline decoration-[#242731] hover:decoration-[#C83E1B]">
                           {saasPortal.title}
                         </span>
@@ -642,9 +642,9 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     <td className="py-4 px-4 sm:px-6 font-medium text-white">
                       <Link
                         href={`/blueprints/${eventSpine.id}`}
-                        className="hover:text-[#C83E1B] transition-colors flex items-center gap-1.5"
+                        className="hover:text-[#FF7A5C] transition-colors flex items-center gap-1.5"
                       >
-                        <span className="font-mono text-[#C83E1B] text-[11px]">03 //</span>
+                        <span className="font-mono text-[#FF7A5C] text-[11px]">03 //</span>
                         <span className="font-bold underline decoration-[#242731] hover:decoration-[#C83E1B]">
                           {eventSpine.title}
                         </span>
@@ -684,7 +684,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                   </h2>
                   <p className="font-sans text-[14px] leading-[1.6] text-[#3F414A] max-w-md">
                     Share your current topology, latency constraints, or AI governance requirements
-                    directly with our principal engineers.
+                    directly with the people who would build it.
                   </p>
                 </div>
 
@@ -699,14 +699,14 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                 </div>
               </div>
 
-              {/* Right Panel: What Every Monograph Includes */}
+              {/* Right Panel: What every blueprint includes */}
               <div className="lg:col-span-5 bg-[#0C0D10] border-t-2 border-t-[#C83E1B] rounded-[2px] p-8 sm:p-10 text-[#FFFFFF] shadow-2xs flex flex-col justify-between">
                 <div>
-                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#C83E1B] block mb-2">
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-[#FF7A5C] block mb-2">
                     // BLUEPRINT TO PRODUCTION
                   </span>
                   <h2 className="font-sans font-extrabold text-[24px] sm:text-[26px] tracking-[-0.025em] text-[#FFFFFF] mb-6">
-                    What Every Monograph Includes
+                    What every blueprint includes
                   </h2>
 
                   <div className="space-y-4">

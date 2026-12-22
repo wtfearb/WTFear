@@ -184,13 +184,14 @@ export default async function BlueprintPage({
             <aside className="lg:col-span-4 space-y-6">
               <div className="border-2 border-[var(--color-ink-primary)] bg-[var(--color-surface-elevated)] p-6 space-y-4">
                 <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-signal)] font-bold">
-                  Engagement Delivery
+                  What this is
                 </div>
                 <div className="font-mono text-2xl font-bold text-[var(--color-ink-primary)]">
                   {blueprint.durationLabel}
                 </div>
                 <p className="text-xs text-[var(--color-ink-muted)]">
-                  Shipped directly to your GitHub organization with 100% IP transfer on day 1.
+                  Built and tested in-house as a reference. Timelines and ownership terms are
+                  agreed in writing for each project.
                 </p>
                 <div className="pt-2">
                   <DiscussButton

@@ -7,7 +7,7 @@ import { Illus } from '@/components/site/Illus';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
 import { PROCESS } from '@/lib/content/home';
-import { OTHER_CATEGORIES_PLACEHOLDER, SERVICE_GROUPS } from '@/lib/content/services-catalog';
+import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import type { IllusKey } from '@/lib/illus';
 import { generateFaqJsonLd, generateServicesJsonLd } from '@/lib/schema/json-ld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
@@ -128,8 +128,7 @@ export default function ServicesPage(): React.ReactElement {
               </section>
             ))}
             <p className="svc-other">
-              {OTHER_CATEGORIES_PLACEHOLDER}. Not on the list? Ask anyway: pick &ldquo;Something
-              else&rdquo; in the popup.
+              Not on the list? Ask anyway: pick &ldquo;Something else&rdquo; in the popup.
             </p>
           </div>
         </div>

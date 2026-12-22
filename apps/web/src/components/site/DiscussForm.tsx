@@ -4,7 +4,6 @@ import { getVisitorSessionId } from '@/components/TelemetryTracker';
 import {
   DISCUSS_DOMAINS,
   DISCUSS_NOTE_MAX,
-  DISCUSS_RESPONSE_TIME_PLACEHOLDER,
   buildWhatsAppMessage,
   domainLabels,
 } from '@/lib/content/discuss';
@@ -260,8 +259,7 @@ export function DiscussForm({
       </div>
 
       <p className="m-0 text-[0.9375rem] leading-relaxed text-[var(--color-body)]">
-        We reply within {DISCUSS_RESPONSE_TIME_PLACEHOLDER}. Your details are used only to reply to
-        you; see our{' '}
+        Your details are used only to reply to you; see our{' '}
         <Link href="/privacy" className="link-underline text-[var(--color-ink)]">
           Privacy Policy
         </Link>

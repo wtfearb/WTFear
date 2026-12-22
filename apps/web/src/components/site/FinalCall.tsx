@@ -7,14 +7,20 @@ import { TrackOnReach } from './StoryEvent';
 
 /** The invitation that ends every page (REQUIREMENTS 6.1 item 11). */
 export function FinalCall({ source }: { source: string }): React.ReactElement {
+  const words = FINAL_CALL.heading.replace('?', '').trim().split(' ');
+  const lastWord = words.pop() ?? '';
+  const head = words.join(' ');
   return (
     <section aria-labelledby="final-call" className="band final">
       <div className="wrap">
         <div>
           <span className="badge">Start a conversation</span>
           <h2 id="final-call" style={{ marginTop: 20 }}>
-            {FINAL_CALL.heading.replace('?', '')}
-            <span className="q">?</span>
+            {head}{' '}
+            <span className="tail">
+              {lastWord}
+              <span className="q">?</span>
+            </span>
           </h2>
           <p className="prose">{FINAL_CALL.body}</p>
           {/* Reaching the closing call means the visitor scrolled the whole story. */}

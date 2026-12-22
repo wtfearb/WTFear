@@ -1,5 +1,5 @@
 /**
- * @file Pure State Reducer & Catalog for Production Blueprints
+ * @file Pure State Reducer & Catalog for in-house reference designs (Blueprints)
  * @version 3.0.0
  */
 
@@ -33,11 +33,11 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
     title: 'Governed Support & Ops Triage Agent',
     badge: 'AI AGENTS',
     category: 'AI AGENTS',
-    durationLabel: '2-Week Sprint',
-    summary: 'Autonomous Tier-1 support & system incident triage with zero uncited responses and deterministic human handoff.',
-    problemStatement: 'Unchecked LLM hallucination and lack of verified retrieval citations risk catastrophic SLA violations and incorrect remediation in production support.',
+    durationLabel: 'Reference design',
+    summary: 'A support and incident triage agent designed to answer only with cited sources and to hand unclear cases to a person.',
+    problemStatement: 'AI answers without checked sources can give customers or staff the wrong fix.',
     stack: ['Python 3.12', 'FastAPI', 'Pydantic v2', 'PostgreSQL 16 pgvector', 'BM25 RRF', 'OpenTelemetry'],
-    verificationGate: '50-case golden evaluation harness (100% citation precision, cosine >= 0.85)',
+    verificationGate: 'Design target: a 50-case test set with every answer citing its source (cosine >= 0.85)',
     checklist: [
       {
         stepIndex: '01',
@@ -61,14 +61,14 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
   },
   {
     id: 'saas-portal',
-    title: 'Zero-Friction Multi-Tenant SaaS Portal',
+    title: 'Multi-Tenant SaaS Portal',
     badge: 'SAAS & PORTALS',
     category: 'SAAS & PORTALS',
-    durationLabel: '2 to 4 Weeks MVP',
-    summary: 'High-performance Next.js 15 App Router web application with PostgreSQL Row-Level Security and sub-second Core Web Vitals.',
+    durationLabel: 'Reference design',
+    summary: 'High-performance Next.js 15 App Router web application with PostgreSQL Row-Level Security, designed for fast Core Web Vitals.',
     problemStatement: 'Modern B2B portals often suffer from bloated client bundles, clunky multi-tenant authorization leaks, and poor LCP performance.',
     stack: ['Next.js 15 (React 19 RSC)', 'TypeScript 5.7', 'Tailwind CSS v4', 'PostgreSQL 16 RLS', 'Playwright'],
-    verificationGate: 'Playwright E2E security isolation suite + Lighthouse CI performance >= 98',
+    verificationGate: 'Design target: Playwright security isolation tests + Lighthouse CI performance >= 98',
     checklist: [
       {
         stepIndex: '01',
@@ -95,11 +95,11 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
     title: 'Event-Driven Sync & Observability Spine',
     badge: 'SYSTEMS',
     category: 'SYSTEMS',
-    durationLabel: '2-Week Sprint',
+    durationLabel: 'Reference design',
     summary: 'Resilient event-driven ingestion with Cloudflare Workers, Redis Streams, exponential backoff, and dead-letter queue recovery.',
     problemStatement: 'Third-party webhooks and distributed syncing frequently fail due to rate limits and network partitions without reliable replay mechanics.',
     stack: ['Cloudflare Workers', 'Redis Streams', 'FastAPI', 'asyncpg', 'OpenTelemetry', 'BetterStack'],
-    verificationGate: 'k6 load test (5,000 req/sec, zero packet loss) + automated DLQ replay worker validation',
+    verificationGate: 'Design target: k6 load test at 5,000 req/sec + dead-letter replay check',
     checklist: [
       {
         stepIndex: '01',

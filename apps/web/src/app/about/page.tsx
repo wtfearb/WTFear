@@ -28,16 +28,25 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /**
- * Founder and company facts are placeholders until falcon supplies them
- * (plan questionnaire B2, B4, B5, B6). Nothing here is invented.
+ * Founder and company facts are waiting on falcon (plan questionnaire B2, B4,
+ * B5, B6). Each block stays hidden until its fact is filled in here; nothing
+ * is invented and no placeholder text is shown to visitors.
  */
-const FOUNDER = {
-  name: '[to confirm: founder name]',
-  role: '[to confirm: founder role]',
-  bio: '[to confirm: two or three lines about the founder, in their words]',
-  linkedIn: '[to confirm: founder LinkedIn]',
-  started: '[to confirm: year WTFearB started]',
-} as const;
+const FOUNDER: {
+  readonly name: string | null;
+  readonly role: string | null;
+  readonly bio: string | null;
+  readonly photo: string | null;
+  readonly started: string | null;
+  readonly registeredAs: string | null;
+} = {
+  name: null,
+  role: null,
+  bio: null,
+  photo: null,
+  started: null,
+  registeredAs: null,
+};
 
 const COUNT_ON: readonly {
   readonly title: string;
@@ -103,34 +112,39 @@ export default function AboutPage(): React.ReactElement {
           </div>
         </section>
 
-        <section className="band" aria-labelledby="who-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <span className="badge">The founder</span>
-                <h2 id="who-title" className="h2">
-                  Who you&rsquo;ll work with.
-                </h2>
-              </div>
-              <p className="side-note">
-                The people who plan your project build it and look after it.
-              </p>
-            </div>
-            <div className="founder">
-              <div className="slot">[to confirm: founder&rsquo;s photo]</div>
-              <div>
-                <blockquote>{FOUNDER.bio}</blockquote>
-                <p className="who">
-                  {FOUNDER.name}, {FOUNDER.role}.{' '}
-                  <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                    WTFearB on LinkedIn
-                    <span className="visually-hidden"> (opens in a new tab)</span>
-                  </a>
+        {FOUNDER.name ? (
+          <section className="band" aria-labelledby="who-title">
+            <div className="wrap">
+              <div className="sec-head">
+                <div>
+                  <span className="badge">The founder</span>
+                  <h2 id="who-title" className="h2">
+                    Who you&rsquo;ll work with.
+                  </h2>
+                </div>
+                <p className="side-note">
+                  The people who plan your project build it and look after it.
                 </p>
               </div>
+              <div className="founder">
+                {FOUNDER.photo ? (
+                  <img className="slot" src={FOUNDER.photo} alt={FOUNDER.name} />
+                ) : null}
+                <div>
+                  {FOUNDER.bio ? <blockquote>{FOUNDER.bio}</blockquote> : null}
+                  <p className="who">
+                    {FOUNDER.name}
+                    {FOUNDER.role ? `, ${FOUNDER.role}` : ''}.{' '}
+                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                      WTFearB on LinkedIn
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                </div>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ) : null}
 
         <section className="band white" aria-labelledby="facts-title">
           <div className="wrap">
@@ -150,14 +164,18 @@ export default function AboutPage(): React.ReactElement {
                   {BRAND_NAME}, short for {BRAND_FULL_NAME}
                 </dd>
               </div>
-              <div>
-                <dt>Registered as</dt>
-                <dd>[to confirm: registered company name]</dd>
-              </div>
-              <div>
-                <dt>Started</dt>
-                <dd>{FOUNDER.started}</dd>
-              </div>
+              {FOUNDER.registeredAs ? (
+                <div>
+                  <dt>Registered as</dt>
+                  <dd>{FOUNDER.registeredAs}</dd>
+                </div>
+              ) : null}
+              {FOUNDER.started ? (
+                <div>
+                  <dt>Started</dt>
+                  <dd>{FOUNDER.started}</dd>
+                </div>
+              ) : null}
               <div>
                 <dt>Where</dt>
                 <dd>

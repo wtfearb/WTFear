@@ -35,12 +35,7 @@ export const DISCUSS_DOMAINS: readonly DiscussDomain[] = [
 
 export const DISCUSS_LABEL = 'Discuss your what if';
 
-/**
- * Placeholder until falcon confirms a reply time (REQUIREMENTS Q7, plan B7).
- * The plan's default is "within 4 business hours"; it is not shown as a promise
- * until confirmed.
- */
-export const DISCUSS_RESPONSE_TIME_PLACEHOLDER = '[to confirm: reply time]';
+// No reply-time promise is shown until falcon confirms one (REQUIREMENTS Q7, plan B7).
 
 export const DISCUSS_NOTE_MAX = 300;
 

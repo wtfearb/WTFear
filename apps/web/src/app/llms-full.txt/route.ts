@@ -23,7 +23,7 @@ import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 export async function GET(): Promise<Response> {
   const blueprintMarkdown = BLUEPRINT_CATALOG.map(
     (bp) => `### ${bp.title} (\`/${bp.id}\`)
-- **Category:** ${bp.badge} | **Timeline:** ${bp.durationLabel}
+- **Category:** ${bp.badge} | **Type:** ${bp.durationLabel}
 - **Problem Solved:** ${bp.problemStatement}
 - **Stack:** ${bp.stack.join(', ')}
 - **Target check (design goal, not a client result):** ${bp.verificationGate}

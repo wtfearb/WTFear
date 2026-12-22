@@ -177,7 +177,8 @@
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: var(--color-vermilion);
+    /* A darker vermilion: the brand tone fails 4.5:1 on the grey panels. */
+    color: #a8301a;
   }
   .prose-body {
     font-size: 1.0625rem;

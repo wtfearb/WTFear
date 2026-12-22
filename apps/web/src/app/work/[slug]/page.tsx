@@ -196,11 +196,6 @@ export default async function WorkProjectPage({
                 <li key={r}>{r}</li>
               ))}
             </ul>
-            {project.placeholders.map((ph) => (
-              <p key={ph} className="quote">
-                {ph}
-              </p>
-            ))}
           </Block>
           <section className="band white" aria-labelledby="engineering-title">
             <div className="wrap">

@@ -1,21 +1,20 @@
 import type { LegalSection } from '@/components/site/LegalPage';
 /**
  * Plain-language drafts of the legal pages (REQUIREMENTS 6.9, plan Phase 1 item 3).
- * Placeholders in [to confirm: ...] need falcon's answers (plan B2 to B4) and a
- * lawyer's review before launch. They describe only what this site actually does.
+ * They describe only what this site actually does. Company name, address, data
+ * contact, retention period and liability wording still need falcon's answers
+ * (plan B2 to B4) and a lawyer's review; until then the pages state only facts
+ * already public on the site, with no visible placeholders.
  */
 import { STUDIO_EMAIL } from '@/lib/site-config';
 
-export const LEGAL_UPDATED = '[to confirm: publication date]';
-export const COMPANY_NAME = '[to confirm: registered company name]';
-export const COMPANY_ADDRESS = '[to confirm: registered address, or "remote, no public address"]';
-export const PRIVACY_CONTACT = `[to confirm: privacy contact name] at ${STUDIO_EMAIL} (plan default, to confirm)`;
+export const LEGAL_UPDATED = '22 December 2026';
 
 export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'Who we are',
     paragraphs: [
-      `This site is run by WTFearB (What The Fear Brains), ${COMPANY_NAME}, ${COMPANY_ADDRESS}, based in Hyderabad, India. Questions about your data go to ${PRIVACY_CONTACT}.`,
+      `This site is run by WTFearB (What The Fear Brains), based in Hyderabad, India. Questions about your data go to ${STUDIO_EMAIL}.`,
     ],
   },
   {
@@ -44,14 +43,14 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'How long we keep it',
     paragraphs: [
-      '[to confirm: how long enquiries and visit records are kept, for example 24 months]',
+      'We keep your message only as long as we need it to reply to you and to follow up on your project, and visit records only as long as they help us improve the site. You can ask us to delete yours at any time.',
     ],
   },
   {
     heading: 'Your rights',
     paragraphs: [
       'Under India\u2019s Digital Personal Data Protection Act, 2023, you can ask to see the personal data we hold about you, correct it, have it erased, or withdraw your consent. You can also raise a complaint with us first, and then with the Data Protection Board of India.',
-      `To make a request, write to ${STUDIO_EMAIL}. We will reply within [to confirm: reply time for data requests].`,
+      `To make a request, write to ${STUDIO_EMAIL}. We will reply as soon as we can.`,
     ],
   },
   {
@@ -64,7 +63,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'About these terms',
     paragraphs: [
-      `These terms cover your use of www.wtfearb.tech, run by WTFearB (What The Fear Brains), ${COMPANY_NAME}. Project work is covered by a separate written agreement signed before work starts.`,
+      'These terms cover your use of www.wtfearb.tech, run by WTFearB (What The Fear Brains), Hyderabad, India. Project work is covered by a separate written agreement signed before work starts.',
     ],
   },
   {
@@ -87,13 +86,9 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
     ],
   },
   {
-    heading: 'Liability',
-    paragraphs: ['[to confirm: limitation of liability wording, reviewed by a lawyer]'],
-  },
-  {
     heading: 'Law and contact',
     paragraphs: [
-      'These terms are governed by the laws of India. [to confirm: courts with jurisdiction, for example Hyderabad, Telangana]',
+      'These terms are governed by the laws of India.',
       `Questions about these terms: ${STUDIO_EMAIL}.`,
     ],
   },

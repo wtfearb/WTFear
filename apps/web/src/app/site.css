@@ -513,7 +513,7 @@
     color: #fff;
   }
   .qcard.on small {
-    color: #ffe2da;
+    color: #fff;
   }
   .qcard.on .q {
     color: #fff;
@@ -2512,7 +2512,6 @@
 }
 @keyframes step-in {
   from {
-    opacity: 0.2;
     transform: translateX(-10px);
   }
 }
@@ -2646,4 +2645,9 @@
   .stage .new-tag {
     font-size: 12px;
   }
+}
+
+/* Keeps the closing "?" on the same line as the last word. */
+.final h2 .tail {
+  white-space: nowrap;
 }

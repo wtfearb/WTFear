@@ -199,5 +199,4 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
   },
 ];
 
-/** REQUIREMENTS Q3: "other important categories" are for falcon to name. */
-export const OTHER_CATEGORIES_PLACEHOLDER = '[to confirm: other service categories, from falcon]';
+// REQUIREMENTS Q3: "other important categories" are for falcon to name.

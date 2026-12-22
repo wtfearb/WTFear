@@ -124,7 +124,7 @@ export function BlueprintSchematicViewfinder({
 
         <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#E2E2E8] mb-5 flex items-center justify-between">
           <span>// TOPOLOGY: MULTI-TENANT ISOLATION</span>
-          <span className="text-[#C83E1B]">SECURITY: RLS ENFORCED</span>
+          <span className="text-[#FF7A5C]">SECURITY: RLS ENFORCED</span>
         </div>
 
         {/* 3 Connected Nodes */}
@@ -146,18 +146,18 @@ export function BlueprintSchematicViewfinder({
           {/* Node 2 (Highlighted Gate) */}
           <div className="bg-[#14161B] border-2 border-[#C83E1B] rounded-[2px] p-4 flex flex-col justify-between relative">
             <div className="flex items-center justify-between">
-              <span className="font-mono text-[9.5px] font-bold text-[#C83E1B]">LAYER 02 // POLICY</span>
+              <span className="font-mono text-[9.5px] font-bold text-[#FF7A5C]">LAYER 02 // POLICY</span>
               <span className="w-1.5 h-1.5 rounded-full bg-[#C83E1B]" />
             </div>
             <div className="mt-2">
-              <span className="font-mono text-[11.5px] font-bold text-[#C83E1B] block leading-tight">
+              <span className="font-mono text-[11.5px] font-bold text-[#FF7A5C] block leading-tight">
                 RBAC POLICY LAYER
               </span>
               <span className="font-sans text-[11px] text-[#E2E2E8] block mt-1.5 leading-snug font-medium">
                 PostgreSQL 16 Row-Level Security
               </span>
             </div>
-            <span className="font-mono text-[9px] text-[#C83E1B] font-bold mt-3 block">
+            <span className="font-mono text-[9px] text-[#FF7A5C] font-bold mt-3 block">
               STRICT BOUNDARY
             </span>
           </div>
@@ -203,7 +203,7 @@ export function BlueprintSchematicViewfinder({
 
       <div className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#0A0A0C] mb-5 flex items-center justify-between">
         <span>// TOPOLOGY: RESILIENT EVENT SPINE</span>
-        <span className="text-[#C83E1B]">THROUGHPUT: 5,000 REQ/S</span>
+        <span className="text-[#FF7A5C]">TARGET: 5,000 REQ/S</span>
       </div>
 
       {/* 4 Connected Nodes */}

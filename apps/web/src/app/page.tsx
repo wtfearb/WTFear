@@ -79,20 +79,23 @@ export default function HomePage(): React.ReactElement {
                 </p>
               ))}
               <p className="promise">{TURN.promise}</p>
-              <div className="signed">
-                {FOUNDER.photo ? (
-                  <img className="face" src={FOUNDER.photo} alt="" width={64} height={64} />
-                ) : (
-                  <div className="slot face" aria-hidden="true">
-                    photo
-                  </div>
-                )}
-                <p>
-                  {FOUNDER.name ?? '[to confirm: founder\u2019s name]'}, {FOUNDER.role}
-                  <br />
-                  <span>{FOUNDER.line ?? '[to confirm: one line on why you started it]'}</span>
-                </p>
-              </div>
+              {FOUNDER.name ? (
+                <div className="signed">
+                  {FOUNDER.photo ? (
+                    <img className="face" src={FOUNDER.photo} alt="" width={64} height={64} />
+                  ) : null}
+                  <p>
+                    {FOUNDER.name}
+                    {FOUNDER.role ? `, ${FOUNDER.role}` : ''}
+                    {FOUNDER.line ? (
+                      <>
+                        <br />
+                        <span>{FOUNDER.line}</span>
+                      </>
+                    ) : null}
+                  </p>
+                </div>
+              ) : null}
             </div>
           </div>
         </section>

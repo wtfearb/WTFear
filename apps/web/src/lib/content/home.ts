@@ -11,7 +11,7 @@ export const HERO = {
   headline: 'Make \u2018What If\u2019 Work.',
   agenda: 'An agenda to grow people and their business in this era of fast-growing technology.',
   lede: 'Bring us the question that\u2019s holding you back, in your own words.',
-  secondaryLabel: 'Explore our engineering',
+  secondaryLabel: 'See our work',
   secondaryHref: '/work',
   reply: 'Serves Hyderabad. Priced by scope, agreed on a 30-minute call.',
 } as const;
@@ -74,8 +74,8 @@ export const TURN = {
 } as const;
 
 /**
- * The founder line under the promise. Empty fields render as visible
- * `[to confirm: ...]` placeholders until falcon supplies them (CLAUDE.md section 8).
+ * The founder line under the promise. It stays hidden until falcon supplies at
+ * least the name (CLAUDE.md section 8); no placeholder text is shown.
  */
 export const FOUNDER: {
   readonly name?: string;
@@ -178,8 +178,8 @@ export interface Capability {
 
 /** REQUIREMENTS 6.1 item 4: the six capabilities in buyer wording. */
 export const CAPABILITIES = {
-  heading: 'Six Engineering Capabilities.',
-  headingAccent: 'One Practical Mindset.',
+  heading: 'Six ways we can help.',
+  headingAccent: 'One practical mindset.',
   subline:
     'Your vision, our execution, with one practical mindset. You\u2019ve seen one of these running; here is the whole range, in plain words.',
   scope: [
@@ -323,7 +323,7 @@ export const PROCESS = {
 
 /** REQUIREMENTS 6.1 item 9. falcon (Dec 22): priced per project by scope. No figures. */
 export const ENGAGEMENT = {
-  heading: 'Engineering That Moves With Your Ambition.',
+  heading: 'Support that moves with your ambition.',
   intro:
     'Start small or go end to end. Every project is priced by its scope and agreed on a call, before anything is committed.',
   options: [

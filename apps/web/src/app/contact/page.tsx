@@ -69,12 +69,6 @@ export default function ContactPage(): React.ReactElement {
                     </dd>
                   </div>
                 ))}
-                <div>
-                  <dt>Phone and hours</dt>
-                  <dd>
-                    <span>[to confirm: phone line and working hours]</span>
-                  </dd>
-                </div>
               </dl>
               <p className="reply">Serves Hyderabad, India.</p>
             </aside>

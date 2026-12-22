@@ -94,5 +94,39 @@ jobs:
           pnpm dlx @lhci/cli@0.14.x assert --config=/tmp/lighthouserc-ci.json
           EXIT_CODE=$?
 
+          # Phone run (Lighthouse's default mobile settings). Most buyers browse on
+          # phones, so phone speed is reported on every PR. It warns rather than
+          # fails until the phone numbers meet the budget.
+          cat <<'EOF' > /tmp/lighthouserc-mobile.json
+          {
+            "ci": {
+              "collect": {
+                "url": [
+                  "http://localhost:3000/",
+                  "http://localhost:3000/services",
+                  "http://localhost:3000/work/bangaru-vakili"
+                ],
+                "numberOfRuns": 1,
+                "settings": {
+                  "chromeFlags": "--no-sandbox --disable-dev-shm-usage --disable-gpu --headless=new"
+                }
+              },
+              "assert": {
+                "assertions": {
+                  "categories:performance": ["warn", { "minScore": 0.90 }],
+                  "largest-contentful-paint": ["warn", { "maxNumericValue": 2500 }],
+                  "total-blocking-time": ["warn", { "maxNumericValue": 200 }]
+                }
+              },
+              "upload": {
+                "target": "filesystem",
+                "outputDir": ".lighthouseci-mobile"
+              }
+            }
+          }
+          EOF
+          pnpm dlx @lhci/cli@0.14.x collect --config=/tmp/lighthouserc-mobile.json || true
+          pnpm dlx @lhci/cli@0.14.x assert --config=/tmp/lighthouserc-mobile.json || true
+
           kill $SERVER_PID || true
           exit $EXIT_CODE

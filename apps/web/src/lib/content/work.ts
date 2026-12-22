@@ -3,8 +3,8 @@
  *
  * Rules (CLAUDE.md section 1):
  * - `ownership: 'client'` only for work falcon confirmed as client work.
- * - `outcome` and `result` hold only what falcon confirmed; anything else is a
- *   visible `[to confirm: ...]` placeholder.
+ * - `outcome` and `result` hold only what falcon confirmed. Facts still owed
+ *   are listed in `placeholders` as notes for the team; they are not shown.
  * - The INSTAAUTO client is never named.
  */
 
@@ -39,6 +39,7 @@ export interface WorkProject {
   readonly links: { readonly live?: string; readonly repo?: string };
   readonly services: readonly string[];
   readonly images: readonly WorkImage[];
+  /** Facts still owed by falcon. Notes only: never rendered. */
   readonly placeholders: readonly string[];
 }
 
