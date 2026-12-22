@@ -15,7 +15,7 @@ export function ProblemRows(): React.ReactElement {
           <p className="prow-pain">&ldquo;{t.frustration}&rdquo;</p>
           <span className="prow-line" aria-hidden="true" />
           <div className="prow-fix">
-            <b>{t.title}</b>
+            <h3 className="prow-title">{t.title}</h3>
             <p>{t.solution}</p>
             <Link href={t.href} className="mono-link">
               How we fix it<span className="visually-hidden">: {t.title}</span>

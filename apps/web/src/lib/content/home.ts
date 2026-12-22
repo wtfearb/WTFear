@@ -61,6 +61,22 @@ export const HERO_QUESTIONS: readonly {
     href: '/services#automate',
     linkLabel: 'How we do it',
   },
+  {
+    who: 'A salon owner',
+    question: 'What if bookings and reminders ran on their own',
+    answer:
+      'Online booking with WhatsApp reminders and follow-ups, so fewer people forget and more of them come back.',
+    href: '/services/ai-automation',
+    linkLabel: 'How we do it',
+  },
+  {
+    who: 'An owner with a live website',
+    question: 'What if someone looked after my website after launch',
+    answer:
+      'Fixes, updates and small improvements on a plan agreed with you, so the site keeps working as your business changes.',
+    href: '/services/technical-support-and-maintenance',
+    linkLabel: 'How we do it',
+  },
 ];
 
 export const TURN = {

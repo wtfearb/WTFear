@@ -185,31 +185,17 @@ const ART = {
     box(48, 52, 24, 10),
   // process stages
   discover: () =>
-    circ(96, 62, 24) +
-    path('M114 80l20 20', INK, 'none', 2.4) +
-    accBox(86, 54, 20, 16) +
-    lines(66, 30, 30, 2, 6),
+    `${lines(66, 30, 30, 2, 6)}<g class="m-found">${accBox(86, 54, 20, 16)}</g><g class="m-lens">${circ(96, 62, 24, INK, 'none')}${path('M114 80l20 20', INK, 'none', 2.4)}</g>`,
   scope: () =>
-    box(64, 26, 92, 84) +
-    path('M74 44l5 5 9-9M74 66l5 5 9-9', ACC) +
-    ln(96, 46, 144, 46) +
-    ln(96, 68, 140, 68) +
-    ln(74, 92, 144, 92, SOFT, '3 3'),
+    `${box(64, 26, 92, 84)}<path class="m-write" pathLength="1" d="M74 44l5 5 9-9" stroke="${ACC}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path class="m-write m-write-2" pathLength="1" d="M74 66l5 5 9-9" stroke="${ACC}" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g class="m-line">${ln(96, 46, 144, 46)}</g><g class="m-line m-line-2">${ln(96, 68, 140, 68)}</g>${ln(74, 92, 144, 92, SOFT, '3 3')}`,
   build: () =>
-    box(52, 30, 116, 76) +
-    ln(52, 42, 168, 42, INK) +
-    accBox(70, 56, 80, 36) +
-    path('M98 66l-8 8 8 8M122 66l8 8-8 8', ACC),
+    `${
+      box(52, 30, 116, 76) + ln(52, 42, 168, 42, INK)
+    }<g class="m-block">${accBox(70, 56, 80, 36)}</g><g class="m-left">${path('M98 66l-8 8 8 8', ACC)}</g><g class="m-right">${path('M122 66l8 8-8 8', ACC)}</g>`,
   launch: () =>
-    box(60, 54, 100, 52) +
-    path('M110 24v56M96 38l14-14 14 14', ACC, 'none', 2) +
-    ln(72, 92, 148, 92, SOFT),
+    `${box(60, 54, 100, 52)}<g class="m-rise">${path('M110 24v56M96 38l14-14 14 14', ACC, 'none', 2)}</g>${ln(72, 92, 148, 92, SOFT)}`,
   maintain: () =>
-    path('M80 62a30 30 0 0 1 52-20', ACC, 'none', 2) +
-    path('M132 32v10h-10', ACC, 'none', 2) +
-    path('M140 76a30 30 0 0 1-52 20', INK, 'none', 2) +
-    path('M88 106V96h10', INK, 'none', 2) +
-    circ(110, 69, 6, ACC, ACC_BG),
+    `<g class="m-turn">${path('M80 62a30 30 0 0 1 52-20', ACC, 'none', 2)}${path('M132 32v10h-10', ACC, 'none', 2)}${path('M140 76a30 30 0 0 1-52 20', INK, 'none', 2)}${path('M88 106V96h10', INK, 'none', 2)}</g>${circ(110, 69, 6, ACC, ACC_BG)}`,
   // principles
   stack: () =>
     path('M110 34l44 18-44 18-44-18z', ACC, ACC_BG) +

@@ -6,9 +6,10 @@ import { useEffect, useLayoutEffect, useRef } from 'react';
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
- * Plays a section's CSS motion once, the first time it scrolls into view. The server sends
- * no `data-play`, so without JavaScript the content is in its end state. On mount the element
- * becomes `ready` (the start pose); on first sight it becomes `on` (CSS runs the motion).
+ * Plays a section's CSS motion once, the first time it scrolls into view. The server sends no
+ * `data-play`, so without JavaScript the content is in its end state. Content that is already on
+ * screen (or above it) when the page loads is left as it is; only content still below the fold
+ * is set to its start pose (`ready`) and played (`on`) when it is first seen.
  */
 export function PlayOnView({
   as = 'div',
@@ -26,20 +27,26 @@ export function PlayOnView({
     if (!el) return;
     if (
       window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      typeof IntersectionObserver === 'undefined'
+      typeof IntersectionObserver === 'undefined' ||
+      el.getBoundingClientRect().top < window.innerHeight
     ) {
-      el.dataset.play = 'on';
       return;
     }
     el.dataset.play = 'ready';
     const io = new IntersectionObserver(
       (entries) => {
-        if (entries.some((e) => e.isIntersecting)) {
+        const seen = entries.some(
+          (e) =>
+            e.isIntersecting &&
+            (e.intersectionRatio >= 0.35 ||
+              e.intersectionRect.height >= (e.rootBounds?.height ?? window.innerHeight) * 0.5)
+        );
+        if (seen) {
           el.dataset.play = 'on';
           io.disconnect();
         }
       },
-      { threshold: 0.35 }
+      { threshold: [0, 0.1, 0.35] }
     );
     io.observe(el);
     return () => io.disconnect();
