@@ -62,7 +62,7 @@ ${servicePageLines}
 4. Launch and hand over: deploy, train the team, hand over code and documentation.
 5. Maintain and improve: updates, fixes and improvements after launch.
 
-Pricing and timelines are agreed per project after the first call.
+Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts.
 
 ## Client work
 

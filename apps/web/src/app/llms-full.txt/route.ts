@@ -109,7 +109,7 @@ ${servicesMarkdown}
 
 ${HOW_WE_WORK.map((s, i) => `${i + 1}. **${s.step}:** ${s.detail}`).join('\n')}
 
-Pricing and timelines are agreed per project after the first call. Ownership terms are written into each project agreement.
+Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts. Ownership terms are written into each project agreement.
 
 ## 4. Work: client work and stories
 

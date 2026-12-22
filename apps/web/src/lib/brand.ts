@@ -23,7 +23,7 @@ export const BRAND_MEANING =
   'WTFearB stands for "What The Fear Brains". "What if" is the question that stops people from starting and scaling; WTFearB works with clients to push the limits and make their what if work.';
 
 export const BRAND_SUMMARY =
-  'WTFearB (What The Fear Brains) is a technology agency that builds AI agents, AI automation, MVPs and prototypes, websites, web apps and management systems, and offers technical support and maintenance after launch.';
+  'WTFearB (What The Fear Brains) is a technology agency that helps businesses grow with digital services and workflow automation that keeps them running smoothly. It builds AI agents, AI automation, MVPs and prototypes, websites, web apps and management systems, and offers technical support and maintenance after launch.';
 
 export const BRAND_ALTERNATE_NAMES: readonly string[] = [BRAND_FULL_NAME, 'WTFear', 'WTFearB Tech'];
 
