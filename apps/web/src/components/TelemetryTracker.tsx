@@ -1,5 +1,6 @@
 'use client';
 
+import { redactHref } from '@/lib/telemetry/redact-href';
 import type { ActivityEventType } from '@/lib/telemetry/ua-parser';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
@@ -406,7 +407,7 @@ export function TelemetryTracker(): null {
           {
             path: currentPath,
             label: rawText,
-            href: href || undefined,
+            href: href ? redactHref(href) : undefined,
             tagName,
           },
           true
