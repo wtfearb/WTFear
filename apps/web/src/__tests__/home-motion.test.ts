@@ -2,7 +2,8 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { FearName } from '@/components/site/FearName';
 import { HeroPile } from '@/components/site/HeroPile';
-import { HERO_QUESTIONS, TURN } from '@/lib/content/home';
+import { ProblemRows } from '@/components/site/ProblemRows';
+import { HERO_QUESTIONS, PROBLEMS, TURN } from '@/lib/content/home';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
@@ -46,6 +47,23 @@ describe('FearName', () => {
 
   it('never strikes the word Fear', () => {
     expect(html).not.toMatch(/<s(\s[^>]*)?>Fear</);
+  });
+
+  it('ships in its end state without JavaScript', () => {
+    expect(html).not.toContain('data-play');
+  });
+});
+
+describe('ProblemRows', () => {
+  const html = renderToStaticMarkup(createElement(ProblemRows));
+
+  it('renders all six problems with their solutions and links', () => {
+    expect(PROBLEMS.tiles).toHaveLength(6);
+    expect(html.match(/class="prow"/g)).toHaveLength(6);
+    for (const t of PROBLEMS.tiles) {
+      expect(html).toContain(t.solution.replace(/'/g, '&#x27;'));
+      expect(html).toContain(`href="${t.href}"`);
+    }
   });
 
   it('ships in its end state without JavaScript', () => {

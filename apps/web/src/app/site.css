@@ -2676,3 +2676,108 @@
     transform: none;
   }
 }
+
+/* Problems as rows: the owner's words on the left, the fix on the right, a line drawn between
+   them the first time each row is seen. No cards, no drawings. */
+.prows {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.prow {
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr;
+  gap: 24px;
+  align-items: center;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--line);
+}
+.prow-pain {
+  margin: 0;
+  font: 700 clamp(1.25rem, 1rem + 0.9vw, 1.625rem) / 1.25 var(--sans);
+  letter-spacing: -0.02em;
+  color: var(--muted);
+}
+.prow-line {
+  display: block;
+  height: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.prow-fix b {
+  display: block;
+  margin-bottom: 4px;
+  font: 700 15px / 1.4 var(--sans);
+  color: var(--ink);
+}
+.prow-fix p {
+  margin: 0 0 8px;
+  font: 400 16px / 1.55 var(--sans);
+  color: var(--ink);
+}
+@keyframes prow-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes prow-dim {
+  from {
+    color: var(--ink);
+  }
+}
+@keyframes prow-show {
+  from {
+    opacity: 0.35;
+  }
+}
+[data-play='ready'] .prow-pain {
+  color: var(--ink);
+  animation: play-settle 0s 3s both;
+}
+[data-play='ready'] .prow-line {
+  transform: scaleX(0);
+  animation: play-settle 0s 3s both;
+}
+[data-play='ready'] .prow-fix {
+  opacity: 0.35;
+  animation: play-settle 0s 3s both;
+}
+[data-play='on'] .prow-line {
+  animation: prow-draw 250ms var(--ease-out) both;
+}
+[data-play='on'] .prow-pain {
+  animation: prow-dim 300ms ease-out 200ms both;
+}
+[data-play='on'] .prow-fix {
+  animation: prow-show 300ms ease-out 200ms both;
+}
+@media (max-width: 767px) {
+  .prow {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .prow-line {
+    width: 2px;
+    height: 28px;
+    transform-origin: center top;
+  }
+  @keyframes prow-draw {
+    from {
+      transform: scaleY(0);
+    }
+  }
+  [data-play='ready'] .prow-line {
+    transform: scaleY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-play] :is(.prow-pain, .prow-line, .prow-fix) {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  [data-play] .prow-pain {
+    color: var(--muted);
+  }
+}

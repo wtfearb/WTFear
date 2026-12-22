@@ -5,6 +5,7 @@ import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
 import { FearName } from '@/components/site/FearName';
 import { HeroPile } from '@/components/site/HeroPile';
+import { ProblemRows } from '@/components/site/ProblemRows';
 import { Illus } from '@/components/site/Illus';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
@@ -110,24 +111,7 @@ export default function HomePage(): React.ReactElement {
               </div>
               <p className="side-note">{PROBLEMS.intro}</p>
             </div>
-            <ul className="cards c3">
-              {PROBLEMS.tiles.map((t) => (
-                <li key={t.title} className="card">
-                  <p className="card-top">
-                    <b>{t.title}</b>
-                    <span>{t.kind}</span>
-                  </p>
-                  <Illus name={t.illus} />
-                  <h3 className="pain">{t.frustration}</h3>
-                  <p className="fix">{t.solution}</p>
-                  <p className="foot">
-                    <Link href={t.href} className="mono-link">
-                      How we fix it<span className="visually-hidden">: {t.title}</span>
-                    </Link>
-                  </p>
-                </li>
-              ))}
-            </ul>
+            <ProblemRows />
           </div>
         </section>
 
