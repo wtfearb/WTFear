@@ -8,7 +8,7 @@ export const WHATSAPP_NUMBER_DISPLAY = '+91 9346316627';
 export const WHATSAPP_NUMBER_E164 = '+91-9346316627';
 export const WHATSAPP_BASE_URL = 'https://wa.me/919346316627';
 export const WHATSAPP_URL =
-  "https://wa.me/919346316627?text=Hi%20WTFearB%2C%20I'd%20like%20to%20discuss%20a%20project%20or%20book%20a%20demo.";
+  "https://wa.me/919346316627?text=Hi%20WTFearB%2C%20I%20have%20a%20what%20if%20I'd%20like%20to%20talk%20about%3A%20";
 export const LINKEDIN_URL = 'https://www.linkedin.com/company/wtfearb/';
 export const X_URL = 'https://x.com/wtfearb';
 

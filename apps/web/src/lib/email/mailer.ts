@@ -20,6 +20,8 @@ export interface AuditEmailPayload {
   readonly sessionId?: string;
   readonly isSupport?: boolean;
   readonly timestamp?: string;
+  /** How the visitor chose to send it. WhatsApp leads get no email receipt; we reply there. */
+  readonly channel?: 'email' | 'whatsapp';
   /** True when the lead is safely stored. Without it, the visitor's receipt waits on the studio email. */
   readonly leadSaved?: boolean;
 }
@@ -165,12 +167,14 @@ export async function sendAuditEmails(payload: AuditEmailPayload): Promise<Audit
   const adminUrl = `${SITE_URL}/about/admin`;
 
   // 1. Studio / Team Notification Email
-  const studioSubject = `[WTFearB] New what if: ${focusArea} (${visitorLabel})`;
+  const viaWhatsApp = payload.channel === 'whatsapp';
+  const studioSubject = `[WTFearB] New what if${viaWhatsApp ? ' (WhatsApp)' : ''}: ${focusArea} (${visitorLabel})`;
   const studioText = `WTFearB: a new "Discuss your what if" message
 
 Reference ID: ${payload.referenceId}
 Timestamp: ${timestamp}
 Sent from: ${payload.source === 'modal' ? 'Discuss your what if popup' : '/contact form'}
+Sent by: ${viaWhatsApp ? 'WhatsApp (opened WhatsApp; check it, and email them if no message arrives)' : 'Email'}
 Source Page: ${sourcePage}
 Session ID: ${sessionIdLabel}
 
@@ -348,7 +352,7 @@ ${SITE_URL}
   ]);
   const studioDelivered = studioRes.status === 'fulfilled' && studioRes.value.success;
   const [visitorRes] =
-    payload.leadSaved || studioDelivered
+    !viaWhatsApp && (payload.leadSaved || studioDelivered)
       ? await Promise.allSettled([
           sendSingleEmail({
             to: payload.email,
@@ -374,7 +378,8 @@ ${SITE_URL}
   }
 
   if (!visitorRes) {
-    errors.push('Visitor confirmation held back: lead neither saved nor sent to the studio');
+    if (!viaWhatsApp)
+      errors.push('Visitor confirmation held back: lead neither saved nor sent to the studio');
   } else if (visitorRes.status === 'fulfilled') {
     visitorEmailSent = visitorRes.value.success;
     if (!visitorRes.value.success && visitorRes.value.error) {

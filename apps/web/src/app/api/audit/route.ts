@@ -133,6 +133,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       body.source === 'contact' || (meta && body.source !== 'modal') ? 'contact' : 'modal'
     ) as 'modal' | 'contact';
 
+    const rawChannel: 'email' | 'whatsapp' = body.channel === 'whatsapp' ? 'whatsapp' : 'email';
+
     const rawSourcePage = (
       (typeof body.sourcePage === 'string' && body.sourcePage.trim()) ||
       (typeof meta?.sourcePage === 'string' && meta.sourcePage.trim()) ||
@@ -274,6 +276,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       systemStage: rawSystemStage,
       source: rawSource,
       sourcePage: rawSourcePage,
+      channel: rawChannel,
       ...(trimmedName ? { name: trimmedName } : {}),
       ...(rawDomains.length > 0 ? { domains: rawDomains } : {}),
     };
@@ -324,6 +327,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       sourcePage: rawSourcePage,
       sessionId: resolvedSession.id,
       isSupport: isSupportRequest,
+      channel: rawChannel,
       leadSaved: durable,
     });
 

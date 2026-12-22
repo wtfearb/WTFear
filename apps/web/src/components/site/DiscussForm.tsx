@@ -65,10 +65,37 @@ export function DiscussForm({
     return true;
   }
 
+  /** The lead as the API takes it, for both ways of sending. */
+  function leadPayload(channel: 'email' | 'whatsapp'): Record<string, unknown> {
+    // Link the lead to the visitor's earlier pages only if they allowed analytics.
+    const sessionId = readConsent() === 'all' ? getVisitorSessionId() : undefined;
+    const labels = domainLabels(domains);
+    return {
+      email: email.trim(),
+      domains,
+      focusArea: labels.join(', '),
+      systemStage: 'Discuss your what if',
+      description: note.trim(),
+      source: 'modal',
+      sourcePage: typeof window !== 'undefined' ? window.location.pathname : source,
+      website: honeypotRef.current?.value ?? '',
+      sessionId,
+      channel,
+    };
+  }
+
   function sendWhatsApp(): void {
     if (!validate()) return;
     track('discuss_send_whatsapp', { source, domains: domains.join(',') });
     const text = buildWhatsAppMessage(domains, email.trim(), note);
+    // Save the lead first so it is never lost if WhatsApp is closed without sending.
+    // Fire and forget: keepalive lets it finish after the tab changes.
+    void fetch('/api/audit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(leadPayload('whatsapp')),
+      keepalive: true,
+    }).catch(() => {});
     window.open(
       `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(text)}`,
       '_blank',
@@ -80,24 +107,11 @@ export function DiscussForm({
     if (!validate()) return;
     setStatus('sending');
     track('discuss_send_email', { source, domains: domains.join(',') });
-    const labels = domainLabels(domains);
-    // Link the lead to the visitor's earlier pages only if they allowed analytics.
-    const sessionId = readConsent() === 'all' ? getVisitorSessionId() : undefined;
     try {
       const res = await fetch('/api/audit', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          email: email.trim(),
-          domains,
-          focusArea: labels.join(', '),
-          systemStage: 'Discuss your what if',
-          description: note.trim(),
-          source: 'modal',
-          sourcePage: typeof window !== 'undefined' ? window.location.pathname : source,
-          website: honeypotRef.current?.value ?? '',
-          sessionId,
-        }),
+        body: JSON.stringify(leadPayload('email')),
       });
       if (!res.ok) throw new Error(String(res.status));
       const data = (await res.json().catch(() => ({}))) as { referenceId?: unknown };

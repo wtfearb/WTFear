@@ -3216,3 +3216,27 @@
     right: -12px;
   }
 }
+
+/* ---------- red team round 3 (2026-12-22) ---------- */
+/* The CSS reset sets margin: 0 on everything, which removed the auto margins that
+   centre a modal <dialog>. Put them back; phones keep the bottom-sheet position. */
+.discuss {
+  margin: auto;
+}
+@media (max-width: 640px) {
+  .discuss {
+    margin: auto 0 0;
+  }
+  /* The sticky bar steps aside while the hero, with its own buttons, is on screen. */
+  .mobile-bar {
+    transition: transform 0.22s var(--ease-out);
+  }
+  .mobile-bar[data-hidden] {
+    transform: translateY(100%);
+  }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) {
+  .mobile-bar {
+    transition: none;
+  }
+}

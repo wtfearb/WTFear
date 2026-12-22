@@ -34,6 +34,23 @@ export function Header(): React.ReactElement {
     setMenuOpen(false);
   }, [pathname]);
 
+  // On phones the sticky bar steps aside while the page's hero (which has the same
+  // buttons) is on screen, so it never covers the hero's own controls.
+  const [heroInView, setHeroInView] = useState(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: look for a hero again on each page.
+  useEffect(() => {
+    const hero = document.querySelector('.hero');
+    if (!hero || typeof IntersectionObserver === 'undefined') {
+      setHeroInView(false);
+      return;
+    }
+    const io = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting), {
+      rootMargin: '0px 0px -80px 0px',
+    });
+    io.observe(hero);
+    return () => io.disconnect();
+  }, [pathname]);
+
   return (
     <>
       <a href="#main-content" className="visually-hidden skip">
@@ -108,7 +125,11 @@ export function Header(): React.ReactElement {
       </header>
 
       {/* Sticky action bar on phones: the popup and WhatsApp, always one tap away. */}
-      <div className="mobile-bar">
+      <div
+        className="mobile-bar"
+        data-hidden={heroInView ? '' : undefined}
+        inert={heroInView || undefined}
+      >
         <DiscussButton source="mobile-bar" />
         <a
           href={WHATSAPP_URL}

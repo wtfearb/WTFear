@@ -181,7 +181,8 @@ export const PROOF = {
   heading: 'Work That Speaks Through Execution.',
   intro:
     'Client work first, then products we built and run ourselves, each labelled. After the proof, the full range of what we can build.',
-  thread: 'The restaurant question at the top of this page is real. Here\u2019s how it turned out.',
+  thread:
+    'A restaurant asked us: what if we took orders without paying commission? Here\u2019s how it turned out.',
 } as const;
 
 export interface Capability {
