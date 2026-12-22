@@ -2439,7 +2439,6 @@
     letter-spacing: 0.06em;
   }
 
-
   /* Cards: shorter drawings, so six problems are not six screens. */
   .illus {
     height: 104px;
@@ -2538,8 +2537,7 @@
 }
 @keyframes pile-lift {
   from {
-    transform: translateY(calc(var(--i) * (6px - 100%)))
-      rotate(var(--tilt));
+    transform: translateY(calc(var(--i) * (6px - 100%))) rotate(var(--tilt));
   }
 }
 @keyframes pile-answer {
@@ -2560,7 +2558,7 @@
   animation: pile-answer 300ms ease-out both;
   animation-delay: 1.9s;
 }
-.pile[data-state='lifted'] :is(.pile-slot, .pile-card, .pile-a) {
+.pile[data-state="lifted"] :is(.pile-slot, .pile-card, .pile-a) {
   animation: none;
 }
 @media (max-width: 767px) {
@@ -2612,7 +2610,7 @@
   justify-self: start;
 }
 .fear-x::after {
-  content: '';
+  content: "";
   position: absolute;
   left: -2px;
   right: -2px;
@@ -2638,19 +2636,19 @@
     transform: none;
   }
 }
-[data-play='ready'] .fear-x {
+[data-play="ready"] .fear-x {
   opacity: 0;
   animation: play-settle 0s 3s both;
 }
-[data-play='ready'] .fear-x::after {
+[data-play="ready"] .fear-x::after {
   transform: scaleX(0);
   animation: play-settle 0s 3s both;
 }
-[data-play='on'] .fear-x {
+[data-play="on"] .fear-x {
   animation: fear-in 250ms var(--ease-out) both;
   animation-delay: calc(var(--i) * 300ms);
 }
-[data-play='on'] .fear-x::after {
+[data-play="on"] .fear-x::after {
   animation: fear-strike 300ms ease-in both;
   animation-delay: calc(var(--i) * 300ms + 250ms);
 }
@@ -2731,25 +2729,25 @@
     opacity: 0.35;
   }
 }
-[data-play='ready'] .prow-pain {
+[data-play="ready"] .prow-pain {
   color: var(--ink);
   animation: play-settle 0s 3s both;
 }
-[data-play='ready'] .prow-line {
+[data-play="ready"] .prow-line {
   transform: scaleX(0);
   animation: play-settle 0s 3s both;
 }
-[data-play='ready'] .prow-fix {
+[data-play="ready"] .prow-fix {
   opacity: 0.35;
   animation: play-settle 0s 3s both;
 }
-[data-play='on'] .prow-line {
+[data-play="on"] .prow-line {
   animation: prow-draw 250ms var(--ease-out) both;
 }
-[data-play='on'] .prow-pain {
+[data-play="on"] .prow-pain {
   animation: prow-dim 300ms ease-out 200ms both;
 }
-[data-play='on'] .prow-fix {
+[data-play="on"] .prow-fix {
   animation: prow-show 300ms ease-out 200ms both;
 }
 @media (max-width: 767px) {
@@ -2767,7 +2765,7 @@
       transform: scaleY(0);
     }
   }
-  [data-play='ready'] .prow-line {
+  [data-play="ready"] .prow-line {
     transform: scaleY(0);
   }
 }

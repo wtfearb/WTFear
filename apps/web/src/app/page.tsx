@@ -2,11 +2,11 @@ import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
-import { FinalCall } from '@/components/site/FinalCall';
 import { FearName } from '@/components/site/FearName';
+import { FinalCall } from '@/components/site/FinalCall';
 import { HeroPile } from '@/components/site/HeroPile';
-import { ProblemRows } from '@/components/site/ProblemRows';
 import { Illus } from '@/components/site/Illus';
+import { ProblemRows } from '@/components/site/ProblemRows';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
 import {
