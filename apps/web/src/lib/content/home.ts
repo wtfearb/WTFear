@@ -27,6 +27,7 @@ export const TURN = {
   paragraphs: [
     'Every business has a what if. What if we automated this? What if we built that? What if people could actually find us? Too often the question turns into a reason to wait.',
     'WTFearB exists to push past that fear. You bring the idea and the problem, we bring the brains, and together we push the limits until your what if works.',
+    'We help businesses grow with digital services and workflow automation that keeps them running smoothly.',
   ],
 } as const;
 
@@ -217,7 +218,7 @@ export const PROCESS = {
   ],
 } as const;
 
-/** REQUIREMENTS 6.1 item 9. Prices stay off until falcon approves them (plan C2). */
+/** REQUIREMENTS 6.1 item 9. falcon (Dec 22): priced per project by scope; partnership share agreed on a call. No figures. */
 export const ENGAGEMENT = {
   heading: 'Engineering That Moves With Your Ambition.',
   intro: 'Start where it makes sense for you. No commitment until the scope is agreed.',
@@ -244,14 +245,14 @@ export const ENGAGEMENT = {
     },
   ],
   priceNote:
-    'Price ranges: [to confirm: prices or ranges per option, from falcon]. Until then every price is confirmed after a short scoping call.',
+    'Every project is priced on its own scope. On a call we agree what we will build, the price and, for partnerships, the share, before any work starts.',
 } as const;
 
 export const HOME_FAQ: readonly { readonly question: string; readonly answer: string }[] = [
   {
     question: 'What does WTFearB do?',
     answer:
-      'We build AI automations, AI agents, websites, web and mobile apps, MVPs, prototypes and management systems, and we keep them running after launch with technical support and maintenance.',
+      'We help businesses grow with digital services and workflow automation that keeps them running smoothly. We build AI automations, AI agents, websites, web and mobile apps, MVPs, prototypes and management systems, and we keep them running after launch with technical support and maintenance.',
   },
   {
     question: 'Who do you work with?',
@@ -281,7 +282,7 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'How much does a project cost?',
     answer:
-      'It depends on scope. We agree the scope and the price with you before any work starts, so there are no surprises.',
+      'Each project is priced on its scope. We talk through what you need and what we can build on a call, then agree the price, or the share for a partnership, before any work starts.',
   },
 ];
 

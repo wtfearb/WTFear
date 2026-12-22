@@ -26,8 +26,9 @@ export default function WorkPage(): React.ReactElement {
               How we work, before what we built.
             </h1>
             <p className="lede m-0 mt-6 max-w-[44ch] text-[var(--color-body)]">
-              Every project starts with a problem someone is stuck on. This is the path we take from
-              that problem to a system that keeps working.
+              We help businesses grow with digital services and workflow automation that keeps them
+              running smoothly. Every project starts with a problem someone is stuck on. This is the
+              path we take from that problem to a system that keeps working.
             </p>
             <ol className="m-0 mt-12 grid list-none grid-cols-1 gap-8 p-0 md:grid-cols-4 md:gap-6">
               {WORK_METHOD.map((m, i) => (

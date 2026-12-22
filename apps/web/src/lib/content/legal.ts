@@ -31,13 +31,13 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     heading: 'Analytics',
     paragraphs: [
       'We use Vercel Web Analytics and Speed Insights to count page views and measure speed. They do not use cookies and do not identify you.',
-      'With your permission only, our own visitor tracker records the pages you view, how far you scroll, the buttons you click, your device type and your approximate city and country. It keeps a random session id in your browser and stores a one-way scrambled version of your IP address, never the address itself. You can change your choice at any time by clearing this site\u2019s data in your browser.',
+      'With your permission only, our own visitor tracker records the pages you view, how far you scroll, the buttons you click, your device type and your approximate city and country. It keeps a random session id in your browser and stores a one-way scrambled version of your IP address, never the address itself. To work out your approximate city, country and network (for example your internet provider or company), our server sends your IP address to IPinfo, a location lookup service, and keeps only the answer. This happens only if you allowed analytics. You can change your choice at any time by clearing this site\u2019s data in your browser.',
     ],
   },
   {
     heading: 'Where your data is kept',
     paragraphs: [
-      'Messages and visit records are stored in our database (Neon, a hosted PostgreSQL service). Emails are sent through our email provider (Resend, with SMTP as a fallback). The site is hosted on Vercel. These providers may process data outside India.',
+      'Messages and visit records are stored in our database (Neon, a hosted PostgreSQL service). Emails are sent through our email provider (Resend, with SMTP as a fallback). The site is hosted on Vercel. If you allowed analytics, IPinfo looks up the location of your IP address. These providers may process data outside India.',
       'We do not sell your data and we do not share it for advertising.',
     ],
   },
