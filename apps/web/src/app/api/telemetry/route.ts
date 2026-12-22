@@ -65,7 +65,9 @@ async function resolveIpInfo(
 
   const normalizedIp = clientIp.replace(/^::ffff:/i, '');
   const now = Date.now();
-  const cached = ipInfoCache.get(normalizedIp);
+  // The cache is keyed by a hash so raw IP addresses are never kept in memory.
+  const cacheKey = await sha256Hash(`ipinfo:${normalizedIp}`);
+  const cached = ipInfoCache.get(cacheKey);
   if (cached && cached.expiresAt > now) {
     return {
       org: cached.data.org || fallbackOrg,
@@ -109,11 +111,14 @@ async function resolveIpInfo(
             ? json.country.trim().slice(0, 64)
             : vercelGeo.country || null,
       };
+      for (const [key, entry] of ipInfoCache) {
+        if (entry.expiresAt <= now) ipInfoCache.delete(key);
+      }
       if (ipInfoCache.size >= IPINFO_CACHE_MAX) {
         const oldestKey = ipInfoCache.keys().next().value;
         if (oldestKey) ipInfoCache.delete(oldestKey);
       }
-      ipInfoCache.set(normalizedIp, { data: result, expiresAt: now + IPINFO_CACHE_TTL_MS });
+      ipInfoCache.set(cacheKey, { data: result, expiresAt: now + IPINFO_CACHE_TTL_MS });
       return result;
     }
   } catch {

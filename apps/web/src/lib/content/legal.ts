@@ -31,7 +31,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
     heading: 'Analytics',
     paragraphs: [
       'We use Vercel Web Analytics and Speed Insights to count page views and measure speed. They do not use cookies and do not identify you.',
-      'With your permission only, our own visitor tracker records the pages you view, how far you scroll, the buttons you click, your device type and your approximate city and country. It keeps a random session id in your browser and stores a one-way scrambled version of your IP address, never the address itself. When this tracker runs, our server sends your IP address to IPinfo, a location lookup service, to work out your approximate city, country and network (for example your internet provider or company). We save only IPinfo’s answer. The address itself is held in the server’s memory for up to an hour so the same lookup isn’t repeated, and is never written to our database. You can change your choice at any time by clearing this site\u2019s data in your browser.',
+      'With your permission only, our own visitor tracker records the pages you view, how far you scroll, the buttons you click, your device type and your approximate city and country. It keeps a random session id in your browser and stores a one-way scrambled version of your IP address, never the address itself. When this tracker runs, our server sends your IP address to IPinfo, a location lookup service, to work out your approximate city, country and network (for example your internet provider or company). We keep only IPinfo’s answer, never the address itself. You can change your choice at any time by clearing this site\u2019s data in your browser.',
     ],
   },
   {
