@@ -5,6 +5,7 @@
 
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
+import { dailyKeyedHash } from './keyed-hash';
 
 interface RateLimitResult {
   readonly allowed: boolean;
@@ -15,10 +16,12 @@ const STORE_KEY = '__wtfearRateLimitStore__';
 
 function getStore(): Map<string, number[]> {
   const g = globalThis as unknown as Record<string, Map<string, number[]> | undefined>;
-  if (!g[STORE_KEY]) {
-    g[STORE_KEY] = new Map<string, number[]>();
+  let store = g[STORE_KEY];
+  if (!store) {
+    store = new Map<string, number[]>();
+    g[STORE_KEY] = store;
   }
-  return g[STORE_KEY]!;
+  return store;
 }
 
 /**
@@ -33,17 +36,33 @@ export function getClientIp(request: NextRequest): string {
   );
 }
 
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 /**
  * Sliding-window per-key rate limiter.
+ *
+ * Callers pass keys like `telemetry:<ip>`. The store never holds that key: it
+ * holds a salted, day-scoped HMAC of it (lib/security/keyed-hash.ts), so no raw
+ * IP address is kept in memory.
  */
 export function checkRateLimit(
-  key: string,
+  rawKey: string,
   limit: number,
   windowMs: number
 ): RateLimitResult {
   const store = getStore();
   const now = Date.now();
   const windowStart = now - windowMs;
+  const key = dailyKeyedHash(rawKey, now);
+
+  // The hash changes at midnight UTC. Carry yesterday's timestamps over so a
+  // window that spans midnight counts the same as any other.
+  const yesterdayKey = dailyKeyedHash(rawKey, now - DAY_MS);
+  const carried = store.get(yesterdayKey);
+  if (carried) {
+    store.delete(yesterdayKey);
+    store.set(key, [...carried, ...(store.get(key) || [])]);
+  }
 
   // Periodic cleanup to keep memory bounded
   if (store.size > 5000) {

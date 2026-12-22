@@ -19,7 +19,10 @@ import { POST } from '@/app/api/telemetry/route';
 let ipCounter = 100;
 function makeTelemetryRequest(
   payload: Record<string, unknown>,
-  extraHeaders: Record<string, string> = { 'sec-fetch-site': 'same-origin' }
+  extraHeaders: Record<string, string> = {
+    'sec-fetch-site': 'same-origin',
+    origin: 'https://www.wtfearb.tech',
+  }
 ): NextRequest {
   const ip = `203.0.113.${ipCounter++}`;
   return new NextRequest('http://localhost/api/telemetry', {
@@ -78,8 +81,18 @@ describe('POST /api/telemetry validation & route exclusion', () => {
       })
     );
     const noOrigin = await POST(makeTelemetryRequest(payload, {}));
-    expect(crossSite.status).toBe(403);
-    expect(noOrigin.status).toBe(403);
+    const plainHttp = await POST(
+      makeTelemetryRequest(payload, { 'sec-fetch-site': 'same-origin', origin: 'http://www.wtfearb.tech' })
+    );
+    const lookAlike = await POST(
+      makeTelemetryRequest(payload, { origin: 'https://wtfearb.tech.evil.com' })
+    );
+    const lookAlikeReferer = await POST(
+      makeTelemetryRequest(payload, { referer: 'https://wtfearb.tech.evil.com/' })
+    );
+    for (const res of [crossSite, noOrigin, plainHttp, lookAlike, lookAlikeReferer]) {
+      expect(res.status).toBe(403);
+    }
     expect(upsertVisitorSessionMock).not.toHaveBeenCalled();
     expect(recordActivityEventMock).not.toHaveBeenCalled();
   });
