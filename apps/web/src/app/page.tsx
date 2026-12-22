@@ -3,6 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import { HeroQuestions } from '@/components/site/HeroQuestions';
 import { Illus } from '@/components/site/Illus';
 import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
@@ -11,7 +12,6 @@ import {
   ENGAGEMENT,
   FOUNDER,
   HERO,
-  HERO_QUESTIONS,
   HOME_FAQ,
   PROBLEMS,
   PROCESS,
@@ -43,7 +43,7 @@ export default function HomePage(): React.ReactElement {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap">
             <div>
-              <span className="badge">Hyderabad tech agency</span>
+              <span className="badge">Business support agency, Hyderabad</span>
               <h1 id="hero-title" style={{ marginTop: 20 }}>
                 Make <span className="accent">&lsquo;What If&rsquo;</span> Work.
               </h1>
@@ -58,22 +58,7 @@ export default function HomePage(): React.ReactElement {
               </div>
               <p className="reply">{HERO.reply}</p>
             </div>
-            <div className="qpanel">
-              <p className="qpanel-top">
-                <span>Questions we hear</span>
-                <span>Is one of them yours?</span>
-              </p>
-              <ul className="qgrid">
-                {HERO_QUESTIONS.map((q) => (
-                  <li key={q.question} className={`qcard${q.highlight ? ' on' : ''}`}>
-                    <small>{q.who}</small>
-                    {q.question}
-                    <span className="q">?</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="qpanel-foot">From possibility to working systems</p>
-            </div>
+            <HeroQuestions />
           </div>
         </section>
 

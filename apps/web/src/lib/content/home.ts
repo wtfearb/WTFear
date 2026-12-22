@@ -16,22 +16,50 @@ export const HERO = {
   reply: 'Serves Hyderabad. Priced by scope, agreed on a 30-minute call.',
 } as const;
 
-/** Questions owners ask (falcon may edit). `highlight` ties to the Bangaru Vakili story below. */
+/**
+ * The hero's "Questions we hear". Each answer says what WTFearB would build, in plain words,
+ * and links to where that is explained. Only the restaurant answer points at delivered work.
+ */
 export const HERO_QUESTIONS: readonly {
   readonly who: string;
   readonly question: string;
+  readonly answer: string;
+  readonly href: string;
+  readonly linkLabel: string;
   readonly highlight?: boolean;
 }[] = [
-  { who: 'A clinic owner', question: 'What if customers could find us on Google' },
+  {
+    who: 'A clinic owner',
+    question: 'What if customers could find us on Google',
+    answer:
+      'A fast website and a Google listing kept up to date, so people nearby find you, trust you and book.',
+    href: '/services#grow-visibility',
+    linkLabel: 'How we do it',
+  },
   {
     who: 'A restaurant',
     question: 'What if we took orders without paying commission',
+    answer:
+      'Done for a family restaurant in Nalgonda: its own ordering site, WhatsApp updates and kitchen printing, with no aggregator in between.',
+    href: '/work/bangaru-vakili',
+    linkLabel: 'Read the story',
     highlight: true,
   },
-  { who: 'A startup founder', question: 'What if I could test my idea before hiring a full team' },
+  {
+    who: 'A startup founder',
+    question: 'What if I could test my idea before hiring a full team',
+    answer:
+      'A clickable prototype or a first version real people can use, scoped and priced before any work starts.',
+    href: '/services#products',
+    linkLabel: 'How we do it',
+  },
   {
     who: 'A shop with a busy team',
     question: 'What if my team stopped copying data between tools',
+    answer:
+      'An automation that moves the data between your tools by itself, so your team stops typing the same thing twice.',
+    href: '/services#automate',
+    linkLabel: 'How we do it',
   },
 ];
 

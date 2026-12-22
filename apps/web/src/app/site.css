@@ -468,23 +468,43 @@
     background-size: 20px 20px;
     background-color: #fcfcfd;
   }
+  .qgrid li {
+    list-style: none;
+  }
   .qcard {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    text-align: left;
+    cursor: pointer;
     background: var(--white);
     border: 1px solid var(--line-strong);
     padding: 14px 16px;
+    color: var(--ink);
     font: 600 17px / 1.35 var(--sans);
     letter-spacing: -.01em;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s
+      var(--ease-out);
+  }
+  .qcard:active {
+    transform: scale(0.985);
   }
   .qcard small {
     display: block;
     margin-bottom: 4px;
     font: 500 12px / 1.3 var(--mono);
     color: var(--muted);
+    transition: color .2s ease;
   }
-  .qcard:nth-child(2) {
+  .qcard .q {
+    display: inline-block;
+    color: var(--accent);
+    transition: color .2s ease;
+  }
+  .qgrid li:nth-child(2) {
     margin-left: 32px;
   }
-  .qcard:nth-child(3) {
+  .qgrid li:nth-child(3) {
     margin-right: 32px;
   }
   .qcard.on {
@@ -497,6 +517,36 @@
   }
   .qcard.on .q {
     color: #fff;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .qcard:not(.on):hover {
+      border-color: var(--accent);
+      transform: translateX(4px);
+    }
+  }
+  .qanswer {
+    margin-top: 14px;
+    min-height: 132px;
+    background: var(--ink);
+    color: #e7e7ec;
+    padding: 16px 18px;
+  }
+  .qanswer-label {
+    font: 700 12px / 1.4 var(--mono);
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #ff8a6b;
+    margin-bottom: 6px;
+  }
+  .qanswer-text {
+    font: 500 15px / 1.55 var(--sans);
+    margin-bottom: 8px;
+  }
+  .qanswer .mono-link {
+    color: #fff;
+  }
+  .qanswer-body {
+    transition: opacity .22s var(--ease-out), transform .22s var(--ease-out);
   }
   .qpanel-foot {
     margin-top: 16px;
@@ -1968,8 +2018,8 @@
       width: 46px;
       height: 46px;
     }
-    .qcard:nth-child(2),
-    .qcard:nth-child(3) {
+    .qgrid li:nth-child(2),
+    .qgrid li:nth-child(3) {
       margin: 0;
     }
     .qcard {
@@ -2384,5 +2434,216 @@
   }
   .btn:active {
     transform: none;
+  }
+}
+
+/* ---------- motion, round two (2026-12-22) ---------- */
+/* Hero questions: the cards arrive once on load; after that only the visitor's pick moves anything. */
+@keyframes q-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes q-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}
+@starting-style {
+  .qanswer-body {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qgrid li {
+    animation: q-in 0.5s var(--ease-out) both;
+    animation-delay: calc(150ms + var(--i, 0) * 80ms);
+  }
+  .qcard .q {
+    animation: q-pop 0.35s var(--ease-out) both;
+    animation-delay: calc(480ms + var(--i, 0) * 80ms);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .qanswer-body {
+    transition: opacity 0.15s ease;
+  }
+  .qcard:active,
+  .qcard:hover {
+    transform: none;
+  }
+}
+
+/* Scroll-linked explanations. Browsers without scroll timelines keep the static design. */
+.flowline span {
+  display: block;
+}
+@keyframes flow-step {
+  0% {
+    background: transparent;
+    border-color: var(--dark-line);
+    color: var(--dark-muted);
+  }
+  45%,
+  60% {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  100% {
+    background: transparent;
+    border-color: var(--accent);
+    color: #fff;
+  }
+}
+@keyframes draw-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes stage-in {
+  from {
+    opacity: 0.25;
+    transform: translateY(12px) scale(0.94);
+  }
+}
+@keyframes step-in {
+  from {
+    opacity: 0.2;
+    transform: translateX(-10px);
+  }
+}
+@keyframes q-nod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  35% {
+    transform: rotate(-12deg);
+  }
+  65% {
+    transform: rotate(6deg);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* Proof: an order travels Order → Counter → Kitchen → Rider → Owner as the panel comes in. */
+    .flowline {
+      view-timeline-name: --flow;
+    }
+    .flowline li span {
+      animation: flow-step linear both;
+      animation-timeline: --flow;
+    }
+    .flowline li:nth-child(1) span {
+      animation-range: entry 40% cover 30%;
+    }
+    .flowline li:nth-child(2) span {
+      animation-range: cover 22% cover 38%;
+    }
+    .flowline li:nth-child(3) span {
+      animation-range: cover 30% cover 46%;
+    }
+    .flowline li:nth-child(4) span {
+      animation-range: cover 38% cover 54%;
+    }
+    .flowline li:nth-child(5) span {
+      animation-range: cover 46% cover 62%;
+    }
+
+    /* Process: the line between stages draws in, and each stage arrives along it. */
+    .stages::before {
+      transform-origin: left center;
+      animation: draw-x linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+    .stage-icon {
+      animation: stage-in linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+
+    /* Final call: the next steps arrive one by one, and the question mark nods once. */
+    .first-step li {
+      animation: step-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .final h2 .q {
+      display: inline-block;
+      transform-origin: 50% 85%;
+      animation: q-nod linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+  }
+}
+
+/* ---------- phones (2026-12-22): fixes from a 375 px review ---------- */
+@media (max-width: 640px) {
+  /* The full wordmark, readable, instead of the tiny mark. */
+  .brand .word {
+    display: block;
+    width: 118px;
+    height: auto;
+  }
+  .brand .mark {
+    display: none;
+  }
+
+  /* Labels were 11 px. */
+  .badge {
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Hero questions: less nested padding so the questions get the width. */
+  .qpanel {
+    padding: 14px;
+  }
+  .qgrid {
+    padding: 10px;
+    gap: 8px;
+  }
+  .qcard {
+    padding: 12px 14px;
+  }
+  .qpanel-top {
+    flex-direction: column;
+    gap: 2px;
+    margin-bottom: 12px;
+  }
+  .qanswer {
+    min-height: 150px;
+    padding: 14px 16px;
+  }
+
+  /* Cards: shorter drawings, so six problems are not six screens. */
+  .illus {
+    height: 104px;
+    margin-bottom: 16px;
+  }
+  .illus svg {
+    max-height: 100%;
+  }
+
+  /* Footer: link lists side by side, brand and contact full width. */
+  .foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+  }
+  .foot-grid > :first-child,
+  .foot-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 640px) {
+  .own,
+  .stage .new-tag {
+    font-size: 12px;
   }
 }

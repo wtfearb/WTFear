@@ -77,7 +77,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
     answerFirst:
       'WTFearB fits when you want to start from a business problem, agree the scope and price on a call before any work starts, and keep the same team after launch for support. A larger agency can fit better when you need a big team at once, many specialist roles in-house, or a long list of past clients in your industry.',
     leadDefinition:
-      'WTFearB is a technology agency in Hyderabad, India, that builds AI automations, AI agents, websites, apps and management systems, and supports them after launch. Each project is priced by its scope and agreed on a call.',
+      'WTFearB is a business support agency in Hyderabad, India, that builds AI automations, AI agents, websites, apps and management systems, and supports them after launch. Each project is priced by its scope and agreed on a call.',
     keywords: [
       'WTFearB vs development agency',
       'choosing a software agency',
