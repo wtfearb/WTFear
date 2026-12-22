@@ -40,8 +40,9 @@ export const BRAND_SERVICES: readonly string[] = [
   'AI automation and workflow integrations',
   'MVP, prototype and SaaS development',
   'Website and web app development',
-  'Management systems and internal tools',
-  'White-label products',
+  'Management systems, CRMs and internal tools',
+  'White-label development for agencies',
+  'Search, AI and digital visibility',
   'Technical support and maintenance',
 ];
 
