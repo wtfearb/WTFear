@@ -35,7 +35,8 @@ export const DISCUSS_DOMAINS: readonly DiscussDomain[] = [
 
 export const DISCUSS_LABEL = 'Discuss your what if';
 
-// No reply-time promise is shown until falcon confirms one (REQUIREMENTS Q7, plan B7).
+/** Reply time falcon confirmed on 22 December 2026 (REQUIREMENTS Q7, plan B7). */
+export const DISCUSS_REPLY_TIME = '10 to 20 minutes';
 
 export const DISCUSS_NOTE_MAX = 300;
 

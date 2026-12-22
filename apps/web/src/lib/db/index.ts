@@ -6,7 +6,7 @@
 
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { eq, desc, asc, or, inArray, sql } from 'drizzle-orm';
+import { eq, desc, asc, or, inArray, lt, sql } from 'drizzle-orm';
 import * as schema from './schema';
 import {
   SEED_PORTFOLIO_PROJECTS,
@@ -954,6 +954,39 @@ export async function recordActivityEvent(
     }
   }
   return memoryStore.recordEvent(event);
+}
+
+/**
+ * Visit records (visitor sessions and their activity events) are kept for
+ * 10 days, as the Privacy Policy says (falcon, 22 December 2026). Enquiries in
+ * audit_leads are not touched here.
+ */
+export const VISIT_RETENTION_DAYS = 10;
+const PURGE_INTERVAL_MS = 60 * 60 * 1000;
+let lastPurgeAt = 0;
+
+/** The moment before which visit records are deleted. */
+export function visitRetentionCutoff(now: Date = new Date()): Date {
+  return new Date(now.getTime() - VISIT_RETENTION_DAYS * 24 * 60 * 60 * 1000);
+}
+
+/**
+ * Deletes visit records older than the retention period. Runs at most once an
+ * hour per server instance unless forced; never throws.
+ */
+export async function purgeOldVisitRecords(force = false): Promise<void> {
+  if (!db) return;
+  const now = Date.now();
+  if (!force && now - lastPurgeAt < PURGE_INTERVAL_MS) return;
+  lastPurgeAt = now;
+  const cutoff = visitRetentionCutoff(new Date(now));
+  try {
+    await db.delete(schema.activityEvents).where(lt(schema.activityEvents.createdAt, cutoff));
+    // Deleting a session also deletes its remaining events (ON DELETE CASCADE).
+    await db.delete(schema.visitorSessions).where(lt(schema.visitorSessions.lastSeenAt, cutoff));
+  } catch (err) {
+    console.warn('[DB] Failed to purge old visit records:', err);
+  }
 }
 
 export async function getActivityEvents(limit = 100): Promise<EnrichedActivityEvent[]> {

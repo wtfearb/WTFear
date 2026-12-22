@@ -43,7 +43,7 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'How long we keep it',
     paragraphs: [
-      'We keep your message only as long as we need it to reply to you and to follow up on your project, and visit records only as long as they help us improve the site. You can ask us to delete yours at any time.',
+      'Visit records from our own visitor tracker are deleted automatically after 10 days. We keep your message only as long as we need it to reply to you and to follow up on your project. You can ask us to delete yours at any time.',
     ],
   },
   {

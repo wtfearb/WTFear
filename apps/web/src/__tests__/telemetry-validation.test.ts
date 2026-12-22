@@ -12,6 +12,7 @@ const { upsertVisitorSessionMock, recordActivityEventMock } = vi.hoisted(() => (
 vi.mock('@/lib/db', () => ({
   upsertVisitorSession: upsertVisitorSessionMock,
   recordActivityEvent: recordActivityEventMock,
+  purgeOldVisitRecords: vi.fn(async () => undefined),
 }));
 
 import { POST } from '@/app/api/telemetry/route';

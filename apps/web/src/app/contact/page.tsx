@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { DiscussForm } from '@/components/site/DiscussForm';
+import { DISCUSS_REPLY_TIME } from '@/lib/content/discuss';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import {
   BOOKING_LABEL,
@@ -70,7 +71,9 @@ export default function ContactPage(): React.ReactElement {
                   </div>
                 ))}
               </dl>
-              <p className="reply">Serves Hyderabad, India.</p>
+              <p className="reply">
+                We usually reply within {DISCUSS_REPLY_TIME}. Serves Hyderabad, India.
+              </p>
             </aside>
           </div>
         </section>

@@ -3,9 +3,9 @@
  * @description Hardened endpoint ingesting visitor session telemetry, geolocational/ASN metadata, and activity events.
  */
 
-import { NextResponse } from 'next/server';
+import { NextResponse, after } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { upsertVisitorSession, recordActivityEvent } from '@/lib/db';
+import { purgeOldVisitRecords, recordActivityEvent, upsertVisitorSession } from '@/lib/db';
 import { dailyKeyedHash } from '@/lib/security/keyed-hash';
 import { isSameSiteRequest } from '@/lib/security/same-origin';
 import {
@@ -153,6 +153,15 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     // trigger an IP lookup or record a visit for someone who didn't allow it.
     if (!isSameSiteRequest(req.headers)) {
       return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    // Keep the Privacy Policy's 10-day promise: drop older visit records (at
+    // most once an hour per instance, after the response is sent). A cleanup
+    // problem must never stop a visit from being recorded.
+    try {
+      after(() => purgeOldVisitRecords());
+    } catch {
+      void purgeOldVisitRecords();
     }
 
     // 1. Per-IP Rate Limiting: max 120 events per minute

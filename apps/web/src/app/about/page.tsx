@@ -45,7 +45,7 @@ const FOUNDER: {
   bio: null,
   photo: null,
   started: null,
-  registeredAs: null,
+  registeredAs: 'WTFearB', // company name confirmed by falcon, 22 December 2026
 };
 
 const COUNT_ON: readonly {
@@ -166,7 +166,7 @@ export default function AboutPage(): React.ReactElement {
               </div>
               {FOUNDER.registeredAs ? (
                 <div>
-                  <dt>Registered as</dt>
+                  <dt>Company name</dt>
                   <dd>{FOUNDER.registeredAs}</dd>
                 </div>
               ) : null}
