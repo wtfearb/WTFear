@@ -373,7 +373,7 @@ export function generateTechArticleJsonLd(input: TechArticleJsonLdInput): Record
     author: {
       '@type': 'Organization',
       '@id': `${baseUrl}/#organization`,
-      name: 'WTFearB Principal Engineering Desk',
+      name: 'WTFearB',
       url: baseUrl,
     },
     publisher: {

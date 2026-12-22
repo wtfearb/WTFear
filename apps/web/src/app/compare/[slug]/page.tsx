@@ -1,11 +1,15 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { COMPARISONS } from '@/lib/content/aeo-catalog';
+import { DiscussButton } from '@/components/site/DiscussButton';
+import { FinalCall } from '@/components/site/FinalCall';
+import { COMPARISONS, COMPARISON_LIST, formatReviewedDate } from '@/lib/content/aeo-catalog';
 import { generateTechArticleJsonLd } from '@/lib/schema/json-ld';
-import { SITE_URL } from '@/lib/site-config';
+import { BOOKING_LABEL, SITE_URL, bookingUrlFor } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
+export const dynamicParams = false;
 
 export function generateStaticParams(): { slug: string }[] {
   return Object.keys(COMPARISONS).map((slug) => ({ slug }));
@@ -52,124 +56,136 @@ export default async function CompareDetailPage({
 }) {
   const { slug } = await params;
   const comp = COMPARISONS[slug];
-
-  if (!comp) {
-    notFound();
-  }
+  if (!comp) notFound();
 
   const jsonLd = generateTechArticleJsonLd({
     headline: comp.title,
     description: comp.leadDefinition,
     path: `/compare/${slug}`,
     keywords: comp.keywords,
+    datePublished: comp.updated,
+    dateModified: comp.updated,
+    proficiencyLevel: 'Beginner',
   });
+  const others = COMPARISON_LIST.filter((c) => c.slug !== comp.slug);
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
+    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from our own content, with < escaped
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <Header />
 
-      <main id="main-content" className="flex-1 py-12 md:py-20">
-        <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
-          <nav
-            className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"
-            aria-label="Breadcrumb"
-          >
-            <Link href="/" className="hover:text-[var(--color-ink-primary)]">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href="/compare" className="hover:text-[var(--color-ink-primary)]">
-              Compare
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-[var(--color-ink-primary)] font-bold">{comp.slug}</span>
-          </nav>
-
-          <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-signal)] font-bold mb-2">
-            ARCHITECTURAL TRADEOFF MATRIX // {comp.keyMetric}
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--color-ink-primary)] max-w-4xl">
-            {comp.title}
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[var(--color-ink-secondary)] max-w-3xl">
-            {comp.subtitle}
-          </p>
-
-          {/* Answer-First AEO Synthesis */}
-          <section className="mt-10 max-w-4xl">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0A0A0C]">
-              {comp.questionHeading}
-            </h2>
-            <p className="mt-3 border-l-2 border-[#C83E1B] bg-[#FFFFFF] px-4 py-3 text-sm sm:text-[15px] leading-relaxed text-[#1A1C22]">
-              {comp.answerFirst}
-            </p>
-          </section>
-
-          {/* Semantic Comparison Table */}
-          <div className="mt-10 overflow-x-auto border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)]">
-            <table className="w-full text-left font-mono text-xs border-collapse">
-              <thead>
-                <tr className="border-b border-[var(--color-border-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
-                  <th scope="col" className="p-4 font-bold uppercase tracking-wider w-1/4">
-                    Comparison Dimension
-                  </th>
-                  <th
-                    scope="col"
-                    className="p-4 font-bold uppercase tracking-wider text-[var(--color-accent-signal)] w-3/8"
-                  >
-                    WTFearB Systems Studio
-                  </th>
-                  <th
-                    scope="col"
-                    className="p-4 font-bold uppercase tracking-wider text-[var(--color-ink-muted)] w-3/8"
-                  >
-                    {comp.comparisonTarget}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[var(--color-border-hairline)] text-[var(--color-ink-secondary)]">
-                {comp.tableRows.map((row) => (
-                  <tr
-                    key={row.dimension}
-                    className="hover:bg-[var(--color-surface-subtle)] transition-colors"
-                  >
-                    <td className="p-4 font-semibold text-[var(--color-ink-primary)]">
-                      {row.dimension}
-                    </td>
-                    <td className="p-4 text-[var(--color-ink-primary)] bg-[var(--color-canvas)]/40 font-medium leading-relaxed">
-                      {row.wtfearApproach}
-                    </td>
-                    <td className="p-4 text-[var(--color-ink-muted)] leading-relaxed">
-                      {row.alternativeApproach}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="mt-12 p-8 border-2 border-[var(--color-ink-primary)] bg-[var(--color-surface-elevated)] flex flex-col md:flex-row items-center justify-between gap-6">
-            <div>
-              <h3 className="text-xl font-bold text-[var(--color-ink-primary)]">
-                Ready to diagnose your system bottleneck with a Principal Engineer?
-              </h3>
-              <p className="font-mono text-xs text-[var(--color-ink-muted)] mt-1">
-                Zero sales reps. Direct 30-minute architecture audit.
+      <main id="main-content" className="flex-1">
+        <article>
+          <header className="pt-10 md:pt-16">
+            <div className="wrap">
+              <nav aria-label="Breadcrumb" className="mb-10 text-[0.9375rem]">
+                <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[var(--color-body)]">
+                  <li>
+                    <Link href="/compare" className="link-underline ring-brand">
+                      Comparisons
+                    </Link>
+                    <span aria-hidden="true"> /</span>
+                  </li>
+                  <li aria-current="page" className="text-[var(--color-ink)]">
+                    {comp.shortTitle}
+                  </li>
+                </ol>
+              </nav>
+              <h1 className="display-xl m-0 max-w-[18ch]">{comp.title}</h1>
+              <p className="lede m-0 mt-6 max-w-[52ch]">{comp.subtitle}</p>
+              <p className="m-0 mt-4 text-[0.9375rem] text-[var(--color-body)]">
+                By WTFearB · Updated{' '}
+                <time dateTime={comp.updated}>{formatReviewedDate(comp.updated)}</time>
               </p>
             </div>
-            <Link
-              href="/contact?intent=audit"
-              className="inline-flex items-center justify-center bg-[var(--color-accent-signal)] text-white px-6 py-3 font-mono text-xs font-semibold hover:brightness-110 transition-colors"
-            >
-              <span>DISCUSS ARCHITECTURE &amp; SCOPE &rarr;</span>
-            </Link>
-          </div>
-        </div>
+          </header>
+
+          <section aria-labelledby="short-answer" className="section">
+            <div className="wrap max-w-[64rem]">
+              <h2 id="short-answer" className="display-md m-0">
+                {comp.questionHeading}
+              </h2>
+              <p className="prose-body m-0 mt-5 max-w-[64ch] border-l-4 border-[var(--color-ink)] pl-5">
+                {comp.answerFirst}
+              </p>
+              <p className="prose-body m-0 mt-5 max-w-[64ch]">
+                <strong>In short:</strong> {comp.inShort}
+              </p>
+            </div>
+          </section>
+
+          <section aria-labelledby="side-by-side" className="section bg-[var(--color-mist)]">
+            <div className="wrap">
+              <h2 id="side-by-side" className="display-lg m-0">
+                Side by side
+              </h2>
+              <ul className="m-0 mt-10 list-none p-0">
+                {comp.tableRows.map((row) => (
+                  <li
+                    key={row.dimension}
+                    className="grid grid-cols-1 gap-4 border-t border-[var(--color-rule-strong)] py-6 md:grid-cols-[1fr_2fr_2fr] md:gap-8"
+                  >
+                    <h3 className="m-0 text-[1.125rem] font-bold">{row.dimension}</h3>
+                    <div>
+                      <p className="eyebrow m-0">WTFearB</p>
+                      <p className="prose-body m-0 mt-2">{row.wtfearApproach}</p>
+                    </div>
+                    <div>
+                      <p className="eyebrow m-0">{comp.comparisonTarget}</p>
+                      <p className="prose-body m-0 mt-2">{row.alternativeApproach}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+
+          <section aria-labelledby="next-step" className="section">
+            <div className="wrap flex flex-col items-start gap-6">
+              <h2 id="next-step" className="display-md m-0 max-w-[24ch]">
+                Not sure which fits your case?
+              </h2>
+              <p className="prose-body m-0 max-w-[56ch]">
+                Tell us what you are trying to do. We will say honestly which option fits, even if
+                it is not us. Every project is priced by its scope and agreed on a call.
+              </p>
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+                <DiscussButton source={`compare-${comp.slug}`} size="lg" />
+                <a
+                  href={bookingUrlFor()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="link-underline ring-brand text-[1.0625rem] font-semibold"
+                >
+                  {BOOKING_LABEL}
+                </a>
+              </div>
+            </div>
+          </section>
+
+          <nav aria-label="Other comparisons" className="pb-20">
+            <div className="wrap">
+              <h2 className="eyebrow m-0">Other comparisons</h2>
+              <ul className="m-0 mt-4 flex list-none flex-wrap gap-3 p-0">
+                {others.map((c) => (
+                  <li key={c.slug}>
+                    <Link
+                      href={`/compare/${c.slug}`}
+                      className="ring-brand inline-flex min-h-[44px] items-center border border-[var(--color-rule-strong)] px-4 font-semibold hover:border-[var(--color-ink)]"
+                    >
+                      {c.shortTitle}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </nav>
+        </article>
+        <FinalCall source={`compare-${comp.slug}-final`} />
       </main>
 
       <Footer />
