@@ -26,3 +26,10 @@ export function bookingUrlFor(details: { email?: string; name?: string } = {}): 
   if (details.name) url.searchParams.set('name', details.name);
   return url.toString();
 }
+
+/**
+ * IndexNow key (https://www.indexnow.org). Public by design: it is served at
+ * /<key>.txt so search engines (Bing, Yandex and others) can check that pings
+ * about changed pages really come from this site. Not a secret.
+ */
+export const INDEXNOW_KEY = '788c4ba904cfb87d8384fdce994d724e';
