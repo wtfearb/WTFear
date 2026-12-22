@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Archivo, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { TelemetryTracker } from '@/components/TelemetryTracker';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
@@ -9,12 +9,12 @@ import { SITE_URL } from '@/lib/site-config';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-// One variable family with a width axis for display and body (REQUIREMENTS section 2).
-const archivo = Archivo({
+// The pre-redesign site's type, which falcon chose to keep (2026-12-22): Inter for
+// headings and body, JetBrains Mono for labels.
+const inter = Inter({
   subsets: ['latin'],
-  axes: ['wdth'],
   display: 'swap',
-  variable: '--font-archivo',
+  variable: '--font-inter',
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -91,11 +91,11 @@ export default function RootLayout({
   const jsonLd = generateRootJsonLd();
 
   return (
-    <html lang="en" className={`${archivo.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
       <head>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
-      <body className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] antialiased selection:bg-[var(--color-accent-signal)] selection:text-white overflow-x-clip">
+      <body className="min-h-screen overflow-x-clip antialiased selection:bg-[var(--color-accent-signal)] selection:text-white">
         <DiscussProvider>
           <TelemetryTracker />
           {children}

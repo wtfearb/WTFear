@@ -165,7 +165,7 @@ export function DiscussForm({
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(d.id)}
-                className={`ring-brand min-h-[44px] rounded-full border px-4 text-[0.9375rem] font-semibold transition-colors ${
+                className={`ring-brand min-h-[44px] border px-4 text-[0.9375rem] font-semibold transition-colors ${
                   on
                     ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
                     : 'border-[var(--color-rule-strong)] bg-white text-[var(--color-ink)] hover:border-[var(--color-ink)]'

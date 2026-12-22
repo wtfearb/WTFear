@@ -51,7 +51,7 @@ export function DiscussProvider({ children }: { children: React.ReactNode }): Re
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop click is a mouse extra; Escape closes the native dialog for keyboard users */}
       <dialog
         ref={dialogRef}
-        className="discuss-dialog"
+        className="discuss"
         aria-labelledby="discuss-title"
         onClose={() => setSession(null)}
         onClick={(e) => {
@@ -60,12 +60,12 @@ export function DiscussProvider({ children }: { children: React.ReactNode }): Re
         }}
       >
         {session ? (
-          <div className="relative p-6 sm:p-10">
+          <div className="discuss-inner relative">
             <button
               type="button"
               onClick={close}
               aria-label="Close"
-              className="ring-brand absolute right-3 top-3 inline-flex h-11 w-11 items-center justify-center text-[1.75rem] leading-none"
+              className="close absolute right-3 top-3 text-[1.5rem] leading-none"
             >
               <span aria-hidden="true">&times;</span>
             </button>

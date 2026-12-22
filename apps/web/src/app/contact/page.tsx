@@ -40,32 +40,28 @@ const CHANNELS: readonly {
 /** Contact opens with the popup's content inline (REQUIREMENTS 6.8). */
 export default function ContactPage(): React.ReactElement {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <>
       <Header />
-      <main id="main-content" className="flex-1">
-        <section aria-label="Discuss your what if" className="pb-20 pt-14 md:pt-24">
-          <div className="wrap grid grid-cols-1 gap-14 lg:grid-cols-[7fr_5fr] lg:gap-20">
+      <main id="main-content">
+        <section className="page-head" aria-label="Discuss your what if">
+          <div className="wrap contact-grid">
             <div>
-              <p className="eyebrow m-0 mb-4">Contact</p>
-              <DiscussForm source="contact-page" headingLevel="h1" titleId="contact-form-title" />
+              <span className="badge">Contact</span>
+              <div className="form-card" style={{ marginTop: 20 }}>
+                <DiscussForm source="contact-page" headingLevel="h1" titleId="contact-form-title" />
+              </div>
             </div>
-            <aside aria-labelledby="channels-title" className="lg:pt-10">
-              <h2 id="channels-title" className="display-md m-0">
+            <aside aria-labelledby="channels-title">
+              <h2 id="channels-title" className="h3" style={{ margin: '52px 0 16px' }}>
                 Or reach us directly
               </h2>
-              <dl className="m-0 mt-8 flex flex-col">
+              <dl className="ways">
                 {CHANNELS.map((c) => (
-                  <div
-                    key={c.label}
-                    className="flex flex-col gap-1 border-t border-[var(--color-rule-strong)] py-4"
-                  >
-                    <dt className="text-[0.9375rem] font-bold text-[var(--color-body)]">
-                      {c.label}
-                    </dt>
-                    <dd className="m-0 text-[1.125rem] font-semibold">
+                  <div key={c.label}>
+                    <dt>{c.label}</dt>
+                    <dd>
                       <a
                         href={c.href}
-                        className="link-underline ring-brand"
                         {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       >
                         {c.value}
@@ -73,21 +69,19 @@ export default function ContactPage(): React.ReactElement {
                     </dd>
                   </div>
                 ))}
-                <div className="flex flex-col gap-1 border-y border-[var(--color-rule-strong)] py-4">
-                  <dt className="text-[0.9375rem] font-bold text-[var(--color-body)]">
-                    Phone and hours
-                  </dt>
-                  <dd className="m-0 text-[1.0625rem] text-[var(--color-body)]">
-                    [to confirm: phone line and working hours]
+                <div>
+                  <dt>Phone and hours</dt>
+                  <dd>
+                    <span>[to confirm: phone line and working hours]</span>
                   </dd>
                 </div>
               </dl>
-              <p className="prose-body m-0 mt-6">Hyderabad, India.</p>
+              <p className="reply">Serves Hyderabad, India.</p>
             </aside>
           </div>
         </section>
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

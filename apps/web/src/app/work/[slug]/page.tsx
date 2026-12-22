@@ -35,17 +35,33 @@ export async function generateMetadata({
 
 function Block({
   title,
+  label,
+  white = false,
   children,
-}: { title: string; children: React.ReactNode }): React.ReactElement {
+}: {
+  title: string;
+  label: string;
+  white?: boolean;
+  children: React.ReactNode;
+}): React.ReactElement {
   return (
-    <section className="grid grid-cols-1 gap-6 border-t border-[var(--color-rule-strong)] py-12 lg:grid-cols-[4fr_8fr] lg:gap-16">
-      <h2 className="display-md m-0">{title}</h2>
-      <div className="flex flex-col gap-5 text-[1.125rem] leading-relaxed">{children}</div>
+    <section className={`band${white ? ' white' : ''}`}>
+      <div className="wrap split">
+        <div>
+          <span className="badge">{label}</span>
+          <h2
+            className="h2"
+            style={{ marginTop: 20, fontSize: 'clamp(1.75rem, 1.3rem + 1.4vw, 2.375rem)' }}
+          >
+            {title}
+          </h2>
+        </div>
+        <div className="case-body">{children}</div>
+      </div>
     </section>
   );
 }
 
-/** Project story in the order of REQUIREMENTS 6.4: what if → problem → design → build → result → tools → links. */
 export default async function WorkProjectPage({
   params,
 }: { params: Promise<{ slug: string }> }): Promise<React.ReactElement> {
@@ -69,190 +85,165 @@ export default async function WorkProjectPage({
   };
 
   const [heroImage, ...moreImages] = project.images;
-
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <>
       <Header />
-      <main id="main-content" className="flex-1">
+      <main id="main-content">
         <TrackOnOpen
           event={STORY_EVENT.caseStudyView}
           props={{ slug: project.slug, ownership: project.ownership }}
         />
         <article>
-          <header className="pt-10 md:pt-16">
+          <header className="page-head">
             <div className="wrap">
-              <nav aria-label="Breadcrumb" className="mb-10 text-[0.9375rem]">
-                <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[var(--color-body)]">
+              <nav aria-label="Breadcrumb">
+                <ol className="crumbs">
                   <li>
-                    <Link href="/work" className="link-underline ring-brand">
-                      Work
-                    </Link>
-                    <span aria-hidden="true"> /</span>
+                    <Link href="/work">Work</Link>
                   </li>
-                  <li aria-current="page" className="text-[var(--color-ink)]">
-                    {project.name}
-                  </li>
+                  <li aria-hidden="true">/</li>
+                  <li aria-current="page">{project.name}</li>
                 </ol>
               </nav>
               <OwnershipTag project={project} />
-              <h1 className="display-xl m-0 mt-6 max-w-[16ch]">{project.name}</h1>
-              <p className="lede m-0 mt-6 max-w-[40ch]">{project.headline}</p>
+              <h1 style={{ marginTop: 20 }}>{project.name}</h1>
+              <p className="lede">{project.headline}</p>
+              <dl className="facts-table case-facts">
+                <div>
+                  <dt>Their what if</dt>
+                  <dd>{project.whatIf}</dd>
+                </div>
+                {project.status ? (
+                  <div>
+                    <dt>Status</dt>
+                    <dd>{project.status}</dd>
+                  </div>
+                ) : null}
+                <div>
+                  <dt>Built with</dt>
+                  <dd>{[...project.languages, ...project.tools].join(', ')}</dd>
+                </div>
+              </dl>
               {project.links.live ? (
-                <a
-                  href={project.links.live}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-ink ring-brand mt-8"
-                >
-                  Visit the live site<span className="sr-only"> (opens in a new tab)</span>
-                </a>
+                <div className="actions" style={{ marginTop: 24 }}>
+                  <a
+                    href={project.links.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-ink"
+                  >
+                    Visit the live site
+                    <span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
+                </div>
               ) : null}
             </div>
           </header>
-
           {heroImage ? (
-            <figure className="wrap m-0 mt-14">
-              <Image
-                src={heroImage.src}
-                alt={heroImage.alt}
-                width={heroImage.width}
-                height={heroImage.height}
-                sizes="(min-width: 1240px) 1144px, 100vw"
-                priority
-                className="block h-auto w-full border border-[var(--color-rule-strong)] bg-white"
-              />
-              <figcaption className="mt-3 text-[0.9375rem] text-[var(--color-body)]">
-                {heroImage.caption}
-              </figcaption>
-            </figure>
-          ) : null}
-
-          <div className="wrap mt-16">
-            <Block title="The what if">
-              <p className="m-0 text-[1.375rem] font-semibold leading-snug">{project.whatIf}</p>
-            </Block>
-
-            <Block title="The problem">
-              <ul className="m-0 flex flex-col gap-3 pl-5">
-                {project.problemPoints.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-            </Block>
-
-            <Block title="How we designed the solution">
-              <p className="m-0">{project.solution}</p>
-            </Block>
-
-            <Block title="What we built">
-              <dl className="m-0 flex flex-col gap-5">
-                {project.built.map((b) => (
-                  <div key={b.title}>
-                    <dt className="font-bold">{b.title}</dt>
-                    <dd className="m-0 text-[var(--color-body)]">{b.detail}</dd>
-                  </div>
-                ))}
-              </dl>
-              {moreImages.length > 0 ? (
-                <div className="mt-4 grid grid-cols-1 items-start gap-6 sm:grid-cols-[2fr_1fr]">
-                  {moreImages.map((img) => (
-                    <figure key={img.src} className="m-0">
-                      <Image
-                        src={img.src}
-                        alt={img.alt}
-                        width={img.width}
-                        height={img.height}
-                        sizes="(min-width: 1024px) 480px, 100vw"
-                        className="block h-auto w-full border border-[var(--color-rule-strong)] bg-white"
-                      />
-                      <figcaption className="mt-2 text-[0.9375rem] text-[var(--color-body)]">
-                        {img.caption}
-                      </figcaption>
-                    </figure>
-                  ))}
+            <div className="band white" style={{ paddingBlock: 40 }}>
+              <figure className="wrap">
+                <div className="shot">
+                  <Image
+                    src={heroImage.src}
+                    alt={heroImage.alt}
+                    width={heroImage.width}
+                    height={heroImage.height}
+                    sizes="(min-width: 1216px) 1152px, 100vw"
+                    priority
+                  />
+                  <figcaption>{heroImage.caption}</figcaption>
                 </div>
-              ) : null}
-            </Block>
-
-            <Block title="How it is engineered">
-              <dl className="m-0 flex flex-col gap-5">
-                {project.engineering.map((e) => (
-                  <div key={e.title}>
-                    <dt className="font-bold">{e.title}</dt>
-                    <dd className="m-0 text-[var(--color-body)]">{e.detail}</dd>
-                  </div>
+              </figure>
+            </div>
+          ) : null}
+          <Block label="The problem" title="Where it hurt.">
+            <ul className="case-list">
+              {project.problemPoints.map((pt) => (
+                <li key={pt}>{pt}</li>
+              ))}
+            </ul>
+          </Block>
+          <Block label="The solution" title="How we designed it." white>
+            <p className="prose">{project.solution}</p>
+            <ol className="journey-5">
+              {project.built.map((b) => (
+                <li key={b.title}>
+                  <b>{b.title}</b>
+                  <p>{b.detail}</p>
+                </li>
+              ))}
+            </ol>
+            {moreImages.length > 0 ? (
+              <div className="case-shots">
+                {moreImages.map((img) => (
+                  <figure key={img.src} className="shot">
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      sizes="(min-width: 900px) 420px, 100vw"
+                    />
+                    <figcaption>{img.caption}</figcaption>
+                  </figure>
                 ))}
-              </dl>
-            </Block>
-
-            <Block title="The result">
-              <ul className="m-0 flex flex-col gap-3 pl-5">
-                {project.result.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-                {project.placeholders.map((ph) => (
-                  <li key={ph} className="font-semibold text-[var(--color-body)]">
-                    {ph}
-                  </li>
-                ))}
-              </ul>
-            </Block>
-
-            <Block title="Languages and tools">
-              <p className="m-0">
-                <span className="font-bold">Languages:</span> {project.languages.join(', ')}
+              </div>
+            ) : null}
+          </Block>
+          <Block label="The result" title="What it does today.">
+            <ul className="case-list">
+              {project.result.map((r) => (
+                <li key={r}>{r}</li>
+              ))}
+            </ul>
+            {project.placeholders.map((ph) => (
+              <p key={ph} className="quote">
+                {ph}
               </p>
-              <p className="m-0">
-                <span className="font-bold">Tools:</span> {project.tools.join(', ')}
-              </p>
-            </Block>
-
-            <Block title="Links">
-              <ul className="m-0 flex list-none flex-col gap-3 p-0 font-semibold">
-                {project.links.live ? (
-                  <li>
-                    <a
-                      href={project.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline ring-brand"
-                    >
-                      {project.links.live.replace(/^https?:\/\//, '')}
-                    </a>
-                  </li>
-                ) : null}
+            ))}
+          </Block>
+          <section className="band white" aria-labelledby="engineering-title">
+            <div className="wrap">
+              <details className="arch">
+                <summary>
+                  <h2 id="engineering-title" style={{ font: 'inherit' }}>
+                    How it is engineered (for the technical reader)
+                  </h2>
+                </summary>
+                <dl className="kv" style={{ margin: '0 24px 24px', borderTop: 0 }}>
+                  {project.engineering.map((e) => (
+                    <div key={e.title} style={{ display: 'contents' }}>
+                      <dt>{e.title}</dt>
+                      <dd>{e.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </details>
+              <p className="case-links">
                 {project.links.repo ? (
-                  <li>
-                    <a
-                      href={project.links.repo}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="link-underline ring-brand"
-                    >
-                      Code on GitHub
-                    </a>
-                  </li>
+                  <a
+                    href={project.links.repo}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mono-link"
+                  >
+                    Code on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
+                  </a>
                 ) : null}
                 {!project.links.live && !project.links.repo ? (
-                  <li className="font-normal text-[var(--color-body)]">
-                    No public link: it runs privately on the client&rsquo;s own accounts.
-                  </li>
+                  <span>No public link: it runs privately on the client&rsquo;s own accounts.</span>
                 ) : null}
-                <li>
-                  <Link href="/work" className="link-underline ring-brand">
-                    Back to all work
-                  </Link>
-                </li>
-              </ul>
-            </Block>
-          </div>
+                <Link href="/work" className="mono-link">
+                  Back to all work
+                </Link>
+              </p>
+            </div>
+          </section>
         </article>
         <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
-        <div className="mt-16">
-          <FinalCall source={`work-${project.slug}`} />
-        </div>
+        <FinalCall source={`work-${project.slug}`} />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

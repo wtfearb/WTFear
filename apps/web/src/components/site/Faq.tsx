@@ -8,27 +8,34 @@ export interface FaqItem {
 /** FAQ list on native <details>: no script, keyboard friendly. */
 export function Faq({
   items,
-  heading = 'Questions',
-}: { items: readonly FaqItem[]; heading?: string }): React.ReactElement {
+  heading = 'Questions business owners ask.',
+  note = 'Straight answers. If yours isn\u2019t here, ask it on WhatsApp.',
+  white = true,
+}: {
+  items: readonly FaqItem[];
+  heading?: string;
+  note?: string;
+  white?: boolean;
+}): React.ReactElement {
   return (
-    <section aria-labelledby="faq-heading" className="section">
-      <div className="wrap grid grid-cols-1 gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
-        <h2 id="faq-heading" className="display-lg m-0">
-          {heading}
-        </h2>
-        <div className="faq border-t border-[var(--color-rule-strong)]">
+    <section aria-labelledby="faq-heading" className={`band${white ? ' white' : ''}`}>
+      <div className="wrap">
+        <div className="sec-head">
+          <div>
+            <span className="badge">Questions</span>
+            <h2 id="faq-heading" className="h2">
+              {heading}
+            </h2>
+          </div>
+          <p className="side-note">{note}</p>
+        </div>
+        <div className="faq">
           {items.map((item) => (
-            <details key={item.question} className="border-b border-[var(--color-rule-strong)]">
-              <summary className="ring-brand flex items-start justify-between gap-4 py-5 text-[1.1875rem] font-semibold leading-snug">
-                <h3 className="m-0 text-[inherit] font-[inherit]">{item.question}</h3>
-                <span
-                  aria-hidden="true"
-                  className="faq-plus text-[1.75rem] leading-none text-[var(--color-ink)]"
-                >
-                  +
-                </span>
+            <details key={item.question}>
+              <summary>
+                <h3 style={{ font: 'inherit' }}>{item.question}</h3>
               </summary>
-              <p className="prose-body m-0 pb-6 pr-10">{item.answer}</p>
+              <p className="a">{item.answer}</p>
             </details>
           ))}
         </div>

@@ -2,7 +2,7 @@
 
 import { WhatsAppIcon } from '@/components/icons/ContactIcons';
 import { DiscussButton } from '@/components/site/DiscussButton';
-import { WHATSAPP_URL } from '@/lib/site-config';
+import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type React from 'react';
@@ -22,108 +22,102 @@ function isActive(pathname: string, href: string): boolean {
 
 /**
  * Header: logo, four links and the one primary action (REQUIREMENTS section 4).
- * On phones: logo and a menu button here, plus a sticky bottom bar with the
- * primary action and WhatsApp one tap away.
+ * On phones: logo, the primary action and a menu button here, plus a sticky
+ * bottom bar with the primary action and WhatsApp one tap away.
  */
 export function Header(): React.ReactElement {
   const pathname = usePathname() || '/';
   const [menuOpen, setMenuOpen] = useState(false);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: close the menu whenever the route changes.
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
 
   return (
     <>
-      <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[60] focus:bg-[var(--color-ink)] focus:px-4 focus:py-3 focus:text-[var(--color-paper)]"
-      >
+      <a href="#main-content" className="visually-hidden skip">
         Skip to content
       </a>
-      <header className="sticky top-0 z-40 border-b border-[var(--color-rule)] bg-[var(--color-paper)]/95 backdrop-blur">
-        <div className="wrap flex h-[72px] items-center justify-between gap-6 md:h-[84px]">
-          <Link
-            href="/"
-            aria-label="WTFearB home"
-            className="ring-brand block shrink-0 py-2 leading-none"
-          >
+      <header className="site-header">
+        <div className="wrap">
+          <Link href="/" aria-label="WTFearB home" className="brand">
             <img
+              className="word"
               src="/brand/wtfearb-wordmark-light.svg"
-              alt="WTFearB"
-              width={155}
-              height={30}
-              className="block h-[26px] w-auto md:h-[30px]"
+              alt=""
+              width={140}
+              height={27}
+              style={{ height: 27, width: 'auto' }}
+            />
+            <img
+              className="mark"
+              src="/brand/wtfearb-mark-light.svg"
+              alt=""
+              width={34}
+              height={34}
             />
           </Link>
 
-          <nav aria-label="Main" className="hidden lg:block">
-            <ul className="m-0 flex list-none items-center gap-8 p-0 text-[1rem] font-medium">
-              {NAV_ITEMS.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                    className={`ring-brand py-2 no-underline hover:underline hover:underline-offset-4 ${
-                      isActive(pathname, item.href) ? 'underline underline-offset-4' : ''
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+          <nav aria-label="Main" className="nav">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive(pathname, item.href) ? 'page' : undefined}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
 
-          <div className="flex items-center gap-2">
-            <DiscussButton source="header" variant="ink" className="hidden sm:inline-flex" />
+          <DiscussButton source="header" className="btn-sm desk" />
+
+          <div className="menu">
             <button
               type="button"
-              className="ring-brand inline-flex min-h-[44px] items-center px-3 text-[1rem] font-semibold lg:hidden"
+              className="menu-toggle"
               aria-expanded={menuOpen}
               aria-controls="site-menu"
               onClick={() => setMenuOpen((v) => !v)}
             >
               {menuOpen ? 'Close' : 'Menu'}
             </button>
-          </div>
-        </div>
-
-        {menuOpen ? (
-          <nav
-            id="site-menu"
-            aria-label="Main"
-            className="border-t border-[var(--color-rule)] lg:hidden"
-          >
-            <ul className="wrap m-0 flex list-none flex-col p-0 py-2">
-              {[...NAV_ITEMS, { label: 'Contact', href: '/contact' }].map((item) => (
-                <li key={item.href} className="border-b border-[var(--color-rule)] last:border-b-0">
+            {menuOpen ? (
+              <nav id="site-menu" aria-label="Main" className="menu-panel">
+                {[...NAV_ITEMS, { label: 'Contact', href: '/contact' }].map((item) => (
                   <Link
+                    key={item.href}
                     href={item.href}
                     onClick={() => setMenuOpen(false)}
                     aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                    className="ring-brand flex min-h-[52px] items-center text-[1.25rem] font-semibold"
                   >
                     {item.label}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ) : null}
+                ))}
+                <p>
+                  WhatsApp{' '}
+                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                    {WHATSAPP_NUMBER_DISPLAY}
+                  </a>
+                </p>
+              </nav>
+            ) : null}
+          </div>
+        </div>
       </header>
 
       {/* Sticky action bar on phones: the popup and WhatsApp, always one tap away. */}
-      <div className="fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-[var(--color-rule)] bg-[var(--color-paper)] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:hidden">
-        <DiscussButton source="mobile-bar" className="flex-1" />
+      <div className="mobile-bar">
+        <DiscussButton source="mobile-bar" />
         <a
           href={WHATSAPP_URL}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat with WTFearB on WhatsApp"
-          className="btn btn-outline ring-brand w-12 shrink-0 px-0"
+          className="btn wa"
         >
-          <WhatsAppIcon className="h-6 w-6" />
+          <WhatsAppIcon />
         </a>
       </div>
     </>

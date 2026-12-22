@@ -11,6 +11,8 @@ type OwnershipFilter = 'all' | Ownership;
 export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): React.ReactElement {
   const [ownership, setOwnership] = useState<OwnershipFilter>('all');
   const [service, setService] = useState<string>('all');
+  // Rows animate in only after the visitor has used the filter, never on page load.
+  const [touched, setTouched] = useState(false);
 
   const services = useMemo(
     () =>
@@ -31,32 +33,32 @@ export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): 
   ];
 
   return (
-    <div className="mt-10">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
-          <legend className="sr-only">Show</legend>
+    <div>
+      <div className="filters-bar">
+        <fieldset className="filters">
+          <legend className="visually-hidden">Show</legend>
           {ownershipOptions.map((o) => (
             <button
               key={o.id}
               type="button"
               aria-pressed={ownership === o.id}
-              onClick={() => setOwnership(o.id)}
-              className={`ring-brand min-h-[44px] rounded-full border px-4 text-[0.9375rem] font-semibold ${
-                ownership === o.id
-                  ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
-                  : 'border-[var(--color-rule-strong)] bg-white'
-              }`}
+              onClick={() => {
+                setTouched(true);
+                setOwnership(o.id);
+              }}
             >
               {o.label}
             </button>
           ))}
         </fieldset>
-        <label className="flex items-center gap-3 text-[1rem] font-semibold">
+        <label className="filter-select">
           Service
           <select
             value={service}
-            onChange={(e) => setService(e.target.value)}
-            className="ring-brand min-h-[44px] rounded-[2px] border border-[var(--color-rule-strong)] bg-white px-3 font-normal"
+            onChange={(e) => {
+              setTouched(true);
+              setService(e.target.value);
+            }}
           >
             <option value="all">All services</option>
             {services.map((s) => (
@@ -67,10 +69,10 @@ export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): 
           </select>
         </label>
       </div>
-      <p className="mt-6 text-[0.9375rem] text-[var(--color-body)]" aria-live="polite">
+      <p className="filter-count" aria-live="polite">
         Showing {shown.length} of {projects.length}
       </p>
-      <div className="border-b border-[var(--color-rule-strong)]">
+      <div className={`work-rows${touched ? ' filtered' : ''}`}>
         {shown.map((p) => (
           <WorkRow key={p.slug} project={p} />
         ))}

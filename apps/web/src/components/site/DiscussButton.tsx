@@ -7,7 +7,7 @@ import { useDiscuss } from './DiscussProvider';
 export interface DiscussButtonProps {
   readonly source: string;
   readonly domains?: readonly string[];
-  readonly variant?: 'primary' | 'ink' | 'outline';
+  readonly variant?: 'primary' | 'ink' | 'outline' | 'link';
   readonly size?: 'md' | 'lg';
   readonly label?: string;
   readonly className?: string;
@@ -28,7 +28,7 @@ export function DiscussButton({
       type="button"
       onClick={() => open({ domains, source })}
       aria-haspopup="dialog"
-      className={`btn btn-${variant} ${size === 'lg' ? 'btn-lg' : ''} ring-brand ${className}`}
+      className={`${variant === 'link' ? 'mono-link' : `btn btn-${variant}`} ${size === 'lg' ? 'btn-lg' : ''} ${className}`.trim()}
     >
       {label}
     </button>

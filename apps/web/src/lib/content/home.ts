@@ -1,291 +1,382 @@
 /**
  * Homepage copy, kept out of components so wording changes don't touch layout.
- * Section order and the quoted headings follow docs/REQUIREMENTS.md section 6.1.
+ * Section order follows the story falcon approved on 2026-12-22 (design/PLAN-old-look-new-flow.md):
+ * question → turn → problems → proof → capabilities → process → engagement → FAQ → invitation.
  * Nothing here is a client claim: proof lives in lib/content/work.ts.
  */
+import type { IllusKey } from '../illus';
 import type { DiscussDomainId } from './discuss';
 
 export const HERO = {
-  headline: 'Make \u2018what\u00a0if\u2019 work.',
+  headline: 'Make \u2018What If\u2019 Work.',
   agenda: 'An agenda to grow people and their business in this era of fast-growing technology.',
+  lede: 'Bring us the question that\u2019s holding you back, in your own words.',
   secondaryLabel: 'Explore our engineering',
   secondaryHref: '/work',
+  reply: 'Serves Hyderabad. Priced by scope, agreed on a 30-minute call.',
 } as const;
 
-/** REQUIREMENTS 6.1 starter set (falcon to edit, plan item D1 default: keep). */
-export const HERO_QUESTIONS: readonly string[] = [
-  'What if customers could find us on Google?',
-  'What if AI answered our leads at 2 a.m.?',
-  'What if my team stopped copying data between tools?',
-  'What if I could test my idea before hiring a full team?',
-  'What if ChatGPT recommended my business?',
-  'What if someone kept my app running after launch?',
+/** Questions owners ask (falcon may edit). `highlight` ties to the Bangaru Vakili story below. */
+export const HERO_QUESTIONS: readonly {
+  readonly who: string;
+  readonly question: string;
+  readonly highlight?: boolean;
+}[] = [
+  { who: 'A clinic owner', question: 'What if customers could find us on Google' },
+  {
+    who: 'A restaurant',
+    question: 'What if we took orders without paying commission',
+    highlight: true,
+  },
+  { who: 'A startup founder', question: 'What if I could test my idea before hiring a full team' },
+  {
+    who: 'A shop with a busy team',
+    question: 'What if my team stopped copying data between tools',
+  },
 ];
 
 export const TURN = {
   heading: 'What The Fear Brains.',
+  meaning: 'That\u2019s what WTFearB stands for.',
   paragraphs: [
-    'Every business has a what if. What if we automated this? What if we built that? What if people could actually find us? Too often the question turns into a reason to wait.',
-    'WTFearB exists to push past that fear. You bring the idea and the problem, we bring the brains, and together we push the limits until your what if works.',
-    'We help businesses grow with digital services and workflow automation that keeps them running smoothly.',
+    'Every business has a what if. What if more people found us? What if this ran by itself? What if the idea actually worked? Too often that question turns into a reason to wait: it\u2019s too technical, too expensive, too risky.',
+    'We exist to get past that fear with you. We listen to the problem in your words, show you what\u2019s possible, build it, and stay to keep it working.',
   ],
+  promise: 'We together push the limits and make sure your what if works.',
 } as const;
+
+/**
+ * The founder line under the promise. Empty fields render as visible
+ * `[to confirm: ...]` placeholders until falcon supplies them (CLAUDE.md section 8).
+ */
+export const FOUNDER: {
+  readonly name?: string;
+  readonly role: string;
+  readonly line?: string;
+  readonly photo?: string;
+} = {
+  role: 'founder of WTFearB',
+};
 
 export interface ProblemTile {
   readonly title: string;
+  readonly kind: string;
   readonly frustration: string;
   readonly solution: string;
   readonly href: string;
+  readonly illus: IllusKey;
 }
 
 export const PROBLEMS = {
   heading: 'From frustrated problems to structured solutions.',
-  intro: 'Find the one that sounds like you.',
+  intro:
+    'Six problems owners bring us, in their own words. Find yours: the next section shows one of them, solved and running.',
   tiles: [
     {
       title: 'Digital visibility',
-      frustration:
-        '\u201cWe are good at what we do, but nobody finds us on Google or in ChatGPT.\u201d',
+      kind: 'Websites, Google, AI search',
+      frustration: 'People search for what we do and find our competitors.',
       solution:
-        'A fast site, clear pages for the questions buyers ask, and listings that search and AI tools trust.',
+        'A fast site, a Google listing kept up to date, and pages that answer what customers ask, written so Google and AI assistants can understand them.',
       href: '/services#grow-visibility',
+      illus: 'search',
     },
     {
       title: 'Easier workflow',
-      frustration:
-        '\u201cMy team spends hours copying data between sheets, email and WhatsApp.\u201d',
+      kind: 'Automation',
+      frustration: 'We do the same five steps by hand, every single order.',
       solution:
-        'Automations and AI agents that move the data, send the follow-ups and leave the decisions to people.',
+        'The repeated steps run by themselves: confirmations, reminders, follow-ups and updates between your tools.',
       href: '/services#automate',
+      illus: 'workflow',
     },
     {
       title: 'Internal tools',
-      frustration:
-        '\u201cWe run the business on spreadsheets that break when two people edit them.\u201d',
+      kind: 'Management systems',
+      frustration: 'Orders, stock and billing live in three notebooks and a spreadsheet.',
       solution:
-        'A management system built around how you actually work: orders, stock, staff, billing.',
+        'One system built around how you work, so the counter, the kitchen and the office see the same thing.',
       href: '/services#build',
+      illus: 'tool',
     },
     {
       title: 'Custom SaaS MVPs',
-      frustration: '\u201cI have a product idea and no team to build the first version.\u201d',
+      kind: 'Products to sell',
+      frustration: 'I have a product idea, but no tech team to build it.',
       solution:
-        'A first version with the features that matter most, ready for real users.',
-      href: '/services#build',
+        'The first version people can sign up for and pay for, built so it can grow when they do.',
+      href: '/services#products',
+      illus: 'saas',
     },
     {
       title: 'Prototypes',
-      frustration:
-        '\u201cI need to show investors or my boss how it would work before anyone commits.\u201d',
+      kind: 'Test before you invest',
+      frustration: 'I want to show investors or customers before I spend on the full thing.',
       solution:
-        'A clickable prototype that people can try, so the decision is made on something real.',
+        'A clickable prototype you can put in front of real people, so you learn what works before the big spend.',
       href: '/services#build',
+      illus: 'prototype',
     },
     {
-      title: 'Personal required projects',
-      frustration:
-        '\u201cI am not a company. I just need a website or an app for something of my own.\u201d',
+      title: 'Projects for individuals',
+      kind: 'Personal builds',
+      frustration: 'It\u2019s just me, and I need something built that no app does.',
       solution:
-        'The same care for individuals: personal sites, portfolios, booking pages and small apps.',
+        'A tool, site or automation made for one person\u2019s need. Small projects get the same care as big ones.',
       href: '/services#build',
+      illus: 'person',
     },
   ] satisfies readonly ProblemTile[],
 } as const;
 
+export const PROOF = {
+  heading: 'Work That Speaks Through Execution.',
+  intro:
+    'Client work first, then products we built and run ourselves, each labelled. After the proof, the full range of what we can build.',
+  thread: 'The restaurant question at the top of this page is real. Here\u2019s how it turned out.',
+} as const;
+
 export interface Capability {
-  readonly name: string;
+  readonly label: string;
+  readonly title: string;
   readonly what: string;
   readonly forWho: string;
   readonly example: string;
-  readonly firstStep: string;
+  readonly tags: readonly string[];
   readonly domain: DiscussDomainId;
+  readonly href: string;
+  readonly illus: IllusKey;
 }
 
-/** REQUIREMENTS 6.1 item 4: the six names kept (plan D2 default), buyer wording. */
+/** REQUIREMENTS 6.1 item 4: the six capabilities in buyer wording. */
 export const CAPABILITIES = {
-  heading: 'Six Engineering Capabilities. One Practical Mindset.',
-  subline: 'Your vision, our execution, with one practical mindset.',
+  heading: 'Six Engineering Capabilities.',
+  headingAccent: 'One Practical Mindset.',
+  subline:
+    'Your vision, our execution, with one practical mindset. You\u2019ve seen one of these running; here is the whole range, in plain words.',
+  scope: [
+    {
+      title: 'Built to last',
+      detail: 'Made to keep working as your business grows.',
+      illus: 'layers',
+    },
+    {
+      title: 'Yours to keep',
+      detail: 'Your code, your data and your accounts belong to you.',
+      illus: 'owned',
+    },
+    {
+      title: 'Looked after',
+      detail: 'We stay after launch to fix, update and improve it.',
+      illus: 'maintain',
+    },
+  ] satisfies readonly { title: string; detail: string; illus: IllusKey }[],
   items: [
     {
-      name: 'AI engineering and agents',
-      what: 'Assistants that answer, sort and act inside the tools you already use, with a person approving what matters.',
-      forWho: 'Teams answering the same questions, tickets or leads all day.',
-      example:
-        'A WhatsApp assistant that answers common questions and hands the rest to your staff.',
-      firstStep: 'A short call to pick one task worth automating first.',
+      label: 'AI agents and automation',
+      title: 'AI that answers and acts for you',
+      what: 'Assistants that reply to customers, sort enquiries and handle documents, with a person kept in charge.',
+      forWho: 'Businesses drowning in the same questions and paperwork.',
+      example: 'A WhatsApp assistant that answers menu and timing questions at 2 a.m.',
+      tags: ['Chat assistants', 'Document handling', 'Lead replies'],
       domain: 'ai-agents',
+      href: '/services/ai-agents',
+      illus: 'ai',
     },
     {
-      name: 'Custom software development',
-      what: 'Software shaped around your business instead of forcing your business into a template.',
-      forWho: 'Businesses that have outgrown spreadsheets and off-the-shelf apps.',
-      example: 'An ordering system with counter, kitchen and rider screens for a restaurant.',
-      firstStep: 'We map your workflow before suggesting what to build.',
+      label: 'Custom software',
+      title: 'Software built around how you work',
+      what: 'Websites and web apps made for your business, connected to the tools your team already uses.',
+      forWho: 'Owners whose work doesn\u2019t fit an off-the-shelf app.',
+      example: 'A restaurant\u2019s own ordering site with kitchen printing.',
+      tags: ['Websites', 'Web apps', 'Online ordering'],
       domain: 'internal-tool',
+      href: '/services/website-development',
+      illus: 'code',
     },
     {
-      name: 'SaaS and B2B applications',
-      what: 'Products other businesses pay for: accounts, billing, dashboards and admin.',
-      forWho: 'Founders turning an idea or a service into a product.',
-      example: 'A first version with sign-up, payments and the one feature customers pay for.',
-      firstStep: 'Agree the smallest version that proves the idea.',
+      label: 'SaaS and B2B products',
+      title: 'Products other businesses pay for',
+      what: 'Customer portals and subscription products, from a first version to one you can grow and sell.',
+      forWho: 'Founders with an idea and businesses turning a process into a product.',
+      example: 'A booking tool one salon uses, then sells to others.',
+      tags: ['MVPs', 'Client portals', 'White-label'],
       domain: 'saas',
+      href: '/services/mvp-development',
+      illus: 'layers',
     },
     {
-      name: 'Backend and data systems',
-      what: 'The parts users never see: databases, APIs, payments and the links between your tools.',
-      forWho: 'Apps that are slow, fragile or hard to change.',
-      example: 'Payments, printing and WhatsApp updates tied into one reliable order flow.',
-      firstStep: 'A review of what you have and where it breaks.',
+      label: 'Backend and data',
+      title: 'Systems that keep everything in step',
+      what: 'The parts customers never see: orders, payments, records and reports that stay correct and safe.',
+      forWho: 'Businesses whose data is scattered or keeps going out of date.',
+      example: 'Online payments and GST invoices that match every order.',
+      tags: ['Payments', 'Records', 'Reports'],
       domain: 'app',
+      href: '/services/management-systems',
+      illus: 'api',
     },
     {
-      name: 'Workflow automation and integrations',
-      what: 'Your tools talking to each other, so data moves on its own instead of by copy and paste.',
-      forWho: 'Teams doing the same copy-paste work every day.',
-      example: 'An Instagram comment that turns into a DM and a checkout link within seconds.',
-      firstStep: 'List the three tasks your team repeats most.',
+      label: 'Workflow automation',
+      title: 'Fewer manual steps, fewer mistakes',
+      what: 'Booking, reminders, follow-ups and review requests that go out on time without anyone remembering.',
+      forWho: 'Teams losing hours to copy-paste and reminders.',
+      example: 'A clinic whose patients get a reminder the evening before.',
+      tags: ['Online booking', 'WhatsApp updates', 'Google reviews'],
       domain: 'ai-automation',
+      href: '/services/ai-automation',
+      illus: 'cog',
     },
     {
-      name: 'Technical consulting and architecture',
-      what: 'A second opinion before you spend: what to build, what to buy and what to leave alone.',
-      forWho: 'Owners and founders who want a plan before they commit money.',
-      example:
-        'A written plan that compares building, buying and waiting, with the trade-offs in plain words.',
-      firstStep: 'One call to understand the decision in front of you.',
+      label: 'Advice and planning',
+      title: 'A clear plan before you spend',
+      what: 'We look at the problem, the options and the trade-offs, and give you a plan in plain words.',
+      forWho: 'Anyone unsure what to build first, or stuck with a system someone else built.',
+      example: 'Deciding between a website, an app and a simple automation.',
+      tags: ['Second opinion', 'Rescue projects', 'Planning'],
       domain: 'other',
+      href: '/services/technical-support-and-maintenance',
+      illus: 'plan',
     },
   ] satisfies readonly Capability[],
 } as const;
 
-/** REQUIREMENTS 6.1 item 5: replaces "our engineering principles". */
-export const APPROACH = {
-  heading: 'Our approach',
-  intro: 'Four commitments, in the order you will feel them.',
-  steps: [
-    {
-      title: 'We connect and understand your problem.',
-      detail: 'We listen first: your business, your customers and what is slowing you down.',
-    },
-    {
-      title: 'We research and plan around your interests.',
-      detail: 'Options, costs and trade-offs in plain words, so you decide with full information.',
-    },
-    {
-      title: 'We deliver faster.',
-      detail:
-        'Small, working pieces early and often, so you see progress as it happens, not only at the end.',
-    },
-    {
-      title: 'We maintain it.',
-      detail: 'Launch is not the end. We keep it running, fix what breaks and improve what works.',
-    },
-  ],
-} as const;
-
 /** REQUIREMENTS 6.1 item 6: "From questions to solutions", with the new Maintain stage. */
 export const PROCESS = {
-  heading: 'From questions to solutions',
+  heading: 'From questions to solutions.',
   intro:
-    'One path from your first message to a system that keeps working. Nothing is built until you have agreed the scope.',
+    'This is how your what if becomes the next one on this page. We connect and understand your problem, research and plan around your interests, deliver faster, and maintain it.',
   stages: [
     {
-      name: 'Discover and diagnose',
+      name: 'Discover',
+      detail: 'A 30-minute call about your business and what\u2019s slowing it down.',
       gets: 'Clear scope',
-      detail: 'We map the problem, the people involved and what success looks like.',
+      getsDetail: 'You know what you\u2019re getting.',
+      illus: 'discover',
     },
     {
       name: 'Plan and scope',
-      gets: 'A plan you agree to',
-      detail: 'What we will build, in what order, how long it takes and what it costs.',
+      detail: 'What we\u2019ll build, in what order, and the price, agreed before work starts.',
+      gets: 'Visible progress',
+      getsDetail: 'You see it working early.',
+      illus: 'scope',
     },
     {
-      name: 'Build and verify',
-      gets: 'Visible progress',
-      detail: 'Regular demos, access to the work as it grows, and testing before anything ships.',
+      name: 'Build and check',
+      detail: 'Working pieces you can try as we go, not one big reveal at the end.',
+      gets: 'Checked work',
+      getsDetail: 'Tested before it reaches customers.',
+      illus: 'build',
     },
     {
       name: 'Launch and hand over',
-      gets: 'Documented handover',
-      detail: 'We deploy, train your team and hand over the code and the documentation.',
+      detail: 'It goes live, your team is shown how to use it, and you get the keys.',
+      gets: 'Handover notes',
+      getsDetail: 'Written down, in plain words.',
+      illus: 'launch',
     },
     {
       name: 'Maintain and improve',
+      detail: 'We keep it running, fix what breaks and improve what\u2019s working.',
       gets: 'Ongoing support',
-      detail: 'Updates, fixes and improvements after launch, so it keeps up with your business.',
+      getsDetail: 'Someone to call after launch.',
+      illus: 'maintain',
+      afterLaunch: true,
     },
-  ],
+  ] satisfies readonly {
+    name: string;
+    detail: string;
+    gets: string;
+    getsDetail: string;
+    illus: IllusKey;
+    afterLaunch?: boolean;
+  }[],
 } as const;
 
-/** REQUIREMENTS 6.1 item 9. falcon (Dec 22): priced per project by scope; partnership share agreed on a call. No figures. */
+/** REQUIREMENTS 6.1 item 9. falcon (Dec 22): priced per project by scope. No figures. */
 export const ENGAGEMENT = {
   heading: 'Engineering That Moves With Your Ambition.',
-  intro: 'Start where it makes sense for you. No commitment until the scope is agreed.',
+  intro:
+    'Start small or go end to end. Every project is priced by its scope and agreed on a call, before anything is committed.',
   options: [
     {
-      name: 'Architecture review',
-      bestFor: 'You have a system or an idea and want a second opinion before spending.',
-      youGet: 'A written review with what to keep, fix or build next.',
+      kicker: 'A first look',
+      name: 'Advice and planning',
+      bestFor:
+        'We look at your problem or your current system and tell you what we\u2019d do, in what order. Good when you\u2019re not sure where to start.',
     },
     {
-      name: 'Focused sprint',
-      bestFor: 'One clear problem: an automation, an integration or a fix.',
-      youGet: 'A working result in a short, fixed block of time.',
+      kicker: 'A focused build',
+      name: 'One problem, solved',
+      bestFor:
+        'One clear piece of work, like online booking, a new website or a single automation, delivered in small steps.',
     },
     {
-      name: 'Fixed-scope MVP',
-      bestFor: 'A new product or internal tool with a clear first version.',
-      youGet: 'A launched first version, documented and handed over.',
+      kicker: 'A first version',
+      name: 'Fixed-scope MVP or prototype',
+      bestFor:
+        'Your product idea built to the point where real customers can use it, with the scope agreed up front.',
     },
     {
-      name: 'Ongoing support and maintenance',
-      bestFor: 'Something already live that needs care, updates and improvements.',
-      youGet: 'A team that keeps it running and keeps improving it.',
+      kicker: 'Looking after it',
+      name: 'Maintenance and support',
+      bestFor:
+        'We keep what you have running, updated and improving, whether we built it or someone else did.',
     },
   ],
+  summary: [
+    ['First call', '30 minutes'],
+    ['Price', 'By scope'],
+    ['Agreed', 'Before work starts'],
+    ['Support', 'Agreed in the plan'],
+  ],
   priceNote:
-    'Every project is priced on its own scope. On a call we agree what we will build, the price and, for partnerships, the share, before any work starts.',
+    'Every project is priced on its own scope. On a call we agree what we will build and the price, and for partnerships the share, before any work starts.',
 } as const;
 
 export const HOME_FAQ: readonly { readonly question: string; readonly answer: string }[] = [
   {
-    question: 'What does WTFearB do?',
+    question: 'How much will it cost?',
     answer:
-      'We help businesses grow with digital services and workflow automation that keeps them running smoothly. We build AI automations, AI agents, websites, web and mobile apps, MVPs, prototypes and management systems, and we keep them running after launch with technical support and maintenance.',
+      'Every project is priced by its scope. After a 30-minute call we send a plan and a price, and nothing starts until you agree to it.',
   },
   {
-    question: 'Who do you work with?',
+    question: 'Do I need to know anything technical?',
     answer:
-      'Business owners, startup founders and individuals with a tech problem, most of whom are not engineers. We are based in Hyderabad, India.',
+      'No. Tell us the problem in your own words. We explain the options in plain language and you decide.',
   },
   {
-    question: 'I am not technical. Can I still work with you?',
+    question: 'How long does it take?',
     answer:
-      'Yes. Most of our conversations start with a business problem, not a specification. We explain options in plain words and you decide.',
+      'It depends on the size of the job. You\u2019ll get a timeline with the plan, and you\u2019ll see working pieces long before the end.',
   },
   {
-    question: 'How do we start?',
+    question: 'Who owns the website or software when it\u2019s done?',
     answer:
-      'Tap \u201cDiscuss your what if\u201d, pick what it is about and send it on WhatsApp or by email. You can also book a 30-minute call. There is no commitment until we have agreed the scope together.',
+      'You get a documented handover. Ownership of the code, the data and the accounts is written into each project agreement before work starts.',
   },
   {
-    question: 'Do you support the product after launch?',
-    answer:
-      'Yes. Maintenance and improvement is a stage of every project, and you can also bring us something already live that needs support.',
+    question: 'What happens after launch?',
+    answer: 'We stay. We keep it running, fix what breaks and improve it as your business changes.',
   },
   {
-    question: 'Who owns the code and the data?',
+    question: 'Can you fix or take over something someone else built?',
     answer:
-      'You get a documented handover. Ownership terms are written into each project agreement before work starts.',
+      'Yes. We\u2019ll look at it first and tell you honestly whether to repair it, improve it or replace it.',
   },
   {
-    question: 'How much does a project cost?',
+    question: 'Do you only work in Hyderabad?',
     answer:
-      'Each project is priced on its scope. We talk through what you need and what we can build on a call, then agree the price and, for a partnership, the share before any work starts.',
+      'We\u2019re based in and serve Hyderabad, and we work with businesses elsewhere too, such as a restaurant in Nalgonda.',
   },
 ];
 
 export const FINAL_CALL = {
   heading: 'Have a complex problem worth solving?',
+  body: 'Tell us your what if in a sentence. We\u2019ll tell you honestly what it takes, what it costs and whether we\u2019re the right people for it.',
+  steps: [
+    'Tell us your what if, on WhatsApp, by email or in the form.',
+    'A 30-minute call about your business and what\u2019s slowing it down.',
+    'A plan and a price, agreed before any work starts.',
+  ],
 } as const;

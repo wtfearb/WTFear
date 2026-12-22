@@ -11,19 +11,9 @@ function hostOf(url: string): string {
 }
 
 export function OwnershipTag({ project }: { project: WorkProject }): React.ReactElement {
-  const isClient = project.ownership === 'client';
   return (
-    <span className="flex flex-wrap items-center gap-2 text-[0.875rem] font-bold">
-      <span
-        className={`inline-flex min-h-[28px] items-center px-2.5 ${
-          isClient
-            ? 'bg-[var(--color-ink)] text-[var(--color-paper)]'
-            : 'border border-[var(--color-ink)]'
-        }`}
-      >
-        {OWNERSHIP_LABEL[project.ownership]}
-      </span>
-      {project.status ? <span className="text-[var(--color-body)]">{project.status}</span> : null}
+    <span className={`own${project.ownership === 'client' ? '' : ' product'}`}>
+      {OWNERSHIP_LABEL[project.ownership]}
     </span>
   );
 }
@@ -39,37 +29,21 @@ export function WorkRow({
   const H = headingLevel;
   const hasStory = STORY_PROJECTS.some((p) => p.slug === project.slug);
   return (
-    <article className="grid grid-cols-1 gap-4 border-t border-[var(--color-rule-strong)] py-8 md:grid-cols-[4fr_5fr_3fr] md:gap-10">
-      <div className="flex flex-col gap-3">
+    <article className="work-row">
+      <div>
         <OwnershipTag project={project} />
-        <H className="m-0 text-[1.625rem] font-bold leading-tight tracking-[-0.015em]">
-          {hasStory ? (
-            <Link
-              href={`/work/${project.slug}`}
-              className="ring-brand hover:underline hover:underline-offset-4"
-            >
-              {project.name}
-            </Link>
-          ) : (
-            project.name
-          )}
-        </H>
+        {project.status ? <p className="tools">{project.status}</p> : null}
       </div>
-      <div className="flex flex-col gap-3">
-        <p className="m-0 text-[1.0625rem] leading-relaxed">{project.purpose}</p>
-        <p className="m-0 text-[0.9375rem] text-[var(--color-body)]">
-          <span className="font-semibold text-[var(--color-ink)]">Languages:</span>{' '}
-          {project.languages.join(', ')}
-          <span aria-hidden="true"> · </span>
-          <span className="font-semibold text-[var(--color-ink)]">Tools:</span>{' '}
-          {project.tools.slice(0, 5).join(', ')}
-        </p>
+      <div>
+        <H>{project.name}</H>
+        <p className="tools">{[...project.languages, ...project.tools.slice(0, 4)].join(', ')}</p>
       </div>
-      <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[1rem] font-semibold">
+      <p>{project.purpose}</p>
+      <ul>
         {hasStory ? (
           <li>
-            <Link href={`/work/${project.slug}`} className="link-underline ring-brand">
-              Read the story
+            <Link href={`/work/${project.slug}`} className="mono-link">
+              Read the story<span className="visually-hidden">: {project.name}</span>
             </Link>
           </li>
         ) : null}
@@ -79,12 +53,10 @@ export function WorkRow({
               href={project.links.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline ring-brand"
+              className="mono-link"
             >
-              {project.ownership === 'client'
-                ? `Live: ${hostOf(project.links.live)}`
-                : 'Try the live demo'}
-              <span className="sr-only"> (opens in a new tab)</span>
+              {project.ownership === 'client' ? `Live: ${hostOf(project.links.live)}` : 'Live demo'}
+              <span className="visually-hidden"> for {project.name} (opens in a new tab)</span>
             </a>
           </li>
         ) : null}
@@ -94,10 +66,10 @@ export function WorkRow({
               href={project.links.repo}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline ring-brand"
+              className="mono-link quiet"
             >
               Code on GitHub
-              <span className="sr-only"> for {project.name} (opens in a new tab)</span>
+              <span className="visually-hidden"> for {project.name} (opens in a new tab)</span>
             </a>
           </li>
         ) : null}
