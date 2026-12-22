@@ -282,7 +282,7 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'How much does a project cost?',
     answer:
-      'Each project is priced on its scope. We talk through what you need and what we can build on a call, then agree the price, or the share for a partnership, before any work starts.',
+      'Each project is priced on its scope. We talk through what you need and what we can build on a call, then agree the price and, for a partnership, the share before any work starts.',
   },
 ];
 
