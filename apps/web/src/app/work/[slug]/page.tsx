@@ -1,7 +1,9 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { FinalCall } from '@/components/site/FinalCall';
+import { TrackOnOpen } from '@/components/site/StoryEvent';
 import { OwnershipTag } from '@/components/site/WorkRow';
+import { STORY_EVENT } from '@/lib/analytics/story-events';
 import { OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { SITE_URL } from '@/lib/site-config';
@@ -72,6 +74,10 @@ export default async function WorkProjectPage({
     <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
       <Header />
       <main id="main-content" className="flex-1">
+        <TrackOnOpen
+          event={STORY_EVENT.caseStudyView}
+          props={{ slug: project.slug, ownership: project.ownership }}
+        />
         <article>
           <header className="pt-10 md:pt-16">
             <div className="wrap">
