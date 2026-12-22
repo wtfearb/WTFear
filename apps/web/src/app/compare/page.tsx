@@ -1,36 +1,33 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
+import { FinalCall } from '@/components/site/FinalCall';
 import { COMPARISON_LIST } from '@/lib/content/aeo-catalog';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import type React from 'react';
 
+const PAGE_TITLE = 'Comparisons: your options, side by side';
 const PAGE_DESCRIPTION =
-  'Architectural and cost comparisons: WTFearB embedded senior pods vs traditional agencies, full-time hiring, custom agents, and voice pipelines.';
+  'Plain comparisons to help you choose: WTFearB or an agency, a partner or your own hires, custom software or no-code tools, and more.';
 
 export const metadata: Metadata = {
-  title: 'Engineering Comparisons & Tradeoffs',
+  title: PAGE_TITLE,
   description: PAGE_DESCRIPTION,
   alternates: {
     canonical: '/compare',
   },
   openGraph: {
-    title: 'Engineering Comparisons & Tradeoffs',
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     url: '/compare',
     siteName: 'WTFearB',
     type: 'website',
-    images: [
-      {
-        url: '/api/og?slug=compare',
-        width: 1200,
-        height: 630,
-        alt: 'WTFearB Engineering Comparisons & Tradeoffs',
-      },
-    ],
+    images: [{ url: '/api/og?slug=compare', width: 1200, height: 630, alt: PAGE_TITLE }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Engineering Comparisons & Tradeoffs',
+    title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
     images: ['/api/og?slug=compare'],
   },
@@ -38,105 +35,54 @@ export const metadata: Metadata = {
 
 export default function CompareIndexPage(): React.ReactElement {
   return (
-    <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] selection:bg-[var(--color-accent-signal)] selection:text-white flex flex-col">
+    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
       <Header />
 
       <main id="main-content" className="flex-1">
-        {/* Editorial Header */}
-        <section className="py-12 md:py-16 border-b border-[var(--color-border-hairline)] bg-[var(--color-canvas-pure)]">
-          <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
-            <div className="flex items-center gap-2 font-mono text-xs text-[var(--color-ink-muted)] mb-4">
-              <Link
-                href="/"
-                className="hover:text-[var(--color-ink-primary)] underline decoration-[var(--color-border-hairline)]"
-              >
-                Home
-              </Link>
-              <span>/</span>
-              <span className="text-[var(--color-accent-signal)] font-semibold">Compare</span>
-            </div>
-
-            <div className="max-w-3xl">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-signal)] font-semibold">
-                Architectural Tradeoff Analysis &bull; Objective Criteria
-              </span>
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--color-ink-primary)] mt-3">
-                Engineering Model Comparisons.
-              </h1>
-              <p className="mt-4 text-base sm:text-lg text-[var(--color-ink-secondary)] leading-relaxed">
-                Choosing the right engineering execution vehicle determines whether your system
-                ships to production this month or stalls in development purgatory.
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* Index Cards */}
-        <section className="py-12 md:py-20">
-          <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {COMPARISON_LIST.map((item, idx) => (
-                <article
-                  key={item.slug}
-                  className="flex flex-col border border-[var(--color-border-hairline)] bg-[var(--color-canvas-pure)] p-6 sm:p-8 hover:border-[var(--color-ink-primary)] transition-all group"
-                >
-                  <div className="flex items-center justify-between pb-4 border-b border-[var(--color-border-hairline)]">
-                    <span className="font-mono text-xs font-bold text-[var(--color-accent-signal)]">
-                      COMPARISON [{String(idx + 1).padStart(2, '0')}]
-                    </span>
-                    <span className="font-mono text-[11px] px-2 py-0.5 border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] text-[var(--color-ink-muted)]">
-                      TRADE-OFF
-                    </span>
-                  </div>
-
-                  <h2 className="text-xl font-bold tracking-tight text-[var(--color-ink-primary)] mt-4 group-hover:text-[var(--color-accent-signal)] transition-colors">
-                    <Link href={`/compare/${item.slug}`}>{item.title}</Link>
-                  </h2>
-
-                  <p className="mt-3 text-xs sm:text-sm text-[var(--color-ink-secondary)] leading-relaxed flex-1">
-                    {item.summary}
-                  </p>
-
-                  <div className="mt-6 pt-4 border-t border-[var(--color-border-hairline)]">
-                    <div className="font-mono text-xs text-emerald-800 bg-emerald-50/50 p-2.5 border border-emerald-200/60 mb-4">
-                      <span className="font-bold">Key Delta:</span> {item.keyMetric}
-                    </div>
-
-                    <Link
-                      href={`/compare/${item.slug}`}
-                      className="inline-flex items-center gap-1 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--color-accent-signal)] group-hover:underline"
-                    >
-                      <span>Read Full Architectural Matrix</span>
-                      <span aria-hidden="true">&rarr;</span>
-                    </Link>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Global Bottom CTA */}
-        <section className="py-16 border-t border-[var(--color-border-hairline)] bg-[var(--color-canvas-pure)]">
-          <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-[var(--color-ink-primary)]">
-              Evaluate Your Specific Architecture with Our Team.
-            </h2>
-            <p className="mt-3 text-sm sm:text-base text-[var(--color-ink-secondary)] max-w-xl mx-auto">
-              Book a 30-Minute Architecture Audit. We will analyze your engineering roadmap and give
-              you an honest technical assessment.
+        <header className="pt-10 md:pt-16">
+          <div className="wrap">
+            <h1 className="display-xl m-0 max-w-[16ch]">Your options, side by side.</h1>
+            <p className="lede m-0 mt-6 max-w-[52ch]">
+              Every what if has more than one way to make it work. These pages lay out the
+              trade-offs in plain words, including when another option is the better fit for you.
             </p>
-            <div className="mt-6">
-              <Link
-                href="/contact?intent=audit"
-                className="inline-flex items-center justify-center px-6 py-3 bg-[var(--color-accent-signal)] text-white font-mono text-xs uppercase tracking-wider font-semibold hover:brightness-110 transition-all"
-              >
-                <span>Discuss Architecture &amp; Scope</span>
-                <span className="ml-2">&rarr;</span>
-              </Link>
+            <div className="mt-8">
+              <DiscussButton source="compare-hero" size="lg" />
             </div>
           </div>
+        </header>
+
+        <section aria-label="Comparisons" className="section">
+          <div className="wrap">
+            <ul className="m-0 grid list-none grid-cols-1 gap-x-10 p-0 md:grid-cols-2">
+              {COMPARISON_LIST.map((item) => (
+                <li
+                  key={item.slug}
+                  className="flex flex-col gap-3 border-t border-[var(--color-rule-strong)] py-8"
+                >
+                  <h2 className="m-0 text-[1.5rem] font-bold leading-tight">
+                    <Link href={`/compare/${item.slug}`} className="link-underline ring-brand">
+                      {item.title}
+                    </Link>
+                  </h2>
+                  <p className="prose-body m-0">{item.summary}</p>
+                  <p className="m-0 text-[1rem] text-[var(--color-body)]">
+                    <strong className="text-[var(--color-ink)]">In short:</strong> {item.inShort}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <p className="prose-body m-0 mt-10">
+              Looking for technical detail?{' '}
+              <Link href="/insights" className="link-underline ring-brand">
+                Read our technical guides
+              </Link>
+              .
+            </p>
+          </div>
         </section>
+
+        <FinalCall source="compare-final" />
       </main>
 
       <Footer />

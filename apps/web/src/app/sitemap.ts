@@ -37,8 +37,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.85,
     },
-    { url: `${baseUrl}/compare`, lastModified, changeFrequency: 'monthly', priority: 0.85 },
-    { url: `${baseUrl}/insights`, lastModified, changeFrequency: 'weekly', priority: 0.9 },
+    {
+      url: `${baseUrl}/compare`,
+      lastModified: redesigned,
+      changeFrequency: 'monthly',
+      priority: 0.85,
+    },
+    {
+      url: `${baseUrl}/insights`,
+      lastModified: redesigned,
+      changeFrequency: 'weekly',
+      priority: 0.9,
+    },
     {
       url: `${baseUrl}/privacy`,
       lastModified: redesigned,
@@ -63,14 +73,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const comparisonRoutes: MetadataRoute.Sitemap = COMPARISON_LIST.map((item) => ({
     url: `${baseUrl}/compare/${item.slug}`,
-    lastModified,
+    lastModified: new Date(`${item.updated}T00:00:00.000Z`),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const playbookRoutes: MetadataRoute.Sitemap = PLAYBOOKS_LIST.map((pb) => ({
     url: `${baseUrl}/insights/${pb.slug}`,
-    lastModified,
+    lastModified: new Date(`${pb.updated}T00:00:00.000Z`),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));

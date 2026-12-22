@@ -59,12 +59,12 @@ ${p.result.map((r) => `  - ${r}`).join('\n')}
     (c) => `### ${c.title} (\`/compare/${c.slug}\`)
 - **Question:** ${c.questionHeading}
 - **Answer:** ${c.answerFirst}
-- **Key Delta:** ${c.keyMetric}`
+- **In short:** ${c.inShort}`
   ).join('\n\n');
 
   const playbooksMarkdown = PLAYBOOKS_LIST.map(
     (pb) => `### ${pb.title} (\`/insights/${pb.slug}\`)
-- **Target Latency:** ${pb.targetLatency}
+- **For:** ${pb.forWho}
 - **Question:** ${pb.questionHeading}
 - **Answer:** ${pb.answerFirst}
 - **Stack:** ${pb.stack.join(', ')}`
@@ -125,7 +125,7 @@ ${portfolioMarkdown}
 
 ${comparisonsMarkdown}
 
-## 6. Technical playbooks
+## 6. Technical guides (advice for developers, not client results)
 
 ${playbooksMarkdown}
 

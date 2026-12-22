@@ -1,3 +1,16 @@
+/**
+ * Comparisons (/compare) and technical guides (/insights).
+ *
+ * Rules for this file (CLAUDE.md section 1):
+ * - No invented numbers, prices, timelines, guarantees or claims about who works here.
+ *   Every project is priced by its scope and agreed on a call; ownership terms are
+ *   written into each project agreement.
+ * - Comparisons are fair: they say when the other option is the better fit.
+ * - Technical guides give advice. Thresholds in code are examples to tune, not results.
+ *
+ * `src/__tests__/aeo-catalog-claims.test.ts` fails the build if banned claims come back.
+ */
+
 export interface ComparisonData {
   readonly slug: string;
   readonly title: string;
@@ -5,7 +18,8 @@ export interface ComparisonData {
   readonly metaDescription: string;
   readonly subtitle: string;
   readonly summary: string;
-  readonly keyMetric: string;
+  /** One plain sentence: the short answer. */
+  readonly inShort: string;
   readonly comparisonTarget: string;
   readonly questionHeading: string;
   readonly answerFirst: string;
@@ -16,6 +30,8 @@ export interface ComparisonData {
     readonly wtfearApproach: string;
     readonly alternativeApproach: string;
   }[];
+  /** ISO date the page was last reviewed. */
+  readonly updated: string;
 }
 
 export interface PlaybookSection {
@@ -30,325 +46,297 @@ export interface PlaybookData {
   readonly shortTitle: string;
   readonly metaDescription: string;
   readonly summary: string;
-  readonly targetLatency: string;
+  /** Who the guide is written for, in one line. */
+  readonly forWho: string;
   readonly stack: readonly string[];
   readonly questionHeading: string;
   readonly answerFirst: string;
   readonly definitionLead: string;
   readonly keywords: readonly string[];
   readonly sections: readonly PlaybookSection[];
+  /** ISO date the guide was last reviewed. */
+  readonly updated: string;
 }
+
+const REVIEWED = '2026-12-22';
 
 export const COMPARISONS: Record<string, ComparisonData> = {
   'traditional-dev-agencies': {
     slug: 'traditional-dev-agencies',
-    title: 'WTFearB vs. Traditional Dev Agencies & Consultancies',
-    shortTitle: 'WTFearB vs Traditional Dev Agencies',
+    title: 'WTFearB or a traditional development agency?',
+    shortTitle: 'WTFearB vs a traditional agency',
     metaDescription:
-      'Quantitative architectural comparison between WTFearB rapid 2-week engineering sprints and traditional dev shop retainers.',
-    subtitle:
-      'Why senior engineering pods with CI-blocking eval gates outperform 6-month agency retainers.',
+      'How working with WTFearB compares with a traditional development agency: scope, pricing, progress, handover and support, in plain words.',
+    subtitle: 'What to check before you pick who builds your product.',
     summary:
-      'Contrast fixed-price 2-week sprints and 100% Day-1 client GitHub ownership against open-ended hourly retainers and off-shore contractor delegation.',
-    keyMetric: '14-Day Delivery vs. 6-Month Retainers',
-    comparisonTarget: 'Traditional Dev Agencies & Consultancies',
-    questionHeading:
-      'When should an organization choose WTFearB over a traditional development agency?',
+      'Both can build your product. The difference is in how scope is agreed, how you see progress and what happens after launch.',
+    inShort:
+      'Choose the partner whose way of scoping, showing progress and supporting you after launch fits how you work.',
+    comparisonTarget: 'A traditional development agency',
+    questionHeading: 'When does WTFearB fit better than a traditional agency?',
     answerFirst:
-      'Engaging WTFearB outperforms traditional development agencies when production reliability, architectural rigor, and rapid velocity matter. Traditional consultancies assign junior contractors behind account managers under open-ended hourly retainers. WTFearB embeds principal systems engineers directly into your repository using fixed 14-day sprints, automated evaluation harnesses, and 100% Day-1 code ownership.',
+      'WTFearB fits when you want to start from a business problem, agree the scope and price on a call before any work starts, and keep the same team after launch for support. A larger agency can fit better when you need a big team at once, many specialist roles in-house, or a long list of past clients in your industry.',
     leadDefinition:
-      'WTFearB operates as a senior systems engineering studio that delivers fixed-price 2-week sprints with 100% IP ownership, contrasting with traditional agencies that bill hourly retainers with junior contractor handoffs.',
+      'WTFearB is a technology agency in Hyderabad, India, that builds AI automations, AI agents, websites, apps and management systems, and supports them after launch. Each project is priced by its scope and agreed on a call.',
     keywords: [
-      'WTFearB vs agencies',
-      'custom AI engineering studio',
-      'fixed-scope sprints',
-      'CI evaluation gates',
+      'WTFearB vs development agency',
+      'choosing a software agency',
+      'AI automation agency India',
+      'software development partner',
     ],
     tableRows: [
       {
-        dimension: 'Team Seniority',
+        dimension: 'Where it starts',
         wtfearApproach:
-          'Embedded Principal Systems Engineers & Senior Full-Stack Specialists only (Zero junior delegation).',
+          'Your business problem, in plain words. We listen first, then suggest what to build.',
         alternativeApproach:
-          'Senior pitches the client, junior off-shore contractors write the code.',
+          'Often a written specification or a sales process before you meet the people who build.',
       },
       {
-        dimension: 'Delivery Cadence',
+        dimension: 'Scope and price',
         wtfearApproach:
-          'Deterministic 14-day sprint with Day-7 live staging demo and Day-14 production cutover.',
+          'Priced by the scope of your project and agreed on a call before any work starts.',
         alternativeApproach:
-          '3 to 6 month waterfall cycles with bloated sprint planning and shifting delivery dates.',
+          'Varies: fixed quotes, hourly billing or monthly retainers. Ask how changes are priced.',
       },
       {
-        dimension: 'AI Governance & Hallucination Gate',
+        dimension: 'Seeing progress',
         wtfearApproach:
-          '50-case CI-blocking golden eval harness, 100% citation precision, pgvector + BM25 RRF.',
-        alternativeApproach:
-          'Basic OpenAI wrapper with uncontrolled prompting, zero grounding metrics, and silent hallucination risk.',
+          'Regular demos and access to the work as it grows, so nothing is a surprise at the end.',
+        alternativeApproach: 'Depends on the agency. Ask how often you will see working software.',
       },
       {
-        dimension: 'IP & Code Ownership',
+        dimension: 'Code and ownership',
         wtfearApproach:
-          '100% client GitHub organization ownership from commit #1 and portable standard-stack code.',
-        alternativeApproach:
-          'Proprietary internal frameworks, delayed repository transfers, or licensing retainers.',
+          'A documented handover. Ownership terms are written into each project agreement.',
+        alternativeApproach: 'Check the contract for who owns the code and when it is handed over.',
       },
       {
-        dimension: 'Pricing Model',
+        dimension: 'After launch',
         wtfearApproach:
-          'Transparent, milestone-scoped engagements confirmed after discovery and architecture review.',
-        alternativeApproach:
-          'Open-ended hourly time & materials ($150-$250/hr) with scope creep incentives.',
+          'Maintenance and improvement is a stage of every project, not an extra conversation.',
+        alternativeApproach: 'Often a separate support contract, sometimes with a different team.',
       },
     ],
+    updated: REVIEWED,
   },
   'in-house-hiring': {
     slug: 'in-house-hiring',
-    title: 'WTFearB Engineering Pod vs. In-House Full-Time Hiring',
-    shortTitle: 'WTFearB vs In-House Senior Hiring',
+    title: 'WTFearB or hiring your own developers?',
+    shortTitle: 'WTFearB vs hiring in-house',
     metaDescription:
-      'Cost, time-to-production, and risk comparison between hiring full-time AI engineers vs engaging a dedicated WTFearB engineering pod.',
-    subtitle:
-      'How to bypass the 4-month hiring lag and ship production AI agents this sprint.',
+      'When to work with WTFearB and when to hire your own developers: speed to start, cost commitment, the skills you need and long-term ownership.',
+    subtitle: 'A partner for the build, a team for the long run, or both.',
     summary:
-      'Compare an immediate embedded senior pod against $65k recruiting fees, 120-day recruiting lags, and full-time equity/severance overhead.',
-    keyMetric: '$0 Recruiting Lag vs. 120 Days Sourcing',
-    comparisonTarget: 'In-House Full-Time Hiring',
-    questionHeading:
-      'How does an embedded WTFearB pod compare to hiring full-time AI engineers in-house?',
+      'Hiring gives you people who stay. A partner gives you a working start without a hiring process. Many businesses do one, then the other.',
+    inShort:
+      'Work with a partner to get a first version live; hire when the product needs people working on it every day.',
+    comparisonTarget: 'Hiring your own developers',
+    questionHeading: 'Should I work with WTFearB or hire developers myself?',
     answerFirst:
-      'A WTFearB embedded engineering pod beats full-time hiring when shipping production AI architectures cannot wait four months for recruiting loops. Full-time sourcing incurs heavy agency fees, multi-month onboarding lags, and permanent payroll commitments. WTFearB commits production TypeScript, Python, and PostgreSQL code from Day 1 with flexible sprint renewal.',
+      'Work with WTFearB when you need something built and running without first running a hiring process, or when you need a mix of skills one hire would not cover. Hire your own team when the product is your core business and needs people on it every day. We can hand over a documented system to the team you hire later.',
     leadDefinition:
-      'A WTFearB Dedicated Engineering Pod provides immediate day-1 senior execution with transparent, milestone-scoped engagements confirmed after discovery and architecture review, eliminating recruiting overhead and multi-month hiring delays.',
+      'WTFearB builds and maintains software for businesses that do not have, or do not yet want, their own development team. Work is priced by scope and agreed on a call.',
     keywords: [
-      'embedded engineering pod',
-      'in-house hiring alternative',
-      'principal systems engineers',
-      'AI sprint delivery',
+      'agency vs in-house developers',
+      'outsource software development',
+      'hire developers or agency',
+      'build an MVP without a team',
     ],
     tableRows: [
       {
-        dimension: 'Time to First Production Commit',
-        wtfearApproach:
-          'Day 1: Repo cloned, CI pipeline wired, initial contracts committed.',
-        alternativeApproach:
-          '90 to 120 days average recruiter sourcing, interview loops, and 2-week notice period.',
+        dimension: 'Getting started',
+        wtfearApproach: 'Starts once we have agreed the scope together on a call.',
+        alternativeApproach: 'Starts after you find, interview and onboard the right people.',
       },
       {
-        dimension: 'Upfront Recruiting & Headhunter Cost',
+        dimension: 'Commitment',
         wtfearApproach:
-          '$0 recruiting overhead. Immediate kickoff upon SOW countersignature.',
-        alternativeApproach:
-          '$35,000 - $65,000 in agency headhunter fees (20-25% base salary).',
+          'Agreed per project. No commitment until the scope is agreed, and support continues as you need it.',
+        alternativeApproach: 'Ongoing salaries and the responsibilities of being an employer.',
       },
       {
-        dimension: 'All-In Monthly Burn',
+        dimension: 'Skills',
         wtfearApproach:
-          'Transparent, milestone-scoped engagements confirmed after discovery and architecture review.',
-        alternativeApproach:
-          '$45,000+ / month for equivalent 2 senior US/EU engineers (salary + equity + healthcare + payroll tax).',
+          'One partner for AI, web, apps, data and maintenance, so you do not need to hire each role.',
+        alternativeApproach: 'You choose exactly who joins, and they learn your business deeply.',
       },
       {
-        dimension: 'Architecture Specialization',
-        wtfearApproach:
-          'Battle-tested patterns: pgvector HNSW, BM25 RRF, Pydantic v2 gates, and Next.js 15 RSC ready to deploy.',
-        alternativeApproach:
-          'Months spent researching vector architectures and discovering production failure modes from scratch.',
+        dimension: 'Knowledge of your business',
+        wtfearApproach: 'Built up during each project and written into the handover documents.',
+        alternativeApproach: 'Stays inside your company as long as the people stay.',
       },
       {
-        dimension: 'Flexibility & Commitment',
+        dimension: 'Later on',
         wtfearApproach:
-          'Sprint-to-sprint or monthly renewal. Pause or scale velocity as roadmap demands.',
-        alternativeApproach:
-          'Long-term severance, equity dilution, and full-time organizational overhead.',
+          'We can keep maintaining it, or hand it over to the team you hire, with documentation.',
+        alternativeApproach: 'Your team owns the roadmap day to day.',
       },
     ],
+    updated: REVIEWED,
   },
   'no-code-wrappers': {
     slug: 'no-code-wrappers',
-    title: 'WTFearB Custom Systems vs. No-Code AI Wrappers',
-    shortTitle: 'WTFearB vs No-Code AI Wrappers',
+    title: 'Custom software or no-code tools?',
+    shortTitle: 'Custom software vs no-code tools',
     metaDescription:
-      'Architectural comparison between WTFearB governed code-first systems and brittle no-code AI tools like Zapier, Bubble, and Make.',
+      'When no-code tools like Zapier, Make or Bubble are enough, and when a business is better served by custom software it owns.',
     subtitle:
-      'Why mission-critical production workflows require code-governed schemas, vector indexing, and CI test harnesses.',
+      'No-code is often the right first step. Here is how to tell when you have outgrown it.',
     summary:
-      'See why production systems require PostgreSQL RLS, pgvector HNSW hybrid search, and Pydantic validation over brittle Zapier or Bubble scripts.',
-    keyMetric: 'Indexed Hybrid SQL Code vs. Multi-Second Wrappers',
-    comparisonTarget: 'No-Code AI Wrappers & DIY Tools',
-    questionHeading:
-      'Why do mission-critical workflows outgrow no-code automation wrappers?',
+      'No-code tools are quick to set up and good for simple flows. Custom software fits when the work gets complex, the data is sensitive or the monthly tool bills keep growing.',
+    inShort:
+      'Start with no-code if it does the job; move to custom software when it starts breaking, costing too much or holding your data.',
+    comparisonTarget: 'No-code tools (Zapier, Make, Bubble and similar)',
+    questionHeading: 'When should I move from no-code tools to custom software?',
     answerFirst:
-      'Choose custom engineered software over no-code AI wrappers whenever applications handle sensitive tenant data, complex branching workflows, or deterministic SLAs. Visual tools like Zapier and Bubble introduce hidden multi-second webhook latency, per-task margin penalties, and zero schema validation. WTFearB ships owned Next.js, FastAPI, and PostgreSQL systems under CI control.',
+      'Stay on no-code tools while your flows are simple and the monthly cost is fair. Consider custom software when a workflow has many branches or exceptions, when failures go unnoticed, when you need your customer data in your own systems, or when per-task fees grow with every order. We are happy to tell you if a no-code tool is the better answer.',
     leadDefinition:
-      'WTFearB engineers custom production systems with deterministic Pydantic schemas and private database indexing, unlike no-code wrappers that suffer from silent failures, rate limits, and unverified outputs.',
+      'Custom software is built for one business, runs on accounts that business controls, and can be changed, tested and versioned like any other code.',
     keywords: [
       'custom software vs no-code',
-      'PostgreSQL RLS',
-      'Pydantic v2 validation',
-      'production workflow engineering',
+      'outgrowing Zapier',
+      'replace no-code automation',
+      'workflow automation for small business',
     ],
     tableRows: [
       {
-        dimension: 'Data Governance & Multi-Tenancy',
-        wtfearApproach:
-          'PostgreSQL 16 Row-Level Security (RLS) and cryptographic tenant isolation in your private cloud.',
-        alternativeApproach:
-          'Shared multi-tenant databases on proprietary third-party platforms with zero audit trail.',
+        dimension: 'Getting started',
+        wtfearApproach: 'Takes longer to start, because it is built around your exact workflow.',
+        alternativeApproach: 'Very quick to set up for common, simple flows.',
       },
       {
-        dimension: 'Hallucination Prevention',
-        wtfearApproach:
-          'Pydantic v2 validation gates, 50-case CI golden eval suite, and 100% citation precision requirements.',
-        alternativeApproach:
-          'Unchecked model output piped directly into customer apps; zero automated grounding verification.',
+        dimension: 'Complex rules',
+        wtfearApproach: 'Handles exceptions, approvals and edge cases in code that can be tested.',
+        alternativeApproach: 'Gets hard to follow and fix as branches and exceptions pile up.',
       },
       {
-        dimension: 'Latency & Reliability',
-        wtfearApproach:
-          'Single-query pgvector + BM25 search (< 50ms indexed target), fast edge webhook intake, and automated DLQ replay.',
-        alternativeApproach:
-          'Chained HTTP webhooks with 3,000-8,000ms latency and silent failure drops during outages.',
+        dimension: 'Your data',
+        wtfearApproach: 'Stays in systems on your own accounts.',
+        alternativeApproach: 'Passes through, and is often stored by, each tool in the chain.',
       },
       {
-        dimension: 'Source Code & Extensibility',
-        wtfearApproach:
-          '100% standard TypeScript & Python code in your GitHub repository. Zero platform lock-in.',
-        alternativeApproach:
-          'Proprietary visual workflows that cannot be version-controlled, branched, or audited in Git.',
+        dimension: 'When something fails',
+        wtfearApproach: 'Built with logging and alerts, so failures are seen and retried.',
+        alternativeApproach: 'Depends on each tool; some failures are easy to miss.',
       },
       {
-        dimension: 'Cost at Scale',
+        dimension: 'Running cost',
         wtfearApproach:
-          'Predictable serverless compute costs ($20-$100/mo) without per-execution markup penalties.',
-        alternativeApproach:
-          'Punitive per-task billing that scales exponentially as volume increases.',
+          'Hosting on your own accounts, plus support if you want it. The build is priced by scope.',
+        alternativeApproach: 'A monthly fee per tool, often rising with the number of tasks.',
       },
     ],
+    updated: REVIEWED,
   },
   'custom-ai-agents-vs-nocode-wrappers': {
     slug: 'custom-ai-agents-vs-nocode-wrappers',
-    title: 'Custom Multi-Agent AI Systems vs. No-Code Agent Builders',
-    shortTitle: 'Custom AI Agents vs No-Code Wrappers',
+    title: 'Custom AI agents or no-code agent builders?',
+    shortTitle: 'Custom AI agents vs no-code builders',
     metaDescription:
-      'Compare governed multi-agent Python systems with Pydantic v2 schema gates against no-code wrappers for latency and auditability.',
+      'When a no-code AI agent builder is enough and when a custom AI agent fits better: checks, human approval, testing and where your data goes.',
     subtitle:
-      'Architecting deterministic agent state machines with confidence gates and regression testing instead of visual prompt chains.',
+      'How to choose when an AI assistant will talk to your customers or act in your tools.',
     summary:
-      'Evaluate custom FastAPI & Pydantic v2 multi-agent runtimes against drag-and-drop AI builder wrappers across state replay, citation verification, and failure containment.',
-    keyMetric: 'Schema-Enforced Agents vs. Silent Drift',
-    comparisonTarget: 'No-Code Agent Builders & Prompt Wrappers',
-    questionHeading:
-      'When should teams build custom governed AI agents instead of using no-code builders?',
+      'Agent builders are good for trying an idea. A custom agent fits when it must follow your rules, hand hard cases to a person and be tested before every change.',
+    inShort:
+      'Try ideas in a builder; use a custom agent when mistakes cost money or customers, and a person must stay in control.',
+    comparisonTarget: 'No-code AI agent builders',
+    questionHeading: 'When should I build a custom AI agent instead of using a no-code builder?',
     answerFirst:
-      'Custom multi-agent architectures defeat no-code wrappers once workflows require deterministic JSON contracts, tenant isolation, or auditable escalation gates. Drag-and-drop prompt builders conceal model failures, block real automated testing, and trap logic in proprietary UIs. WTFearB builds Python FastAPI agent runtimes with Pydantic v2 schema validators and 50-case CI eval suites.',
+      'Use a no-code builder to test whether an AI assistant helps at all. Build a custom agent when it will take real actions, like refunds, bookings or updates to your records, when it must hand unclear cases to your staff, or when you need to test it before each change. A custom agent checks its answers against your own information and leaves the decisions that matter to people.',
     leadDefinition:
-      'Custom governed AI agent runtimes separate retrieval, schema enforcement, confidence scoring, and human escalation into testable Python modules under full source control.',
+      'A custom AI agent is software that answers or acts inside your tools, with clear rules for what it may do on its own and when it must ask a person.',
     keywords: [
-      'custom AI agents vs no-code',
-      'multi-agent orchestration',
-      'Pydantic v2 schema gates',
-      'governed agent runtime',
+      'custom AI agent vs no-code',
+      'AI agent with human approval',
+      'AI chatbot for business',
+      'build an AI agent',
     ],
     tableRows: [
       {
-        dimension: 'Tool Calling & Output Contracts',
+        dimension: 'Following your rules',
         wtfearApproach:
-          'Strict Pydantic v2 validators enforcing typed arguments, enum transitions, and verified source citations before committing side effects.',
-        alternativeApproach:
-          'Best-effort JSON mode prompts prone to silent key omissions and brittle regex cleanup downstream.',
+          'Its answers and actions are checked in code before anything is sent or changed.',
+        alternativeApproach: 'Mostly guided by prompt instructions, which models can ignore.',
       },
       {
-        dimension: 'Regression & Evaluation Gate',
-        wtfearApproach:
-          'Deterministic pytest + golden dataset evaluation harness blocking pull requests when grounding or routing accuracy drops.',
-        alternativeApproach:
-          'Manual click-testing in a visual canvas with zero repeatability across model updates.',
+        dimension: 'Hard cases',
+        wtfearApproach: 'Unclear or high-stakes requests go to a person to approve.',
+        alternativeApproach: 'Depends on the builder; some always try to answer.',
       },
       {
-        dimension: 'Confidence & Human Escalation',
+        dimension: 'Testing changes',
         wtfearApproach:
-          'Explicit abstention thresholds routing ambiguous or high-stakes actions cleanly into operator triage queues.',
-        alternativeApproach:
-          'Opaque retry loops that either stall indefinitely or fabricate answers to end users.',
+          'A saved set of real examples is re-run before each change, so regressions show up early.',
+        alternativeApproach: 'Usually tested by hand in the builder.',
       },
       {
-        dimension: 'Observability & Replay',
-        wtfearApproach:
-          'Full span traces capturing retrieved chunk IDs, token budgets, latency per step, and idempotent replay keys.',
-        alternativeApproach:
-          'Truncated black-box execution logs locked inside a vendor billing dashboard.',
+        dimension: 'Seeing what happened',
+        wtfearApproach: 'Each conversation and action is logged where you can review it.',
+        alternativeApproach: 'Logs live in the vendor dashboard, in the detail it offers.',
       },
       {
-        dimension: 'Model Portability',
-        wtfearApproach:
-          'Typed provider adapters supporting frontier APIs or private vLLM weights with zero workflow rewrite.',
-        alternativeApproach:
-          'Platform lock-in to vendor-curated model connectors and artificial rate throttles.',
+        dimension: 'Choice of AI model',
+        wtfearApproach: 'The model can be swapped as better or cheaper ones appear.',
+        alternativeApproach: 'Limited to the models the builder supports.',
       },
     ],
+    updated: REVIEWED,
   },
   'sovereign-voice-ai-vs-per-minute-apis': {
     slug: 'sovereign-voice-ai-vs-per-minute-apis',
-    title: 'Sovereign Voice AI Pipelines vs. Per-Minute Voice APIs',
-    shortTitle: 'Sovereign Voice AI vs Per-Minute APIs',
+    title: 'Your own voice AI or a per-minute voice platform?',
+    shortTitle: 'Own voice AI vs per-minute platforms',
     metaDescription:
-      'Compare sovereign WebRTC Voice AI pipelines using LiveKit and SIP trunks against commercial per-minute APIs on cost and privacy.',
-    subtitle:
-      'Owning your real-time audio turn-taking, VAD barge-in loop, and SIP telephony stack without recurring wrapper tax.',
+      'When a hosted per-minute voice AI platform is enough and when a voice agent on your own accounts fits better: call volume, data, control and cost.',
+    subtitle: 'For businesses that want an AI to answer or make phone calls.',
     summary:
-      'Contrast self-hosted LiveKit WebRTC, streaming VAD, and direct SIP trunk pipelines against commercial voice SaaS platforms on unit cost, turn latency, and PII sovereignty.',
-    keyMetric: 'Direct Cloud Compute vs. Per-Minute SaaS Tax',
-    comparisonTarget: 'Commercial Per-Minute Voice APIs',
+      'Hosted voice platforms are the fastest way to start. A voice agent on your own accounts fits when call volume is high, recordings must stay with you or you need it tied closely to your systems.',
+    inShort:
+      'Start on a hosted platform; consider your own setup when per-minute fees, data rules or integration needs outgrow it.',
+    comparisonTarget: 'Hosted per-minute voice AI platforms',
     questionHeading:
-      'When does sovereign Voice AI outperform commercial per-minute voice APIs?',
+      'When does running my own voice AI make more sense than a per-minute platform?',
     answerFirst:
-      'Sovereign Voice AI outperforms commercial per-minute APIs once monthly call volume scales or data residency mandates self-hosted media streams. Third-party voice wrappers charge steep recurring minute markups while hiding pipeline latency. WTFearB deploys LiveKit WebRTC, Faster-Whisper STT, VAD barge-in detection, and direct SIP trunks under your cloud ownership.',
+      'A hosted per-minute platform is usually right while you are testing and call volume is low. Running a voice agent on your own accounts can make sense when per-minute fees add up, when call recordings and customer details must stay in your systems, or when the agent needs to work closely with your booking, billing or order tools. We compare both for your case on a call.',
     leadDefinition:
-      'A Sovereign Voice AI architecture runs WebRTC/SIP media transport, speech-to-text, LLM tool execution, and streaming synthesis directly inside client-owned infrastructure.',
+      'A self-hosted voice agent runs the call connection, speech recognition, the AI model and speech output on infrastructure the business controls.',
     keywords: [
-      'sovereign voice AI',
-      'LiveKit WebRTC SIP',
-      'voice agent unit economics',
-      'streaming VAD barge-in',
+      'voice AI agent for business',
+      'self-hosted voice AI',
+      'AI phone agent cost',
+      'LiveKit voice agent',
     ],
     tableRows: [
       {
-        dimension: 'Media & PII Data Residency',
-        wtfearApproach:
-          'Audio streams terminate on private LiveKit media nodes with encrypted recordings stored in client S3/Postgres buckets.',
-        alternativeApproach:
-          'Customer audio traverses multi-tenant third-party servers with external vendor retention policies.',
+        dimension: 'Getting started',
+        wtfearApproach: 'Takes longer, because the pieces are set up on your accounts.',
+        alternativeApproach: 'Quick to try with ready-made voices and templates.',
       },
       {
-        dimension: 'Turn-Taking & Barge-In Control',
-        wtfearApproach:
-          'Tuned Silero VAD and streaming cancellation halts synthesis within milliseconds on caller interruption.',
-        alternativeApproach:
-          'Coarse endpointing defaults creating awkward conversational overlaps and robotic turn pauses.',
+        dimension: 'Recordings and customer data',
+        wtfearApproach: 'Stay in storage on your own accounts.',
+        alternativeApproach: 'Handled under the platform\u2019s own retention rules.',
       },
       {
-        dimension: 'CRM & ERP Tool Execution',
-        wtfearApproach:
-          'Direct sub-50ms internal network calls into billing, calendar, and PostgreSQL state during active speech.',
-        alternativeApproach:
-          'Public webhook hops through external orchestrators introducing compounding round-trip jitter.',
+        dimension: 'Working with your systems',
+        wtfearApproach: 'Can call your booking, billing or order tools directly during the call.',
+        alternativeApproach: 'Through the integrations and webhooks the platform offers.',
       },
       {
-        dimension: 'Unit Economics at Scale',
+        dimension: 'Cost as calls grow',
         wtfearApproach:
-          'Raw carrier SIP minutes plus elastic container compute with zero per-minute SaaS margin markup.',
-        alternativeApproach:
-          'Fixed $0.08-$0.20+ per-minute platform surcharges compressing gross margin as call volume grows.',
+          'Telephony and hosting on your accounts, plus the build, which is priced by scope.',
+        alternativeApproach: 'A fee per minute that grows with every call.',
       },
       {
-        dimension: 'Extensibility & Model Choice',
-        wtfearApproach:
-          'Hot-swap STT (Whisper/Deepgram), reasoning models, or custom cloned voices independently in code.',
-        alternativeApproach:
-          'Restricted to bundled voices and preset prompt templates exposed by the wrapper API.',
+        dimension: 'Choice of voices and models',
+        wtfearApproach: 'Speech and AI providers can be swapped one at a time.',
+        alternativeApproach: 'Limited to what the platform bundles.',
       },
     ],
+    updated: REVIEWED,
   },
 };
 
@@ -357,85 +345,79 @@ export const COMPARISON_LIST: readonly ComparisonData[] = Object.values(COMPARIS
 export const PLAYBOOKS: Record<string, PlaybookData> = {
   'governed-rag-evaluation-harness': {
     slug: 'governed-rag-evaluation-harness',
-    title:
-      'Playbook: Eliminating Hallucinations in Production RAG with Pydantic v2 & Golden Evals',
-    shortTitle: 'Governed RAG Evaluation Harness Guide',
+    title: 'Guide: reducing wrong answers in RAG with checks and test sets',
+    shortTitle: 'Checking RAG answers before they ship',
     metaDescription:
-      'Step-by-step engineering playbook for building deterministic RAG governance, Reciprocal Rank Fusion, and CI-blocking 50-case evaluation suites.',
+      'A technical guide to catching unsupported AI answers: validate citations with Pydantic v2 and re-run a saved test set in CI before each release.',
     summary:
-      'A principal engineer guide to building zero-hallucination agentic retrieval systems in Python 3.12, FastAPI, and PostgreSQL 16.',
-    targetLatency: 'Retriever < 50ms indexed, Orchestrator < 1,400ms',
-    stack: ['Python 3.12', 'Pydantic v2', 'FastAPI', 'Golden Eval Harness', 'Astral uv'],
-    questionHeading:
-      'How do you guarantee zero unverified hallucinations in a production RAG pipeline?',
+      'How to make an AI assistant cite its sources, refuse when it has no evidence, and catch regressions before release.',
+    forWho: 'Developers and technical leads building an AI assistant on their own documents.',
+    stack: ['Python 3.12', 'Pydantic v2', 'FastAPI', 'pytest', 'GitHub Actions'],
+    questionHeading: 'How do you reduce unsupported answers in a RAG pipeline?',
     answerFirst:
-      'Eliminate production RAG hallucinations by pairing strict Pydantic v2 egress validators with a deterministic CI-blocking golden evaluation suite. Every autonomous agent answer must cite at least one verified retrieved chunk identifier and pass minimum confidence and grounding gates. Any PR dropping citation precision below 100% fails automatically before release.',
+      'No setup removes wrong answers completely, but you can catch many of them before users see them. Check every answer in code: it must cite passages that were actually retrieved, and it must meet a confidence and grounding threshold. Answers that fail go to a person. Then keep a saved set of real and tricky questions and re-run it in CI, so a change that makes answers worse is caught before release.',
     definitionLead:
-      'A Governed RAG Evaluation Harness is a CI/CD-blocking testing architecture that enforces 100% citation precision and cosine similarity >= 0.85 across a deterministic suite of golden test cases before production deployment.',
+      'A RAG evaluation harness is a saved set of test questions with expected behaviour, run automatically before each release to catch answers that are unsupported or wrong.',
     keywords: [
-      'governed RAG',
+      'RAG evaluation',
       'Pydantic v2 validators',
-      'golden evaluation harness',
-      'zero hallucination AI',
+      'reduce AI hallucinations',
+      'RAG test set in CI',
     ],
     sections: [
       {
-        heading: '1. The Root Cause of Production RAG Failures',
+        heading: '1. Why RAG answers go wrong',
         content:
-          'Most production RAG systems fail because they treat LLMs as deterministic compute engines rather than probabilistic pattern matchers. Without strict schema validation at both ingress and egress, models hallucinate parameters, invent citations, or attempt to resolve out-of-domain edge cases autonomously.',
+          'Language models write fluent text whether or not the retrieved passages support it. Without checks on what goes in and what comes out, a model can invent parameters, cite sources it never saw, or answer questions outside its scope.',
       },
       {
-        heading: '2. Enforcing Strict Egress Citations with Pydantic v2',
+        heading: '2. Check citations with Pydantic v2',
         content:
-          'By leveraging Pydantic v2 model validators, any response marked as RESOLVED_AUTONOMOUSLY is checked against the set of retrieved chunk IDs. If the model cites zero chunks, or cites a chunk ID not present in the retrieval payload, the validator rejects the response and reroutes to human triage.',
+          'Use a model validator on the response. If an answer is marked as resolved, it must cite at least one retrieved passage, and only passages that were retrieved. Otherwise the validator rejects it and the request goes to a person. The thresholds below are examples; tune them on your own data.',
         codeSnippet: `@model_validator(mode="after")
 def verify_autonomous_citations(self) -> Self:
     if self.status == AgentStatus.RESOLVED_AUTONOMOUSLY:
         if not self.cited_chunk_ids:
             raise ValueError("RESOLVED_AUTONOMOUSLY requires at least 1 verified citation")
+        # Example thresholds: tune them on your own evaluation set.
         if self.confidence_score < 0.82 or self.grounding_score < 0.78:
             raise ValueError("Confidence or grounding below minimum threshold")
     return self`,
       },
       {
-        heading: '3. CI-Blocking Golden Evaluation Harness',
+        heading: '3. Re-run a saved test set before each release',
         content:
-          'Do not rely on ad-hoc manual testing. Curate 50 historical edge cases spanning high-grounding requests, adversarial prompt injections, and borderline ambiguity cases. Execute this suite in GitHub Actions using Astral uv to fail any PR that degrades citation precision below 100%.',
+          'Manual spot checks miss regressions. Collect real past questions, tricky edge cases and prompt-injection attempts into a test set with the behaviour you expect. Run it in CI on every pull request and block the merge when citation checks or answer quality drop below the level you agreed.',
       },
     ],
+    updated: REVIEWED,
   },
   'postgres-rls-pgvector-hybrid-search': {
     slug: 'postgres-rls-pgvector-hybrid-search',
-    title: 'Playbook: PostgreSQL 16 RLS + pgvector HNSW Hybrid BM25 Search',
-    shortTitle: 'Postgres RLS & pgvector Hybrid Search',
+    title: 'Guide: hybrid search in PostgreSQL with pgvector and RLS',
+    shortTitle: 'Postgres hybrid search with RLS',
     metaDescription:
-      'Complete guide for pgvector HNSW and lexical BM25 search in PostgreSQL 16 with Row-Level Security and Reciprocal Rank Fusion.',
+      'A technical guide to vector and keyword search in one PostgreSQL database, with Row-Level Security keeping each customer\u2019s data separate.',
     summary:
-      'Architecting single-query multi-tenant hybrid search without external vector database dependencies or synchronization drift.',
-    targetLatency: 'p95 query latency < 50ms indexed across partitioned chunks',
-    stack: ['PostgreSQL 16', 'pgvector', 'HNSW', 'BM25 RRF', 'Row-Level Security'],
-    questionHeading:
-      'Why combine pgvector HNSW with PostgreSQL Row-Level Security in one database?',
+      'Keeping embeddings next to your business data, so search and access rules live in one place.',
+    forWho: 'Developers building search or AI features into a multi-customer app.',
+    stack: ['PostgreSQL 16', 'pgvector', 'HNSW', 'Full-text search', 'Row-Level Security'],
+    questionHeading: 'Why keep vector search and Row-Level Security in one PostgreSQL database?',
     answerFirst:
-      'Co-locating embeddings inside PostgreSQL 16 alongside relational tenant tables eliminates sync drift between primary databases and external vector stores. By pairing HNSW vector indexes with GIN lexical indexes and Row-Level Security policies inside a single transaction, queries enforce cryptographic tenant isolation with single-query indexed p95 latency (< 50ms target).',
+      'Keeping embeddings in PostgreSQL next to your other tables means there is no second database to keep in sync, and the same Row-Level Security policies apply to vector search as to every other query. You combine an HNSW vector index with a full-text index and merge the two result lists in one query.',
     definitionLead:
-      'PostgreSQL 16 Hybrid Search combines pgvector HNSW cosine distance with ParadeDB BM25 (pg_search) / Lexical FTS (ts_rank_cd) RRF inside a single transaction secured by Row-Level Security (RLS).',
-    keywords: [
-      'PostgreSQL 16 RLS',
-      'pgvector HNSW',
-      'hybrid BM25 search',
-      'multi-tenant RAG',
-    ],
+      'Hybrid search in PostgreSQL combines pgvector similarity search with keyword search and merges the results, inside the same database and access rules as the rest of the app.',
+    keywords: ['PostgreSQL RLS', 'pgvector HNSW', 'hybrid search PostgreSQL', 'multi-tenant RAG'],
     sections: [
       {
-        heading: '1. Why Co-Locating Vectors in PostgreSQL Prevents State Drift',
+        heading: '1. Why one database helps',
         content:
-          'External vector databases introduce synchronization lag, split-brain consistency bugs, and duplicate access control implementations. By keeping vector embeddings in PostgreSQL 16 alongside relational tenant records, Row-Level Security automatically guarantees that an organization can never retrieve chunks outside its security perimeter.',
+          'A separate vector database adds a sync step, a second place for bugs and a second set of access rules to keep correct. With embeddings in PostgreSQL, Row-Level Security policies limit vector search to the current customer\u2019s rows in the same way as every other query.',
       },
       {
-        heading: '2. Production HNSW & GIN Index Provisioning',
+        heading: '2. Create the indexes',
         content:
-          'Provision an HNSW index with m = 16 and ef_construction = 64 for fast indexed cosine distance searches (<=>), paired with a STORED tsvector column and GIN index for lexical search.',
+          'Create an HNSW index for cosine distance searches and a GIN index on a stored tsvector column for keyword search. The index settings below are common starting values.',
         codeSnippet: `CREATE INDEX idx_knowledge_chunks_hnsw 
     ON knowledge_chunks USING hnsw (embedding vector_cosine_ops)
     WITH (m = 16, ef_construction = 64);
@@ -444,44 +426,43 @@ CREATE INDEX idx_knowledge_chunks_tsv
     ON knowledge_chunks USING gin (search_tsv);`,
       },
       {
-        heading: '3. Reciprocal Rank Fusion (RRF) SQL Query',
+        heading: '3. Merge the two result lists',
         content:
-          'Execute both vector and text searches in CTEs with a 60-rank constant, combining dense semantic search with exact keyword matching in a single network round-trip.',
+          'Run the vector search and the keyword search as two CTEs and merge them with Reciprocal Rank Fusion (a constant of 60 is a common default). You get meaning-based and exact-word matches in one round trip to the database.',
       },
     ],
+    updated: REVIEWED,
   },
   'hybrid-rag-pgvector-paradedb-bm25': {
     slug: 'hybrid-rag-pgvector-paradedb-bm25',
-    title: 'Playbook: Hybrid RAG with pgvector HNSW & ParadeDB BM25 Fusion',
-    shortTitle: 'Hybrid RAG: pgvector + ParadeDB BM25',
+    title: 'Guide: hybrid RAG with pgvector and ParadeDB BM25',
+    shortTitle: 'Hybrid RAG: pgvector and BM25',
     metaDescription:
-      'Production engineering playbook for single-query hybrid retrieval combining pgvector HNSW vectors and ParadeDB BM25 lexical ranking.',
-    summary:
-      'Fusing dense cosine embeddings with true BM25 term-frequency scoring inside one PostgreSQL CTE transaction for precision enterprise retrieval.',
-    targetLatency: 'Hybrid RRF retrieval < 42ms p95',
-    stack: ['PostgreSQL 16', 'pgvector', 'ParadeDB pg_search', 'Reciprocal Rank Fusion', 'Python 3.12'],
-    questionHeading:
-      'Why does Hybrid RAG need both pgvector embeddings and ParadeDB BM25 ranking?',
+      'A technical guide to combining pgvector similarity search with ParadeDB BM25 keyword ranking in one PostgreSQL query using Reciprocal Rank Fusion.',
+    summary: 'Why AI search needs both meaning and exact words, and how to merge the two in SQL.',
+    forWho: 'Developers whose AI search misses exact codes, names or numbers.',
+    stack: ['PostgreSQL 16', 'pgvector', 'ParadeDB pg_search', 'Reciprocal Rank Fusion'],
+    questionHeading: 'Why does hybrid RAG need both vector search and BM25?',
     answerFirst:
-      'Combine dense pgvector HNSW embeddings with ParadeDB BM25 lexical scoring via Reciprocal Rank Fusion inside one PostgreSQL query. Pure vector search misses exact SKU codes, error identifiers, and statutory citations, whereas pure keyword search misses semantic intent. Single-transaction RRF fuses both ranked lists without external vector database synchronization lag.',
+      'Vector search finds passages with a similar meaning but often misses exact identifiers like product codes, error numbers or clause references. Keyword search with BM25 finds those exact words but misses paraphrases. Running both and merging them with Reciprocal Rank Fusion gives you both kinds of match.',
     definitionLead:
-      'Hybrid RAG executes dense cosine similarity and BM25 inverted-index retrieval in parallel PostgreSQL CTEs and merges candidate chunks using k=60 Reciprocal Rank Fusion.',
+      'Hybrid RAG runs vector similarity search and BM25 keyword search side by side and merges the ranked results before passing them to the AI model.',
     keywords: [
       'ParadeDB BM25',
-      'pgvector HNSW RRF',
+      'pgvector hybrid search',
       'Reciprocal Rank Fusion SQL',
-      'enterprise hybrid search',
+      'hybrid RAG',
     ],
     sections: [
       {
-        heading: '1. Resolving Exact Identifiers Alongside Semantic Meaning',
+        heading: '1. Exact words and meaning',
         content:
-          'Dense embeddings compress sentences into semantic neighborhoods, which degrades exact matching on invoice numbers, API error codes, or regulatory clause identifiers. Combining pgvector HNSW with ParadeDB BM25 preserves literal token precision while recovering paraphrased conceptual matches.',
+          'Embeddings group text by meaning, which blurs exact tokens such as invoice numbers or error codes. BM25 keeps those exact matches. Using both keeps literal precision while still finding reworded questions.',
       },
       {
-        heading: '2. Single-Query Reciprocal Rank Fusion CTE',
+        heading: '2. Merge in one query',
         content:
-          'Merge top-K dense results and top-K BM25 results natively in SQL using RRF scoring (1.0 / (60 + rank)). Using k = 60 prevents either ranker from dominating score outliers while keeping query planning in a single DB round-trip.',
+          'Take the top results from each search and score them with Reciprocal Rank Fusion: 1 / (60 + rank) from each list, added together. The constant keeps either list from dominating.',
         codeSnippet: `WITH semantic AS (
   SELECT id, ROW_NUMBER() OVER (ORDER BY embedding <=> $1) AS r
   FROM knowledge_chunks
@@ -501,44 +482,44 @@ FULL OUTER JOIN lexical l ON s.id = l.id
 ORDER BY rrf_score DESC LIMIT 12;`,
       },
       {
-        heading: '3. Deterministic Grounding Window & Rerank Gate',
+        heading: '3. Send only strong passages',
         content:
-          'Feed only the fused top-12 chunks plus byte-offset metadata into the FastAPI orchestrator. Reject answers when maximum normalized fusion rank and token overlap fall below threshold rather than padding prompts with low-signal filler chunks.',
+          'Pass only the top merged passages to the model. If even the best matches are weak, have the assistant say it does not know or hand the question to a person, instead of padding the prompt with weak passages.',
       },
     ],
+    updated: REVIEWED,
   },
   'multi-agent-confidence-gates-escalation': {
     slug: 'multi-agent-confidence-gates-escalation',
-    title: 'Playbook: Multi-Agent Confidence Gates & Human Escalation Loops',
-    shortTitle: 'Multi-Agent Confidence & Escalation',
+    title: 'Guide: confidence checks and human hand-off for AI agents',
+    shortTitle: 'AI agent checks and human hand-off',
     metaDescription:
-      'Design deterministic confidence thresholds, citation verification, and human-in-the-loop escalation queues for multi-agent AI workflows.',
+      'A technical guide to deciding what an AI agent may do on its own: confidence checks, citation checks and handing unclear cases to a person.',
     summary:
-      'Preventing silent AI mistakes with finite-state orchestration, calibrated abstention gates, and auditable operator handoff queues.',
-    targetLatency: 'Routing gate < 18ms, full audit trace persisted',
-    stack: ['Python 3.12', 'Pydantic v2', 'FastAPI', 'PostgreSQL Outbox', 'OpenTelemetry'],
-    questionHeading:
-      'How do confidence gates prevent unverified actions in multi-agent systems?',
+      'How to give an AI agent clear rules for when to act, when to ask a person and when to say it does not know.',
+    forWho: 'Teams putting an AI agent in front of customers or inside business tools.',
+    stack: ['Python 3.12', 'Pydantic v2', 'FastAPI', 'PostgreSQL', 'OpenTelemetry'],
+    questionHeading: 'How do you stop an AI agent from acting when it should ask a person?',
     answerFirst:
-      'Production multi-agent workflows prevent costly autonomous errors by separating intent routing, tool execution, confidence scoring, and human escalation into typed state transitions. Rather than letting prompts return unverified prose, Pydantic v2 output contracts score grounding evidence against retrieved sources and route ambiguous requests directly into an auditable operator triage queue.',
+      'Make every agent turn end in one of a few named outcomes, such as resolved, hand to a person or not enough information. Allow "resolved" only when checks in code pass: the answer cites real sources and meets your confidence threshold. Actions that move money or make exceptions always go to a person, however confident the model sounds.',
     definitionLead:
-      'Deterministic multi-agent governance constrains state transitions with explicit grounding floors, schema invariants, and non-blocking human review queues.',
+      'A confidence check is a rule in code that decides whether an AI agent may act on its own, based on evidence such as citations and scores rather than how sure the text sounds.',
     keywords: [
-      'multi-agent confidence gates',
-      'human-in-the-loop escalation',
-      'AI abstention design',
-      'deterministic agent FSM',
+      'AI agent human in the loop',
+      'AI agent escalation',
+      'AI confidence threshold',
+      'safe AI agents',
     ],
     sections: [
       {
-        heading: '1. Separating Retrieval Confidence from Generative Fluency',
+        heading: '1. Confidence is not the same as fluency',
         content:
-          'Language models produce confident prose even when retrieved evidence is missing or contradictory. Bind execution permissions to external verification signals — chunk citation count, schema adherence, and business policy assertions — never raw prose tone.',
+          'Models write confident text even when the evidence is missing. Tie permission to act to signals you can check: how many retrieved sources are cited, whether the output matches the schema and whether business rules pass.',
       },
       {
-        heading: '2. Finite-State Escalation Contract',
+        heading: '2. Name every outcome',
         content:
-          'Every agent turn resolves to an explicit enum state (`RESOLVED_AUTONOMOUSLY`, `ESCALATE_HUMAN`, or `ABSTAIN_INSUFFICIENT_EVIDENCE`). Financial mutations or policy exceptions force operator approval regardless of model confidence.',
+          'Each turn ends in a named state. Payments, refunds and policy exceptions always need a person\u2019s approval. The thresholds below are examples to tune on your own data.',
         codeSnippet: `class EscalationPolicy(BaseModel):
     decision: Literal["RESOLVED_AUTONOMOUSLY", "ESCALATE_HUMAN", "ABSTAIN"]
     grounding_score: float = Field(ge=0.0, le=1.0)
@@ -548,50 +529,51 @@ ORDER BY rrf_score DESC LIMIT 12;`,
 
     @model_validator(mode="after")
     def gate_execution(self) -> Self:
+        # Example thresholds: tune them on your own evaluation set.
         if self.decision == "RESOLVED_AUTONOMOUSLY":
             if self.confidence_score < 0.85 or self.grounding_score < 0.80 or not self.cited_chunk_ids:
                 raise ValueError("Autonomous execution rejected by confidence gate")
         return self`,
       },
       {
-        heading: '3. Closed-Loop Operator Feedback into Golden Evals',
+        heading: '3. Learn from every hand-off',
         content:
-          'When operators resolve an escalated ticket, snapshot the input, retrieved context, and corrected decision directly into the regression corpus so edge cases harden future model rollouts automatically.',
+          'When a person resolves a handed-off case, save the question, the passages found and the right answer into your test set, so the next release is checked against it.',
       },
     ],
+    updated: REVIEWED,
   },
   'replacing-legacy-erp-nextjs-postgres': {
     slug: 'replacing-legacy-erp-nextjs-postgres',
-    title: 'Playbook: Replacing Legacy ERPs with Next.js 15 & PostgreSQL 16',
-    shortTitle: 'Replacing Legacy ERP with Next.js 15',
+    title: 'Guide: replacing an old ERP one piece at a time',
+    shortTitle: 'Replacing an old ERP step by step',
     metaDescription:
-      'Zero-downtime strangler-fig playbook for migrating fragile legacy ERPs to typed Next.js 15 App Router, FastAPI, and PostgreSQL 16.',
+      'A technical guide to moving off an old ERP without stopping daily work: replace one area at a time, run both side by side and compare.',
     summary:
-      'Decommissioning monolithic legacy resource planners via incremental strangler-fig boundaries, immutable ledgers, and shadow verification.',
-    targetLatency: 'ERP mutations < 65ms ACID commit',
-    stack: ['Next.js 15', 'TypeScript 5.7', 'PostgreSQL 16', 'Drizzle ORM', 'Redis Outbox'],
-    questionHeading:
-      'How do enterprises replace legacy ERPs without halting daily operations?',
+      'How to move billing, stock or orders off an old system gradually, checking the numbers match before each switch.',
+    forWho: 'Businesses and technical leads stuck on an old ERP or a tangle of spreadsheets.',
+    stack: ['Next.js 15', 'TypeScript', 'PostgreSQL 16', 'Drizzle ORM'],
+    questionHeading: 'How do you replace an old ERP without stopping daily operations?',
     answerFirst:
-      'Replace brittle legacy ERPs without halting live billing or inventory operations by applying a transactional strangler-fig migration pattern. Dual-write boundary adapters stream invoices and ledger events into typed PostgreSQL 16 schemas and Next.js 15 App Router interfaces, validating double-entry trial balances in shadow mode before cutting traffic module by module.',
+      'Replace it one area at a time instead of all at once. Pick one workflow, such as invoices or purchase orders, put a clear interface around it, and run the new system next to the old one. Compare the results every day, and switch that area over only when they match. Then move to the next area.',
     definitionLead:
-      'Strangler-fig ERP modernization isolates high-friction operational domains behind typed adapters, runs parallel ledger reconciliation, and retires legacy modules deterministically.',
+      'The strangler-fig approach replaces an old system gradually: new modules take over one area at a time while the old system keeps running until it is no longer needed.',
     keywords: [
-      'legacy ERP modernization',
-      'strangler-fig migration',
-      'Next.js 15 enterprise ERP',
-      'PostgreSQL double-entry ledger',
+      'replace legacy ERP',
+      'ERP migration',
+      'strangler fig pattern',
+      'custom ERP Next.js PostgreSQL',
     ],
     sections: [
       {
-        heading: '1. Avoiding Big-Bang ERP Cutover Failures',
+        heading: '1. Why all-at-once replacements stall',
         content:
-          'Monolithic multi-year rewrites stall because legacy accounting rules live implicitly inside undocumented stored procedures and spreadsheet macros. Carve out bounded workflows first — invoice reconciliation, purchase orders, or inventory ledger events — behind strict API contracts.',
+          'Old ERPs hide years of business rules in stored procedures, macros and habits nobody wrote down. Rewriting everything at once means finding all of them at once. Start with one bounded workflow and a clear contract around it.',
       },
       {
-        heading: '2. Append-Only Double-Entry Ledger Constraints',
+        heading: '2. Record money as entries, not balances',
         content:
-          'Represent monetary movements in PostgreSQL 16 using immutable debit/credit journal lines checked by database constraints and idempotency keys rather than mutable balance integers.',
+          'Store each money movement as a debit or credit entry that is never edited, with an idempotency key so a retry cannot post twice. Balances are calculated from the entries.',
         codeSnippet: `CREATE TABLE ledger_entries (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   idempotency_key TEXT UNIQUE NOT NULL,
@@ -602,44 +584,44 @@ ORDER BY rrf_score DESC LIMIT 12;`,
 );`,
       },
       {
-        heading: '3. Shadow Parity Verification Before Switchover',
+        heading: '3. Run both side by side before switching',
         content:
-          'Stream production events into both systems during a controlled shadow window. Automate nightly SQL reconciliation diffs across trial balances and inventory counts; flip primary write ownership only after zero discrepancy days.',
+          'Send the same events to both systems for a while and compare totals and stock counts automatically each night. Switch an area over only after the two have matched for as long as you agreed.',
       },
     ],
+    updated: REVIEWED,
   },
   'multi-tenant-b2b-saas-rls': {
     slug: 'multi-tenant-b2b-saas-rls',
-    title: 'Playbook: Multi-Tenant B2B SaaS Isolation with PostgreSQL RLS',
-    shortTitle: 'Multi-Tenant B2B SaaS with PG RLS',
+    title: 'Guide: keeping customer data separate with PostgreSQL RLS',
+    shortTitle: 'Multi-tenant SaaS with PostgreSQL RLS',
     metaDescription:
-      'Enforce cryptographic multi-tenant isolation in B2B SaaS using PostgreSQL Row-Level Security, transaction GUCs, and typed APIs.',
+      'A technical guide to keeping each customer\u2019s data separate in a B2B SaaS app with PostgreSQL Row-Level Security and per-request settings.',
     summary:
-      'Engineering defense-in-depth tenant boundaries at the PostgreSQL kernel level so cross-organization data leaks are structurally impossible.',
-    targetLatency: 'Tenant policy evaluation < 1ms index overhead',
-    stack: ['PostgreSQL 16 RLS', 'Next.js 15', 'Drizzle ORM', 'FastAPI', 'RBAC'],
-    questionHeading:
-      'How do you structurally prevent cross-tenant data leaks in B2B SaaS platforms?',
+      'Adding a database-level safety net so one customer\u2019s data does not show up for another.',
+    forWho: 'Founders and developers building software that several businesses share.',
+    stack: ['PostgreSQL 16 RLS', 'Next.js 15', 'Drizzle ORM', 'Role-based access'],
+    questionHeading: 'How do you keep customers\u2019 data separate in a B2B SaaS app?',
     answerFirst:
-      'Enforce breach-proof B2B SaaS multi-tenancy at the database engine layer using PostgreSQL Row-Level Security policies bound to per-request transaction variables. Instead of relying solely on developer-supplied WHERE filters across dozens of endpoints, connection wrappers execute SET LOCAL app.tenant_id so PostgreSQL automatically isolates every SQL and vector query per organization.',
+      'Filter by customer in your code, and add Row-Level Security in PostgreSQL as a second layer. Each request sets the current customer with SET LOCAL inside its transaction, and the database policies only return that customer\u2019s rows, even if a query forgets its filter.',
     definitionLead:
-      'PostgreSQL Row-Level Security binds every table read, write, and vector search to a verified transaction-scoped tenant context enforced unconditionally inside the database engine.',
+      'PostgreSQL Row-Level Security applies a policy to every read and write on a table, so rows are limited to the current customer set for the transaction.',
     keywords: [
       'PostgreSQL Row-Level Security',
-      'multi-tenant B2B SaaS architecture',
+      'multi-tenant SaaS',
       'SET LOCAL tenant_id',
-      'SaaS database isolation',
+      'SaaS data isolation',
     ],
     sections: [
       {
-        heading: '1. Why Application-Layer WHERE Clauses Eventually Leak',
+        heading: '1. Why filters in code are not enough on their own',
         content:
-          'Manual tenant_id filtering inside ORM queries fails whenever a new developer joins a codebase, writes a reporting aggregation, or builds a background cron worker that forgets one predicate. Enforcing isolation in PostgreSQL guarantees zero bypass across SQL paths.',
+          'A missing customer filter is an easy mistake in a new report, a background job or a quick fix. Row-Level Security adds a check in the database itself, so one missed filter is far less likely to expose another customer\u2019s data.',
       },
       {
-        heading: '2. Transaction-Scoped RLS Policy & Connection Wrapper',
+        heading: '2. Policies and per-request settings',
         content:
-          'Use non-superuser application roles with `FORCE ROW LEVEL SECURITY` enabled on tenant tables, paired with `SET LOCAL` inside connection pool transactions so pooled connections never bleed state across requests.',
+          'Use an application role that is not a superuser, turn on FORCE ROW LEVEL SECURITY for customer tables, and set the customer with SET LOCAL inside each transaction so pooled connections do not carry it over to the next request.',
         codeSnippet: `ALTER TABLE tenant_records ENABLE ROW LEVEL SECURITY;
 ALTER TABLE tenant_records FORCE ROW LEVEL SECURITY;
 
@@ -648,12 +630,23 @@ CREATE POLICY tenant_isolation_policy ON tenant_records
   WITH CHECK (tenant_id = NULLIF(current_setting('app.tenant_id', true), '')::uuid);`,
       },
       {
-        heading: '3. Indexing Tenant Predicates for Predictable Scale',
+        heading: '3. Index for the customer column',
         content:
-          'Lead composite B-Tree indexes with `(tenant_id, created_at DESC)` and partition pgvector queries cleanly so RLS policy enforcement accelerates query plans via partition pruning rather than sequential scanning.',
+          'Start composite indexes with the customer column, for example (tenant_id, created_at DESC), so queries filtered by the policy stay fast as data grows.',
       },
     ],
+    updated: REVIEWED,
   },
 };
 
 export const PLAYBOOKS_LIST: readonly PlaybookData[] = Object.values(PLAYBOOKS);
+
+/** "22 December 2026" for an ISO date, the same format the service pages use. */
+export function formatReviewedDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

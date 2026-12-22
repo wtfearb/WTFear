@@ -113,8 +113,8 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[pb.slug] = {
       slug: pb.slug,
       title: pb.title,
-      badge: 'ENGINEERING PLAYBOOK',
-      duration: pb.targetLatency,
+      badge: 'TECHNICAL GUIDE',
+      duration: pb.stack.slice(0, 3).join(' · '),
     };
   }
 
@@ -122,8 +122,8 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[comp.slug] = {
       slug: comp.slug,
       title: comp.title,
-      badge: 'ARCHITECTURAL COMPARISON',
-      duration: comp.comparisonTarget,
+      badge: 'COMPARISON',
+      duration: 'Trade-offs in plain words',
     };
   }
 
