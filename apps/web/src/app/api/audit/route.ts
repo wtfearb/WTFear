@@ -1,4 +1,5 @@
-import { createAuditLead, recordActivityEvent, upsertVisitorSession } from '@/lib/db';
+import { domainLabels } from '@/lib/content/discuss';
+import { recordActivityEvent, saveAuditLead, upsertVisitorSession } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
 import {
   checkRateLimit,
@@ -106,12 +107,20 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
           .slice(0, 12)
       : [];
 
-    const rawFocusArea = (
-      (typeof body.focusArea === 'string' && body.focusArea.trim()) ||
-      (typeof body.engagementTrack === 'string' && body.engagementTrack.trim()) ||
-      (typeof meta?.engagementTrack === 'string' && meta.engagementTrack.trim()) ||
-      'Full-Stack Audit'
-    ).slice(0, 80);
+    // With popup domains, topics come from their labels (all of them, no cut-off);
+    // otherwise from the free-text field, capped at 80 characters.
+    const domainTopicLabels = domainLabels(rawDomains);
+    const rawFocusArea =
+      domainTopicLabels.length > 0
+        ? domainTopicLabels.join(', ').slice(0, 400)
+        : (
+            (typeof body.focusArea === 'string' && body.focusArea.trim()) ||
+            (typeof body.engagementTrack === 'string' && body.engagementTrack.trim()) ||
+            (typeof meta?.engagementTrack === 'string' && meta.engagementTrack.trim()) ||
+            'Full-Stack Audit'
+          ).slice(0, 80);
+    const isSupportRequest =
+      rawDomains.includes('support') || rawFocusArea.toLowerCase().includes('support');
 
     const rawSystemStage = (
       (typeof body.systemStage === 'string' && body.systemStage.trim()) ||
@@ -267,7 +276,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       ...(rawDomains.length > 0 ? { domains: rawDomains } : {}),
     };
 
-    await createAuditLead({
+    const { durable } = await saveAuditLead({
       id: leadId,
       sessionId: resolvedSession.id,
       workEmail: emailNormalized,
@@ -312,8 +321,23 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       source: rawSource,
       sourcePage: rawSourcePage,
       sessionId: resolvedSession.id,
-      isSupport: rawFocusArea.toLowerCase().includes('support'),
+      isSupport: isSupportRequest,
     });
+
+    // Only confirm to the visitor when the enquiry is safe somewhere a person
+    // will see it: saved in Neon, or delivered to the studio inbox.
+    if (!durable && !emailDispatch.studioEmailSent) {
+      console.error('[API /audit] Lead neither saved durably nor emailed', { referenceId });
+      return NextResponse.json(
+        {
+          ok: false,
+          error: 'NOT_DELIVERED',
+          message: 'We could not receive your message right now. Please try WhatsApp or email us.',
+          traceId,
+        },
+        { status: 503, headers: { 'X-Trace-Id': traceId } }
+      );
+    }
 
     const bookingUrl = bookingUrlFor({
       email: emailNormalized,

@@ -5,18 +5,19 @@ import { FinalCall } from '@/components/site/FinalCall';
 import { BRAND_FULL_NAME, BRAND_NAME } from '@/lib/brand';
 import { HERO, TURN } from '@/lib/content/home';
 import { generateAboutJsonLd } from '@/lib/schema/json-ld';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import { LINKEDIN_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type React from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'About WTFearB (What The Fear Brains)',
   description:
     'Why WTFearB exists: "what if" is the question that stops people starting and businesses scaling. We push the limits with you so your what if works. Hyderabad, India.',
-  alternates: { canonical: '/about' },
-  openGraph: { images: ['/api/og?slug=about'] },
-};
+  path: '/about',
+  ogSlug: 'about',
+});
 
 /**
  * Founder and company facts are placeholders until falcon supplies them

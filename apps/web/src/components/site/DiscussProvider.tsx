@@ -48,6 +48,7 @@ export function DiscussProvider({ children }: { children: React.ReactNode }): Re
   return (
     <DiscussContext.Provider value={{ open }}>
       {children}
+      {/* biome-ignore lint/a11y/useKeyWithClickEvents: the backdrop click is a mouse extra; Escape closes the native dialog for keyboard users */}
       <dialog
         ref={dialogRef}
         className="discuss-dialog"

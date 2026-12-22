@@ -1,5 +1,6 @@
 'use client';
 
+import { getVisitorSessionId } from '@/components/TelemetryTracker';
 import {
   DISCUSS_DOMAINS,
   DISCUSS_NOTE_MAX,
@@ -12,6 +13,7 @@ import { track } from '@vercel/analytics';
 import Link from 'next/link';
 import type React from 'react';
 import { useId, useState } from 'react';
+import { readConsent } from './ConsentBanner';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -77,6 +79,8 @@ export function DiscussForm({
     setStatus('sending');
     track('discuss_send_email', { source, domains: domains.join(',') });
     const labels = domainLabels(domains);
+    // Link the lead to the visitor's earlier pages only if they allowed analytics.
+    const sessionId = readConsent() === 'all' ? getVisitorSessionId() : undefined;
     try {
       const res = await fetch('/api/audit', {
         method: 'POST',
@@ -90,6 +94,7 @@ export function DiscussForm({
           source: 'modal',
           sourcePage: typeof window !== 'undefined' ? window.location.pathname : source,
           website: '',
+          sessionId,
         }),
       });
       if (!res.ok) throw new Error(String(res.status));
@@ -101,7 +106,7 @@ export function DiscussForm({
 
   if (status === 'sent') {
     return (
-      <div role="status" className="flex flex-col gap-5">
+      <output className="flex flex-col gap-5">
         <Heading id={titleId} className="display-md">
           Thanks. We will reply to you at {email.trim()}.
         </Heading>
@@ -119,7 +124,7 @@ export function DiscussForm({
             {BOOKING_LABEL}
           </a>
         </div>
-      </div>
+      </output>
     );
   }
 

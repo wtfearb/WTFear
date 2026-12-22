@@ -33,7 +33,8 @@ export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): 
   return (
     <div className="mt-10">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-        <div role="group" aria-label="Show" className="flex flex-wrap gap-2">
+        <fieldset className="m-0 flex flex-wrap gap-2 border-0 p-0">
+          <legend className="sr-only">Show</legend>
           {ownershipOptions.map((o) => (
             <button
               key={o.id}
@@ -49,7 +50,7 @@ export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): 
               {o.label}
             </button>
           ))}
-        </div>
+        </fieldset>
         <label className="flex items-center gap-3 text-[1rem] font-semibold">
           Service
           <select

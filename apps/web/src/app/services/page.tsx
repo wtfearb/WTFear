@@ -3,20 +3,22 @@ import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import { BRAND_NAME_FAQ } from '@/lib/brand';
 import { ENGAGEMENT, PROCESS } from '@/lib/content/home';
 import { OTHER_CATEGORIES_PLACEHOLDER, SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import { generateFaqJsonLd, generateServicesJsonLd } from '@/lib/schema/json-ld';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type React from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Services: AI automation, apps, websites and support',
   description:
     'Look into your what if: websites, apps, MVPs, prototypes, management systems, AI automation and agents, white-label and SaaS products, search and AI visibility, and support after launch.',
-  alternates: { canonical: '/services' },
-  openGraph: { images: ['/api/og?slug=services'] },
-};
+  path: '/services',
+  ogSlug: 'services',
+});
 
 const SERVICES_FAQ = [
   {
@@ -196,7 +198,7 @@ export default function ServicesPage(): React.ReactElement {
         </section>
 
         <div className="border-t border-[var(--color-rule)]">
-          <Faq items={SERVICES_FAQ} heading="Questions about our services" />
+          <Faq items={[BRAND_NAME_FAQ, ...SERVICES_FAQ]} heading="Questions about our services" />
         </div>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>

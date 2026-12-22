@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { DiscussForm } from '@/components/site/DiscussForm';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import {
   BOOKING_LABEL,
   BOOKING_URL,
@@ -14,13 +15,13 @@ import {
 import type { Metadata } from 'next';
 import type React from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Contact: discuss your what if',
   description:
     'Tell WTFearB what your what if is about and send it on WhatsApp or by email, or book a 30-minute call. Hyderabad, India.',
-  alternates: { canonical: '/contact' },
-  openGraph: { images: ['/api/og?slug=contact'] },
-};
+  path: '/contact',
+  ogSlug: 'contact',
+});
 
 const CHANNELS: readonly {
   readonly label: string;

@@ -3,16 +3,17 @@ import { Header } from '@/components/layout/Header';
 import { FinalCall } from '@/components/site/FinalCall';
 import { WorkFilter } from '@/components/site/WorkFilter';
 import { WORK_METHOD, WORK_PROJECTS } from '@/lib/content/work';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 import type React from 'react';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Work: client projects and our own products',
   description:
     'How WTFearB understands a problem and designs its solution, then the work: client projects first, then our own products, each with languages, tools and links.',
-  alternates: { canonical: '/work' },
-  openGraph: { images: ['/api/og?slug=work'] },
-};
+  path: '/work',
+  ogSlug: 'work',
+});
 
 export default function WorkPage(): React.ReactElement {
   return (

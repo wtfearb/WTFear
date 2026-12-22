@@ -21,7 +21,10 @@ function QuestionText({ text }: { text: string }): React.ReactElement {
 export function HeroQuestions({ questions }: { questions: readonly string[] }): React.ReactElement {
   const [index, setIndex] = useState(0);
   const [reduced, setReduced] = useState(false);
-  const [paused, setPaused] = useState(false);
+  const [hovered, setHovered] = useState(false);
+  // Set by the visible button, so keyboard users can stop the cycle too.
+  const [stopped, setStopped] = useState(false);
+  const paused = hovered || stopped;
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -51,11 +54,22 @@ export function HeroQuestions({ questions }: { questions: readonly string[] }): 
 
   return (
     <div
-      className="flex h-[9.5rem] flex-col justify-end sm:h-[11rem]"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
+      className="flex h-[11rem] flex-col justify-end sm:h-[12.5rem]"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
     >
-      <p className="eyebrow m-0 mb-3">Questions we hear every week</p>
+      <div className="mb-1 flex items-center justify-between gap-4">
+        <p className="eyebrow m-0">Questions we hear every week</p>
+        <button
+          type="button"
+          onClick={() => setStopped((v) => !v)}
+          aria-pressed={stopped}
+          className="ring-brand inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 text-[0.875rem] font-semibold underline underline-offset-4"
+        >
+          {stopped ? 'Play' : 'Pause'}
+          <span className="sr-only"> the changing questions</span>
+        </button>
+      </div>
       <p
         key={index}
         className="hero-q-item m-0 text-[clamp(1.625rem,3vw,2.5rem)] font-extrabold leading-[1.08] tracking-[-0.02em]"

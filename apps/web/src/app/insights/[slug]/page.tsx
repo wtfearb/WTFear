@@ -72,7 +72,7 @@ export default async function PlaybookPage({
       />
       <Header />
 
-      <main className="flex-1 py-12 md:py-20">
+      <main id="main-content" className="flex-1 py-12 md:py-20">
         <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
           <nav
             className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"

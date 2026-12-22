@@ -1,8 +1,8 @@
+import { Footer } from '@/components/layout/Footer';
+import { Header } from '@/components/layout/Header';
+import { COMPARISON_LIST } from '@/lib/content/aeo-catalog';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { COMPARISON_LIST } from '@/lib/content/aeo-catalog';
 
 const PAGE_DESCRIPTION =
   'Architectural and cost comparisons: WTFearB embedded senior pods vs traditional agencies, full-time hiring, custom agents, and voice pipelines.';
@@ -41,7 +41,7 @@ export default function CompareIndexPage(): React.ReactElement {
     <div className="min-h-screen bg-[var(--color-canvas)] text-[var(--color-ink-primary)] selection:bg-[var(--color-accent-signal)] selection:text-white flex flex-col">
       <Header />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Editorial Header */}
         <section className="py-12 md:py-16 border-b border-[var(--color-border-hairline)] bg-[var(--color-canvas-pure)]">
           <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
@@ -53,9 +53,7 @@ export default function CompareIndexPage(): React.ReactElement {
                 Home
               </Link>
               <span>/</span>
-              <span className="text-[var(--color-accent-signal)] font-semibold">
-                Compare
-              </span>
+              <span className="text-[var(--color-accent-signal)] font-semibold">Compare</span>
             </div>
 
             <div className="max-w-3xl">
@@ -66,7 +64,8 @@ export default function CompareIndexPage(): React.ReactElement {
                 Engineering Model Comparisons.
               </h1>
               <p className="mt-4 text-base sm:text-lg text-[var(--color-ink-secondary)] leading-relaxed">
-                Choosing the right engineering execution vehicle determines whether your system ships to production this month or stalls in development purgatory.
+                Choosing the right engineering execution vehicle determines whether your system
+                ships to production this month or stalls in development purgatory.
               </p>
             </div>
           </div>
@@ -124,7 +123,8 @@ export default function CompareIndexPage(): React.ReactElement {
               Evaluate Your Specific Architecture with Our Team.
             </h2>
             <p className="mt-3 text-sm sm:text-base text-[var(--color-ink-secondary)] max-w-xl mx-auto">
-              Book a 30-Minute Architecture Audit. We will analyze your engineering roadmap and give you an honest technical assessment.
+              Book a 30-Minute Architecture Audit. We will analyze your engineering roadmap and give
+              you an honest technical assessment.
             </p>
             <div className="mt-6">
               <Link

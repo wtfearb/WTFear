@@ -1,6 +1,7 @@
 import { BlueprintSchematicViewfinder } from '@/components/blueprints/BlueprintSchematicViewfinder';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { DiscussButton } from '@/components/site/DiscussButton';
 import { generateBlueprintsCatalogJsonLd } from '@/lib/schema/json-ld';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import type { Metadata } from 'next';
@@ -76,7 +77,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
       {/* Global Navigation */}
       <Header />
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* =========================================================================
             1. ASYMMETRIC SPLIT HERO + BLUEPRINT VERIFICATION MODEL
            ========================================================================= */}
@@ -688,13 +689,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center gap-3">
-                  <Link
-                    href="/contact"
-                    className="bg-[#0A0A0C] hover:bg-[#181A20] text-[#FFFFFF] px-5 py-3 rounded-[2px] font-sans text-[13px] font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer"
-                  >
-                    <span>Discuss your what if</span>
-                    <span className="text-[#C83E1B]">&rarr;</span>
-                  </Link>
+                  <DiscussButton source="blueprints" variant="ink" />
                   <Link
                     href="/work"
                     className="bg-[#FFFFFF] hover:bg-[#F9F9FB] text-[#0A0A0C] border border-[#E2E2E8] hover:border-[#0A0A0C] px-5 py-3 rounded-[2px] font-sans text-[13px] font-semibold transition-colors cursor-pointer"

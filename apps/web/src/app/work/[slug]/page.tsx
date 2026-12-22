@@ -3,6 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { FinalCall } from '@/components/site/FinalCall';
 import { OwnershipTag } from '@/components/site/WorkRow';
 import { OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Image from 'next/image';
@@ -22,12 +23,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = getWorkProject(slug);
   if (!project) return {};
-  return {
+  return pageMetadata({
     title: `${project.name}: ${OWNERSHIP_LABEL[project.ownership].toLowerCase()}`,
     description: `${project.headline} ${project.purpose}`,
-    alternates: { canonical: `/work/${project.slug}` },
-    openGraph: { images: ['/api/og?slug=work'] },
-  };
+    path: `/work/${project.slug}`,
+    ogSlug: 'work',
+  });
 }
 
 function Block({

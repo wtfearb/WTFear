@@ -7,7 +7,7 @@ const {
   recordActivityEventMock,
   sendAuditEmailsMock,
 } = vi.hoisted(() => ({
-  createAuditLeadMock: vi.fn(async (lead: Record<string, unknown>) => lead),
+  createAuditLeadMock: vi.fn(async (lead: Record<string, unknown>) => ({ lead, durable: true })),
   upsertVisitorSessionMock: vi.fn(async (s: Record<string, unknown>) => ({
     ...s,
     id: s.id || 'sid_mock_audit',
@@ -22,7 +22,7 @@ const {
 }));
 
 vi.mock('@/lib/db', () => ({
-  createAuditLead: createAuditLeadMock,
+  saveAuditLead: createAuditLeadMock,
   upsertVisitorSession: upsertVisitorSessionMock,
   recordActivityEvent: recordActivityEventMock,
 }));
@@ -81,12 +81,44 @@ describe('POST /api/audit validation & booking contract', () => {
   });
 
   it('scores a free email address the same as a company address', async () => {
-    await POST(makeAuditRequest({ email: 'a@gmail.com', domains: ['website'] }));
-    await POST(makeAuditRequest({ email: 'a@acme.io', domains: ['website'] }));
-    const [free, company] = createAuditLeadMock.mock.calls.map(
+    const free = await POST(makeAuditRequest({ email: 'a@gmail.com', domains: ['website'] }));
+    const company = await POST(makeAuditRequest({ email: 'a@acme.io', domains: ['website'] }));
+    expect(free.status).toBe(200);
+    expect(company.status).toBe(200);
+    expect(createAuditLeadMock).toHaveBeenCalledTimes(2);
+    const [freeScore, companyScore] = createAuditLeadMock.mock.calls.map(
       (c) => (c[0] as Record<string, unknown>).leadScore
     );
-    expect(free).toBe(company);
+    expect(typeof freeScore).toBe('number');
+    expect(typeof companyScore).toBe('number');
+    expect(freeScore).toBe(companyScore);
+  });
+
+  it('keeps every chosen topic and routes support requests to the support inbox', async () => {
+    await POST(
+      makeAuditRequest({ email: 'ops@acme.io', domains: ['internal-tool', 'saas', 'support'] })
+    );
+    const call = sendAuditEmailsMock.mock.calls[0] as unknown as [Record<string, unknown>];
+    expect(call[0].focusArea).toBe(
+      'Management system or internal tool, Custom SaaS or white-label product, Technical support and maintenance'
+    );
+    expect(call[0].isSupport).toBe(true);
+  });
+
+  it('refuses to confirm when the lead was neither saved nor emailed', async () => {
+    createAuditLeadMock.mockImplementationOnce(async (lead: Record<string, unknown>) => ({
+      lead,
+      durable: false,
+    }));
+    sendAuditEmailsMock.mockImplementationOnce(async () => ({
+      studioEmailSent: false,
+      visitorEmailSent: false,
+      emailDispatched: false,
+      errors: [],
+    }));
+    const res = await POST(makeAuditRequest({ email: 'x@acme.io', domains: ['website'] }));
+    expect(res.status).toBe(503);
+    expect((await res.json()).ok).toBe(false);
   });
 
   it('accepts a valid booking payload with ONLY email (optional Short Description) and Custom Topic', async () => {

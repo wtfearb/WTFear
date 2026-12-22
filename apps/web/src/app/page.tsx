@@ -5,6 +5,7 @@ import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
 import { HeroQuestions } from '@/components/site/HeroQuestions';
 import { OwnershipTag, WorkRow } from '@/components/site/WorkRow';
+import { BRAND_NAME_FAQ } from '@/lib/brand';
 import {
   APPROACH,
   CAPABILITIES,
@@ -27,9 +28,8 @@ import type React from 'react';
  * question → turn → way → proof → invitation. No blueprints or architecture here.
  */
 export default function HomePage(): React.ReactElement {
-  const faqJsonLd = generateFaqJsonLd(
-    HOME_FAQ.filter((f) => f.question !== 'What does WTFearB do?')
-  );
+  // The schema leads with the brand question, so the page shows it too.
+  const faqJsonLd = generateFaqJsonLd(HOME_FAQ);
   const workPreview = WORK_PROJECTS.slice(0, 6);
 
   return (
@@ -348,7 +348,7 @@ export default function HomePage(): React.ReactElement {
 
         {/* 10. FAQ */}
         <div className="border-t border-[var(--color-rule)]">
-          <Faq items={HOME_FAQ} />
+          <Faq items={[BRAND_NAME_FAQ, ...HOME_FAQ]} />
         </div>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
 

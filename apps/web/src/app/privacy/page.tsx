@@ -1,13 +1,15 @@
 import { LegalPage } from '@/components/site/LegalPage';
 import { LEGAL_UPDATED, PRIVACY_SECTIONS } from '@/lib/content/legal';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Privacy Policy',
   description:
     'What WTFearB collects when you visit or contact us, why, where it is kept and your rights.',
-  alternates: { canonical: '/privacy' },
-};
+  path: '/privacy',
+  ogSlug: 'home',
+});
 
 export default function PrivacyPage() {
   return (

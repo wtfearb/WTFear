@@ -1,13 +1,15 @@
 import { LegalPage } from '@/components/site/LegalPage';
 import { LEGAL_UPDATED, TERMS_SECTIONS } from '@/lib/content/legal';
+import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description:
     'The terms for using www.wtfearb.tech. Project work is covered by a separate written agreement.',
-  alternates: { canonical: '/terms' },
-};
+  path: '/terms',
+  ogSlug: 'home',
+});
 
 export default function TermsPage() {
   return (

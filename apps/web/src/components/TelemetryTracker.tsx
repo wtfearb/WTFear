@@ -116,6 +116,8 @@ function dispatchTelemetryPayload(
     const sessionToken = getVisitorSessionId();
     const entryPath = getClientEntryPath();
     const referrer = document.referrer || undefined;
+    // Re-read stored consent: the cached state can outlive a cleared choice.
+    if (readConsent() !== 'all') return;
     const attribution = syncAttributionFromUrl();
     const utmSource =
       (attribution.lead ? `lead:${attribution.lead}` : attribution.utmSource) ||
