@@ -5,7 +5,7 @@ import { TelemetryTracker } from '@/components/TelemetryTracker';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { DiscussProvider } from '@/components/site/DiscussProvider';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
-import { SITE_URL } from '@/lib/site-config';
+import { GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/lib/site-config';
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
@@ -35,6 +35,7 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: 'WTFearB',
+  verification: { google: GOOGLE_SITE_VERIFICATION },
   authors: [{ name: 'WTFearB', url: SITE_URL }],
   alternates: {
     canonical: '/',

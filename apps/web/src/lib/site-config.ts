@@ -33,3 +33,6 @@ export function bookingUrlFor(details: { email?: string; name?: string } = {}): 
  * about changed pages really come from this site. Not a secret.
  */
 export const INDEXNOW_KEY = '788c4ba904cfb87d8384fdce994d724e';
+
+/** Public Search Console token for https://www.wtfearb.com/ (the HTML file in public/ also verifies). */
+export const GOOGLE_SITE_VERIFICATION = 'gDGFD42smUSx-2YJxVrpgdqu7BB38UCBjq84eUH34Lo';
