@@ -25,7 +25,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_TITLE = 'WTFearB: digital and tech services that help businesses grow';
 const SITE_DESCRIPTION =
-  'WTFearB (What The Fear Brains) is a business development partner in Hyderabad. We help businesses grow with the digital and tech services they need, and keep them running after launch.';
+  'WTFearB (What The Fear Brains) is a business development partner based in Hyderabad, India. We help businesses grow with the digital and tech services they need, wherever they are, and keep them running after launch.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
