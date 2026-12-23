@@ -66,7 +66,7 @@ falcon's brief: the site "should feel like business website not portfolio websit
 ## 4. Stack and conventions
 
 - **Monorepo:** pnpm 9 workspaces + Turborepo. `apps/web` is the site (Next.js 15 App Router, React 19, TypeScript 5.7, Tailwind CSS v4, Drizzle ORM on Neon Postgres). `packages/contracts` holds shared types. `services/agent-runtime` is a separate Python FastAPI service and is not part of the redesign.
-- **Hosting:** Vercel, production at https://www.wtfearb.tech (the bare domain redirects to `www`). The Vercel project is linked to this repo: each PR gets a preview (behind Vercel login), and each merge to `main` deploys production.
+- **Hosting:** Vercel, production at https://www.wtfearb.com since 2026-12-23 (the bare domain and the old wtfearb.tech hosts redirect permanently to it; email stays @wtfearb.tech). The Vercel project is linked to this repo: each PR gets a preview (behind Vercel login), and each merge to `main` deploys production.
 - **DNS:** Cloudflare. Records for Search Console, Bing or Resend are added there by falcon.
 - **Commands:** `pnpm install`, `pnpm --filter web dev`, `pnpm --filter web typecheck`, `pnpm --filter web test` (Vitest, tests in `apps/web/src/__tests__`), `pnpm --filter web build`, `pnpm lint` (Biome, 2 spaces, 100 columns). Run typecheck, tests and build before opening a PR.
 - **CI:** `.github/workflows/lighthouse-ci.yml` runs typecheck, build and the Lighthouse gate on every PR and on `main`.
