@@ -2680,7 +2680,7 @@
   grid-template-columns: 1fr 64px 1fr;
   gap: 24px;
   align-items: center;
-  padding: 28px 0;
+  padding: 22px 0;
   border-bottom: 1px solid var(--line);
 }
 .prow-pain {
@@ -3143,6 +3143,19 @@
   flex-wrap: wrap;
   gap: 4px 24px;
   margin-top: 8px;
+}
+
+/* Desktop: six services in two columns, each name above what it is. */
+@media (min-width: 901px) {
+  .cap-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
+  }
+  .cap-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
 }
 
 /* Ways to work together: rows, no cards. */

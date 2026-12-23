@@ -5,7 +5,7 @@ import Link from 'next/link';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';
 
-const STEP_MS = 4500;
+const STEP_MS = 8000;
 const FIRST_MS = 1200;
 const N = HERO_QUESTIONS.length;
 

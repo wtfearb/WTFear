@@ -29,7 +29,7 @@ const FLOW = ['Order', 'Counter', 'Kitchen', 'Rider', 'Owner'] as const;
 
 /**
  * Home: the scroll story (design/PLAN-old-look-new-flow.md, approved 2026-12-22).
- * question → turn → problems → proof → capabilities → process → engagement → FAQ → invitation.
+ * question → turn → proof → problems → capabilities → process → engagement → FAQ → invitation.
  */
 export default function HomePage(): React.ReactElement {
   const faqJsonLd = generateFaqJsonLd(HOME_FAQ);
@@ -99,23 +99,8 @@ export default function HomePage(): React.ReactElement {
           </div>
         </section>
 
-        {/* 3. The problems */}
-        <section className="band" aria-labelledby="problems-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="problems-title" className="h2">
-                  {PROBLEMS.heading}
-                </h2>
-              </div>
-              <p className="side-note">{PROBLEMS.intro}</p>
-            </div>
-            <ProblemRows />
-          </div>
-        </section>
-
-        {/* 4. The proof: client work first, then our own products */}
-        <section className="band white" aria-labelledby="work-title">
+        {/* 3. The proof: client work first, then our own products */}
+        <section className="band" aria-labelledby="work-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -226,6 +211,21 @@ export default function HomePage(): React.ReactElement {
                 </Link>
               </article>
             </div>
+          </div>
+        </section>
+
+        {/* 4. The problems */}
+        <section className="band white" aria-labelledby="problems-title">
+          <div className="wrap">
+            <div className="sec-head">
+              <div>
+                <h2 id="problems-title" className="h2">
+                  {PROBLEMS.heading}
+                </h2>
+              </div>
+              <p className="side-note">{PROBLEMS.intro}</p>
+            </div>
+            <ProblemRows />
           </div>
         </section>
 
