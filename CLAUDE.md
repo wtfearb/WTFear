@@ -24,7 +24,7 @@ Where this file and those two differ, this file is newer. Section 9 lists what c
 ## 2. The business and the brand
 
 - **Name:** WTFearB, short for **"What The Fear Brains"** (falcon's words). Any other expansion, such as the "Boss / Business / Buddy" line on the old site, is wrong.
-- **What it does:** a tech agency that builds AI automations, AI agents, and full-stack web and app products, and supports them after launch.
+- **What it does:** a business development partner (falcon, 2026-12-23; never "tech agency") that builds AI automations, AI agents, and full-stack web and app products, and supports them after launch.
 - **The idea (falcon):** "what if" is the question that holds people back from starting something and stops them from scaling. "We together push the limits and make sure your what if works."
 - **Agenda (falcon):** make "what if" work, an agenda to grow people and their business in this era of fast-growing technology.
 - **Tagline in code:** "Make your what if work." (`BRAND_TAGLINE`).
