@@ -20,7 +20,7 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
     slug: 'home',
     title: "Make 'what if' work.",
     badge: 'WTFEARB · WHAT THE FEAR BRAINS',
-    duration: 'Websites, automation and custom software for businesses',
+    duration: 'Digital and tech services that help businesses grow',
   },
   {
     slug: 'services',

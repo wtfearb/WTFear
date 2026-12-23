@@ -23,9 +23,9 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 });
 
-const SITE_TITLE = 'WTFearB: AI automation, AI agents and custom software';
+const SITE_TITLE = 'WTFearB: digital and tech services that help businesses grow';
 const SITE_DESCRIPTION =
-  'WTFearB (What The Fear Brains) builds websites, automation and custom software for businesses in Hyderabad, and keeps them running after launch.';
+  'WTFearB (What The Fear Brains) is a business development partner in Hyderabad. We help businesses grow with the digital and tech services they need, and keep them running after launch.';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

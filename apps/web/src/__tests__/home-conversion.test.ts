@@ -10,7 +10,7 @@ const css = read('../app/site.css');
 
 describe('Home: red-team round 2 fixes', () => {
   it('says the offer plainly and puts the reply promise by the button', () => {
-    expect(HERO.offer).toMatch(/^Websites, automations and custom software/);
+    expect(HERO.offer).toMatch(/^Digital and tech services that help businesses/);
     expect(HERO.reply).toContain(DISCUSS_REPLY_TIME);
     expect(page).toContain('{HERO.offer}');
   });

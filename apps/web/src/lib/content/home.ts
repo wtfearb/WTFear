@@ -14,7 +14,7 @@ export const HERO = {
   secondaryLabel: 'See our work',
   secondaryHref: '/work',
   /** The plain offer under the headline: what we do, for whom, where. */
-  offer: 'Websites, automations and custom software for businesses in Hyderabad.',
+  offer: 'Digital and tech services that help businesses in Hyderabad grow.',
   reply: `We usually reply within ${DISCUSS_REPLY_TIME}. Priced by scope, agreed on a 30-minute call.`,
 } as const;
 
