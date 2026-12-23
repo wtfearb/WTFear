@@ -44,7 +44,7 @@ export default function HomePage(): React.ReactElement {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap">
             <div>
-              <span className="badge">Business support agency, Hyderabad</span>
+              <span className="badge">Business development partner, Hyderabad</span>
               <h1 id="hero-title" style={{ marginTop: 20 }}>
                 Make <span className="accent">&lsquo;What If&rsquo;</span> Work.
               </h1>
