@@ -95,12 +95,12 @@ const START_FAQ: ServiceFaq = {
 
 export const SERVICE_PAGES: readonly ServicePage[] = [
   {
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     slug: 'ai-agents',
     name: 'AI agent development',
-    title: 'AI Agent Development Services',
+    title: 'AI Agent and Chatbot Development in India',
     metaDescription:
-      'WTFearB builds AI agents that handle one clear business task, grounded in your own data, with checks on every answer and a hand-off to a person when unsure.',
+      'WTFearB builds AI agents and AI chatbots for websites and WhatsApp that answer from your own data and hand over to a person when unsure. Based in Hyderabad.',
     h1: 'AI agent development',
     lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
@@ -143,6 +143,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         answer:
           'Language models can, so we do not let the agent answer on its own word. It looks up your own data first, each answer is checked against a fixed format and confidence and grounding thresholds, and the question goes to a person when the answer is not well supported.',
       },
+      {
+        question: 'Can you add an AI chatbot to our website?',
+        answer:
+          'Yes. We build chat assistants for websites and WhatsApp that answer from your own pages and documents, say when they are not sure, and pass the conversation to a person when needed.',
+      },
       COST_FAQ,
       TIMELINE_FAQ,
       OWNERSHIP_FAQ,
@@ -150,12 +155,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     slug: 'ai-automation',
     name: 'AI automation',
-    title: 'AI Automation Services for Business',
+    title: 'AI and WhatsApp Automation for Business',
     metaDescription:
-      'WTFearB automates the repetitive steps between your tools, like your CRM, documents and calendar, and adds AI where a step needs reading or writing.',
+      'WTFearB automates repetitive business work, from WhatsApp order updates to CRM and document steps, and adds AI where a step needs reading or writing.',
     h1: 'AI automation for business',
     lead: 'WTFearB automates the repetitive steps between the tools your business already uses, such as your CRM, documents and calendar, and adds AI where a step needs reading, sorting or writing. It suits teams that lose time to copy-and-paste work and manual hand-offs, and the first step is a 30-minute call where you walk us through the process.',
     serviceType: 'Business process automation',
@@ -198,6 +203,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         answer:
           'The ones that happen often, follow the same steps each time and take someone away from more valuable work. On the first call we help you pick the one that gives the clearest return.',
       },
+      {
+        question: 'Can you automate WhatsApp messages for my business?',
+        answer:
+          'Yes, through WhatsApp\u2019s official Business API. For example, the ordering system we built for Bangaru Vakili Family Restaurant sends customers WhatsApp updates as their order moves from the kitchen to their door.',
+      },
+      {
+        question: 'Can you automate Instagram comments and DMs?',
+        answer:
+          'Yes. Our own product, INSTAAUTO, sends a link by DM to everyone who comments a keyword under a reel. It runs on Instagram\u2019s official API with no third-party tool, and we set up a private copy for each business.',
+      },
       COST_FAQ,
       TIMELINE_FAQ,
       OWNERSHIP_FAQ,
@@ -205,12 +220,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     slug: 'mvp-development',
     name: 'MVP and SaaS development',
-    title: 'MVP, Prototype and SaaS Development',
+    title: 'MVP and SaaS Development Company in India',
     metaDescription:
-      'WTFearB designs and builds MVPs, prototypes and SaaS products, from the data model and sign-in to the screens users see, tested and supported after launch.',
+      'WTFearB builds MVPs, prototypes and SaaS products for founders in Hyderabad and across India, from the data model to the screens, with support after launch.',
     h1: 'MVP, prototype and SaaS development',
     lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 30-minute call about what the first version has to do.',
     serviceType: 'Software product development',
@@ -261,12 +276,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-21',
+    updated: '2026-12-23',
     slug: 'website-development',
     name: 'Website and web app development',
-    title: 'Website and Web App Development',
+    title: 'Website Development Company in Hyderabad',
     metaDescription:
-      'WTFearB builds fast business websites and web apps with search and AI visibility built in, a clear way to get in touch, and maintenance after launch.',
+      'WTFearB builds fast websites, web apps and online ordering sites for small businesses in Hyderabad and across India, built to be found on Google and AI tools.',
     h1: 'Website and web app development',
     lead: 'WTFearB builds fast business websites and web apps with search engine and AI visibility set up from the start. It is for businesses that want a site people can find on Google and in AI answers and that makes it easy to get in touch, and the first step is a 30-minute call about who the site needs to reach.',
     serviceType: 'Website development',
@@ -303,6 +318,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         answer:
           'Yes. We start from what your current site does well, keep the addresses that already bring in visitors or redirect them, and rebuild the rest.',
       },
+      {
+        question: 'How much does a website cost in India?',
+        answer:
+          'It depends on what the site has to do: how many pages, whether it takes orders or payments, and which languages it needs. We agree the price on a call once the scope is clear, so you pay for what you need.',
+      },
+      {
+        question: 'Can you build an online ordering website for a restaurant?',
+        answer:
+          'Yes. For Bangaru Vakili Family Restaurant in Nalgonda we built order.bangaruvakili.in, where customers order directly in English or Telugu and pay online or on delivery, with separate screens for the counter, kitchen and riders.',
+      },
       COST_FAQ,
       TIMELINE_FAQ,
       OWNERSHIP_FAQ,
@@ -310,12 +335,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     slug: 'management-systems',
     name: 'Management systems and CRMs',
-    title: 'Custom Management Systems and CRMs',
+    title: 'Custom CRM and Management Software Development',
     metaDescription:
-      'WTFearB builds management systems, CRMs and internal tools around how your business already works, so orders, customers, stock and billing live in one place.',
+      'WTFearB builds custom CRMs, management software and internal tools for businesses in India, so orders, customers, stock and billing live in one place.',
     h1: 'Management systems and CRMs',
     lead: 'WTFearB builds management systems, CRMs and internal tools shaped around how your business already works, so orders, customers, stock, staff and billing live in one place instead of in spreadsheets. It is for businesses that have outgrown spreadsheets, paper or tools that do not talk to each other, and the first step is a 30-minute call where we map how work moves through your business today.',
     serviceType: 'Custom business software development',
@@ -366,12 +391,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     slug: 'seo-and-ai-visibility',
     name: 'Search and AI visibility',
-    title: 'SEO and AI Search Visibility',
+    title: 'SEO Services in Hyderabad and AI Search Visibility',
     metaDescription:
-      'WTFearB helps businesses get found on Google and described correctly in AI answers, by fixing the site, the business facts and the listings those tools read.',
+      'WTFearB does local SEO, Google Business Profile setup and AI search visibility, so businesses get found on Google and described correctly in ChatGPT and Gemini.',
     h1: 'Search and AI visibility',
     lead: 'WTFearB helps businesses get found on Google and described correctly in AI answers such as ChatGPT, Gemini and Google AI Overviews, by fixing the site, the business facts and the listings those tools read. It is for businesses that people cannot find online, or that AI tools leave out or describe wrongly, and the first step is a 30-minute call where we look at what search and AI tools show about you today.',
     serviceType: 'Search engine optimization',
@@ -406,15 +431,20 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
         answer:
           'Not always. Many fixes work on the site you already have: clearer pages, structured data and consistent business facts. If the site itself is holding you back, we will say so and explain why.',
       },
+      {
+        question: 'Can you set up our Google Business Profile?',
+        answer:
+          'Yes. We set up or fix the profile with your services, hours, photos and website, and help you ask customers for reviews. Google chooses how to confirm the business, and you complete that step with Google yourself.',
+      },
       COST_FAQ,
       START_FAQ,
     ],
   },
   {
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     slug: 'technical-support-and-maintenance',
     name: 'Technical support and maintenance',
-    title: 'Technical Support and Maintenance',
+    title: 'Website Maintenance and Technical Support',
     metaDescription:
       'WTFearB keeps websites, apps and automations running after launch: fixes, updates, security and small improvements, whether we built them or someone else did.',
     h1: 'Technical support and maintenance',
@@ -451,12 +481,12 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-22',
+    updated: '2026-12-23',
     slug: 'white-label-development',
     name: 'White-label development for agencies',
-    title: 'White-Label Development for Agencies',
+    title: 'White-Label Web Development Agency in India',
     metaDescription:
-      'WTFearB builds websites, apps and AI automations that agencies in India and overseas deliver to their own clients, under the agency\u2019s brand.',
+      'WTFearB is a white-label web and app development partner for agencies in India and overseas: websites, apps and AI automations delivered under your brand.',
     h1: 'White-label development for agencies',
     lead: 'WTFearB builds websites, apps and AI automations that agencies deliver to their own clients under the agency\u2019s brand. It is for design, marketing and digital agencies in India and overseas that need a development partner, and the first step is a 30-minute call about the work you sell and how you want to deliver it.',
     serviceType: 'White-label software development',
