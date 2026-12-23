@@ -53,10 +53,10 @@ export default function AboutError({
             Explore Services
           </Link>
           <a
-            href="mailto:hello@wtfearb.tech?subject=WTFearB%20About%20Route%20Issue"
+            href="mailto:hello@wtfearb.com?subject=WTFearB%20About%20Route%20Issue"
             className="inline-flex items-center justify-center rounded-[2px] border border-[#D4D6DC] bg-[#F9F9FB] text-[#0A0A0C] hover:border-[#0A0A0C] font-mono text-[11px] uppercase tracking-[0.08em] px-4 py-2.5 transition-colors"
           >
-            hello@wtfearb.tech
+            hello@wtfearb.com
           </a>
         </div>
       </div>

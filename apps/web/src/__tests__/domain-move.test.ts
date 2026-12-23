@@ -5,7 +5,7 @@ import { SITE_URL, STUDIO_EMAIL } from '../lib/site-config';
 describe('move to wtfearb.com', () => {
   it('uses www.wtfearb.com as the site address and keeps the .tech emails', () => {
     if (!process.env.NEXT_PUBLIC_SITE_URL) expect(SITE_URL).toBe('https://www.wtfearb.com');
-    expect(STUDIO_EMAIL).toBe('hello@wtfearb.tech');
+    expect(STUDIO_EMAIL).toBe('hello@wtfearb.com');
   });
 
   it('sends every old host permanently to the same path on www.wtfearb.com', async () => {

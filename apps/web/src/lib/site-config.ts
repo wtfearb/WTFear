@@ -2,8 +2,10 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.wtfear
   /\/$/,
   ''
 );
-export const STUDIO_EMAIL = 'hello@wtfearb.tech';
-export const SUPPORT_EMAIL = 'contactsupport@wtfearb.tech';
+export const STUDIO_EMAIL = 'hello@wtfearb.com';
+/** Back-end mail (Resend sender, SMTP login, lead-alert inbox) stays on wtfearb.tech, the only domain verified in Resend. Switch once wtfearb.com is verified there. */
+export const MAIL_FROM_ADDRESS = 'hello@wtfearb.tech';
+export const SUPPORT_EMAIL = 'contactsupport@wtfearb.com';
 export const WHATSAPP_NUMBER_DISPLAY = '+91 9346316627';
 export const WHATSAPP_NUMBER_E164 = '+91-9346316627';
 export const WHATSAPP_BASE_URL = 'https://wa.me/919346316627';

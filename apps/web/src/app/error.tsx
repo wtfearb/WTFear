@@ -51,10 +51,10 @@ export default function GlobalError({
             Return Home
           </Link>
           <a
-            href="mailto:hello@wtfearb.tech?subject=WTFearB%20Route%20Diagnostic"
+            href="mailto:hello@wtfearb.com?subject=WTFearB%20Route%20Diagnostic"
             className="inline-flex items-center justify-center rounded-[2px] border border-[#D4D6DC] bg-[#F9F9FB] text-[#0A0A0C] hover:border-[#0A0A0C] font-mono text-[11px] uppercase tracking-[0.08em] px-4 py-2.5 transition-colors"
           >
-            hello@wtfearb.tech
+            hello@wtfearb.com
           </a>
         </div>
       </div>

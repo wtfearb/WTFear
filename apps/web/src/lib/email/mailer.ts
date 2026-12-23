@@ -1,6 +1,7 @@
 import {
   BOOKING_LABEL,
   SITE_URL,
+  MAIL_FROM_ADDRESS,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
   bookingUrlFor,
@@ -64,7 +65,7 @@ async function sendSingleEmail(params: SingleEmailParams): Promise<EmailDispatch
   // Provider 1: Resend API (with automatic fallthrough to SMTP on failure)
   if (process.env.RESEND_API_KEY) {
     try {
-      const from = process.env.RESEND_FROM || `WTFearB <${STUDIO_EMAIL}>`;
+      const from = process.env.RESEND_FROM || `WTFearB <${MAIL_FROM_ADDRESS}>`;
       const res = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
@@ -98,7 +99,7 @@ async function sendSingleEmail(params: SingleEmailParams): Promise<EmailDispatch
 
   // Provider 2: Custom Domain SMTP or Mailer SMTP via Nodemailer
   const smtpHost = process.env.SMTP_HOST?.trim();
-  const smtpUser = process.env.SMTP_USER?.trim() || STUDIO_EMAIL;
+  const smtpUser = process.env.SMTP_USER?.trim() || MAIL_FROM_ADDRESS;
   const smtpPass = process.env.SMTP_PASS?.trim();
 
   if (smtpHost || smtpPass) {
@@ -156,7 +157,7 @@ async function sendSingleEmail(params: SingleEmailParams): Promise<EmailDispatch
 
 export async function sendAuditEmails(payload: AuditEmailPayload): Promise<AuditEmailResult> {
   const timestamp = payload.timestamp || new Date().toISOString();
-  const studioInbox = process.env.STUDIO_INBOX_EMAIL || STUDIO_EMAIL;
+  const studioInbox = process.env.STUDIO_INBOX_EMAIL || MAIL_FROM_ADDRESS;
   const supportInbox = process.env.SUPPORT_INBOX_EMAIL || SUPPORT_EMAIL;
 
   const focusArea = payload.focusArea || 'Not chosen';
@@ -330,7 +331,7 @@ ${SITE_URL}
         Need to update your request or need support? Email <a href="mailto:${SUPPORT_EMAIL}" style="color: #C83E1B; text-decoration: none;">${SUPPORT_EMAIL}</a>.
       </p>
       <p style="margin: 0;">
-        New projects: <a href="mailto:${STUDIO_EMAIL}" style="color: #0A0A0C; text-decoration: none;">${STUDIO_EMAIL}</a> &bull; <a href="${SITE_URL}" style="color: #0A0A0C;">www.wtfearb.tech</a>
+        New projects: <a href="mailto:${STUDIO_EMAIL}" style="color: #0A0A0C; text-decoration: none;">${STUDIO_EMAIL}</a> &bull; <a href="${SITE_URL}" style="color: #0A0A0C;">www.wtfearb.com</a>
       </p>
     </div>
   </div>

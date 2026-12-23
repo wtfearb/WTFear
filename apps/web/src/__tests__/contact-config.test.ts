@@ -16,8 +16,8 @@ import {
 
 describe('canonical contact & entity configuration (site-config.ts)', () => {
   it('exposes verified email addresses and WhatsApp contact constants', () => {
-    expect(STUDIO_EMAIL).toBe('hello@wtfearb.tech');
-    expect(SUPPORT_EMAIL).toBe('contactsupport@wtfearb.tech');
+    expect(STUDIO_EMAIL).toBe('hello@wtfearb.com');
+    expect(SUPPORT_EMAIL).toBe('contactsupport@wtfearb.com');
     expect(WHATSAPP_NUMBER_DISPLAY).toBe('+91 9346316627');
     expect(WHATSAPP_NUMBER_E164).toBe('+91-9346316627');
     expect(WHATSAPP_URL).toContain('919346316627');
