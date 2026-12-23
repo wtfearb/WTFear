@@ -44,8 +44,7 @@ export default function HomePage(): React.ReactElement {
         <section className="hero" aria-labelledby="hero-title">
           <div className="wrap">
             <div>
-              <span className="badge">Business development partner, Hyderabad</span>
-              <h1 id="hero-title" style={{ marginTop: 20 }}>
+              <h1 id="hero-title">
                 Make <span className="accent">&lsquo;What If&rsquo;</span> Work.
               </h1>
               <p className="offer">{HERO.offer}</p>
@@ -58,7 +57,9 @@ export default function HomePage(): React.ReactElement {
                   {HERO.secondaryLabel}
                 </Link>
               </div>
-              <p className="reply">{HERO.reply}</p>
+              <p className="reply">
+                Business development partner, based in Hyderabad. {HERO.reply}
+              </p>
             </div>
             <HeroPile />
           </div>
@@ -68,7 +69,6 @@ export default function HomePage(): React.ReactElement {
         <section className="band white" aria-labelledby="turn-title">
           <div className="wrap turn">
             <div>
-              <span className="badge">Why we exist</span>
               <FearName />
             </div>
             <div>
@@ -104,7 +104,6 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">Where it hurts</span>
                 <h2 id="problems-title" className="h2">
                   {PROBLEMS.heading}
                 </h2>
@@ -120,7 +119,6 @@ export default function HomePage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">Proof</span>
                 <h2 id="work-title" className="h2">
                   {PROOF.heading}
                 </h2>

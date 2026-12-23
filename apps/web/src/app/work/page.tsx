@@ -26,7 +26,6 @@ export default function WorkPage(): React.ReactElement {
       <main id="main-content">
         <section className="page-head" aria-labelledby="work-title">
           <div className="wrap">
-            <span className="badge">Our work</span>
             <h1 id="work-title">How we work, before what we built.</h1>
             <p className="lede">
               Every project starts with your problem, not our tools. Here&rsquo;s how we get from
@@ -65,7 +64,6 @@ export default function WorkPage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">Projects</span>
                 <h2 id="projects-title" className="h2">
                   Work That Speaks Through Execution.
                 </h2>

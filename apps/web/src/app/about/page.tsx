@@ -83,7 +83,6 @@ export default function AboutPage(): React.ReactElement {
       <main id="main-content">
         <section className="page-head" aria-labelledby="about-title">
           <div className="wrap">
-            <span className="badge">About {BRAND_NAME}</span>
             <h1 id="about-title">{BRAND_FULL_NAME}.</h1>
             <p className="lede">
               That&rsquo;s what {BRAND_NAME} stands for. &ldquo;What if&rdquo; is the question that
@@ -96,8 +95,7 @@ export default function AboutPage(): React.ReactElement {
         <section className="band white" aria-labelledby="why-title">
           <div className="wrap turn">
             <div>
-              <span className="badge">Why we exist</span>
-              <h2 id="why-title" className="h2" style={{ marginTop: 20 }}>
+              <h2 id="why-title" className="h2">
                 The fear is real. So are the brains to get past it.
               </h2>
             </div>
@@ -117,7 +115,6 @@ export default function AboutPage(): React.ReactElement {
             <div className="wrap">
               <div className="sec-head">
                 <div>
-                  <span className="badge">The founder</span>
                   <h2 id="who-title" className="h2">
                     Who you&rsquo;ll work with.
                   </h2>
@@ -150,7 +147,6 @@ export default function AboutPage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">The company</span>
                 <h2 id="facts-title" className="h2">
                   The facts people check.
                 </h2>
@@ -208,7 +204,6 @@ export default function AboutPage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">What you can count on</span>
                 <h2 id="count-title" className="h2">
                   How we treat your project.
                 </h2>

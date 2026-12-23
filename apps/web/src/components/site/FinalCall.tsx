@@ -14,8 +14,7 @@ export function FinalCall({ source }: { source: string }): React.ReactElement {
     <section aria-labelledby="final-call" className="band final">
       <div className="wrap">
         <div>
-          <span className="badge">Start a conversation</span>
-          <h2 id="final-call" style={{ marginTop: 20 }}>
+          <h2 id="final-call">
             {head}{' '}
             <span className="tail">
               {lastWord}
@@ -36,13 +35,7 @@ export function FinalCall({ source }: { source: string }): React.ReactElement {
         </div>
         <div className="first-step">
           <div className="first-step-top">
-            <span className="num" aria-hidden="true">
-              01
-            </span>
-            <div>
-              <b>Your first step</b>
-              <span>What happens next</span>
-            </div>
+            <b>What happens next</b>
           </div>
           <ol>
             {FINAL_CALL.steps.map((s) => (

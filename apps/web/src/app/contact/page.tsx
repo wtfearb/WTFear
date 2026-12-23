@@ -47,8 +47,7 @@ export default function ContactPage(): React.ReactElement {
         <section className="page-head" aria-label="Discuss your what if">
           <div className="wrap contact-grid">
             <div>
-              <span className="badge">Contact</span>
-              <div className="form-card" style={{ marginTop: 20 }}>
+              <div className="form-card">
                 <DiscussForm source="contact-page" headingLevel="h1" titleId="contact-form-title" />
               </div>
             </div>

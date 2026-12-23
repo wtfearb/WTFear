@@ -23,8 +23,9 @@ describe('Hero pile, stacked like a toast stack', () => {
     expect(count('out')).toBe(0);
   });
 
-  it('gives every card a soft shadow so the stack has depth', () => {
-    expect(rule('.pile-card')).toContain('box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1)');
+  it('gives every card a soft shadow so the stack has depth, with square corners like the site', () => {
+    expect(rule('.pile-card')).toContain('box-shadow: 0 10px 24px -16px rgba(10, 10, 12, 0.22)');
+    expect(rule('.pile-card')).not.toContain('border-radius');
   });
 
   it('steps the cards behind 14px down and 5% smaller each, from the bottom edge, untilted', () => {

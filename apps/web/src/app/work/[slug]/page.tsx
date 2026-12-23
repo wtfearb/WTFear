@@ -35,12 +35,10 @@ export async function generateMetadata({
 
 function Block({
   title,
-  label,
   white = false,
   children,
 }: {
   title: string;
-  label: string;
   white?: boolean;
   children: React.ReactNode;
 }): React.ReactElement {
@@ -48,11 +46,7 @@ function Block({
     <section className={`band${white ? ' white' : ''}`}>
       <div className="wrap split">
         <div>
-          <span className="badge">{label}</span>
-          <h2
-            className="h2"
-            style={{ marginTop: 20, fontSize: 'clamp(1.75rem, 1.3rem + 1.4vw, 2.375rem)' }}
-          >
+          <h2 className="h2" style={{ fontSize: 'clamp(1.75rem, 1.3rem + 1.4vw, 2.375rem)' }}>
             {title}
           </h2>
         </div>
@@ -106,7 +100,7 @@ export default async function WorkProjectPage({
                 </ol>
               </nav>
               <OwnershipTag project={project} />
-              <h1 style={{ marginTop: 20 }}>{project.name}</h1>
+              <h1>{project.name}</h1>
               <p className="lede">{project.headline}</p>
               <dl className="facts-table case-facts">
                 <div>
@@ -156,14 +150,14 @@ export default async function WorkProjectPage({
               </figure>
             </div>
           ) : null}
-          <Block label="The problem" title="Where it hurt.">
+          <Block title="Where it hurt.">
             <ul className="case-list">
               {project.problemPoints.map((pt) => (
                 <li key={pt}>{pt}</li>
               ))}
             </ul>
           </Block>
-          <Block label="The solution" title="How we designed it." white>
+          <Block title="How we designed it." white>
             <p className="prose">{project.solution}</p>
             <ol className="journey-5">
               {project.built.map((b) => (
@@ -190,7 +184,7 @@ export default async function WorkProjectPage({
               </div>
             ) : null}
           </Block>
-          <Block label="The result" title="What it does today.">
+          <Block title="What it does today.">
             <ul className="case-list">
               {project.result.map((r) => (
                 <li key={r}>{r}</li>

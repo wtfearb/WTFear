@@ -65,7 +65,6 @@ export default function ServicesPage(): React.ReactElement {
       <main id="main-content">
         <section className="page-head" aria-labelledby="services-title">
           <div className="wrap">
-            <span className="badge">Services</span>
             <h1 id="services-title">Look into your what if.</h1>
             <p className="lede">
               Pick the part that&rsquo;s costing you customers or time. Each service says what it
@@ -92,7 +91,6 @@ export default function ServicesPage(): React.ReactElement {
                 className="svc"
               >
                 <div>
-                  <span className="badge">{group.name}</span>
                   <h2 id={`${group.id}-title`}>{group.summary}</h2>
                   <Illus name={GROUP_ILLUS[group.id] ?? 'plan'} />
                 </div>
@@ -111,6 +109,7 @@ export default function ServicesPage(): React.ReactElement {
                         <DiscussButton
                           source={`services-${group.id}`}
                           domains={[svc.domain]}
+                          variant="outline"
                           className="btn-sm"
                           label="Ask about this"
                         />
@@ -135,7 +134,6 @@ export default function ServicesPage(): React.ReactElement {
           <div className="wrap">
             <div className="sec-head">
               <div>
-                <span className="badge">How a project runs</span>
                 <h2 id="flow-title" className="h2">
                   {PROCESS.heading}
                 </h2>

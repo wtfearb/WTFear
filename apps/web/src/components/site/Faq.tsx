@@ -22,7 +22,6 @@ export function Faq({
       <div className="wrap">
         <div className="sec-head">
           <div>
-            <span className="badge">Questions</span>
             <h2 id="faq-heading" className="h2">
               {heading}
             </h2>

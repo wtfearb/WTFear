@@ -73,7 +73,7 @@
 
   /* 6. Strict 8pt Spatial Rhythm & Grid Container Tokens */
   --spacing-unit: 0.5rem; /* 8px base unit */
-  --spacing-section-y: clamp(4rem, 7vw, 7rem); /* 64px -> 112px in 8px steps */
+  --spacing-section-y: clamp(56px, 6vw, 88px); /* same as --section in site.css */
   --spacing-card-pad: clamp(1.5rem, 2.5vw, 2.5rem); /* 24px -> 40px */
   --max-w-editorial: 82rem; /* 1312px 12-column architectural frame */
 
@@ -84,10 +84,10 @@
   --color-vermilion: #c83e1b;
   --color-vermilion-deep: #a63113;
   --color-body: #3f414a;
-  --color-quiet: #71717a;
+  --color-quiet: #5a5d6a; /* same as --muted */
   --color-rule: #e2e2e8;
   --color-rule-strong: #c5c6d0;
-  --color-mist: #f0f0f1;
+  --color-mist: #f1f2f6; /* same as --subtle */
   --color-night-body: #d4d4d8;
 
   /* 8. GPU-Safe Easing Curves */
@@ -194,7 +194,7 @@
     text-decoration-thickness: 2px;
   }
   .section {
-    padding-block: clamp(4rem, 8vw, 7rem);
+    padding-block: var(--spacing-section-y);
   }
   .on-night {
     background: var(--color-terminal-bg);
