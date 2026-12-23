@@ -36,3 +36,6 @@ export const INDEXNOW_KEY = '788c4ba904cfb87d8384fdce994d724e';
 
 /** Public Search Console token for https://www.wtfearb.com/ (the HTML file in public/ also verifies). */
 export const GOOGLE_SITE_VERIFICATION = 'gDGFD42smUSx-2YJxVrpgdqu7BB38UCBjq84eUH34Lo';
+
+/** Public Bing Webmaster Tools token for https://www.wtfearb.com/ (msvalidate.01 meta tag). */
+export const BING_SITE_VERIFICATION = '26CA4AD4982CC3957061CDF94A8E9371';

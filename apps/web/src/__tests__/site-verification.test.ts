@@ -12,4 +12,11 @@ describe('search engine verification', () => {
     expect(GOOGLE_SITE_VERIFICATION).toMatch(/^[\w-]{40,}$/);
     expect(metadata.verification?.google).toBe(GOOGLE_SITE_VERIFICATION);
   });
+
+  it('puts the Bing Webmaster Tools token in the page metadata', async () => {
+    const { BING_SITE_VERIFICATION } = await import('@/lib/site-config');
+    const { metadata } = await import('@/app/layout');
+    expect(BING_SITE_VERIFICATION).toMatch(/^[0-9A-F]{32}$/);
+    expect(metadata.verification?.other?.['msvalidate.01']).toBe(BING_SITE_VERIFICATION);
+  });
 });
