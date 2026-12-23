@@ -10,7 +10,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 
-const css = readFileSync(path.resolve(__dirname, '../app/site.css'), 'utf8');
+const css = readFileSync(path.resolve(__dirname, '../app/site.css'), 'utf8').replace(/\r\n/g, '\n');
 
 /** The @media block that contains position `at`, braces balanced. */
 function blockAfter(at: number, src: string): string {

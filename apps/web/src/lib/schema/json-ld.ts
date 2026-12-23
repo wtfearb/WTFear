@@ -37,7 +37,7 @@ export interface OrganizationJsonLd {
   readonly description: string;
   readonly sameAs: readonly string[];
   readonly knowsAbout?: readonly string[];
-  readonly areaServed: readonly string[];
+  readonly areaServed: readonly (string | Record<string, unknown>)[];
   readonly contactPoint: ContactPointJsonLd | readonly ContactPointJsonLd[];
 }
 
@@ -46,6 +46,12 @@ export interface OrganizationJsonLd {
  * confirmed by the founder. Legal name, founder, founding date, address and prices are
  * added once they are confirmed (docs/IMPLEMENTATION_PLAN.md questionnaire B and C).
  */
+const AREA_SERVED = [
+  { '@type': 'City', name: 'Hyderabad', containedInPlace: { '@type': 'State', name: 'Telangana' } },
+  { '@type': 'State', name: 'Telangana' },
+  { '@type': 'Country', name: 'India' },
+];
+
 export function organizationNode(): Record<string, unknown> {
   const baseUrl = SITE_URL;
   return {
@@ -60,7 +66,7 @@ export function organizationNode(): Record<string, unknown> {
     description: BRAND_SUMMARY,
     sameAs: BRAND_SAME_AS,
     knowsAbout: BRAND_SERVICES,
-    areaServed: ['India', 'Worldwide'],
+    areaServed: AREA_SERVED,
     email: STUDIO_EMAIL,
     telephone: WHATSAPP_NUMBER_E164,
     contactPoint: [
@@ -100,7 +106,7 @@ export function serviceNode(page: ServicePage): Record<string, unknown> {
     url: `${baseUrl}/services/${page.slug}`,
     description: page.lead,
     provider: { '@id': `${baseUrl}/#organization` },
-    areaServed: ['India', 'Worldwide'],
+    areaServed: AREA_SERVED,
   };
 }
 

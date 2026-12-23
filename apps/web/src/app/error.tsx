@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect } from 'react';
+import { SUPPORT_EMAIL } from '@/lib/site-config';
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 export default function GlobalError({
   error,
@@ -20,22 +21,19 @@ export default function GlobalError({
         <div className="flex items-center justify-between gap-4 border-b border-[#E4E6EC] pb-4 mb-6">
           <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C83E1B]">
             <span className="h-2 w-2 rounded-full bg-[#C83E1B]" aria-hidden="true" />
-            <span>RUNTIME DIAGNOSTIC // RECOVERY</span>
+            <span>Something went wrong</span>
           </div>
           {error.digest && (
-            <span className="font-mono text-[11px] text-[#52555E]">
-              REF: {error.digest}
-            </span>
+            <span className="font-mono text-[11px] text-[#52555E]">REF: {error.digest}</span>
           )}
         </div>
 
         <h1 className="font-sans font-extrabold text-[28px] sm:text-[34px] leading-[1.1] tracking-[-0.03em] text-[#0A0A0C] mb-4">
-          An unexpected boundary interrupted rendering.
+          This page didn’t load properly.
         </h1>
 
         <p className="font-sans text-[15px] leading-[1.6] text-[#454850] mb-8">
-          The page encountered a transient execution fault. You can retry the route
-          immediately or contact principal engineering directly if the issue persists.
+          Try loading it again, or email {SUPPORT_EMAIL} if it keeps happening.
         </p>
 
         <div className="flex flex-wrap items-center gap-3">
