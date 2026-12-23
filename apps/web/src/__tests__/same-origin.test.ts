@@ -9,7 +9,12 @@ describe('isSameSiteRequest', () => {
   });
 
   it('accepts real https requests from the site, on either host', () => {
-    for (const origin of ['https://www.wtfearb.tech', 'https://wtfearb.tech']) {
+    for (const origin of [
+      'https://www.wtfearb.com',
+      'https://wtfearb.com',
+      'https://www.wtfearb.tech',
+      'https://wtfearb.tech',
+    ]) {
       expect(isSameSiteRequest(h({ 'sec-fetch-site': 'same-origin', origin }))).toBe(true);
       expect(isSameSiteRequest(h({ origin }))).toBe(true);
     }

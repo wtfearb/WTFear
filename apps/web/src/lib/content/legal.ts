@@ -63,7 +63,7 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'About these terms',
     paragraphs: [
-      'These terms cover your use of www.wtfearb.tech, run by WTFearB (What The Fear Brains), Hyderabad, India. Project work is covered by a separate written agreement signed before work starts.',
+      'These terms cover your use of www.wtfearb.com, run by WTFearB (What The Fear Brains), Hyderabad, India. Project work is covered by a separate written agreement signed before work starts.',
     ],
   },
   {

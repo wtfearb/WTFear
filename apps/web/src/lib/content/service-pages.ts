@@ -286,9 +286,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
     ownProducts: [
       {
-        name: 'wtfearb.tech',
+        name: 'wtfearb.com',
         what: 'This site: designed, built and run by us, on Next.js and Vercel.',
-        demoUrl: 'https://www.wtfearb.tech/',
+        demoUrl: 'https://www.wtfearb.com/',
         projectPath: '/',
       },
     ],

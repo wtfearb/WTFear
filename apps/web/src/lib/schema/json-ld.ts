@@ -1,5 +1,5 @@
 /**
- * @file Linked @graph Schema.org JSON-LD Generator for www.wtfearb.tech
+ * @file Linked @graph Schema.org JSON-LD Generator for www.wtfearb.com
  * @version 3.1.0
  */
 

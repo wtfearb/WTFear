@@ -2,7 +2,7 @@
  * Decides whether a request comes from a page on this site.
  *
  * Allowed origins, compared exactly on scheme, host and port after parsing:
- * - https://wtfearb.tech and https://www.wtfearb.tech
+ * - https://wtfearb.com and https://www.wtfearb.com, plus the old wtfearb.tech hosts
  * - this deployment's own Vercel URLs (VERCEL_URL, VERCEL_BRANCH_URL), over https,
  *   so preview deployments keep working
  * - http://localhost and http://127.0.0.1 on any port, in development only
@@ -12,7 +12,12 @@
  * `Sec-Fetch-Site`, it must say `same-origin`.
  */
 
-const PRODUCTION_ORIGINS = ['https://wtfearb.tech', 'https://www.wtfearb.tech'] as const;
+const PRODUCTION_ORIGINS = [
+  'https://wtfearb.com',
+  'https://www.wtfearb.com',
+  'https://wtfearb.tech',
+  'https://www.wtfearb.tech',
+] as const;
 
 function vercelOrigins(): string[] {
   return [process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL]

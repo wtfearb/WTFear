@@ -5,7 +5,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const SITE = process.env.INDEXNOW_SITE ?? 'https://www.wtfearb.tech';
+const SITE = process.env.INDEXNOW_SITE ?? 'https://www.wtfearb.com';
 const configPath = fileURLToPath(new URL('../src/lib/site-config.ts', import.meta.url));
 const key = readFileSync(configPath, 'utf8').match(/INDEXNOW_KEY = '([a-f0-9]{32})'/)?.[1];
 if (!key) throw new Error('INDEXNOW_KEY not found in site-config.ts');

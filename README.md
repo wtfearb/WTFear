@@ -3,7 +3,7 @@
 > **Make "What If" Work.**  
 > Custom AI Workflow Automation, Governed Agentic Systems, Private RAG Pipelines, Enterprise ERPs, and B2B SaaS Platforms.
 
-- **Live Website:** https://www.wtfearb.tech
+- **Live Website:** https://www.wtfearb.com
 - **Direct Engineering Inquiries:** hello@wtfearb.tech
 - **Client Support & Assistance:** contactsupport@wtfearb.tech
 - **GitHub:** https://github.com/wtfearb · https://github.com/wtfear

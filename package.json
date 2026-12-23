@@ -2,7 +2,7 @@
   "name": "wtfear-monorepo",
   "version": "3.0.0",
   "private": true,
-  "description": "WTFearB (www.wtfearb.tech) — Product & AI Engineering Studio Monorepo",
+  "description": "WTFearB (www.wtfearb.com) — Product & AI Engineering Studio Monorepo",
   "packageManager": "pnpm@9.15.0",
   "scripts": {
     "dev": "turbo run dev",

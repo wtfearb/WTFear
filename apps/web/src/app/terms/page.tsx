@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Service',
   description:
-    'The terms for using www.wtfearb.tech. Project work is covered by a separate written agreement.',
+    'The terms for using www.wtfearb.com. Project work is covered by a separate written agreement.',
   path: '/terms',
   ogSlug: 'home',
 });

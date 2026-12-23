@@ -12,11 +12,11 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: 'www.wtfearb.tech',
+        hostname: 'www.wtfearb.com',
       },
       {
         protocol: 'https',
-        hostname: 'wtfearb.tech',
+        hostname: 'wtfearb.com',
       },
     ],
   },
@@ -31,17 +31,14 @@ const nextConfig: NextConfig = {
       { source: '/playbooks', destination: '/insights', permanent: true },
       { source: '/playbooks/:slug', destination: '/insights/:slug', permanent: true },
       { source: '/audit', destination: '/contact', permanent: true },
-      {
+      // The site moved from wtfearb.tech to wtfearb.com (2026-12-23). Every old address,
+      // with or without www, goes permanently to the same path on www.wtfearb.com.
+      ...['wtfearb.tech', 'www.wtfearb.tech', 'wtfearb.com'].map((host) => ({
         source: '/:path*',
-        has: [
-          {
-            type: 'host',
-            value: 'wtfearb.tech',
-          },
-        ],
-        destination: 'https://www.wtfearb.tech/:path*',
+        has: [{ type: 'host' as const, value: host }],
+        destination: 'https://www.wtfearb.com/:path*',
         permanent: true,
-      },
+      })),
     ];
   },
   async headers() {

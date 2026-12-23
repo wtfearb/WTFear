@@ -26,7 +26,7 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>WTFearB</span>
-        <span style={{ color: '#52525B', fontSize: 24 }}>www.wtfearb.tech</span>
+        <span style={{ color: '#52525B', fontSize: 24 }}>www.wtfearb.com</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ width: 72, height: 8, backgroundColor: '#DC381F', marginBottom: 32 }} />

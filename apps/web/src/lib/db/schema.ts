@@ -1,5 +1,5 @@
 /**
- * @file Drizzle ORM Schema Definitions for www.wtfearb.tech
+ * @file Drizzle ORM Schema Definitions for www.wtfearb.com
  * @description PostgreSQL tables for visitor sessions, activity events, audit leads, portfolio projects, and pricing configs.
  */
 
