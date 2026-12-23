@@ -143,7 +143,7 @@ export default function AboutPage(): React.ReactElement {
           </section>
         ) : null}
 
-        <section className="band white" aria-labelledby="facts-title">
+        <section className={FOUNDER.name ? 'band white' : 'band'} aria-labelledby="facts-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -200,7 +200,7 @@ export default function AboutPage(): React.ReactElement {
           </div>
         </section>
 
-        <section className="band" aria-labelledby="count-title">
+        <section className={FOUNDER.name ? 'band' : 'band white'} aria-labelledby="count-title">
           <div className="wrap">
             <div className="sec-head">
               <div>

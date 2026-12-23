@@ -3,7 +3,7 @@
    Built from design/mockups-v2. Plain CSS in the components layer, so Tailwind utilities still win. */
 
 :root {
-  --canvas: #f9f9fb;
+  --canvas: #ffffff;
   --white: #ffffff;
   --subtle: #f1f2f6;
   --ink: #0a0a0c;
@@ -13,6 +13,7 @@
   --line-strong: #c5c6d0;
   --accent: #c83e1b; /* the old site's vermilion: 4.9:1 on white, safe for small text */
   --accent-press: #a63113;
+  --accent-on-dark: #f0714f; /* 6:1 on --dark, for small accent text on dark bands */
   --dark: #0c0d10;
   --dark-2: #14161b;
   --dark-line: #262932;
@@ -343,9 +344,10 @@
   }
 
   /* ---------- sections ---------- */
+  /* Sections separate by tone, not by lines: white, then a cool tint, with one dark band. */
   .band {
     padding: var(--section) 0;
-    border-bottom: 1px solid var(--line);
+    background: var(--subtle);
   }
   .band.white {
     background: var(--white);
@@ -407,7 +409,7 @@
   /* ---------- hero ---------- */
   .hero {
     padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px);
-    border-bottom: 1px solid var(--line);
+    background: var(--white);
   }
   .hero .wrap {
     display: grid;
@@ -835,6 +837,33 @@
     font-size: 14.5px;
     color: var(--ink-2);
   }
+  .band.dark .stages::before {
+    border-top-color: var(--dark-line);
+  }
+  .band.dark .stage-icon {
+    border-color: transparent;
+  }
+  .band.dark .stage.new .stage-icon {
+    border-color: var(--accent-on-dark);
+  }
+  .band.dark .stage h3 b,
+  .band.dark .stage .new-tag {
+    color: var(--accent-on-dark);
+    border-color: var(--accent-on-dark);
+  }
+  .band.dark .stage p {
+    color: var(--dark-muted);
+  }
+  .band.dark .gets {
+    background: var(--dark-2);
+    border-color: var(--dark-line);
+  }
+  .band.dark .gets li {
+    border-color: var(--dark-line);
+  }
+  .band.dark .gets span {
+    color: var(--dark-muted);
+  }
   .stage .new-tag {
     display: inline-block;
     margin-top: 10px;
@@ -862,9 +891,7 @@
     display: flex;
     gap: 8px;
     align-items: center;
-    font: 700 12px / 1.4 var(--mono);
-    letter-spacing: .04em;
-    text-transform: uppercase;
+    font: 600 14px / 1.4 var(--sans);
   }
   .gets b::before {
     content: "";
@@ -1144,7 +1171,13 @@
   /* ---------- inner pages ---------- */
   .page-head {
     padding: clamp(40px, 6vw, 72px) 0 clamp(40px, 5vw, 56px);
-    border-bottom: 1px solid var(--line);
+    background: var(--subtle);
+  }
+  /* Two tinted sections never sit together: the second one turns white. */
+  [class*="color-mist"] + .final,
+  .page-head + .band:not(.white):not(.dark),
+  .band:not(.white):not(.dark) + .band:not(.white):not(.dark) {
+    background: var(--white);
   }
   .page-head .badge {
     margin-bottom: 20px;
@@ -2671,9 +2704,8 @@
    them the first time each row is seen. No cards, no drawings. */
 .prows {
   list-style: none;
-  margin: 40px 0 0;
+  margin: 24px 0 0;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
 .prow {
   display: grid;
@@ -3104,18 +3136,23 @@
 }
 
 /* Services: a list of six rows, name on the left, what it is on the right. */
+/* Services as tiles: white on a tinted band, tinted on a white one. No rules between them. */
 .cap-list {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
 }
 .cap-row {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   gap: 16px 48px;
-  padding: 28px 0;
-  border-bottom: 1px solid var(--line);
+  padding: clamp(20px, 2.4vw, 32px);
+  background: var(--white);
+}
+.band.white .cap-row {
+  background: var(--subtle);
 }
 .cap-name .label {
   display: block;
@@ -3148,9 +3185,8 @@
 /* Desktop: six services in two columns, each name above what it is. */
 @media (min-width: 901px) {
   .cap-list {
-    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 48px;
+    gap: 16px;
   }
   .cap-row {
     grid-template-columns: minmax(0, 1fr);
@@ -3163,7 +3199,6 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid var(--line);
 }
 .engage-rows li {
   display: grid;
@@ -3199,7 +3234,7 @@
   .cap-row {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
-    padding: 22px 0;
+    padding: 20px;
   }
   .engage-rows li {
     grid-template-columns: minmax(0, 1fr);

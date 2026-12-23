@@ -86,7 +86,7 @@ export default async function ServiceDetailPage({
 
       <main id="main-content" className="flex-1">
         <article>
-          <header className="pt-10 md:pt-16">
+          <header className="bg-[var(--color-mist)] pt-10 pb-10 md:pt-16 md:pb-14">
             <div className="wrap">
               <nav aria-label="Breadcrumb" className="mb-10 text-[0.9375rem]">
                 <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[var(--color-body)]">
@@ -200,9 +200,11 @@ export default async function ServiceDetailPage({
             </section>
           ) : null}
 
-          <div className="border-t border-[var(--color-rule)]">
-            <Faq items={page.faq} heading={`Questions about ${sentenceCaseName(page.name)}`} />
-          </div>
+          <Faq
+            items={page.faq}
+            heading={`Questions about ${sentenceCaseName(page.name)}`}
+            white={false}
+          />
 
           <nav aria-label="Other services" className="pb-20">
             <div className="wrap">

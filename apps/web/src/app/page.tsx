@@ -66,7 +66,7 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         {/* 2. The turn */}
-        <section className="band white" aria-labelledby="turn-title">
+        <section className="band" aria-labelledby="turn-title">
           <div className="wrap turn">
             <div>
               <FearName />
@@ -100,7 +100,7 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         {/* 3. The proof: client work first, then our own products */}
-        <section className="band" aria-labelledby="work-title">
+        <section className="band white" aria-labelledby="work-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -215,7 +215,7 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         {/* 4. The problems */}
-        <section className="band white" aria-labelledby="problems-title">
+        <section className="band" aria-labelledby="problems-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -230,7 +230,7 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         {/* 5. What we can build */}
-        <section className="band" aria-labelledby="cap-title">
+        <section className="band white" aria-labelledby="cap-title">
           <div className="wrap">
             <div className="sec-head">
               <div>
@@ -274,7 +274,7 @@ export default function HomePage(): React.ReactElement {
 
         {/* 6. How a project runs */}
         <section
-          className="band white"
+          className="band dark"
           id="how-we-work"
           aria-labelledby="process-title"
           style={{ scrollMarginTop: 72 }}

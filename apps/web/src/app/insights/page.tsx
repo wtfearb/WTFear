@@ -39,7 +39,7 @@ export default function InsightsIndexPage(): React.ReactElement {
       <Header />
 
       <main id="main-content" className="flex-1">
-        <header className="pt-10 md:pt-16">
+        <header className="bg-[var(--color-mist)] pt-10 pb-10 md:pt-16 md:pb-14">
           <div className="wrap">
             <h1 className="display-xl m-0 max-w-[14ch]">Insights.</h1>
             <p className="lede m-0 mt-6 max-w-[52ch]">

@@ -80,7 +80,7 @@ export default async function CompareDetailPage({
 
       <main id="main-content" className="flex-1">
         <article>
-          <header className="pt-10 md:pt-16">
+          <header className="bg-[var(--color-mist)] pt-10 pb-10 md:pt-16 md:pb-14">
             <div className="wrap">
               <nav aria-label="Breadcrumb" className="mb-10 text-[0.9375rem]">
                 <ol className="m-0 flex list-none flex-wrap gap-2 p-0 text-[var(--color-body)]">
