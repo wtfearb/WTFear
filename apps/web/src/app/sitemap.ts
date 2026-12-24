@@ -66,7 +66,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePageRoutes: MetadataRoute.Sitemap = SERVICE_PAGES.map((s) => ({
     url: `${baseUrl}/services/${s.slug}`,
-    lastModified: new Date('2026-12-21T00:00:00.000Z'),
+    lastModified: new Date(`${s.updated}T00:00:00.000Z`),
     changeFrequency: 'monthly',
     priority: 0.95,
   }));

@@ -171,9 +171,9 @@ const INSTAAUTO: WorkProject = {
   status: 'Live for a client',
   headline: 'Instagram comments that turn into conversations and sales, within seconds.',
   purpose:
-    'Instagram automation for company pages, built straight on Instagram\u2019s official API with no third-party tool in between.',
+    'Instagram automation for company pages, built straight on Instagram\u2019s official API with no third-party automation tool in between.',
   metaDescription:
-    'INSTAAUTO turns Instagram comments into DMs and sales, built on Instagram\u2019s official API with no third-party tool, set up privately for each business.',
+    'INSTAAUTO turns Instagram comments into DMs and sales, built on Instagram\u2019s official API with no third-party automation tool, set up privately for each business.',
   whatIf:
     'What if every person who comments \u201cLINK\u201d under a reel got the link in their DMs within seconds, and could buy right there, without anyone typing a single reply?',
   problem:

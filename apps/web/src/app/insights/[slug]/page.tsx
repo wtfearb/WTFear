@@ -65,6 +65,8 @@ export default async function InsightPage({
     keywords: playbook.keywords,
     datePublished: playbook.updated,
     dateModified: playbook.updated,
+    section: { name: 'Insights', path: '/insights' },
+    breadcrumbName: playbook.shortTitle,
   });
   const others = PLAYBOOKS_LIST.filter((p) => p.slug !== playbook.slug);
 

@@ -117,8 +117,7 @@ export interface ProblemTile {
 
 export const PROBLEMS = {
   heading: 'From frustrating problems to structured solutions.',
-  intro:
-    'Six problems owners bring us, in their own words. Find yours, and see what we build for it.',
+  intro: 'Six common problems, in plain words. Find yours, and see what we build for it.',
   tiles: [
     {
       title: 'Digital visibility',

@@ -17,6 +17,7 @@ const COMPANY_LINKS: readonly { readonly label: string; readonly href: string }[
   { label: 'How we work', href: '/#how-we-work' },
   { label: 'About', href: '/about' },
   { label: 'Insights', href: '/insights' },
+  { label: 'Engineering Blueprints', href: '/blueprints' },
   { label: 'Contact', href: '/contact' },
 ];
 

@@ -1,6 +1,7 @@
 import { SITE_URL } from '@/lib/site-config';
 
-// Written by hand rather than with Next's robots.ts, which can't emit Content-Signal.
+// Plain robots.txt. Keep to standard directives: Lighthouse's robots.txt audit fails on
+// unknown ones (such as a content-use signal line), and CI gates on that score.
 const USER_AGENTS = [
   '*',
   'bingbot',
@@ -41,15 +42,11 @@ const ALLOW = [
 
 const DISALLOW = ['/admin', '/about/admin', '/api/admin', '/internal/'];
 
-// Search engines and AI answers may use the site; training is declined.
-const CONTENT_SIGNAL = 'search=yes, ai-input=yes, ai-train=no';
-
 export const dynamic = 'force-static';
 
 export function GET(): Response {
   const lines = [
     ...USER_AGENTS.map((agent) => `User-Agent: ${agent}`),
-    `Content-Signal: ${CONTENT_SIGNAL}`,
     ...ALLOW.map((path) => `Allow: ${path}`),
     ...DISALLOW.map((path) => `Disallow: ${path}`),
     '',

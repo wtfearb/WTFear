@@ -473,6 +473,7 @@ lexical AS (
   SELECT id, ROW_NUMBER() OVER (ORDER BY paradedb.score(id) DESC) AS r
   FROM knowledge_chunks
   WHERE knowledge_chunks @@@ $2
+    AND tenant_id = current_setting('app.tenant_id')::uuid
   LIMIT 40
 )
 SELECT COALESCE(s.id, l.id) AS chunk_id,

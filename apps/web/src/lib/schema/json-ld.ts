@@ -55,7 +55,7 @@ const AREA_SERVED = [
 export function organizationNode(): Record<string, unknown> {
   const baseUrl = SITE_URL;
   return {
-    '@type': ['Organization', 'ProfessionalService'],
+    '@type': 'Organization',
     '@id': `${baseUrl}/#organization`,
     name: BRAND_NAME,
     alternateName: BRAND_ALTERNATE_NAMES,
@@ -265,12 +265,15 @@ export function generateServicesJsonLd(): Record<string, unknown> {
         '@id': `${baseUrl}/services#list`,
         name: 'WTFearB services',
         itemListElement: services.map(({ group, svc }, i) => ({
-          '@type': 'Service',
+          '@type': 'ListItem',
           position: i + 1,
-          name: svc.name,
-          url: svc.page ? `${baseUrl}${svc.page}` : `${baseUrl}/services#${group.id}`,
-          description: svc.whatYouGet,
-          provider: { '@id': `${baseUrl}/#organization` },
+          item: {
+            '@type': 'Service',
+            name: svc.name,
+            url: svc.page ? `${baseUrl}${svc.page}` : `${baseUrl}/services#${group.id}`,
+            description: svc.whatYouGet,
+            provider: { '@id': `${baseUrl}/#organization` },
+          },
         })),
       },
     ],
@@ -353,6 +356,10 @@ export interface TechArticleJsonLdInput {
   readonly dateModified?: string;
   readonly proficiencyLevel?: string;
   readonly keywords?: readonly string[];
+  /** Section the article sits in, as its visible breadcrumb shows it. */
+  readonly section?: { readonly name: string; readonly path: string };
+  /** Label of the article in its visible breadcrumb. */
+  readonly breadcrumbName?: string;
 }
 
 export function generateTechArticleJsonLd(input: TechArticleJsonLdInput): Record<string, unknown> {
@@ -370,6 +377,28 @@ export function generateTechArticleJsonLd(input: TechArticleJsonLdInput): Record
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': articleUrl,
+      ...(input.section
+        ? {
+            breadcrumb: {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: `${baseUrl}/` },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: input.section.name,
+                  item: `${baseUrl}${input.section.path}`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: input.breadcrumbName ?? input.headline,
+                  item: articleUrl,
+                },
+              ],
+            },
+          }
+        : {}),
     },
     image: `${baseUrl}/WTFB-light-512x512.png`,
     datePublished: input.datePublished ?? '2026-03-01',

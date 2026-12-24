@@ -42,7 +42,7 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
       {
         stepIndex: '01',
         title: 'Ingress Validation & Guardrails',
-        specification: 'Strict Pydantic v2 schemas reject adversarial prompt injection and validate customer tenant signatures before LLM invocation.',
+        specification: 'Strict Pydantic v2 schemas reject malformed input and check customer tenant signatures before the model is called.',
         latencyTarget: '< 25ms',
       },
       {
@@ -79,13 +79,13 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
       {
         stepIndex: '02',
         title: 'Server-Rendered Multi-Tenant Data Layer',
-        specification: 'PostgreSQL 16 RLS policies isolate organization records with zero ORM overhead; React Server Components stream UI chunks with fast SSR rendering.',
+        specification: 'PostgreSQL 16 RLS policies isolate organization records at the database layer; React Server Components stream UI chunks with fast SSR rendering.',
         latencyTarget: '< 200ms SSR TTFB',
       },
       {
         stepIndex: '03',
         title: 'Zero-JS Semantic Tables & Accessible Drawers',
-        specification: 'All pricing, contracts, and telemetry tables render SSR semantic HTML with keyboard-trapped modal dialogs conforming to WCAG 2.2 AAA.',
+        specification: 'All pricing, contracts, and telemetry tables render SSR semantic HTML with keyboard-trapped modal dialogs, built toward WCAG 2.2 AA.',
         latencyTarget: '< 50ms',
       },
     ],

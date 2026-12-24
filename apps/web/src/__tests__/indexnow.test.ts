@@ -35,6 +35,6 @@ describe('IndexNow and AI crawlers', () => {
     ]) {
       expect(robots).toContain(`'${bot}'`);
     }
-    expect(robots).toContain('search=yes, ai-input=yes');
+    expect(robots).not.toContain('Content-Signal');
   });
 });

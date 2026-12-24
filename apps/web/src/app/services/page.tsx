@@ -16,7 +16,7 @@ import Link from 'next/link';
 import type React from 'react';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Services: AI automation, apps, websites and support',
+  title: 'Services: AI automation, apps, websites, support',
   description:
     'Websites, apps, MVPs, management systems, AI automation, search and AI visibility, and support after launch, from WTFearB in Hyderabad.',
   path: '/services',

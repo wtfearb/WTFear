@@ -105,7 +105,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
     domain: 'ai-agents',
-    goodFitHeading: 'Tasks we have built agents for',
+    goodFitHeading: 'Tasks our own products handle',
     goodFit: [
       'Customer support on WhatsApp and chat, with the agent drafting the first reply and a person taking over when needed.',
       'Answering questions from contracts, policies and other long documents, with the source page shown.',
@@ -211,7 +211,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         question: 'Can you automate Instagram comments and DMs?',
         answer:
-          'Yes. Our own product, INSTAAUTO, sends a link by DM to everyone who comments a keyword under a reel. It runs on Instagram\u2019s official API with no third-party tool, and we set up a private copy for each business.',
+          'Yes. Our own product, INSTAAUTO, sends a link by DM to everyone who comments a keyword under a reel. It runs on Instagram\u2019s official API with no third-party automation tool, and we set up a private copy for each business.',
       },
       COST_FAQ,
       TIMELINE_FAQ,

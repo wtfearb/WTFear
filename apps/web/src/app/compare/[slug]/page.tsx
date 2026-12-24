@@ -66,6 +66,8 @@ export default async function CompareDetailPage({
     datePublished: comp.updated,
     dateModified: comp.updated,
     proficiencyLevel: 'Beginner',
+    section: { name: 'Comparisons', path: '/compare' },
+    breadcrumbName: comp.shortTitle,
   });
   const others = COMPARISON_LIST.filter((c) => c.slug !== comp.slug);
 
