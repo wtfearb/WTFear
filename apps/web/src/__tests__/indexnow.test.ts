@@ -23,7 +23,7 @@ describe('IndexNow and AI crawlers', () => {
   });
 
   it('lets the AI search and answer crawlers in', () => {
-    const robots = readFileSync(path.join(root, 'src', 'app', 'robots.ts'), 'utf8');
+    const robots = readFileSync(path.join(root, 'src', 'app', 'robots.txt', 'route.ts'), 'utf8');
     for (const bot of [
       'bingbot',
       'Perplexity-User',
@@ -35,5 +35,6 @@ describe('IndexNow and AI crawlers', () => {
     ]) {
       expect(robots).toContain(`'${bot}'`);
     }
+    expect(robots).toContain('search=yes, ai-input=yes');
   });
 });
