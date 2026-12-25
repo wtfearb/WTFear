@@ -41,6 +41,9 @@ jobs:
           NEXT_PUBLIC_SITE_URL: http://localhost:3000
         run: pnpm --filter web build
 
+      - name: Own-Code Script Budget (35 KB gzipped per page)
+        run: pnpm --filter web budget:script
+
       - name: Run Lighthouse CI Assertions
         env:
           NEXT_TELEMETRY_DISABLED: 1
@@ -78,6 +81,7 @@ jobs:
               "assert": {
                 "assertions": {
                   "categories:seo": ["error", { "minScore": 0.95 }],
+                  "resource-summary:script:size": ["error", { "maxNumericValue": 168960 }],
                   "categories:performance": ["warn", { "minScore": 0.90 }],
                   "categories:best-practices": ["warn", { "minScore": 0.90 }]
                 }

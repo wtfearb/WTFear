@@ -21,7 +21,7 @@
         "largest-contentful-paint": ["error", { "maxNumericValue": 1200 }],
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.0 }],
         "total-blocking-time": ["error", { "maxNumericValue": 50 }],
-        "resource-summary:script:size": ["error", { "maxNumericValue": 87040 }]
+        "resource-summary:script:size": ["error", { "maxNumericValue": 168960 }]
       }
     }
   }

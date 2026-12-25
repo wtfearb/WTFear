@@ -18,7 +18,7 @@ Where this file and those two differ, this file is newer. Section 9 lists what c
 3. **Going live is falcon's step.** Work on a new branch and open a pull request. Merging to `main` deploys to production on Vercel, so never merge, push to `main` or promote a deployment yourself.
 4. **The repo is public.** Never commit secrets, `.env*` files, API keys, account or project ids, personal emails or phone numbers other than the public business contacts already in `lib/site-config.ts`, or prices falcon hasn't published.
 5. **Brand facts come from one place.** `apps/web/src/lib/brand.ts` (name, meaning, summary, services, contact) and `apps/web/src/lib/site-config.ts` (URLs, emails, WhatsApp, booking link). Don't hard-code these in components, schema or `llms.txt`.
-6. **Keep the speed budgets.** `lighthouserc.json` is strict (performance 0.98, accessibility 1.0, LCP under 1.2 s, CLS 0, script under 85 KB) and CI enforces it on every PR. Prefer server components and small client islands.
+6. **Keep the speed budgets.** `lighthouserc.json` is strict (performance 0.98, accessibility 1.0, LCP under 1.2 s, CLS 0, total script under 165 KB) and CI enforces it on every PR. React and Next.js alone are about 99 KB, so the real limit is on our own code: at most 35 KB gzipped per public page, checked after every build by `pnpm --filter web budget:script` (falcon, 2026-12-25). Prefer server components and small client islands.
 7. **Ask instead of guessing** on anything in section 8 (open questions).
 
 ## 2. The business and the brand
