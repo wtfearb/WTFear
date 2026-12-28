@@ -56,6 +56,17 @@ describe('POST /api/audit validation & booking contract', () => {
     vi.clearAllMocks();
   });
 
+  it('refuses a form sent from another website', async () => {
+    const res = await POST(
+      makeAuditRequest(
+        { email: 'visitor@example.com', domains: ['support'] },
+        { 'sec-fetch-site': 'cross-site' }
+      )
+    );
+    expect(res.status).toBe(403);
+    expect(sendAuditEmailsMock).not.toHaveBeenCalled();
+  });
+
   it('stores popup domains and never returns a lead score or tier to the browser', async () => {
     const res = await POST(
       makeAuditRequest({

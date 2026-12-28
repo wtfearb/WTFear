@@ -5,39 +5,31 @@ export interface FaqItem {
   readonly answer: string;
 }
 
-/** FAQ list on native <details>: no script, keyboard friendly. */
+/** Questions on native <details>: the heading stays in view, no script, keyboard friendly. */
 export function Faq({
   items,
-  heading = 'Questions business owners ask.',
-  note = 'Straight answers. If yours isn\u2019t here, ask it on WhatsApp.',
-  white = true,
+  label = 'Questions',
 }: {
   items: readonly FaqItem[];
-  heading?: string;
-  note?: string;
-  white?: boolean;
+  label?: string;
 }): React.ReactElement {
   return (
-    <section aria-labelledby="faq-heading" className={`band${white ? ' white' : ''}`}>
-      <div className="wrap">
-        <div className="sec-head">
-          <div>
-            <h2 id="faq-heading" className="h2">
-              {heading}
-            </h2>
-          </div>
-          <p className="side-note">{note}</p>
-        </div>
-        <div className="faq">
-          {items.map((item) => (
-            <details key={item.question}>
-              <summary>
-                <h3 style={{ font: 'inherit' }}>{item.question}</h3>
-              </summary>
-              <p className="a">{item.answer}</p>
-            </details>
-          ))}
-        </div>
+    <section className="lv-sec lv-in lv-ask" aria-labelledby="faq-heading">
+      <div>
+        <p className="lv-label">{label}</p>
+        <h2 id="faq-heading" className="lv-md">
+          Frequently asked <em>questions</em>
+        </h2>
+      </div>
+      <div className="lv-faq">
+        {items.map((q, i) => (
+          <details key={q.question} name="faq" open={i === 0}>
+            <summary>
+              <h3>{q.question}</h3>
+            </summary>
+            <p>{q.answer}</p>
+          </details>
+        ))}
       </div>
     </section>
   );

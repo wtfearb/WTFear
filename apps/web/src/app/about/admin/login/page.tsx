@@ -1,6 +1,6 @@
-import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { Suspense } from 'react';
 import { AdminLoginForm } from './AdminLoginForm';
 
 export const metadata: Metadata = {
@@ -36,12 +36,17 @@ export default function AboutAdminLoginPage(): React.ReactElement {
             Authenticate Session
           </h1>
           <p className="mt-2 text-xs font-mono text-[#9B9EAD] leading-relaxed">
-            Enter the studio master secret to access live visitor telemetry, audit leads CRM, project CMS, and calculator pricing controllers.
+            Enter the studio master secret to access live visitor telemetry, audit leads CRM,
+            project CMS, and calculator pricing controllers.
           </p>
         </div>
 
         <div className="mt-6">
-          <Suspense fallback={<div className="font-mono text-xs text-[#717482]">Loading login portal...</div>}>
+          <Suspense
+            fallback={
+              <div className="font-mono text-xs text-[#717482]">Loading login portal...</div>
+            }
+          >
             <AdminLoginForm />
           </Suspense>
         </div>

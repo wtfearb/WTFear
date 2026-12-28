@@ -9,14 +9,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
   const lastModified = new Date('2026-11-28T00:00:00.000Z');
   const redesigned = new Date('2026-12-22T00:00:00.000Z');
+  const rebuilt = new Date('2026-12-28T00:00:00.000Z');
 
   const coreRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: redesigned, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/`, lastModified: rebuilt, changeFrequency: 'weekly', priority: 1.0 },
     {
       url: `${baseUrl}/services`,
       lastModified: redesigned,
       changeFrequency: 'weekly',
       priority: 0.95,
+    },
+    {
+      url: `${baseUrl}/process`,
+      lastModified: rebuilt,
+      changeFrequency: 'monthly',
+      priority: 0.9,
     },
     {
       url: `${baseUrl}/blueprints`,

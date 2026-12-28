@@ -1,114 +1,131 @@
-import { BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
-import { HERO } from '@/lib/content/home';
-import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
+import { Lines } from '@/components/live/Lines';
+import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
+import { TRACKS } from '@/lib/content/home';
 import {
+  BOOKING_URL,
   LINKEDIN_URL,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
   WHATSAPP_NUMBER_DISPLAY,
+  WHATSAPP_NUMBER_E164,
   WHATSAPP_URL,
   X_URL,
 } from '@/lib/site-config';
 import Link from 'next/link';
 import type React from 'react';
+import { PhoneIcon, WhatsAppIcon } from '../icons/ContactIcons';
+import { Wordmark } from './Header';
+import { LOGO_BOX, LOGO_PARTS } from './Logo';
 
-const COMPANY_LINKS: readonly { readonly label: string; readonly href: string }[] = [
-  { label: 'Work', href: '/work' },
-  { label: 'How we work', href: '/#how-we-work' },
-  { label: 'About', href: '/about' },
-  { label: 'Insights', href: '/insights' },
-  { label: 'Engineering Blueprints', href: '/blueprints' },
-  { label: 'Contact', href: '/contact' },
+const PAGES: readonly (readonly [string, string])[] = [
+  ['Home', '/'],
+  ['Work', '/work'],
+  ['Solutions', '/services'],
+  ['Process', '/process'],
+  ['Blueprints', '/blueprints'],
+  ['Insights', '/insights'],
+  ['About', '/about'],
+  ['Contact', '/contact'],
 ];
 
-const LEGAL_LINKS: readonly { readonly label: string; readonly href: string }[] = [
-  { label: 'Privacy Policy', href: '/privacy' },
-  { label: 'Terms of Service', href: '/terms' },
-  { label: 'Cookie Policy', href: '/cookies' },
-  { label: 'Sitemap', href: '/sitemap.xml' },
-];
-
-/** Organised footer (REQUIREMENTS section 7), in the pre-redesign site's dark style. Server component. */
+/** The last dark sheet: one big line, every link, and the name at full width. */
 export function Footer(): React.ReactElement {
-  const year = new Date().getFullYear();
   return (
-    <footer className="site-footer">
-      <div className="wrap">
-        <div className="foot-grid">
-          <div>
-            <img
-              src="/brand/wtfearb-wordmark-dark.svg"
-              alt={BRAND_NAME}
-              width={145}
-              height={28}
-              loading="lazy"
-              style={{ height: 28, width: 'auto' }}
-            />
+    <>
+      <footer className="foot lv-dark">
+        <div className="lv-in">
+          <div className="lv-last">
+            <div>
+              <p className="lv-label">
+                <i className="lv-live" /> Free 30-minute diagnosis
+              </p>
+              <Lines as="p" lines={['Make your', '*what if* happen']} />
+            </div>
+            <a className="lv-round" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
+              <span aria-hidden="true">↗</span>
+              Start a 30{'\u2011'}min chat
+            </a>
+          </div>
+          <div className="foot-in">
+            <div className="foot-brand">
+              <Wordmark />
+              <p>
+                {BRAND_FULL_NAME}. {BRAND_TAGLINE} <span>{BRAND_LOCATION}</span>.
+              </p>
+            </div>
+            <nav aria-label="Pages">
+              <h2>Pages</h2>
+              {PAGES.map(([label, href]) => (
+                <Link key={href} href={href}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Solutions">
+              <h2>Solutions</h2>
+              {TRACKS.map((t) => (
+                <Link key={t.href} href={t.href}>
+                  {t.name}
+                </Link>
+              ))}
+            </nav>
+            <nav aria-label="Social">
+              <h2>Social</h2>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+                LinkedIn
+              </a>
+              <a href={X_URL} target="_blank" rel="noopener noreferrer">
+                X
+              </a>
+              <a href="https://github.com/wtfearb" target="_blank" rel="noopener noreferrer">
+                GitHub
+              </a>
+            </nav>
+            <div className="foot-contact">
+              <h2>Contact</h2>
+              <a href={`mailto:${STUDIO_EMAIL}`}>
+                <small>New projects</small>
+                {STUDIO_EMAIL}
+              </a>
+              <a href={`mailto:${SUPPORT_EMAIL}`}>
+                <small>Client support</small>
+                {SUPPORT_EMAIL}
+              </a>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <small>WhatsApp</small>
+                {WHATSAPP_NUMBER_DISPLAY}
+              </a>
+            </div>
+          </div>
+          <div className="foot-base">
             <p>
-              <b style={{ color: 'var(--dark-fg)' }}>{BRAND_TAGLINE}</b> {HERO.agenda}
+              © {new Date().getFullYear()} {BRAND_NAME}
             </p>
-            <p>{BRAND_LOCATION}.</p>
-          </div>
-          <nav aria-label="Services">
-            <h2>Services</h2>
-            <ul>
-              {SERVICE_GROUPS.map((g) => (
-                <li key={g.id}>
-                  <Link href={`/services#${g.id}`}>{g.name}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <nav aria-label="Company">
-            <h2>Company</h2>
-            <ul>
-              {COMPANY_LINKS.map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href}>{l.label}</Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-          <div>
-            <h2>Contact</h2>
-            <ul>
-              <li>
-                <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
-              </li>
-              <li>
-                <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
-              </li>
-              <li>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                  WhatsApp {WHATSAPP_NUMBER_DISPLAY}
-                </a>
-              </li>
-              <li>
-                <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                  LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={X_URL} target="_blank" rel="noopener noreferrer">
-                  X
-                </a>
-              </li>
-            </ul>
+            <nav aria-label="Legal">
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+              <Link href="/cookies">Cookies</Link>
+              <a href="#main-content">Back to top ↑</a>
+            </nav>
           </div>
         </div>
-        <div className="foot-base">
-          <p>
-            &copy; {year} {BRAND_NAME}. Hyderabad, India.
-          </p>
-          <nav aria-label="Legal">
-            {LEGAL_LINKS.map((l) => (
-              <Link key={l.href} href={l.href}>
-                {l.label}
-              </Link>
-            ))}
-          </nav>
-        </div>
-      </div>
-    </footer>
+        <svg className="lv-name" viewBox={LOGO_BOX} aria-hidden="true" data-rise="">
+          {LOGO_PARTS.map((href, i) => (
+            <use key={href} href={href} style={{ '--i': i } as React.CSSProperties} />
+          ))}
+        </svg>
+      </footer>
+      <aside className="lv-dock" aria-label="Quick contact">
+        <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
+          <WhatsAppIcon />
+        </a>
+        <a href={`tel:${WHATSAPP_NUMBER_E164}`} aria-label="Call us">
+          <PhoneIcon />
+        </a>
+        <a href="#start">
+          Discuss your what if <span aria-hidden="true">↗</span>
+        </a>
+      </aside>
+    </>
   );
 }

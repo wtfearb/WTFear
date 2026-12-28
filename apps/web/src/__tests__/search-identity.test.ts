@@ -14,7 +14,7 @@ describe('one name and one location, so Google can recognise the business', () =
   });
 
   it('says where WTFearB is based', () => {
-    expect(BRAND_LOCATION).toBe('Based in Hyderabad, working with businesses anywhere');
+    expect(BRAND_LOCATION).toBe('Based in Hyderabad, working with businesses everywhere');
   });
 
   for (const path of [

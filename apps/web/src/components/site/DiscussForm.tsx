@@ -179,7 +179,7 @@ export function DiscussForm({
                 type="button"
                 aria-pressed={on}
                 onClick={() => toggle(d.id)}
-                className={`ring-brand min-h-[44px] border px-4 text-[0.9375rem] font-semibold transition-colors ${
+                className={`ring-brand min-h-[44px] rounded-full border px-4 text-[0.9375rem] font-semibold transition-colors ${
                   on
                     ? 'border-[var(--color-ink)] bg-[var(--color-ink)] text-[var(--color-paper)]'
                     : 'border-[var(--color-rule-strong)] bg-white text-[var(--color-ink)] hover:border-[var(--color-ink)]'
@@ -208,7 +208,7 @@ export function DiscussForm({
             setEmail(e.target.value);
             setError(null);
           }}
-          className="ring-brand min-h-[48px] w-full rounded-[2px] border border-[var(--color-rule-strong)] bg-white px-4 text-[1.0625rem] focus:border-[var(--color-ink)]"
+          className="ring-brand min-h-[48px] w-full rounded-2xl border border-[var(--color-rule-strong)] bg-white px-4 text-[1.0625rem] focus:border-[var(--color-ink)]"
           placeholder="name@company.com"
         />
       </div>
@@ -224,7 +224,7 @@ export function DiscussForm({
           maxLength={DISCUSS_NOTE_MAX}
           value={note}
           onChange={(e) => setNote(e.target.value)}
-          className="ring-brand w-full resize-y rounded-[2px] border border-[var(--color-rule-strong)] bg-white px-4 py-3 text-[1.0625rem] focus:border-[var(--color-ink)]"
+          className="ring-brand w-full resize-y rounded-2xl border border-[var(--color-rule-strong)] bg-white px-4 py-3 text-[1.0625rem] focus:border-[var(--color-ink)]"
           placeholder="What if…"
         />
         <span className="text-[0.875rem] text-[var(--color-body)]" aria-live="polite">
@@ -246,7 +246,7 @@ export function DiscussForm({
       {error ? (
         <p
           role="alert"
-          className="m-0 border-l-4 border-[var(--color-vermilion)] bg-white px-4 py-3 font-semibold"
+          className="m-0 rounded-2xl border border-[var(--color-vermilion)] bg-white px-4 py-3 font-semibold"
         >
           {error}
         </p>
@@ -254,7 +254,7 @@ export function DiscussForm({
       {status === 'error' ? (
         <p
           role="alert"
-          className="m-0 border-l-4 border-[var(--color-vermilion)] bg-white px-4 py-3 font-semibold"
+          className="m-0 rounded-2xl border border-[var(--color-vermilion)] bg-white px-4 py-3 font-semibold"
         >
           That didn&rsquo;t go through. Try WhatsApp instead, or write to {STUDIO_EMAIL}.
         </p>

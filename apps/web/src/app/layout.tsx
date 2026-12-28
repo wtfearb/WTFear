@@ -1,7 +1,9 @@
-import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { LogoSprite } from '@/components/layout/Logo';
+import type { Metadata, Viewport } from 'next';
+import { Instrument_Serif, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { TelemetryTracker } from '@/components/TelemetryTracker';
+import { Motion } from '@/components/live/Motion';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { DiscussProvider } from '@/components/site/DiscussProvider';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
@@ -9,23 +11,38 @@ import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/li
 import { Analytics } from '@vercel/analytics/next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 
-// The pre-redesign site's type, which falcon chose to keep (2026-12-22): Inter for
-// headings and body, JetBrains Mono for labels.
-const inter = Inter({
+// The live look (falcon, 2026-12-28): one tight heavy sans, one italic serif, mono for labels.
+const display = Inter_Tight({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-display',
+});
+
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  weight: '400',
+  style: 'italic',
+  display: 'swap',
+  variable: '--font-instrument',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
+  preload: false,
   variable: '--font-jetbrains-mono',
 });
 
-const SITE_TITLE = 'WTFearB: digital and tech services that help businesses grow';
+const SITE_TITLE = 'WTFearB — Custom Software, AI Automation & Tech Partner';
 const SITE_DESCRIPTION =
-  'WTFearB (What The Fear Brains) is a Hyderabad-based business development partner giving businesses anywhere the digital and tech services they need to grow.';
+  'WTFearB (What The Fear Brains) helps businesses solve bottlenecks with websites, custom apps, AI automation, and ongoing tech support. Based in Hyderabad, partnering everywhere.';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#faf8f5',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -55,7 +72,7 @@ export const metadata: Metadata = {
         url: '/api/og?slug=home',
         width: 1200,
         height: 630,
-        alt: 'WTFearB: make your what if work',
+        alt: 'WTFearB: make ‘what if’ work',
       },
     ],
   },
@@ -87,6 +104,11 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
+/** Runs before the first paint: turns the moving styles on, and skips the opening if it was seen. */
+// Marks the page as able to move. If the rest of the script never arrives, everything shows as is.
+const ON =
+  "(function(c){c.add('lv-js');try{sessionStorage.getItem('lv-seen')&&c.add('lv-seen')}catch(e){}setTimeout(function(){c.contains('lv-ready')||c.remove('lv-js')},5000)})(document.documentElement.classList)";
+
 export default function RootLayout({
   children,
 }: {
@@ -95,18 +117,34 @@ export default function RootLayout({
   const jsonLd = generateRootJsonLd();
 
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} overflow-x-clip`}>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${display.variable} ${instrument.variable} ${jetbrainsMono.variable} overflow-x-clip`}
+    >
       <head>
+        <script>{ON}</script>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
       <body className="min-h-screen overflow-x-clip antialiased selection:bg-[var(--color-accent-signal)] selection:text-white">
         <DiscussProvider>
+          <div className="lv-pre" aria-hidden="true">
+            <p>
+              <span>WTFearB ©2026</span>
+              <span>Loading what if</span>
+            </p>
+            <em>Ask.</em>
+            <b>000</b>
+            <i />
+          </div>
           <TelemetryTracker />
           {children}
+          <Motion />
           <ConsentBanner />
         </DiscussProvider>
         <Analytics />
         <SpeedInsights />
+        <LogoSprite />
       </body>
     </html>
   );

@@ -1,7 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
 import { useSearchParams } from 'next/navigation';
+import type React from 'react';
+import { useState } from 'react';
 
 export function AdminLoginForm(): React.ReactElement {
   const searchParams = useSearchParams();
@@ -67,7 +68,7 @@ export function AdminLoginForm(): React.ReactElement {
           <button
             type="button"
             onClick={() => setShowPassword(!showPassword)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#717482] hover:text-white cursor-pointer"
+            className="absolute right-0 top-1/2 -translate-y-1/2 px-3.5 py-3 text-xs font-mono text-[#717482] hover:text-white cursor-pointer"
           >
             {showPassword ? 'Hide' : 'Show'}
           </button>

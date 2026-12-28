@@ -1,14 +1,12 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { Lines } from '@/components/live/Lines';
+import { PageHead, Stages, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
-import { Illus } from '@/components/site/Illus';
-import { ProcessStages } from '@/components/site/ProcessStages';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
-import { PROCESS } from '@/lib/content/home';
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
-import type { IllusKey } from '@/lib/illus';
 import { generateFaqJsonLd, generateServicesJsonLd } from '@/lib/schema/json-ld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
@@ -46,14 +44,6 @@ const SERVICES_FAQ = [
   },
 ];
 
-const GROUP_ILLUS: Readonly<Record<string, IllusKey>> = {
-  build: 'code',
-  automate: 'workflow',
-  products: 'saas',
-  'grow-visibility': 'search',
-  support: 'maintain',
-};
-
 /** Services hub "Look into your what if" (REQUIREMENTS section 6.2). */
 export default function ServicesPage(): React.ReactElement {
   const jsonLd = generateServicesJsonLd();
@@ -63,91 +53,71 @@ export default function ServicesPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <section className="page-head" aria-labelledby="services-title">
-          <div className="wrap">
-            <h1 id="services-title">Look into your what if.</h1>
-            <p className="lede">
-              Pick the part that&rsquo;s costing you customers or time. Each service says what it
-              fixes, what you get and how to start. Most businesses begin with one and add the rest
-              later.
-            </p>
-            <nav aria-label="Service groups" className="jump">
-              {SERVICE_GROUPS.map((g) => (
-                <a key={g.id} href={`#${g.id}`}>
-                  {g.name}
-                </a>
-              ))}
-            </nav>
-          </div>
-        </section>
-
-        <div className="band white">
-          <div className="wrap">
-            {SERVICE_GROUPS.map((group) => (
-              <section
-                key={group.id}
-                id={group.id}
-                aria-labelledby={`${group.id}-title`}
-                className="svc"
-              >
-                <div>
-                  <h2 id={`${group.id}-title`}>{group.summary}</h2>
-                  <Illus name={GROUP_ILLUS[group.id] ?? 'plan'} />
-                </div>
-                <div className="svc-list">
-                  {group.services.map((svc) => (
-                    <article key={svc.name} className="svc-item">
-                      <h3 className="h3">{svc.name}</h3>
-                      <p className="pain">{svc.problem}</p>
-                      <dl className="kv">
-                        <dt>You get</dt>
-                        <dd>{svc.whatYouGet}</dd>
-                        <dt>First step</dt>
-                        <dd>{svc.firstStep}</dd>
-                      </dl>
-                      <div className="actions">
-                        <DiscussButton
-                          source={`services-${group.id}`}
-                          domains={[svc.domain]}
-                          variant="outline"
-                          className="btn-sm"
-                          label="Ask about this"
-                        />
-                        {svc.page ? (
-                          <Link href={svc.page} className="mono-link">
-                            Service details<span className="visually-hidden">: {svc.name}</span>
-                          </Link>
-                        ) : null}
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </section>
+        <PageHead label="(Solutions)" lines={['Look into', 'your *what if*']}>
+          <p>
+            Pick the part that&rsquo;s costing you customers or time. Each service says what it
+            fixes, what you get and how to start. Most businesses begin with one and add the rest
+            later.
+          </p>
+          <nav aria-label="Service groups" className="lv-jump">
+            {SERVICE_GROUPS.map((g) => (
+              <a key={g.id} href={`#${g.id}`}>
+                {g.name}
+              </a>
             ))}
-            <p className="svc-other">
-              Not on the list? Ask anyway: pick &ldquo;Something else&rdquo; in the popup.
-            </p>
-          </div>
-        </div>
+          </nav>
+        </PageHead>
 
-        <section className="band" aria-labelledby="flow-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="flow-title" className="h2">
-                  {PROCESS.heading}
-                </h2>
-              </div>
-              <p className="side-note">
-                The same five steps for every service. Price and scope are agreed before work
-                starts.
-              </p>
+        {SERVICE_GROUPS.map((group, g) => (
+          <section
+            key={group.id}
+            id={group.id}
+            aria-labelledby={`${group.id}-title`}
+            className="lv-group lv-in"
+          >
+            <div>
+              <p className="lv-label">{`(${two(g + 1)}/${two(SERVICE_GROUPS.length)})`}</p>
+              <Lines id={`${group.id}-title`} size="md" lines={[group.name]} />
+              <p className="lv-lede">{group.summary}</p>
             </div>
-            <ProcessStages />
-          </div>
-        </section>
+            <ul>
+              {group.services.map((svc) => (
+                <li key={svc.name}>
+                  <h3 className="lv-sm">{svc.name}</h3>
+                  <p className="lv-serif">{svc.problem}</p>
+                  <dl>
+                    <dt>You get</dt>
+                    <dd>{svc.whatYouGet}</dd>
+                    <dt>First step</dt>
+                    <dd>{svc.firstStep}</dd>
+                  </dl>
+                  <div className="lv-go">
+                    <DiscussButton
+                      source={`services-${group.id}`}
+                      domains={[svc.domain]}
+                      variant="outline"
+                      className="btn-sm"
+                      label="Ask about this"
+                    />
+                    {svc.page ? (
+                      <Link href={svc.page} className="lv-link">
+                        Service details <span aria-hidden="true">↗</span>
+                        <span className="visually-hidden">: {svc.name}</span>
+                      </Link>
+                    ) : null}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <p className="lv-in lv-other">
+          Not on the list? Ask anyway: pick &ldquo;Something else&rdquo; in the popup.
+        </p>
 
-        <Faq items={[BRAND_NAME_FAQ, ...SERVICES_FAQ]} heading="Questions about our services." />
+        <Stages label="How it runs" />
+
+        <Faq items={[BRAND_NAME_FAQ, ...SERVICES_FAQ]} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
         <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
 

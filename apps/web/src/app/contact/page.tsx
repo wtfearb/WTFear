@@ -1,5 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { Lines } from '@/components/live/Lines';
+import { PageHead, at, two } from '@/components/live/Parts';
 import { DiscussForm } from '@/components/site/DiscussForm';
 import { BRAND_LOCATION } from '@/lib/brand';
 import { DISCUSS_REPLY_TIME } from '@/lib/content/discuss';
@@ -39,42 +41,76 @@ const CHANNELS: readonly {
   { label: 'X', value: '@wtfearb', href: X_URL, external: true },
 ];
 
-/** Contact opens with the popup's content inline (REQUIREMENTS 6.8). */
+const AFTER: readonly (readonly [string, string])[] = [
+  ['We read it.', `You usually hear back within ${DISCUSS_REPLY_TIME}.`],
+  ['We talk.', '30 minutes, free. We listen before we suggest anything.'],
+  ['You decide.', 'You get a fixed scope and a price before any work starts.'],
+];
+
+/** Contact reads as a conversation: we ask, the form is the visitor's answer. It opens with the popup's content inline (REQUIREMENTS 6.8). */
 export default function ContactPage(): React.ReactElement {
   return (
     <>
       <Header />
       <main id="main-content">
-        <section className="page-head" aria-label="Discuss your what if">
-          <div className="wrap contact-grid">
-            <div>
-              <div className="form-card">
-                <DiscussForm source="contact-page" headingLevel="h1" titleId="contact-form-title" />
-              </div>
-            </div>
-            <aside aria-labelledby="channels-title">
-              <h2 id="channels-title" className="h3" style={{ margin: '52px 0 16px' }}>
-                Or reach us directly
-              </h2>
-              <dl className="ways">
-                {CHANNELS.map((c) => (
-                  <div key={c.label}>
-                    <dt>{c.label}</dt>
-                    <dd>
-                      <a
-                        href={c.href}
-                        {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                      >
-                        {c.value}
-                      </a>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="reply">
-                We usually reply within {DISCUSS_REPLY_TIME}. {BRAND_LOCATION}.
-              </p>
-            </aside>
+        <PageHead label="(Contact) — Hyderabad, India" lines={['Say it in', 'one *line*']}>
+          <p>
+            No brief needed. Tell us what is slowing your business down and we will ask the right
+            questions.
+          </p>
+          <a className="lv-btn lv-btn-ink" href="#start">
+            Start writing <span aria-hidden="true">↓</span>
+          </a>
+        </PageHead>
+
+        <section className="lv-in lv-talk" aria-label="Start a conversation">
+          <div>
+            <ul className="lv-said">
+              <li data-rise="">Hi, you&rsquo;ve reached WTFearB.</li>
+              <li data-rise="" style={at(2)}>
+                What is the <em>what if</em> your business keeps putting off?
+              </li>
+              <li data-rise="" style={at(4)}>
+                Pick a topic and add a line. A person reads it, not a bot.
+              </li>
+            </ul>
+            <ol className="lv-steps">
+              {AFTER.map(([a, b], i) => (
+                <li key={a}>
+                  <small>{two(i + 1)}</small>
+                  <span>
+                    <b>{a}</b> {b}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+          <div className="lv-reply" id="start">
+            <p className="lv-label">Your reply</p>
+            <DiscussForm source="contact-page" headingLevel="h2" titleId="contact-form-title" />
+          </div>
+        </section>
+
+        <section className="lv-dark lv-sheet lv-ways" aria-labelledby="channels-title">
+          <div className="lv-in">
+            <Lines id="channels-title" size="md" lines={['Or reach us', '*directly*']} />
+            <ul>
+              {CHANNELS.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  >
+                    <small>{c.label}</small>
+                    <b>{c.value}</b>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+            <p className="lv-lede">
+              We usually reply within {DISCUSS_REPLY_TIME}. {BRAND_LOCATION}.
+            </p>
           </div>
         </section>
       </main>

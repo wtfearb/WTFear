@@ -1,146 +1,141 @@
 'use client';
 
-import { WhatsAppIcon } from '@/components/icons/ContactIcons';
-import { DiscussButton } from '@/components/site/DiscussButton';
-import { WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
+import { STUDIO_EMAIL, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type React from 'react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+const LOGO_BOX = '0 0 878 163';
 
 const NAV_ITEMS: readonly { readonly label: string; readonly href: string }[] = [
-  { label: 'Services', href: '/services' },
   { label: 'Work', href: '/work' },
-  { label: 'How we work', href: '/#how-we-work' },
+  { label: 'Solutions', href: '/services' },
+  { label: 'Process', href: '/process' },
   { label: 'About', href: '/about' },
 ];
 
-function isActive(pathname: string, href: string): boolean {
-  if (href.includes('#')) return false;
-  return pathname === href || pathname.startsWith(`${href}/`);
+const isActive = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+
+export function Wordmark(): React.ReactElement {
+  return (
+    <svg className="wordmark" viewBox={LOGO_BOX} role="img" aria-label="WTFearB">
+      <use href="#logo-all" />
+    </svg>
+  );
+}
+
+/** The time where we are, so a visitor knows whether we are awake. */
+function Clock(): React.ReactElement {
+  const [now, setNow] = useState('');
+  useEffect(() => {
+    const read = () =>
+      setNow(
+        new Intl.DateTimeFormat('en-GB', {
+          hour: '2-digit',
+          minute: '2-digit',
+          timeZone: 'Asia/Kolkata',
+        }).format(new Date())
+      );
+    read();
+    const id = setInterval(read, 15_000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="nav-clock">{now ? `HYD ${now} IST` : '\u00a0'}</span>;
 }
 
 /**
- * Header: logo, four links and the one primary action (REQUIREMENTS section 4).
- * On phones: logo, the primary action and a menu button here, plus a sticky
- * bottom bar with the primary action and WhatsApp one tap away.
+ * The bar slides away on the way down and back on the way up. Its action goes to the closing
+ * section (#start), which every page ends with. On phones the links open in a full-screen native
+ * <dialog> that grows out of its button: it traps focus and closes on Escape.
  */
 export function Header(): React.ReactElement {
   const pathname = usePathname() || '/';
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: close the menu whenever the route changes.
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
-
-  // On phones the sticky bar steps aside while the page's hero (which has the same
-  // buttons) is on screen, so it never covers the hero's own controls.
-  const [heroInView, setHeroInView] = useState(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: look for a hero again on each page.
-  useEffect(() => {
-    const hero = document.querySelector('.hero');
-    if (!hero || typeof IntersectionObserver === 'undefined') {
-      setHeroInView(false);
-      return;
-    }
-    const io = new IntersectionObserver(([entry]) => setHeroInView(entry.isIntersecting), {
-      rootMargin: '0px 0px -80px 0px',
-    });
-    io.observe(hero);
-    return () => io.disconnect();
-  }, [pathname]);
+  const drawer = useRef<HTMLDialogElement>(null);
+  const close = () => drawer.current?.close();
 
   return (
     <>
-      <a href="#main-content" className="visually-hidden skip">
-        Skip to content
-      </a>
-      <header className="site-header">
-        <div className="wrap">
-          <Link href="/" aria-label="WTFearB home" className="brand">
-            <img
-              className="word"
-              src="/brand/wtfearb-wordmark-light.svg"
-              alt=""
-              width={140}
-              height={27}
-              style={{ height: 27, width: 'auto' }}
-            />
-            <img
-              className="mark"
-              src="/brand/wtfearb-mark-light.svg"
-              alt=""
-              width={34}
-              height={34}
-            />
+      {/* Next.js focuses the first element of a new page, so the link sits inside a box. */}
+      <div className="skip-box">
+        <a href="#main-content" className="visually-hidden skip">
+          Skip to content
+        </a>
+      </div>
+      <header className="nav-float">
+        <div className="nav-pill">
+          <Link href="/" aria-label="WTFearB home" className="nav-home">
+            <Wordmark />
           </Link>
-
-          <nav aria-label="Main" className="nav">
+          <nav aria-label="Main" className="nav-links">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                data-label={item.label}
                 aria-current={isActive(pathname, item.href) ? 'page' : undefined}
               >
-                {item.label}
+                <span>{item.label}</span>
               </Link>
             ))}
           </nav>
-
-          <DiscussButton source="header" className="btn-sm desk" />
-
-          <div className="menu">
-            <button
-              type="button"
-              className="menu-toggle"
-              aria-expanded={menuOpen}
-              aria-controls="site-menu"
-              onClick={() => setMenuOpen((v) => !v)}
-            >
-              {menuOpen ? 'Close' : 'Menu'}
-            </button>
-            {menuOpen ? (
-              <nav id="site-menu" aria-label="Main" className="menu-panel">
-                {[...NAV_ITEMS, { label: 'Contact', href: '/contact' }].map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMenuOpen(false)}
-                    aria-current={isActive(pathname, item.href) ? 'page' : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-                <p>
-                  WhatsApp{' '}
-                  <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                    {WHATSAPP_NUMBER_DISPLAY}
-                  </a>
-                </p>
-              </nav>
-            ) : null}
+          <div className="nav-end">
+            <Clock />
+            <a href="#start" className="lv-btn lv-btn-ink">
+              Discuss your what if <span aria-hidden="true">↗</span>
+            </a>
           </div>
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-label="Open the menu"
+            aria-haspopup="dialog"
+            onClick={() => drawer.current?.showModal()}
+          >
+            <i />
+            <i />
+          </button>
         </div>
       </header>
-
-      {/* Sticky action bar on phones: the popup and WhatsApp, always one tap away. */}
-      <div
-        className="mobile-bar"
-        data-hidden={heroInView ? '' : undefined}
-        inert={heroInView || undefined}
-      >
-        <DiscussButton source="mobile-bar" />
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Chat with WTFearB on WhatsApp"
-          className="btn wa"
-        >
-          <WhatsAppIcon />
-        </a>
-      </div>
+      <dialog ref={drawer} className="drawer" aria-label="Menu">
+        <div className="drawer-top">
+          <Wordmark />
+          <button type="button" className="nav-toggle" aria-label="Close the menu" onClick={close}>
+            <i />
+            <i />
+          </button>
+        </div>
+        <nav aria-label="Menu" className="drawer-links">
+          {[{ label: 'Home', href: '/' }, ...NAV_ITEMS, { label: 'Contact', href: '/contact' }].map(
+            (item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={close}
+                style={{ '--i': i } as React.CSSProperties}
+                aria-current={
+                  (item.href === '/' ? pathname === '/' : isActive(pathname, item.href))
+                    ? 'page'
+                    : undefined
+                }
+              >
+                {item.label}
+                <small aria-hidden="true">{`0${i + 1}`}</small>
+              </Link>
+            )
+          )}
+        </nav>
+        <div className="drawer-foot">
+          <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
+          <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+            {WHATSAPP_NUMBER_DISPLAY}
+          </a>
+          <a href="#start" className="lv-btn lv-btn-hot" onClick={close}>
+            Discuss your what if <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </dialog>
     </>
   );
 }

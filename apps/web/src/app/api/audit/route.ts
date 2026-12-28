@@ -39,6 +39,11 @@ function safeDecode(val: string | null): string | undefined {
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const traceId = req.headers.get('traceparent') || crypto.randomUUID();
 
+  // Browsers say when another website is sending the form. That is never a real enquiry.
+  if (req.headers.get('sec-fetch-site') === 'cross-site') {
+    return NextResponse.json({ ok: false, error: 'Forbidden' }, { status: 403 });
+  }
+
   try {
     // 1. Per-IP Rate Limiting: max 5 audit bookings per 10 minutes
     const clientIp = getClientIp(req);

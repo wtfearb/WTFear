@@ -1,85 +1,265 @@
 /**
  * Homepage copy, kept out of components so wording changes don't touch layout.
- * Section order follows the story falcon approved on 2026-12-22 (design/PLAN-old-look-new-flow.md):
- * question → turn → problems → proof → capabilities → process → engagement → FAQ → invitation.
- * Nothing here is a client claim: proof lives in lib/content/work.ts.
+ * Order (falcon's brief, 2026-12-28): hero, bottleneck, proof, five tracks, the people, the close.
+ * Client facts live in lib/content/work.ts; nothing here may claim more than that file does.
  */
 import type { IllusKey } from '../illus';
-import { DISCUSS_REPLY_TIME, type DiscussDomainId } from './discuss';
 
 export const HERO = {
-  headline: 'Make \u2018What If\u2019 Work.',
+  place: 'Based in Hyderabad \u00b7 Partnering with businesses everywhere',
   agenda: 'We help people and their businesses grow, even as technology moves this fast.',
-  lede: 'Bring us the question that\u2019s holding you back, in your own words.',
-  secondaryLabel: 'See our work',
-  secondaryHref: '/work',
-  /** The plain offer under the headline: what we do, for whom, where. */
-  offer: 'Digital and tech services that help businesses grow.',
-  reply: `We usually reply within ${DISCUSS_REPLY_TIME}. Priced by scope, agreed on a 30-minute call.`,
+  offer:
+    'We learn how your business really works, read what its numbers are saying, then build the website, app, AI automation or system that helps it grow.',
+  reassurance: 'Reply in 10\u201320 min \u00b7 Fixed scope first \u00b7 You own code & data',
 } as const;
 
 /**
- * The hero's "Questions we hear". Each answer says what WTFearB would build, in plain words,
- * and links to where that is explained. Only the restaurant answer points at delivered work.
+ * The words in the hero pill. `slack` is how much narrower each one is than the widest, in em of
+ * the pill's serif. The pill closes over that gap with a clip, so nothing on the page moves.
  */
-export const HERO_QUESTIONS: readonly {
-  readonly who: string;
-  readonly question: string;
-  readonly answer: string;
-  readonly href: string;
-  readonly linkLabel: string;
-  readonly highlight?: boolean;
-}[] = [
+export const HERO_WORDS: readonly { readonly word: string; readonly slack: number }[] = [
+  { word: 'business', slack: 1.02 },
+  { word: 'production', slack: 0 },
+  { word: 'operations', slack: 0.22 },
+  { word: 'product', slack: 1.19 },
+  { word: 'growth', slack: 1.48 },
+];
+
+export interface Bottleneck {
+  readonly id: string;
+  readonly label: string;
+  /** How owners put it. Not a quote from a client, and never shown as one. */
+  readonly sounds: string;
+  readonly costs: string;
+  readonly steps: readonly { readonly title: string; readonly detail: string }[];
+  /** What the closing card starts from when the visitor follows this one. */
+  readonly goal: string;
+  readonly blocker: string;
+}
+
+const STEP = {
+  plan: 'Diagnose & plan',
+  build: 'Build the exact system',
+  run: 'Automate & support',
+} as const;
+
+export const BOTTLENECKS: readonly Bottleneck[] = [
   {
-    who: 'A clinic owner',
-    question: 'What if customers could find us on Google',
-    answer:
-      'A fast website and a Google listing kept up to date, so people nearby find you, trust you and book.',
-    href: '/services#grow-visibility',
-    linkLabel: 'How we do it',
+    id: 'operations',
+    label: 'Scattered Operations',
+    sounds:
+      'Orders are in one notebook, stock is in another, and I\u2019m the only one who knows both.',
+    costs: 'Every mistake lands on you, and the business waits whenever you step away.',
+    steps: [
+      { title: STEP.plan, detail: 'We map how work really moves today, and where it gets stuck.' },
+      {
+        title: STEP.build,
+        detail: 'One system your whole team works from, shaped around that map.',
+      },
+      {
+        title: STEP.run,
+        detail: 'Reminders and reports run themselves. We stay to look after it.',
+      },
+    ],
+    goal: 'fix messy operations',
+    blocker: 'manual work & slow tech',
   },
   {
-    who: 'A restaurant',
-    question: 'What if we took orders without paying commission',
-    answer:
-      'Done for a family restaurant in Nalgonda: its own ordering site, WhatsApp updates and kitchen printing, with no aggregator in between.',
-    href: '/work/bangaru-vakili',
-    linkLabel: 'Read the story',
-    highlight: true,
+    id: 'leads',
+    label: 'Lost Leads & Visibility',
+    sounds: 'They messaged us on Friday. We saw it on Monday.',
+    costs: 'By then they had bought from whoever answered first.',
+    steps: [
+      {
+        title: STEP.plan,
+        detail: 'We check where people look for you, and where messages go quiet.',
+      },
+      {
+        title: STEP.build,
+        detail: 'A fast site people can find, with every enquiry in one place.',
+      },
+      {
+        title: STEP.run,
+        detail: 'First replies go out on their own. Your team takes it from there.',
+      },
+    ],
+    goal: 'automate leads with AI',
+    blocker: 'leads slipping away',
   },
   {
-    who: 'A startup founder',
-    question: 'What if I could test my idea before hiring a full team',
-    answer:
-      'A clickable prototype or a first version real people can use, scoped and priced before any work starts.',
-    href: '/services#products',
-    linkLabel: 'How we do it',
+    id: 'middlemen',
+    label: 'Middlemen Taking Margin',
+    sounds: 'We do the work. The app keeps a cut, and the customer.',
+    costs: 'You pay commission to reach people who already know your name.',
+    steps: [
+      {
+        title: STEP.plan,
+        detail: 'We work out what the middleman really does for you, and what it costs.',
+      },
+      { title: STEP.build, detail: 'Your own ordering or booking channel, paid to you directly.' },
+      { title: STEP.run, detail: 'Customers get updates on WhatsApp, and we keep it all running.' },
+    ],
+    goal: 'build a website or app',
+    blocker: 'middlemen taking margin',
   },
   {
-    who: 'A shop with a busy team',
-    question: 'What if my team stopped copying data between tools',
-    answer:
-      'An automation that moves the data between your tools by itself, so your team stops typing the same thing twice.',
-    href: '/services#automate',
-    linkLabel: 'How we do it',
-  },
-  {
-    who: 'A salon owner',
-    question: 'What if bookings and reminders ran on their own',
-    answer:
-      'Online booking with WhatsApp reminders and follow-ups, so fewer people forget and more of them come back.',
-    href: '/services/ai-automation',
-    linkLabel: 'How we do it',
-  },
-  {
-    who: 'An owner with a live website',
-    question: 'What if someone looked after my website after launch',
-    answer:
-      'Fixes, updates and small improvements on a plan agreed with you, so the site keeps working as your business changes.',
-    href: '/services/technical-support-and-maintenance',
-    linkLabel: 'How we do it',
+    id: 'broken-tech',
+    label: 'Broken Tech Holding You Back',
+    sounds: 'The developer left, and now nobody wants to touch it.',
+    costs: 'Every small change feels risky, so nothing changes.',
+    steps: [
+      { title: STEP.plan, detail: 'We review what you have and tell you honestly what to keep.' },
+      { title: STEP.build, detail: 'We repair or replace only the parts that hold you back.' },
+      {
+        title: STEP.run,
+        detail: 'Updates, fixes and someone to call, even if we didn\u2019t build it.',
+      },
+    ],
+    goal: 'fix & support existing tech',
+    blocker: 'broken legacy software',
   },
 ];
+
+/** Proof on Home: a label, a title and a two-line outcome. The detail lives on the linked page. */
+export interface Pillar {
+  readonly id: 'operations' | 'leads' | 'systems';
+  readonly label: string;
+  readonly name: string;
+  readonly outcome: string;
+  readonly href: string;
+}
+
+export const PILLARS: readonly Pillar[] = [
+  {
+    id: 'operations',
+    label: 'Client work \u00b7 Direct operations',
+    name: 'Bangaru Vakili',
+    outcome: 'Direct ordering and kitchen operations without aggregator commissions.',
+    href: '/work/bangaru-vakili',
+  },
+  {
+    id: 'leads',
+    label: 'Our product \u00b7 Live',
+    name: 'INSTAAUTO',
+    outcome: 'Turns Instagram reel comments into immediate DM conversations.',
+    href: '/work/instaauto',
+  },
+  {
+    id: 'systems',
+    label: 'Built in-house \u00b7 Architecture',
+    name: 'Governed AI & Scaling Systems',
+    outcome: 'AI workflows and custom business software built with clear guardrails.',
+    href: '/work#projects',
+  },
+];
+
+/** Bangaru Vakili, step by step. Facts from lib/content/work.ts. */
+export const ORDER_FLOW: readonly { readonly name: string; readonly what: string }[] = [
+  { name: 'Order', what: 'The customer orders in English or Telugu, and pays online or in cash.' },
+  { name: 'Counter', what: 'Staff accept the order, and mark sold-out dishes in one tap.' },
+  { name: 'Kitchen', what: 'A ticket prints in the kitchen. The bill prints on a second printer.' },
+  { name: 'Rider', what: 'The rider confirms delivery with a code from the customer.' },
+  { name: 'Owner', what: 'Menu, prices, hours and settings are run from one place.' },
+];
+
+/** INSTAAUTO, acted out. Example messages: never a client\u2019s own. */
+export const DM_EXAMPLES: readonly { readonly keyword: string; readonly reply: string }[] = [
+  { keyword: 'PRICE', reply: 'Hi! Here\u2019s the full price list. Want help picking one?' },
+  { keyword: 'DEMO', reply: 'Here\u2019s the demo video. Shall we book you a live one?' },
+  { keyword: 'INFO', reply: 'Here are the details from the reel. Ask me anything.' },
+];
+
+export const GUARD_PATHS: readonly {
+  readonly name: string;
+  readonly nodes: readonly { readonly kind: string; readonly text: string }[];
+}[] = [
+  {
+    name: 'Cited Answer',
+    nodes: [
+      { kind: 'Query', text: 'Can I return an opened box?' },
+      { kind: 'Verified source', text: 'Returns policy, page 2' },
+      { kind: 'Reply', text: 'Answered, with the page shown' },
+    ],
+  },
+  {
+    name: 'Human Handoff',
+    nodes: [
+      { kind: 'Query', text: 'Can you change my contract?' },
+      { kind: 'Unclear case', text: 'No source covers this' },
+      { kind: 'Human escalation', text: 'Your team gets the full chat' },
+    ],
+  },
+];
+
+export const TRACKS: readonly {
+  readonly name: string;
+  readonly detail: string;
+  readonly href: string;
+}[] = [
+  {
+    name: 'Build',
+    detail:
+      'Fast websites, custom web and mobile apps, and internal operational systems built around how your team actually works.',
+    href: '/services#build',
+  },
+  {
+    name: 'Automate',
+    detail:
+      'Practical AI workflows, governed agents, and WhatsApp and CRM automations where humans approve what matters.',
+    href: '/services#automate',
+  },
+  {
+    name: 'Products',
+    detail:
+      'Clickable validation prototypes and fixed-scope SaaS MVPs engineered cleanly from day one.',
+    href: '/services#products',
+  },
+  {
+    name: 'Grow Visibility',
+    detail:
+      'Search-engineered websites, Google Business Profile and local SEO foundations, and automated social-to-DM funnels.',
+    href: '/services#grow-visibility',
+  },
+  {
+    name: 'Support',
+    detail:
+      'Ongoing technical stewardship, speed and bug fixes, and codebase takeovers, even for systems someone else built.',
+    href: '/services#support',
+  },
+];
+
+/** falcon, 2026-12-28. The photo stays a labelled frame until a real one exists. */
+export const FOUNDERS: readonly { readonly name: string; readonly role: string }[] = [
+  { name: 'Pavan', role: 'Architecture & AI' },
+  { name: 'Manjith', role: 'Design & Strategy' },
+  { name: 'Tharun', role: 'Business Research & Ops' },
+];
+
+/** Set to '/images/founders.jpg' once the real photo is in public/images. */
+export const FOUNDERS_PHOTO: string | null = null;
+
+export const COMMITMENTS: readonly string[] = [
+  'Free 30-min diagnosis',
+  'Weekly live progress links',
+  '100% ownership of code & data',
+];
+
+export const COMPOSER = {
+  goals: [
+    'fix messy operations',
+    'build a website or app',
+    'automate leads with AI',
+    'launch a new product',
+    'fix & support existing tech',
+  ],
+  whos: ['growing business', 'new product idea', 'established team', 'multi-location brand'],
+  blockers: [
+    'manual work & slow tech',
+    'leads slipping away',
+    'middlemen taking margin',
+    'broken legacy software',
+  ],
+} as const;
 
 export const TURN = {
   heading: 'What The Fear Brains.',
@@ -93,207 +273,11 @@ export const TURN = {
   promise: 'Together, we push past the limits and make your what if work.',
 } as const;
 
-/**
- * The founder line under the promise. It stays hidden until falcon supplies at
- * least the name (CLAUDE.md section 8); no placeholder text is shown.
- */
-export const FOUNDER: {
-  readonly name?: string;
-  readonly role: string;
-  readonly line?: string;
-  readonly photo?: string;
-} = {
-  role: 'founder of WTFearB',
-};
-
-export interface ProblemTile {
-  readonly title: string;
-  readonly kind: string;
-  readonly frustration: string;
-  readonly solution: string;
-  readonly href: string;
-  readonly illus: IllusKey;
-}
-
-export const PROBLEMS = {
-  heading: 'From frustrating problems to structured solutions.',
-  intro: 'Six common problems, in plain words. Find yours, and see what we build for it.',
-  tiles: [
-    {
-      title: 'Digital visibility',
-      kind: 'Websites, Google, AI search',
-      frustration: 'People search for what we do and find our competitors.',
-      solution:
-        'A fast site, a Google listing kept up to date, and pages that answer what customers ask, written so Google and AI assistants can understand them.',
-      href: '/services#grow-visibility',
-      illus: 'search',
-    },
-    {
-      title: 'Easier workflow',
-      kind: 'Automation',
-      frustration: 'We do the same five steps by hand, every single order.',
-      solution:
-        'The repeated steps run by themselves: confirmations, reminders, follow-ups and updates between your tools.',
-      href: '/services#automate',
-      illus: 'workflow',
-    },
-    {
-      title: 'Internal tools',
-      kind: 'Management systems',
-      frustration: 'Orders, stock and billing live in three notebooks and a spreadsheet.',
-      solution:
-        'One system built around how you work, so the counter, the kitchen and the office see the same thing.',
-      href: '/services#build',
-      illus: 'tool',
-    },
-    {
-      title: 'Custom SaaS MVPs',
-      kind: 'Products to sell',
-      frustration: 'I have a product idea, but no tech team to build it.',
-      solution:
-        'The first version people can sign up for and pay for, built so it can grow when they do.',
-      href: '/services#products',
-      illus: 'saas',
-    },
-    {
-      title: 'Prototypes',
-      kind: 'Test before you invest',
-      frustration: 'I want to show investors or customers before I spend on the full thing.',
-      solution:
-        'A clickable prototype you can put in front of real people, so you learn what works before the big spend.',
-      href: '/services#build',
-      illus: 'prototype',
-    },
-    {
-      title: 'Projects for individuals',
-      kind: 'Personal builds',
-      frustration: 'It\u2019s just me, and I need something built that no app does.',
-      solution:
-        'A tool, site or automation made for one person\u2019s need. Small projects get the same care as big ones.',
-      href: '/services#build',
-      illus: 'person',
-    },
-  ] satisfies readonly ProblemTile[],
-} as const;
-
-export const PROOF = {
-  heading: 'Work That Speaks Through Execution.',
-  intro:
-    'Client work first, then products we built and run ourselves, each labelled. After the proof, the full range of what we can build.',
-  thread:
-    'A restaurant asked us: what if we took orders without paying commission? Here\u2019s how it turned out.',
-} as const;
-
-export interface Capability {
-  readonly label: string;
-  readonly title: string;
-  readonly what: string;
-  readonly forWho: string;
-  readonly example: string;
-  readonly tags: readonly string[];
-  readonly domain: DiscussDomainId;
-  readonly href: string;
-  readonly illus: IllusKey;
-}
-
-/** REQUIREMENTS 6.1 item 4: the six capabilities in buyer wording. */
-export const CAPABILITIES = {
-  heading: 'Six ways we can help.',
-  headingAccent: 'One practical mindset.',
-  subline:
-    'Your vision, our execution, with one practical mindset. You\u2019ve seen one of these running; here is the whole range, in plain words.',
-  scope: [
-    {
-      title: 'Built to last',
-      detail: 'Made to keep working as your business grows.',
-      illus: 'layers',
-    },
-    {
-      title: 'Yours to keep',
-      detail: 'Your code, your data and your accounts belong to you.',
-      illus: 'owned',
-    },
-    {
-      title: 'Looked after',
-      detail: 'We stay after launch to fix, update and improve it.',
-      illus: 'maintain',
-    },
-  ] satisfies readonly { title: string; detail: string; illus: IllusKey }[],
-  items: [
-    {
-      label: 'AI agents and automation',
-      title: 'AI that answers and acts for you',
-      what: 'Assistants that reply to customers, sort enquiries and handle documents, with a person kept in charge.',
-      forWho: 'Businesses drowning in the same questions and paperwork.',
-      example: 'A WhatsApp assistant that answers menu and timing questions at 2 a.m.',
-      tags: ['Chat assistants', 'Document handling', 'Lead replies'],
-      domain: 'ai-agents',
-      href: '/services/ai-agents',
-      illus: 'ai',
-    },
-    {
-      label: 'Custom software',
-      title: 'Software built around how you work',
-      what: 'Websites and web apps made for your business, connected to the tools your team already uses.',
-      forWho: 'Owners whose work doesn\u2019t fit an off-the-shelf app.',
-      example: 'A restaurant\u2019s own ordering site with kitchen printing.',
-      tags: ['Websites', 'Web apps', 'Online ordering'],
-      domain: 'internal-tool',
-      href: '/services/website-development',
-      illus: 'code',
-    },
-    {
-      label: 'SaaS and B2B products',
-      title: 'Products other businesses pay for',
-      what: 'Customer portals and subscription products, from a first version to one you can grow and sell.',
-      forWho: 'Founders with an idea and businesses turning a process into a product.',
-      example: 'A booking tool one salon uses, then sells to others.',
-      tags: ['MVPs', 'Client portals', 'White-label'],
-      domain: 'saas',
-      href: '/services/mvp-development',
-      illus: 'layers',
-    },
-    {
-      label: 'Backend and data',
-      title: 'Systems that keep everything in step',
-      what: 'The parts customers never see: orders, payments, records and reports that stay correct and safe.',
-      forWho: 'Businesses whose data is scattered or keeps going out of date.',
-      example: 'Online payments and GST invoices that match every order.',
-      tags: ['Payments', 'Records', 'Reports'],
-      domain: 'app',
-      href: '/services/management-systems',
-      illus: 'api',
-    },
-    {
-      label: 'Workflow automation',
-      title: 'Fewer manual steps, fewer mistakes',
-      what: 'Booking, reminders, follow-ups and review requests that go out on time without anyone remembering.',
-      forWho: 'Teams losing hours to copy-paste and reminders.',
-      example: 'A clinic whose patients get a reminder the evening before.',
-      tags: ['Online booking', 'WhatsApp updates', 'Google reviews'],
-      domain: 'ai-automation',
-      href: '/services/ai-automation',
-      illus: 'cog',
-    },
-    {
-      label: 'Advice and planning',
-      title: 'A clear plan before you spend',
-      what: 'We look at the problem, the options and the trade-offs, and give you a plan in plain words.',
-      forWho: 'Anyone unsure what to build first, or stuck with a system someone else built.',
-      example: 'Deciding between a website, an app and a simple automation.',
-      tags: ['Second opinion', 'Rescue projects', 'Planning'],
-      domain: 'other',
-      href: '/services/technical-support-and-maintenance',
-      illus: 'plan',
-    },
-  ] satisfies readonly Capability[],
-} as const;
-
 /** REQUIREMENTS 6.1 item 6: "From questions to solutions", with the new Maintain stage. */
 export const PROCESS = {
   heading: 'From questions to solutions.',
   intro:
-    'This is how your what if becomes the next one on this page. We connect and understand your problem, research and plan around your interests, deliver faster, and maintain it.',
+    'We connect and understand your problem, research and plan around your interests, deliver faster, and maintain it.',
   stages: [
     {
       name: 'Discover',
@@ -415,16 +399,6 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'Do you only work in Hyderabad?',
     answer:
-      'No. We\u2019re based in Hyderabad and work with businesses anywhere, such as a restaurant in Nalgonda.',
+      'No. We\u2019re based in Hyderabad and work with businesses everywhere, such as a family business in Nalgonda.',
   },
 ];
-
-export const FINAL_CALL = {
-  heading: 'Have a complex problem worth solving?',
-  body: 'Tell us your what if in a sentence. We\u2019ll tell you honestly what it takes, what it costs and whether we\u2019re the right people for it.',
-  steps: [
-    'Tell us your what if, on WhatsApp, by email or in the form.',
-    'A 30-minute call about your business and what\u2019s slowing it down.',
-    'A plan and a price, agreed before any work starts.',
-  ],
-} as const;

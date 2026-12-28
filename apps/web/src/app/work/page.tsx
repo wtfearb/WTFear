@@ -1,10 +1,10 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { Lines } from '@/components/live/Lines';
+import { PageHead, Stack, at, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
-import { Illus } from '@/components/site/Illus';
 import { WorkFilter } from '@/components/site/WorkFilter';
 import { WORK_METHOD, WORK_PROJECTS } from '@/lib/content/work';
-import type { IllusKey } from '@/lib/illus';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 import type React from 'react';
@@ -17,64 +17,71 @@ export const metadata: Metadata = pageMetadata({
   ogSlug: 'work',
 });
 
-const METHOD_ILLUS: readonly IllusKey[] = ['discover', 'plan', 'build', 'maintain'];
-
 export default function WorkPage(): React.ReactElement {
   return (
     <>
       <Header />
       <main id="main-content">
-        <section className="page-head" aria-labelledby="work-title">
-          <div className="wrap">
-            <h1 id="work-title">How we work, before what we built.</h1>
-            <p className="lede">
-              Every project starts with your problem, not our tools. Here&rsquo;s how we get from
-              your what if to something running, then the work itself: client projects first, then
-              products we built ourselves.
-            </p>
-          </div>
-        </section>
-
-        <section className="band white" aria-labelledby="method-title">
-          <div className="wrap">
-            <h2 id="method-title" className="visually-hidden">
-              How we understand a problem and design its solution
-            </h2>
-            <ol className="understand">
-              {WORK_METHOD.map((m, i) => (
-                <li key={m.title} className="u-step">
-                  <Illus name={METHOD_ILLUS[i] ?? 'plan'} />
-                  <h3>
-                    <b>{String(i + 1).padStart(2, '0')}</b>
-                    {m.title}
-                  </h3>
-                  <p>{m.detail}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
-
-        <section
-          className="band"
-          id="projects"
-          aria-labelledby="projects-title"
-          style={{ scrollMarginTop: 72 }}
+        <PageHead
+          label={`(Work) \u2014 ${WORK_PROJECTS.length} projects`}
+          lines={['Work that', 'moves *business*']}
         >
-          <div className="wrap">
-            <div className="sec-head">
+          <p>
+            Every project starts with your problem, not our tools. Client work, our own products and
+            the three we are designing now, each labelled for what it is.
+          </p>
+          <a className="lv-btn lv-btn-ink" href="#projects">
+            See the full list <span aria-hidden="true">↓</span>
+          </a>
+        </PageHead>
+
+        <section className="lv-dark lv-work lv-sheet" aria-labelledby="featured-title">
+          <div className="lv-in">
+            <div className="lv-head">
               <div>
-                <h2 id="projects-title" className="h2">
-                  Work That Speaks Through Execution.
-                </h2>
+                <p className="lv-label">Selected work</p>
+                <Lines id="featured-title" size="md" lines={['Open one, *look inside*']} />
               </div>
-              <p className="side-note">
-                Client work comes first. Our own products follow: things we built and run ourselves,
-                labelled as ours, with no client results attached.
+              <p>
+                Each one is labelled: live, demo or still in design. Demos and designs show sample
+                data.
               </p>
             </div>
-            <WorkFilter projects={WORK_PROJECTS} />
+            <Stack />
           </div>
+        </section>
+
+        <section className="lv-sec lv-in" aria-labelledby="method-title">
+          <div className="lv-head">
+            <div>
+              <p className="lv-label">Before we build</p>
+              <Lines id="method-title" size="md" lines={['The problem', 'comes *first*']} />
+            </div>
+            <p>How we get from your what if to something running.</p>
+          </div>
+          <ol className="lv-four">
+            {WORK_METHOD.map((m, i) => (
+              <li key={m.title} data-rise="" style={at(i)}>
+                <small>{two(i + 1)}</small>
+                <h3 className="lv-xs">{m.title}</h3>
+                <p>{m.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="lv-sec lv-in" id="projects" aria-labelledby="projects-title">
+          <div className="lv-head">
+            <div>
+              <p className="lv-label">The full list</p>
+              <Lines id="projects-title" size="md" lines={['Client work, then', 'our *own*']} />
+            </div>
+            <p>
+              Our own products are labelled as ours, with no client results attached. Three of them
+              are still in design, and say so.
+            </p>
+          </div>
+          <WorkFilter projects={WORK_PROJECTS} />
         </section>
 
         <FinalCall source="work-final" />

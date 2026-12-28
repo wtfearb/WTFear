@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('next/font/google', () => {
   const font = () => ({ className: 'font', variable: '--font', style: {} });
-  return { Inter: font, JetBrains_Mono: font };
+  return { Inter_Tight: font, Instrument_Serif: font, JetBrains_Mono: font };
 });
 
 describe('search engine verification', () => {

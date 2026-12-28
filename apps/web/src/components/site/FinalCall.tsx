@@ -1,48 +1,37 @@
+import { Composer } from '@/components/home/Composer';
+import { Lines } from '@/components/live/Lines';
 import { STORY_EVENT } from '@/lib/analytics/story-events';
-import { FINAL_CALL } from '@/lib/content/home';
-import { STUDIO_EMAIL, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
+import { STUDIO_EMAIL, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_NUMBER_E164 } from '@/lib/site-config';
 import type React from 'react';
-import { DiscussButton } from './DiscussButton';
 import { TrackOnReach } from './StoryEvent';
 
-/** The invitation that ends every page (REQUIREMENTS 6.1 item 11). */
+/** The close on every page: a big question, and a sentence the visitor can send. */
 export function FinalCall({ source }: { source: string }): React.ReactElement {
-  const words = FINAL_CALL.heading.replace('?', '').trim().split(' ');
-  const lastWord = words.pop() ?? '';
-  const head = words.join(' ');
   return (
-    <section aria-labelledby="final-call" className="band final">
-      <div className="wrap">
-        <div>
-          <h2 id="final-call">
-            {head}{' '}
-            <span className="tail">
-              {lastWord}
-              <span className="q">?</span>
-            </span>
-          </h2>
-          <p className="prose">{FINAL_CALL.body}</p>
-          {/* Reaching the closing call means the visitor scrolled the whole story. */}
-          <TrackOnReach event={STORY_EVENT.storyComplete} props={{ source }} />
-          <DiscussButton source={source} size="lg" />
-          <p className="alt">
-            Or WhatsApp{' '}
-            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-              {WHATSAPP_NUMBER_DISPLAY}
-            </a>
-            , or email <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
-          </p>
-        </div>
-        <div className="first-step">
-          <div className="first-step-top">
-            <b>What happens next</b>
-          </div>
-          <ol>
-            {FINAL_CALL.steps.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ol>
-        </div>
+    <section id="start" aria-labelledby="final-call" className="lv-start lv-in">
+      <div>
+        {/* Reaching the closing section means the visitor scrolled the whole story. */}
+        <TrackOnReach event={STORY_EVENT.storyComplete} props={{ source }} />
+        <p className="lv-label">Have a complex problem worth solving?</p>
+        <Lines id="final-call" lines={['Got a', 'what if?', '*Let’s* talk.']} />
+        <p className="lv-lede">
+          Finish the sentence and send it. We usually reply in 10–20 minutes, and the first call is
+          free.
+        </p>
+        <p className="lv-reach">
+          <a href={`mailto:${STUDIO_EMAIL}`}>
+            {STUDIO_EMAIL} <span aria-hidden="true">↗</span>
+          </a>
+          <a href={`tel:${WHATSAPP_NUMBER_E164}`}>
+            {WHATSAPP_NUMBER_DISPLAY} <span aria-hidden="true">↗</span>
+          </a>
+        </p>
+      </div>
+      <div className="lv-dark lv-form">
+        <p className="lv-label">
+          <i className="lv-live" /> Tap the words to change them
+        </p>
+        <Composer source={source} />
       </div>
     </section>
   );

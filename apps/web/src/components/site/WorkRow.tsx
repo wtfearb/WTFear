@@ -1,4 +1,5 @@
-import { OWNERSHIP_LABEL, STORY_PROJECTS, type WorkProject } from '@/lib/content/work';
+import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
+import type { WorkProject } from '@/lib/content/work';
 import Link from 'next/link';
 import type React from 'react';
 
@@ -27,7 +28,7 @@ export function WorkRow({
   headingLevel = 'h3',
 }: { project: WorkProject; headingLevel?: 'h2' | 'h3' }): React.ReactElement {
   const H = headingLevel;
-  const hasStory = STORY_PROJECTS.some((p) => p.slug === project.slug);
+  const hasStory = project.built.length > 0;
   return (
     <article className="work-row">
       <div>

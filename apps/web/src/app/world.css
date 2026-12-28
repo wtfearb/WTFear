@@ -1,0 +1,365 @@
+/* The shared world: cotton paper, drafting arcs, soft pills and cards, one ember, one dark close.
+   Everything here follows falcon's hero reference (2026-12-28). */
+
+html {
+  scroll-padding-top: 104px;
+}
+body {
+  background: var(--canvas);
+}
+/* Paper grain: one small tile, repeated. It never takes a tap. */
+body::before {
+  content: "";
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .09 0 0 0 0 .086 0 0 0 0 .082 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: 0.025;
+  pointer-events: none;
+}
+.serif {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+.ember-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- pills ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 50px;
+  padding: 12px 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--calm), border-color var(--calm), transform 160ms
+    var(--ease-out);
+}
+.pill:active {
+  transform: scale(0.97);
+}
+.pill-ember {
+  background: var(--ember);
+  color: #fff;
+  box-shadow: 0 1px 2px rgb(23 22 21 / 0.12);
+}
+.pill-line {
+  border-color: var(--ember);
+  color: var(--ink);
+}
+.pill-night {
+  border-color: rgb(255 255 255 / 0.28);
+  color: var(--dark-fg);
+}
+.pill-sm {
+  min-height: 44px;
+  padding: 10px 18px;
+  font-size: 14px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pill-ember:hover {
+    background: #be2e18;
+  }
+  .pill-line:hover {
+    background: rgb(220 56 31 / 0.05);
+  }
+  .pill-night:hover {
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .ember-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+/* ---------- the one question about analytics: small, and never over the hero's buttons ---------- */
+.consent {
+  position: fixed;
+  z-index: 50;
+  right: 16px;
+  bottom: 16px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  width: fit-content;
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 8px 8px 8px 22px;
+  border: 1px solid rgb(23 22 21 / 0.06);
+  border-radius: 28px;
+  background: var(--white);
+  box-shadow: 0 12px 36px -8px rgb(23 22 21 / 0.2);
+  color: var(--ink-2);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.consent div {
+  display: flex;
+  flex: none;
+  gap: 6px;
+}
+.consent .pill {
+  padding-inline: 16px;
+}
+.pill-ink {
+  background: var(--ink);
+  color: var(--canvas);
+}
+.pill-soft {
+  background: var(--subtle);
+  color: var(--ink);
+}
+
+/* the people */
+.promises {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+.promises li {
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+}
+.blank {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 2px 16px 4px;
+  border: 1px solid rgb(240 113 79 / 0.45);
+  border-radius: 999px;
+  background: rgb(220 56 31 / 0.16);
+  color: #ffd9cd;
+  font-size: 0.92em;
+  letter-spacing: inherit;
+  line-height: 1.25;
+  vertical-align: middle;
+  cursor: pointer;
+  transition: background-color var(--calm), border-color var(--calm);
+}
+.blank span {
+  animation: appear var(--calm) both;
+}
+.blank::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  border: solid var(--accent-on-dark);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+@media (hover: hover) and (pointer: fine) {
+  .blank:hover {
+    border-color: var(--accent-on-dark);
+  }
+}
+.composer-note {
+  width: 100%;
+  max-width: 560px;
+  min-height: 50px;
+  margin-top: 28px;
+  padding: 0 18px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--dark-fg);
+  font-size: 16px;
+}
+.composer-note::placeholder {
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  color: var(--dark-muted);
+  opacity: 1;
+}
+.composer-go {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+.composer-call {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: 10px;
+  color: var(--dark-muted);
+  font-size: 15px;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .composer-call:hover {
+    color: var(--dark-fg);
+  }
+}
+@media (max-width: 819px) {
+  .people {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 599px) {
+  .consent {
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    flex-direction: column;
+    align-items: stretch;
+    width: auto;
+    padding: 12px;
+    border-radius: 22px;
+    font-size: 13px;
+    text-align: center;
+  }
+  .consent .pill {
+    flex: 1;
+  }
+}
+@media (max-width: 419px) {
+  .composer-go {
+    flex-direction: column;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .blank span {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- inner pages: the same paper, cards and pills ---------- */
+.page-head {
+  position: relative;
+  z-index: 0;
+  padding: clamp(136px, 12vw, 176px) 0 clamp(28px, 4vw, 52px);
+  background: none;
+}
+/* The hero's arcs again, drawn once in CSS so every page has them. */
+.page-head h1 {
+  max-width: 17em;
+  font-size: clamp(2.5rem, 5vw, 4.25rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.page-head .lede {
+  max-width: 38em;
+  color: #2d2a28;
+}
+main:not(.home) :is(.h2, .display-lg, .display-md, .svc h2) {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+main:not(.home) :is(.h3, h3:not([class*="lv-"])) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn-outline:hover {
+    background: rgb(220 56 31 / 0.05);
+  }
+}
+/* White cards on paper. */
+:is(
+    .card,
+    .u-step,
+    .svc-item,
+    .form-card,
+    .quote,
+    .founder,
+    .journey-5 li,
+    .work-rows,
+    .facts-table,
+    .ways,
+    .faq,
+    .bp-list,
+    .options,
+    .summary,
+    .gets,
+    details.arch,
+    .preview,
+    .shot
+  ) {
+  overflow: hidden;
+  border: 1px solid rgb(23 22 21 / 0.07);
+  border-radius: var(--card);
+  background: var(--white);
+}
+:is(.featured, .scope, .first-step, .bp-diagram) {
+  overflow: hidden;
+  border-radius: clamp(22px, 3vw, 32px);
+}
+:is(.illus, .slot) {
+  border-radius: 16px;
+}
+.illus {
+  border-color: transparent;
+  background: var(--subtle);
+}
+/* Everything you press is a pill. */
+:is(.btn, .jump a, .filters button, .chip span, .filter-select select, .close) {
+  border-radius: 999px;
+}
+.btn {
+  padding-inline: 22px;
+  font-weight: 600;
+}
+.btn-primary {
+  border-color: var(--ember);
+  background: var(--ember);
+}
+.btn-outline {
+  border-color: rgb(220 56 31 / 0.6);
+}
+:is(.tag, .own, .new-tag, .badge) {
+  border-radius: 999px;
+  padding-inline: 10px;
+}
+.field :is(input[type="email"], textarea) {
+  border-radius: 16px;
+}
+.discuss {
+  border-radius: 28px;
+}
+@media (max-width: 719px) {
+  .starts li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+h1,
+h2 {
+  word-spacing: 0.05em;
+}
+ul.prose-body {
+  list-style: disc;
+}
+ul.prose-body li::marker {
+  color: var(--ember);
+}

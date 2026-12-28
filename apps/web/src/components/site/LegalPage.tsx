@@ -1,5 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { PageHead, Reader, slugify } from '@/components/live/Parts';
+import { FinalCall } from '@/components/site/FinalCall';
 import type React from 'react';
 
 export interface LegalSection {
@@ -23,31 +25,25 @@ export function LegalPage({
   sections: readonly LegalSection[];
 }): React.ReactElement {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-paper)] text-[var(--color-ink)]">
+    <>
       <Header />
-      <main id="main-content" className="flex-1 pb-24 pt-14 md:pt-20">
-        <article className="wrap max-w-[860px]">
-          <h1 className="display-lg m-0">{title}</h1>
-          <p className="m-0 mt-4 text-[0.9375rem] text-[var(--color-body)]">
-            Last updated: {updated}
-          </p>
-          <p className="lede m-0 mt-8">{intro}</p>
+      <main id="main-content">
+        <PageHead label={`Last updated: ${updated}`} lines={[title]}>
+          <p>{intro}</p>
+        </PageHead>
+        <Reader parts={sections.map((s) => s.heading)}>
           {sections.map((s) => (
-            <section
-              key={s.heading}
-              className="mt-12 border-t border-[var(--color-rule-strong)] pt-6"
-            >
-              <h2 className="m-0 text-[1.5rem] font-bold">{s.heading}</h2>
+            <section key={s.heading} id={slugify(s.heading)}>
+              <h2 className="lv-xs">{s.heading}</h2>
               {s.paragraphs.map((p) => (
-                <p key={p} className="prose-body m-0 mt-4 text-[var(--color-ink)]">
-                  {p}
-                </p>
+                <p key={p}>{p}</p>
               ))}
             </section>
           ))}
-        </article>
+        </Reader>
+        <FinalCall source="legal-final" />
       </main>
       <Footer />
-    </div>
+    </>
   );
 }

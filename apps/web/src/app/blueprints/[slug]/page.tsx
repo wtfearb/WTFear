@@ -1,12 +1,17 @@
+import { Drawing } from '@/components/blueprints/Drawing';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { Lines } from '@/components/live/Lines';
+import { Next, PageHead, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
+import { FinalCall } from '@/components/site/FinalCall';
 import { generateBlueprintJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
+
+export const dynamicParams = false;
 
 export function generateStaticParams(): { slug: BlueprintId }[] {
   return BLUEPRINT_CATALOG.map((bp) => ({ slug: bp.id }));
@@ -95,137 +100,80 @@ export default async function BlueprintPage({
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-canvas)] text-[var(--color-ink-primary)]">
+    <>
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <script type="application/ld+json">{JSON.stringify(breadcrumbJsonLd)}</script>
       <Header />
-
-      <main id="main-content" className="flex-1 py-12 md:py-20">
-        <div className="mx-auto max-w-[var(--max-w-editorial)] px-4 sm:px-6 lg:px-8">
-          {/* Breadcrumb */}
-          <nav
-            className="mb-6 font-mono text-xs text-[var(--color-ink-muted)]"
-            aria-label="Breadcrumb"
+      <main id="main-content">
+        <article>
+          <PageHead
+            long
+            crumb={{ to: 'Blueprints', href: '/blueprints', here: blueprint.title }}
+            lines={[blueprint.title]}
           >
-            <Link href="/" className="hover:text-[var(--color-ink-primary)]">
-              Home
-            </Link>
-            <span className="mx-2">/</span>
-            <Link href="/blueprints" className="hover:text-[var(--color-ink-primary)]">
-              Blueprints
-            </Link>
-            <span className="mx-2">/</span>
-            <span className="text-[var(--color-ink-primary)] font-bold">{blueprint.id}</span>
-          </nav>
+            <p>{blueprint.summary}</p>
+            <DiscussButton source={`blueprint:${blueprint.id}`} size="lg" />
+          </PageHead>
 
-          <div className="flex items-center gap-3 font-mono text-xs text-[var(--color-accent-signal)] font-bold uppercase tracking-wider mb-2">
-            <span>{blueprint.badge}</span>
-            <span>&bull;</span>
-            <span>{blueprint.durationLabel}</span>
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-[var(--color-ink-primary)] max-w-4xl">
-            {blueprint.title}
-          </h1>
-
-          <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-8 space-y-10">
-              {/* Problem Analysis */}
-              <section className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-                <h2 className="text-xl font-bold text-[var(--color-ink-primary)] mb-3">
-                  The Root Architectural Problem
-                </h2>
-                <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
-                  {blueprint.problemStatement}
-                </p>
-              </section>
-
-              {/* Execution Steps */}
-              <section className="space-y-4">
-                <h2 className="text-xl font-bold text-[var(--color-ink-primary)]">
-                  Execution Checklist &amp; Invariants
-                </h2>
-                <div className="space-y-4">
-                  {blueprint.checklist.map((step) => (
-                    <div
-                      key={step.stepIndex}
-                      className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-6"
-                    >
-                      <div className="flex items-center justify-between font-mono text-xs mb-2">
-                        <span className="font-bold text-[var(--color-accent-signal)]">
-                          STEP {step.stepIndex} // {step.title}
-                        </span>
-                        {step.latencyTarget && (
-                          <span className="text-[var(--color-ink-muted)]">
-                            {step.latencyTarget}
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-sm text-[var(--color-ink-secondary)] leading-relaxed">
-                        {step.specification}
-                      </p>
-                    </div>
-                  ))}
+          <div className="lv-draw lv-dark lv-sheet">
+            <div className="lv-in">
+              <section aria-labelledby="problem-title">
+                <div>
+                  <p className="lv-label">{blueprint.badge}</p>
+                  <h2 id="problem-title" className="lv-md">
+                    The problem <em>it solves</em>
+                  </h2>
+                  <p>{blueprint.problemStatement}</p>
+                  <p>
+                    Built and tested in-house as a reference. Timelines and ownership terms are
+                    agreed in writing for each project.
+                  </p>
                 </div>
-              </section>
-
-              {/* CI Verification Gate */}
-              <section className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-6 sm:p-8">
-                <h2 className="text-xl font-bold text-[var(--color-ink-primary)] mb-2">
-                  CI Verification &amp; Handover Gate
-                </h2>
-                <p className="font-mono text-xs text-[var(--color-ink-secondary)] bg-[var(--color-canvas)] p-3 border border-[var(--color-border-hairline)]">
-                  {blueprint.verificationGate}
-                </p>
+                <Drawing blueprint={blueprint} />
               </section>
             </div>
-
-            {/* Sidebar Meta */}
-            <aside className="lg:col-span-4 space-y-6">
-              <div className="border-2 border-[var(--color-ink-primary)] bg-[var(--color-surface-elevated)] p-6 space-y-4">
-                <div className="font-mono text-xs uppercase tracking-wider text-[var(--color-accent-signal)] font-bold">
-                  What this is
-                </div>
-                <div className="font-mono text-2xl font-bold text-[var(--color-ink-primary)]">
-                  {blueprint.durationLabel}
-                </div>
-                <p className="text-xs text-[var(--color-ink-muted)]">
-                  Built and tested in-house as a reference. Timelines and ownership terms are
-                  agreed in writing for each project.
-                </p>
-                <div className="pt-2">
-                  <DiscussButton
-                    source={`blueprint:${blueprint.id}`}
-                    variant="ink"
-                    className="w-full"
-                  />
-                </div>
-              </div>
-
-              <div className="border border-[var(--color-border-hairline)] bg-[var(--color-surface-elevated)] p-6 space-y-3">
-                <div className="font-mono text-xs uppercase text-[var(--color-ink-muted)] font-semibold">
-                  Production Stack
-                </div>
-                <ul
-                  aria-label="Technology stack"
-                  className="flex flex-wrap gap-2 font-mono text-xs list-none m-0 p-0"
-                >
-                  {blueprint.stack.map((item) => (
-                    <li
-                      key={item}
-                      className="border border-[var(--color-border-hairline)] bg-[var(--color-canvas)] px-2.5 py-1 text-[var(--color-ink-secondary)]"
-                    >
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
           </div>
-        </div>
-      </main>
 
+          <section className="lv-in lv-sec lv-made" aria-labelledby="steps-title">
+            <div className="lv-head">
+              <Lines id="steps-title" size="md" lines={['Step by *step*']} />
+              <p>What each part must do before the next one may start.</p>
+            </div>
+            <ol>
+              {blueprint.checklist.map((step) => (
+                <li key={step.stepIndex} data-rise="">
+                  <small>{two(Number(step.stepIndex))}</small>
+                  <h3 className="lv-xs">{step.title}</h3>
+                  <p>
+                    {step.specification}
+                    {step.latencyTarget ? (
+                      <span className="lv-label"> Target: {step.latencyTarget}</span>
+                    ) : null}
+                  </p>
+                </li>
+              ))}
+            </ol>
+            <ul className="lv-tags" aria-label="Technology stack">
+              {blueprint.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </section>
+
+          <Next
+            label="Other blueprints"
+            links={[
+              ...BLUEPRINT_CATALOG.filter((b) => b.id !== blueprint.id).map((b) => ({
+                name: b.title,
+                href: `/blueprints/${b.id}`,
+              })),
+              { name: 'All blueprints', href: '/blueprints' },
+            ]}
+          />
+        </article>
+        <FinalCall source={`blueprint-${blueprint.id}-final`} />
+      </main>
       <Footer />
-    </div>
+    </>
   );
 }

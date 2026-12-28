@@ -1,6 +1,7 @@
 'use client';
 
-import { OWNERSHIP_LABEL, type Ownership, type WorkProject } from '@/lib/content/work';
+import { OWNERSHIP_LABEL, type Ownership } from '@/lib/content/ownership';
+import type { WorkProject } from '@/lib/content/work';
 import type React from 'react';
 import { useMemo, useState } from 'react';
 import { WorkRow } from './WorkRow';

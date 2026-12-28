@@ -18,9 +18,15 @@ export interface OgCardSpec {
 const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'home',
-    title: "Make 'what if' work.",
+    title: 'Make ‘What If’ Work.',
     badge: 'WTFEARB · WHAT THE FEAR BRAINS',
-    duration: 'Digital and tech services that help businesses grow',
+    duration: 'Based in Hyderabad, partnering with businesses everywhere',
+  },
+  {
+    slug: 'process',
+    title: 'From questions to solutions',
+    badge: 'PROCESS',
+    duration: 'A free 30-minute call, a fixed scope, weekly progress, support after launch',
   },
   {
     slug: 'services',

@@ -13,6 +13,7 @@ import {
   BRAND_SUMMARY,
   BRAND_TAGLINE,
 } from '@/lib/brand';
+import { FOUNDERS } from '@/lib/content/home';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/content/service-pages';
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER_E164 } from '@/lib/site-config';
@@ -43,7 +44,7 @@ export interface OrganizationJsonLd {
 
 /**
  * The one Organization node for the whole site. Only facts that are on the site or
- * confirmed by the founder. Legal name, founder, founding date, street address and prices are
+ * confirmed by the founders. Legal name, founding date, street address and prices are
  * added once they are confirmed (docs/IMPLEMENTATION_PLAN.md questionnaire B and C).
  */
 const AREA_SERVED = [
@@ -55,7 +56,7 @@ const AREA_SERVED = [
 export function organizationNode(): Record<string, unknown> {
   const baseUrl = SITE_URL;
   return {
-    '@type': 'Organization',
+    '@type': ['Organization', 'ProfessionalService'],
     '@id': `${baseUrl}/#organization`,
     name: BRAND_NAME,
     alternateName: BRAND_ALTERNATE_NAMES,
@@ -66,6 +67,7 @@ export function organizationNode(): Record<string, unknown> {
     description: BRAND_SUMMARY,
     sameAs: BRAND_SAME_AS,
     knowsAbout: BRAND_SERVICES,
+    founder: FOUNDERS.map((f) => ({ '@type': 'Person', name: f.name, jobTitle: f.role })),
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Hyderabad',

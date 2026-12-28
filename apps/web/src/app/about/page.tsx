@@ -1,15 +1,15 @@
+import { People } from '@/components/home/People';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
+import { Lines } from '@/components/live/Lines';
+import { Manifesto, PageHead, at, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
-import { Illus } from '@/components/site/Illus';
 import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME } from '@/lib/brand';
-import { HERO, TURN } from '@/lib/content/home';
-import type { IllusKey } from '@/lib/illus';
+import { HERO } from '@/lib/content/home';
 import { generateAboutJsonLd } from '@/lib/schema/json-ld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import {
-  LINKEDIN_URL,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
   WHATSAPP_NUMBER_DISPLAY,
@@ -27,50 +27,24 @@ export const metadata: Metadata = pageMetadata({
   ogSlug: 'about',
 });
 
-/**
- * Founder and company facts are waiting on falcon (plan questionnaire B2, B4,
- * B5, B6). Each block stays hidden until its fact is filled in here; nothing
- * is invented and no placeholder text is shown to visitors.
- */
-const FOUNDER: {
-  readonly name: string | null;
-  readonly role: string | null;
-  readonly bio: string | null;
-  readonly photo: string | null;
-  readonly started: string | null;
-  readonly registeredAs: string | null;
-} = {
-  name: null,
-  role: null,
-  bio: null,
-  photo: null,
-  started: null,
-  registeredAs: 'WTFearB', // company name confirmed by falcon, 22 December 2026
-};
-
 const COUNT_ON: readonly {
   readonly title: string;
   readonly detail: string;
-  readonly illus: IllusKey;
 }[] = [
   {
     title: 'Plain words',
-    illus: 'plan',
     detail: 'We explain options and trade-offs so a non-engineer can decide with confidence.',
   },
   {
     title: 'People stay in charge',
-    illus: 'human',
     detail: 'Automation does the repetitive work; a person approves what matters.',
   },
   {
     title: 'One team, end to end',
-    illus: 'stack',
     detail: 'From the first conversation through launch and the support after it.',
   },
   {
     title: 'A documented handover',
-    illus: 'owned',
     detail: 'You get the code, the documentation and clear ownership terms in writing.',
   },
 ];
@@ -81,78 +55,32 @@ export default function AboutPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <section className="page-head" aria-labelledby="about-title">
-          <div className="wrap">
-            <h1 id="about-title">{BRAND_FULL_NAME}.</h1>
-            <p className="lede">
-              That&rsquo;s what {BRAND_NAME} stands for. &ldquo;What if&rdquo; is the question that
-              stops people from starting and stops businesses from scaling. Our agenda: make
-              &lsquo;what if&rsquo; work. {HERO.agenda}
-            </p>
-          </div>
+        <PageHead
+          label={`(About) \u2014 ${BRAND_NAME} is short for`}
+          lines={['What the', '*fear* brains']}
+        >
+          <p>
+            &ldquo;What if&rdquo; is the question that stops people from starting and stops
+            businesses from scaling. Our agenda: make &lsquo;what if&rsquo; work. {HERO.agenda}
+          </p>
+          <DiscussButton source="about" />
+        </PageHead>
+
+        <section className="lv-sec lv-in" aria-label="Why we exist">
+          <p className="lv-label">Why we exist</p>
+          <Manifesto />
         </section>
 
-        <section className="band white" aria-labelledby="why-title">
-          <div className="wrap turn">
-            <div>
-              <h2 id="why-title" className="h2">
-                The fear is real. So are the brains to get past it.
-              </h2>
-            </div>
-            <div>
-              {TURN.paragraphs.map((p) => (
-                <p key={p} className="prose">
-                  {p}
-                </p>
-              ))}
-              <p className="promise">{TURN.promise}</p>
-            </div>
+        <People />
+
+        <section className="lv-sec lv-in lv-ask" aria-labelledby="facts-title">
+          <div>
+            <p className="lv-label">At a glance</p>
+            <h2 id="facts-title" className="lv-md">
+              The facts <em>people check</em>
+            </h2>
           </div>
-        </section>
-
-        {FOUNDER.name ? (
-          <section className="band" aria-labelledby="who-title">
-            <div className="wrap">
-              <div className="sec-head">
-                <div>
-                  <h2 id="who-title" className="h2">
-                    Who you&rsquo;ll work with.
-                  </h2>
-                </div>
-                <p className="side-note">
-                  The people who plan your project build it and look after it.
-                </p>
-              </div>
-              <div className="founder">
-                {FOUNDER.photo ? (
-                  <img className="slot" src={FOUNDER.photo} alt={FOUNDER.name} />
-                ) : null}
-                <div>
-                  {FOUNDER.bio ? <blockquote>{FOUNDER.bio}</blockquote> : null}
-                  <p className="who">
-                    {FOUNDER.name}
-                    {FOUNDER.role ? `, ${FOUNDER.role}` : ''}.{' '}
-                    <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
-                      WTFearB on LinkedIn
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-        ) : null}
-
-        <section className={FOUNDER.name ? 'band white' : 'band'} aria-labelledby="facts-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="facts-title" className="h2">
-                  The facts people check.
-                </h2>
-              </div>
-              <p className="side-note">Where we are, who we work with and how to reach us.</p>
-            </div>
+          <div className="lv-facts">
             <dl className="facts-table">
               <div>
                 <dt>Name</dt>
@@ -160,18 +88,10 @@ export default function AboutPage(): React.ReactElement {
                   {BRAND_NAME}, short for {BRAND_FULL_NAME}
                 </dd>
               </div>
-              {FOUNDER.registeredAs ? (
-                <div>
-                  <dt>Company name</dt>
-                  <dd>{FOUNDER.registeredAs}</dd>
-                </div>
-              ) : null}
-              {FOUNDER.started ? (
-                <div>
-                  <dt>Started</dt>
-                  <dd>{FOUNDER.started}</dd>
-                </div>
-              ) : null}
+              <div>
+                <dt>Company name</dt>
+                <dd>WTFearB</dd>
+              </div>
               <div>
                 <dt>Where</dt>
                 <dd>
@@ -200,28 +120,27 @@ export default function AboutPage(): React.ReactElement {
           </div>
         </section>
 
-        <section className={FOUNDER.name ? 'band' : 'band white'} aria-labelledby="count-title">
-          <div className="wrap">
-            <div className="sec-head">
+        <section className="lv-hot lv-sec" aria-labelledby="count-title">
+          <div className="lv-in">
+            <div className="lv-head">
               <div>
-                <h2 id="count-title" className="h2">
-                  How we treat your project.
-                </h2>
+                <p className="lv-label">How we treat your project</p>
+                <Lines
+                  id="count-title"
+                  size="md"
+                  lines={['The same care,', '*whatever* the size']}
+                />
               </div>
-              <p className="side-note">The same on every project, whatever its size.</p>
             </div>
-            <ul className="principles">
-              {COUNT_ON.map((c) => (
-                <li key={c.title} className="card">
-                  <h3>{c.title}</h3>
-                  <Illus name={c.illus} />
-                  <p className="fix">{c.detail}</p>
+            <ul className="lv-four">
+              {COUNT_ON.map((c, i) => (
+                <li key={c.title} data-rise="" style={at(i)}>
+                  <small>{two(i + 1)}</small>
+                  <h3 className="lv-xs">{c.title}</h3>
+                  <p>{c.detail}</p>
                 </li>
               ))}
             </ul>
-            <div className="actions" style={{ marginTop: 24 }}>
-              <DiscussButton source="about" />
-            </div>
           </div>
         </section>
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

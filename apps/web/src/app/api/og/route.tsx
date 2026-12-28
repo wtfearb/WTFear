@@ -18,15 +18,15 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
-        backgroundColor: '#FAFAFA',
-        color: '#141414',
+        backgroundColor: '#FAF8F5',
+        color: '#171615',
         padding: '72px',
         fontFamily: 'sans-serif',
       }}
     >
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <span style={{ fontSize: 34, fontWeight: 800, letterSpacing: '-0.02em' }}>WTFearB</span>
-        <span style={{ color: '#52525B', fontSize: 24 }}>www.wtfearb.com</span>
+        <span style={{ color: '#4A4642', fontSize: 24 }}>www.wtfearb.com</span>
       </div>
       <div style={{ display: 'flex', flexDirection: 'column' }}>
         <div style={{ width: 72, height: 8, backgroundColor: '#DC381F', marginBottom: 32 }} />
@@ -47,14 +47,14 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          borderTop: '2px solid #141414',
+          borderTop: '2px solid #171615',
           paddingTop: '28px',
           fontSize: 24,
-          color: '#52525B',
+          color: '#4A4642',
         }}
       >
         <span>{card.duration.slice(0, 64)}</span>
-        <span style={{ color: '#141414', fontWeight: 700 }}>Based in Hyderabad</span>
+        <span style={{ color: '#171615', fontWeight: 700 }}>Based in Hyderabad</span>
       </div>
     </div>,
     {

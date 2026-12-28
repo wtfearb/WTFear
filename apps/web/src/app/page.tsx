@@ -1,339 +1,468 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { DiscussButton } from '@/components/site/DiscussButton';
+import { Deck } from '@/components/live/Deck';
+import { Explorer, StackGrid } from '@/components/live/Explorer';
+import { HeroSites, HeroWord } from '@/components/live/HeroMoves';
+import { Insight } from '@/components/live/Insight';
+import { Lines } from '@/components/live/Lines';
+import { Manifesto, Stack, Stages } from '@/components/live/Parts';
+import { Report } from '@/components/live/Report';
+import { Terminal } from '@/components/live/Terminal';
 import { Faq } from '@/components/site/Faq';
-import { FearName } from '@/components/site/FearName';
 import { FinalCall } from '@/components/site/FinalCall';
-import { HeroPile } from '@/components/site/HeroPile';
-import { ProblemRows } from '@/components/site/ProblemRows';
-import { ProcessStages } from '@/components/site/ProcessStages';
-import { BRAND_NAME_FAQ } from '@/lib/brand';
+import { HERO, HOME_FAQ } from '@/lib/content/home';
 import {
-  CAPABILITIES,
-  ENGAGEMENT,
-  FOUNDER,
-  HERO,
-  HOME_FAQ,
-  PROBLEMS,
-  PROCESS,
-  PROOF,
-  TURN,
-} from '@/lib/content/home';
-import { STORY_PROJECTS } from '@/lib/content/work';
+  AI_CARDS,
+  ALSO_BUILT,
+  BAND_BUSINESS,
+  BAND_TECH,
+  COUNTS,
+  DIRECT,
+  GLANCE,
+  HERO_BADGES,
+  HERO_LABEL,
+  LIBRARY,
+  SHOWCASE,
+  WHAT_IFS,
+  WHO_FOR,
+  visibleKindWords,
+} from '@/lib/content/live';
+import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
+import { BOOKING_URL } from '@/lib/site-config';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
 
-const FLOW = ['Order', 'Counter', 'Kitchen', 'Rider', 'Owner'] as const;
+const at = (i: number) => ({ '--i': i }) as React.CSSProperties;
+const two = (n: number) => String(n).padStart(2, '0');
 
-/**
- * Home: the scroll story (design/PLAN-old-look-new-flow.md, approved 2026-12-22).
- * question → turn → proof → problems → capabilities → process → engagement → FAQ → invitation.
- */
+function letters(word: string, from: number): React.ReactElement {
+  return (
+    <span className="lv-letters">
+      {[...word].map((c, i) => (
+        // biome-ignore lint/suspicious/noArrayIndexKey: letters of a fixed word
+        <span key={i} style={at(from + i)}>
+          {c === ' ' ? '\u00a0' : c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+function Band({ words }: { words: readonly string[] }): React.ReactElement {
+  return (
+    <div className="lv-band">
+      <div data-band="">
+        {[0, 1].map((copy) => (
+          <ul key={copy} aria-hidden={copy ? true : undefined}>
+            {words.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Home, live (falcon, 2026-12-28). Section order and pace follow the reference he chose. */
 export default function HomePage(): React.ReactElement {
-  const faqJsonLd = generateFaqJsonLd(HOME_FAQ);
-  const [bv, insta] = STORY_PROJECTS;
-  const bvShot = bv.images[0];
-
+  const kind = visibleKindWords();
   return (
     <>
       <Header />
-      <main id="main-content">
-        {/* 1. The question */}
-        <section className="hero" aria-labelledby="hero-title">
-          <div className="wrap">
-            <div>
-              <h1 id="hero-title">
-                Make <span className="accent">&lsquo;What If&rsquo;</span> Work.
+      <main id="main-content" className="home">
+        <section className="lv-hero" aria-labelledby="hero-title">
+          <div className="lv-in">
+            <div className="lv-hero-head">
+              <p>
+                <span>(01) — </span>
+                {HERO_LABEL}
+              </p>
+              <p>
+                <i className="lv-live" /> Free first call
+              </p>
+            </div>
+            <div className="lv-title">
+              <HeroSites />
+              <h1 id="hero-title" className="lv-display">
+                <span className="lv-row" data-drift="-15">
+                  {letters('Make', 0)} <em className="lv-serif">{letters('‘what if’', 4)}</em>
+                  <small aria-hidden="true">(Every business has one. We build it.)</small>
+                </span>{' '}
+                <span className="lv-row lv-row-2" data-drift="12">
+                  <strong>{letters('work', 6)}</strong>{' '}
+                  <span className="lv-for">
+                    {letters('for', 10)} <HeroWord />
+                  </span>
+                </span>
               </h1>
-              <p className="offer">{HERO.offer}</p>
-              <p className="lede">
-                {HERO.agenda} {HERO.lede}
-              </p>
-              <div className="actions">
-                <DiscussButton source="home-hero" size="lg" />
-                <Link href={HERO.secondaryHref} className="btn btn-lg">
-                  {HERO.secondaryLabel}
+            </div>
+            <Deck />
+            <div className="lv-pitch">
+              <p>{HERO.offer}</p>
+              <div>
+                <a
+                  className="lv-btn lv-btn-ink"
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Start a 30{'\u2011'}min chat <span aria-hidden="true">↗</span>
+                </a>
+                <Link className="lv-btn lv-btn-line" href="/work">
+                  See our work
                 </Link>
               </div>
-              <p className="reply">
-                Business development partner, based in Hyderabad. {HERO.reply}
-              </p>
-            </div>
-            <HeroPile />
-          </div>
-        </section>
-
-        {/* 2. The turn */}
-        <section className="band" aria-labelledby="turn-title">
-          <div className="wrap turn">
-            <div>
-              <FearName />
-            </div>
-            <div>
-              {TURN.paragraphs.map((p) => (
-                <p key={p} className="prose">
-                  {p}
-                </p>
-              ))}
-              <p className="promise">{TURN.promise}</p>
-              {FOUNDER.name ? (
-                <div className="signed">
-                  {FOUNDER.photo ? (
-                    <img className="face" src={FOUNDER.photo} alt="" width={64} height={64} />
-                  ) : null}
-                  <p>
-                    {FOUNDER.name}
-                    {FOUNDER.role ? `, ${FOUNDER.role}` : ''}
-                    {FOUNDER.line ? (
-                      <>
-                        <br />
-                        <span>{FOUNDER.line}</span>
-                      </>
-                    ) : null}
-                  </p>
-                </div>
-              ) : null}
+              <Link
+                className="lv-badges"
+                href="/work"
+                aria-label={`${BUILT_COUNT} systems built. See our work`}
+              >
+                {HERO_BADGES.map((b) => (
+                  <Image key={b} src={b} alt="" width={96} height={96} />
+                ))}
+                <b>{BUILT_COUNT}</b>
+                <span>systems built</span>
+              </Link>
             </div>
           </div>
-        </section>
-
-        {/* 3. The proof: client work first, then our own products */}
-        <section className="band white" aria-labelledby="work-title">
-          <div className="wrap">
-            <div className="sec-head">
+          <div className="lv-rail lv-in">
+            <p className="lv-label">(What people come to us with)</p>
+            <div className="lv-loop">
               <div>
-                <h2 id="work-title" className="h2">
-                  {PROOF.heading}
-                </h2>
+                {[0, 1].map((copy) => (
+                  <ul key={copy} aria-hidden={copy ? true : undefined}>
+                    {WHAT_IFS.map((w) => (
+                      <li key={w.ask}>
+                        <i aria-hidden="true">?</i>
+                        <span>
+                          <b>{w.ask}</b>
+                          <small>{w.area}</small>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
               </div>
-              <p className="side-note">{PROOF.intro}</p>
             </div>
-            <p className="thread">
-              <span className="q" aria-hidden="true">
-                ?
-              </span>
-              {PROOF.thread}
+          </div>
+        </section>
+
+        <div className="lv-bands">
+          <Band words={BAND_BUSINESS} />
+          <Band words={BAND_TECH} />
+        </div>
+
+        <section className="lv-sec lv-in" id="understand" aria-labelledby="insight-title">
+          <div className="lv-head">
+            <div>
+              <p className="lv-label">(02) — Business understanding</p>
+              <Lines id="insight-title" size="lg" lines={['First we learn', 'your *business*']} />
+            </div>
+            <p>
+              Software is the last step. We watch how the work really happens, read what the numbers
+              say, and only then build. Pick what hurts and see how we would go about it.
             </p>
-            <article className="featured">
-              <div className="featured-body">
-                <span className="own">Client work</span>
-                <h3>{bv.name}, Nalgonda</h3>
-                <p className="whatif">
-                  <b>Their what if</b>
-                  {bv.whatIf}
-                </p>
-                <dl className="kv">
-                  <dt>We built</dt>
-                  <dd>{bv.solution}</dd>
-                  <dt>Result</dt>
-                  <dd>{bv.outcome}</dd>
-                  <dt>Built with</dt>
-                  <dd>{[...bv.languages, ...bv.tools.slice(0, 5)].join(', ')}</dd>
-                </dl>
-                <div className="actions">
-                  <Link href={`/work/${bv.slug}`} className="btn btn-primary">
-                    Read the case study
-                  </Link>
-                  {bv.links.live ? (
-                    <a
-                      href={bv.links.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mono-link"
-                    >
-                      Live site<span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  ) : null}
-                </div>
-              </div>
-              <div className="featured-shot">
-                <p className="top">
-                  <span>One order, phone to doorstep</span>
-                  <span>Live</span>
-                </p>
-                <ol className="flowline" aria-label="The five parts of the system">
-                  {FLOW.map((f, i) => (
-                    <li key={f}>
-                      <span className={i === 0 ? 'on' : undefined}>{f}</span>
-                    </li>
-                  ))}
-                </ol>
-                {bvShot ? (
-                  <figure className="shot">
-                    <Image
-                      src={bvShot.src}
-                      alt={bvShot.alt}
-                      width={bvShot.width}
-                      height={bvShot.height}
-                      sizes="(max-width: 900px) 100vw, 560px"
-                    />
-                    <figcaption>{bvShot.caption}</figcaption>
-                  </figure>
-                ) : null}
-              </div>
-            </article>
+          </div>
+          <Insight />
+        </section>
 
-            <div className="work-rows">
-              <p className="rows-head">
-                <span>More work</span>
-                <Link href="/work" className="mono-link">
-                  See all work
-                </Link>
+        <section className="lv-dark lv-work" id="work" aria-labelledby="work-title">
+          <div className="lv-in">
+            <div className="lv-head">
+              <div>
+                <p className="lv-label">(03) — Selected work</p>
+                <Lines id="work-title" lines={['Built around', 'the *business*']} />
+              </div>
+              <p>
+                A CRM that forgets no lead. A sales channel with no middleman. A page that answers
+                itself. Each one is labelled: live, demo or still in design.
               </p>
-              <article className="work-row">
-                <span className="own product">Our product</span>
-                <div>
-                  <h3>{insta.name}</h3>
-                  <p className="tools">{insta.tools.slice(0, 5).join(', ')}</p>
-                </div>
-                <p>
-                  Someone comments a keyword under your reel and gets the link in their DMs within
-                  seconds. Set up for each business; live for a client since December 2026.
+            </div>
+            <Stack />
+            <div className="lv-also">
+              <header>
+                <p className="lv-sm">
+                  Also <em>built</em> in-house
                 </p>
-                <Link href={`/work/${insta.slug}`} className="mono-link">
-                  About {insta.name}
+                <Link className="lv-label" href="/work">
+                  (All {WORK_PROJECTS.length} projects)
                 </Link>
-              </article>
-              <article className="work-row">
-                <span className="own product">Built in-house</span>
-                <div>
-                  <h3>Reference builds</h3>
-                  <p className="tools">AI assistants, document tools, ERP and SaaS demos</p>
-                </div>
-                <p>
-                  Products we built to try ideas end to end before offering them to clients.
-                  Labelled as ours, not client work.
-                </p>
-                <Link href="/work#projects" className="mono-link">
-                  See the in-house builds
+              </header>
+              {ALSO_BUILT.map(([name, what, img], i) => (
+                <Link key={name} href="/work#projects" data-rise="">
+                  <small>{two(i + SHOWCASE.length + 1)}</small>
+                  <span>
+                    <b className="lv-md">{name}</b>
+                    <small>{what}</small>
+                  </span>
+                  <Image src={img} alt="" width={240} height={150} sizes="240px" />
+                  <i aria-hidden="true">↗</i>
                 </Link>
-              </article>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 4. The problems */}
-        <section className="band" aria-labelledby="problems-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="problems-title" className="h2">
-                  {PROBLEMS.heading}
-                </h2>
-              </div>
-              <p className="side-note">{PROBLEMS.intro}</p>
+        <section className="lv-sec lv-in" aria-label="Why we exist">
+          <p className="lv-label">(04) — What the fear brains</p>
+          <Manifesto />
+        </section>
+
+        <section className="lv-sec lv-in lv-glance" id="about" aria-labelledby="glance-title">
+          <div>
+            <p className="lv-label">(05) — At a glance</p>
+            <h2 id="glance-title" className="lv-md">
+              What is <em>WTFearB?</em>
+            </h2>
+            <p className="lv-lede">{GLANCE.about}</p>
+            <dl>
+              {GLANCE.facts.map(([k, v]) => (
+                <div key={k}>
+                  <dt>{k}</dt>
+                  <dd>{v}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3 className="lv-xs">What does WTFearB build?</h3>
+            <div className="lv-table">
+              <table>
+                <caption className="lv-label">Services at a glance</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Service</th>
+                    <th scope="col">What you get</th>
+                    <th scope="col">Built with</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {GLANCE.services.map(([a, b, c]) => (
+                    <tr key={a}>
+                      <th scope="row">{a}</th>
+                      <td>{b}</td>
+                      <td>{c}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <ProblemRows />
+            <h3 className="lv-xs">How do you start a project with us?</h3>
+            <ol className="lv-steps">
+              {GLANCE.start.map(([a, b], i) => (
+                <li key={a}>
+                  <small>{two(i + 1)}</small>
+                  <span>
+                    <b>{a}</b> {b}
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <a className="lv-btn lv-btn-ink" href="#start">
+              Discuss your what if <span aria-hidden="true">↗</span>
+            </a>
           </div>
         </section>
 
-        {/* 5. What we can build */}
-        <section className="band white" aria-labelledby="cap-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="cap-title" className="h2">
-                  {CAPABILITIES.heading}
-                  <br />
-                  <span className="accent">{CAPABILITIES.headingAccent}</span>
-                </h2>
-              </div>
-              <p className="side-note">{CAPABILITIES.subline}</p>
+        <section className="lv-sec lv-in" id="services" aria-labelledby="services-title">
+          <div className="lv-head">
+            <div>
+              <p className="lv-label">(06) — What we do</p>
+              <Lines
+                id="services-title"
+                size="lg"
+                lines={['Work that', '*runs* without', 'you chasing it']}
+              />
             </div>
-            <ul className="cap-list">
-              {CAPABILITIES.items.map((c) => (
-                <li key={c.label} className="cap-row">
-                  <div className="cap-name">
-                    <span className="label">{c.label}</span>
-                    <h3 className="h3">{c.title}</h3>
-                  </div>
-                  <div className="cap-body">
-                    <p>{c.what}</p>
-                    <p className="cap-for">
-                      <b>For</b> {c.forWho}
-                    </p>
-                    <div className="foot-row">
-                      <DiscussButton
-                        source={`home-capability-${c.domain}`}
-                        domains={[c.domain]}
-                        variant="link"
-                        label="Ask about this"
-                      />
-                      <Link href={c.href} className="mono-link quiet">
-                        Service details<span className="visually-hidden">: {c.label}</span>
-                      </Link>
-                    </div>
-                  </div>
+            <p>
+              One team for the website, the app, the automation behind it and the support after it.
+              Start with the part that costs you the most time.
+            </p>
+          </div>
+          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrolls sideways on phones */}
+          <ul className="lv-trio" tabIndex={0} aria-label="Three things we take off your hands">
+            {AI_CARDS.map((c, i) => (
+              <li key={c.name} data-rise="" style={at(i)}>
+                <span className="lv-tag lv-tag-hot">✦ {two(i + 1)}</span>
+                <h3 className="lv-sm">{c.name}</h3>
+                <p>{c.line}</p>
+                <ul>
+                  {c.points.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <Explorer />
+          <div className="lv-who">
+            <h3 className="lv-sm">
+              Who we <em>build for</em>
+            </h3>
+            <ul>
+              {WHO_FOR.map((w, i) => (
+                <li key={w} data-rise="" style={at(i)}>
+                  {w}
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* 6. How a project runs */}
-        <section
-          className="band dark"
-          id="how-we-work"
-          aria-labelledby="process-title"
-          style={{ scrollMarginTop: 72 }}
-        >
-          <div className="wrap">
-            <div className="sec-head">
+        <section className="lv-hot lv-sec" aria-labelledby="stack-title">
+          <div className="lv-in">
+            <div className="lv-split">
               <div>
-                <h2 id="process-title" className="h2">
-                  {PROCESS.heading}
-                </h2>
-              </div>
-              <p className="side-note">{PROCESS.intro}</p>
-            </div>
-            <ProcessStages />
-          </div>
-        </section>
-
-        {/* 7. Ways to work together */}
-        <section className="band" aria-labelledby="engage-title">
-          <div className="wrap">
-            <div className="sec-head">
-              <div>
-                <h2 id="engage-title" className="h2">
-                  {ENGAGEMENT.heading}
-                </h2>
-              </div>
-              <p className="side-note">{ENGAGEMENT.intro}</p>
-            </div>
-            <div className="engage">
-              <ol className="engage-rows">
-                {ENGAGEMENT.options.map((o) => (
-                  <li key={o.name}>
-                    <h3>{o.kicker}</h3>
-                    <span className="engage-name">{o.name}</span>
-                    <p>{o.bestFor}</p>
-                  </li>
-                ))}
-              </ol>
-              <aside className="summary" aria-labelledby="pricing-title">
-                <p className="summary-title" id="pricing-title">
-                  How pricing works
+                <p className="lv-label">(07) — Engineering</p>
+                <Lines id="stack-title" lines={['Plain words,', '*serious*', 'engineering']} />
+                <p className="lv-lede">
+                  You talk about the problem in your own words. We handle the tools below, write it
+                  down properly, and the code is yours.
                 </p>
-                <dl>
-                  {ENGAGEMENT.summary.map(([k, v]) => (
-                    <div key={k} style={{ display: 'contents' }}>
-                      <dt>{k}</dt>
-                      <dd>{v}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="note">{ENGAGEMENT.priceNote}</p>
-                <DiscussButton source="home-engagement" />
-              </aside>
+              </div>
+              <Terminal />
+            </div>
+            <StackGrid />
+          </div>
+        </section>
+
+        <Stages label="(08) — How it runs" />
+
+        <section className="lv-sec lv-in" aria-labelledby="library-title">
+          <div className="lv-head">
+            <div>
+              <p className="lv-label">(09) — Our own shelf</p>
+              <Lines id="library-title" size="md" lines={['Ten systems,', '*ready* to adapt']} />
+            </div>
+            <div>
+              <p>
+                Built in-house to solve one problem well. Demo screens show sample data, and any of
+                them can be the starting point for yours.
+              </p>
+              <Link className="lv-btn lv-btn-ink" href="/work#projects">
+                Open the full list <span aria-hidden="true">↗</span>
+              </Link>
+            </div>
+          </div>
+          <ul className="lv-shelf">
+            {LIBRARY.map((p, i) => (
+              <li key={p.name} data-rise="" style={at(i % 5)}>
+                <Link href="/work#projects">
+                  <span className="lv-shelf-pic">
+                    <span className="lv-tag lv-tag-hot">{p.tag}</span>
+                    {p.image ? (
+                      <Image src={p.image} alt="" fill sizes="(max-width: 900px) 70vw, 460px" />
+                    ) : (
+                      <i aria-hidden="true">{p.name.replace('Nexus', '')}</i>
+                    )}
+                  </span>
+                  <h3>{p.name}</h3>
+                  <small>{p.what}</small>
+                  <dl>
+                    {p.facts.map(([k, v]) => (
+                      <div key={k}>
+                        <dd>{v}</dd>
+                        <dt>{k}</dt>
+                      </div>
+                    ))}
+                  </dl>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="lv-big lv-dark" data-rise="">
+            <div>
+              <span className="lv-tag">Live client</span>
+              <h3>
+                <b data-count={DIRECT.count}>{DIRECT.count}</b>
+                <span className="lv-sm">{DIRECT.title}</span>
+              </h3>
+              <p>{DIRECT.text}</p>
+              <div className="lv-go">
+                <Link className="lv-btn lv-btn-hot" href="/work/bangaru-vakili">
+                  Read the story <span aria-hidden="true">↗</span>
+                </Link>
+                <a
+                  className="lv-btn lv-btn-line"
+                  href="https://order.bangaruvakili.in"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  See it live
+                </a>
+              </div>
+            </div>
+            <div>
+              <ul className="lv-ticks">
+                {DIRECT.points.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
             </div>
           </div>
         </section>
 
-        <Faq items={[...HOME_FAQ, BRAND_NAME_FAQ]} />
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+        <section className="lv-sec lv-in lv-decoded" aria-labelledby="report-title">
+          <div>
+            <p className="lv-label">(10) — Instagram automation</p>
+            <Lines id="report-title" size="md" lines={['Every', '*comment,*', 'answered']} />
+            <p className="lv-lede">
+              Instaauto watches the comments under your reels and sends the right DM within seconds.
+              You see every message, every click and every order in one place.
+            </p>
+          </div>
+          <Report />
+        </section>
+
+        <section className="lv-in lv-counts" aria-label="In numbers">
+          <dl>
+            {COUNTS.map((c, i) => (
+              <div key={c.label}>
+                <dt className="lv-label">{`(${two(i + 1)}) ${c.label}`}</dt>
+                <dd>
+                  <span data-count={c.value}>{c.value}</span>
+                  <i>{c.suffix}</i>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        {kind.length ? (
+          <section className="lv-sec lv-kind" aria-labelledby="kind-title">
+            <div className="lv-in">
+              <p className="lv-label">(11) — Kind words</p>
+              <Lines id="kind-title" lines={['Clients *say* it', 'better']} />
+            </div>
+            <div className="lv-loop">
+              <div>
+                {[0, 1].map((copy) => (
+                  <ul key={copy} aria-hidden={copy ? true : undefined}>
+                    {kind.map((k) => (
+                      <li key={k.text}>
+                        {k.sample ? <span className="lv-tag">Sample, to replace</span> : null}
+                        <blockquote>{k.text}</blockquote>
+                        <p>
+                          <i aria-hidden="true">{k.name[0]}</i>
+                          <span>
+                            <b>{k.name}</b>
+                            <small>{k.role}</small>
+                          </span>
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        <Faq items={HOME_FAQ} label={`(${kind.length ? 11 : 10}) \u2014 Questions`} />
+        <script type="application/ld+json">{JSON.stringify(generateFaqJsonLd(HOME_FAQ))}</script>
 
         <FinalCall source="home-final" />
       </main>

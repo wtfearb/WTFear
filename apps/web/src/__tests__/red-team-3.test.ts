@@ -1,6 +1,5 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
-import { PROOF } from '@/lib/content/home';
 import { sendAuditEmails } from '@/lib/email/mailer';
 import { WHATSAPP_URL } from '@/lib/site-config';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -66,16 +65,5 @@ describe('Red team round 3 fixes', () => {
   it('uses the what-if wording in every WhatsApp link', () => {
     expect(decodeURIComponent(WHATSAPP_URL)).toContain('what if');
     expect(decodeURIComponent(WHATSAPP_URL)).not.toContain('book a demo');
-  });
-
-  it('keeps the phone sticky bar off the hero', () => {
-    const header = read('../components/layout/Header.tsx');
-    expect(header).toContain("querySelector('.hero')");
-    const css = read('../app/site.css');
-    expect(css).toMatch(/\.mobile-bar\[data-hidden\]\s*\{[^}]*transform: translateY\(100%\)/);
-  });
-
-  it('does not claim the rotating hero question is at the top of the page', () => {
-    expect(PROOF.thread).not.toMatch(/at the top of this page/);
   });
 });

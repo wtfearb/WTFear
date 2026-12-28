@@ -1,7 +1,14 @@
-import { BRAND_MEANING, BRAND_NAME, BRAND_SUMMARY, BRAND_TAGLINE } from '@/lib/brand';
+import {
+  BRAND_LOCATION,
+  BRAND_MEANING,
+  BRAND_NAME,
+  BRAND_SUMMARY,
+  BRAND_TAGLINE,
+} from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { FOUNDERS, TRACKS } from '@/lib/content/home';
 import { SERVICE_PAGES } from '@/lib/content/service-pages';
-import { WORK_PROJECTS } from '@/lib/content/work';
+import { STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
 import {
   LINKEDIN_URL,
   SITE_URL,
@@ -20,6 +27,11 @@ export async function GET(): Promise<Response> {
     (pb) => `- [${pb.title}](${SITE_URL}/insights/${pb.slug})`
   ).join('\n');
 
+  const trackLines = TRACKS.map((t) => `- [${t.name}](${SITE_URL}${t.href}): ${t.detail}`).join(
+    '\n'
+  );
+  const founderLine = FOUNDERS.map((f) => `${f.name} (${f.role})`).join(', ');
+
   const servicePageLines = SERVICE_PAGES.map(
     (s) => `- [${s.h1}](${SITE_URL}/services/${s.slug}): ${s.lead}`
   ).join('\n');
@@ -34,7 +46,7 @@ export async function GET(): Promise<Response> {
 
   const ownProductLines = WORK_PROJECTS.filter((p) => p.ownership === 'own')
     .map((p) => {
-      const where = p.slug === 'instaauto' ? storyUrl(p.slug) : `${SITE_URL}/work`;
+      const where = STORY_PROJECTS.includes(p) ? storyUrl(p.slug) : `${SITE_URL}/work`;
       const link = p.links.live ? ` Live demo: ${p.links.live}` : '';
       const status = p.status ? ` (${p.status})` : '';
       return `- [${p.name}](${where})${status}: ${p.purpose}${link}`;
@@ -47,14 +59,20 @@ export async function GET(): Promise<Response> {
 
 ${BRAND_MEANING}
 
-Tagline: "${BRAND_TAGLINE}" Based in India (Hyderabad) and working with clients in India and worldwide.
+Tagline: "${BRAND_TAGLINE}" ${BRAND_LOCATION}.
+
+Founders: ${founderLine}. Clients work directly with them.
+
+## Five ways to work with WTFearB
+
+${trackLines}
 
 ## Services
 
 ${servicePageLines}
 - [All services](${SITE_URL}/services): The full list of what WTFearB builds and supports.
 
-## How a project runs: from questions to solutions
+## [How a project runs: from questions to solutions](${SITE_URL}/process)
 
 1. Discover and diagnose: map the problem, the people involved and what success looks like.
 2. Plan and scope: agree what will be built, in what order, the timeline and the cost.

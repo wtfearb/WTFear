@@ -20,7 +20,7 @@ export function readConsent(): ConsentChoice | null {
 /**
  * Asks once before any optional tracking runs (plan Phase 1, item 3).
  * Vercel Web Analytics is cookie-free and runs regardless; the site's own visitor
- * tracker runs only after "Allow analytics".
+ * tracker runs only after "Allow".
  */
 export function ConsentBanner(): React.ReactElement | null {
   const [show, setShow] = useState(false);
@@ -42,27 +42,23 @@ export function ConsentBanner(): React.ReactElement | null {
   if (!show) return null;
 
   return (
-    <section
-      aria-label="Cookie choices"
-      className="fixed inset-x-3 bottom-[84px] z-50 mx-auto max-w-[560px] border border-[var(--color-rule-strong)] bg-white p-5 shadow-[0_12px_40px_rgba(20,20,20,0.18)] sm:bottom-4"
-    >
-      <p className="m-0 text-[1rem] leading-relaxed">
-        We use a small first-party tracker to see which pages help visitors. It runs only if you
-        allow it.{' '}
-        <Link href="/cookies" className="link-underline ring-brand">
+    <section aria-label="Cookie choices" className="consent">
+      <p>
+        May we count which pages help visitors? Only if you allow it.{' '}
+        <Link href="/cookies" className="link-underline">
           Cookie Policy
         </Link>
       </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <button type="button" className="btn btn-ink ring-brand" onClick={() => choose('all')}>
-          Allow analytics
+      <div>
+        <button type="button" className="pill pill-sm pill-ink" onClick={() => choose('all')}>
+          Allow
         </button>
         <button
           type="button"
-          className="btn btn-outline ring-brand"
+          className="pill pill-sm pill-soft"
           onClick={() => choose('necessary')}
         >
-          Only necessary
+          No thanks
         </button>
       </div>
     </section>

@@ -31,6 +31,9 @@ const nextConfig: NextConfig = {
       { source: '/playbooks', destination: '/insights', permanent: true },
       { source: '/playbooks/:slug', destination: '/insights/:slug', permanent: true },
       { source: '/audit', destination: '/contact', permanent: true },
+      // "Solutions" is the menu label; the pages Google has indexed stay at /services.
+      { source: '/solutions', destination: '/services', permanent: true },
+      { source: '/solutions/:slug', destination: '/services/:slug', permanent: true },
       { source: '/services/agentic-ai', destination: '/services/ai-agents', permanent: true },
       // The site moved from wtfearb.tech to wtfearb.com (2026-12-23). Every old address,
       // with or without www, goes permanently to the same path on www.wtfearb.com.
