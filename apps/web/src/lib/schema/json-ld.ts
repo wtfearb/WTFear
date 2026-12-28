@@ -43,7 +43,7 @@ export interface OrganizationJsonLd {
 
 /**
  * The one Organization node for the whole site. Only facts that are on the site or
- * confirmed by the founder. Legal name, founder, founding date, address and prices are
+ * confirmed by the founder. Legal name, founder, founding date, street address and prices are
  * added once they are confirmed (docs/IMPLEMENTATION_PLAN.md questionnaire B and C).
  */
 const AREA_SERVED = [
@@ -66,6 +66,12 @@ export function organizationNode(): Record<string, unknown> {
     description: BRAND_SUMMARY,
     sameAs: BRAND_SAME_AS,
     knowsAbout: BRAND_SERVICES,
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
+    },
     areaServed: AREA_SERVED,
     email: STUDIO_EMAIL,
     telephone: WHATSAPP_NUMBER_E164,

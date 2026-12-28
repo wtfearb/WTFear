@@ -3,7 +3,7 @@ import { Header } from '@/components/layout/Header';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
 import { Illus } from '@/components/site/Illus';
-import { BRAND_FULL_NAME, BRAND_NAME } from '@/lib/brand';
+import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME } from '@/lib/brand';
 import { HERO, TURN } from '@/lib/content/home';
 import type { IllusKey } from '@/lib/illus';
 import { generateAboutJsonLd } from '@/lib/schema/json-ld';
@@ -175,7 +175,7 @@ export default function AboutPage(): React.ReactElement {
               <div>
                 <dt>Where</dt>
                 <dd>
-                  Serves Hyderabad, India. We also work with businesses elsewhere, such as{' '}
+                  {BRAND_LOCATION}, such as{' '}
                   <Link href="/work/bangaru-vakili">Bangaru Vakili in Nalgonda</Link>.
                 </dd>
               </div>

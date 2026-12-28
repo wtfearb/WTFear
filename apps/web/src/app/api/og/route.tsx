@@ -54,7 +54,7 @@ export async function GET(req: NextRequest): Promise<ImageResponse> {
         }}
       >
         <span>{card.duration.slice(0, 64)}</span>
-        <span style={{ color: '#141414', fontWeight: 700 }}>Serves Hyderabad</span>
+        <span style={{ color: '#141414', fontWeight: 700 }}>Based in Hyderabad</span>
       </div>
     </div>,
     {

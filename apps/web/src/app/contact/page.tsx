@@ -1,6 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { DiscussForm } from '@/components/site/DiscussForm';
+import { BRAND_LOCATION } from '@/lib/brand';
 import { DISCUSS_REPLY_TIME } from '@/lib/content/discuss';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import {
@@ -71,7 +72,7 @@ export default function ContactPage(): React.ReactElement {
                 ))}
               </dl>
               <p className="reply">
-                We usually reply within {DISCUSS_REPLY_TIME}. Serves Hyderabad, India.
+                We usually reply within {DISCUSS_REPLY_TIME}. {BRAND_LOCATION}.
               </p>
             </aside>
           </div>

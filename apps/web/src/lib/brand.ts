@@ -19,13 +19,16 @@ export const BRAND_NAME = 'WTFearB';
 export const BRAND_FULL_NAME = 'What The Fear Brains';
 export const BRAND_TAGLINE = 'Make your what if work.';
 
+/** City only: the street address is not public. */
+export const BRAND_LOCATION = 'Based in Hyderabad, working with businesses anywhere';
+
 export const BRAND_MEANING =
   'WTFearB stands for "What The Fear Brains". "What if" is the question that stops people from starting and scaling; WTFearB works with clients to push the limits and make their what if work.';
 
 export const BRAND_SUMMARY =
   'WTFearB (What The Fear Brains) is a business development partner that helps businesses grow by solving their problems with technology, from digital services to workflow automation that keeps them running smoothly. It builds AI agents, AI automation, MVPs and prototypes, websites, web apps and management systems, and offers technical support and maintenance after launch.';
 
-export const BRAND_ALTERNATE_NAMES: readonly string[] = [BRAND_FULL_NAME, 'WTFear', 'WTFearB Tech'];
+export const BRAND_ALTERNATE_NAMES: readonly string[] = [BRAND_FULL_NAME];
 
 export const BRAND_SAME_AS: readonly string[] = [
   'https://github.com/wtfearb',

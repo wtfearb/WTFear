@@ -165,6 +165,28 @@ export default async function ServiceDetailPage({
             </div>
           </section>
 
+          {page.clientExample ? (
+            <section aria-labelledby="client-example" className="section">
+              <div className="wrap">
+                <h2 id="client-example" className="display-lg m-0">
+                  Running for a client
+                </h2>
+                <div className="mt-10 flex max-w-[60ch] flex-col gap-3 border-t border-[var(--color-rule-strong)] pt-6">
+                  <span className="text-[0.875rem] font-bold">Client work</span>
+                  <h3 className="m-0 text-[1.375rem] font-bold">{page.clientExample.name}</h3>
+                  <p className="prose-body m-0">{page.clientExample.what}</p>
+                  <Link
+                    href={page.clientExample.href}
+                    className="link-underline ring-brand self-start text-[1rem] font-semibold"
+                  >
+                    See how it works
+                    <span className="sr-only"> for {page.clientExample.name}</span>
+                  </Link>
+                </div>
+              </div>
+            </section>
+          ) : null}
+
           {page.ownProducts.length > 0 ? (
             <section aria-labelledby="own-products" className="section">
               <div className="wrap">

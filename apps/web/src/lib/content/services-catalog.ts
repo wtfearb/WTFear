@@ -91,6 +91,15 @@ export const SERVICE_GROUPS: readonly ServiceGroup[] = [
         page: '/services/ai-automation',
       },
       {
+        name: 'WhatsApp automation',
+        problem: 'Someone types the same order updates, reminders and replies on WhatsApp all day.',
+        whatYouGet:
+          'Updates and replies sent through WhatsApp\u2019s official Business API, with a person stepping in when needed.',
+        firstStep: 'List the messages your team sends most often.',
+        domain: 'ai-automation',
+        page: '/services/whatsapp-automation',
+      },
+      {
         name: 'AI agents and chatbots',
         problem: 'Leads and questions arrive at all hours and wait until someone is free.',
         whatYouGet:

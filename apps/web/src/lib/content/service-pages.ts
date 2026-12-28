@@ -23,6 +23,14 @@ export interface OwnProductExample {
   readonly projectPath: string;
 }
 
+/** Real client work that shows this service. Approved clients only (CLAUDE.md section 6). */
+export interface ClientExample {
+  readonly name: string;
+  readonly what: string;
+  /** The story page on this site. */
+  readonly href: string;
+}
+
 export interface ServicePage {
   /** Date the page copy last changed (YYYY-MM-DD). Change only with a real edit. */
   readonly updated: string;
@@ -41,6 +49,7 @@ export interface ServicePage {
   readonly goodFitHeading: string;
   readonly goodFit: readonly string[];
   readonly whatYouGet: readonly string[];
+  readonly clientExample?: ClientExample;
   readonly ownProducts: readonly OwnProductExample[];
   readonly faq: readonly ServiceFaq[];
 }
@@ -155,10 +164,10 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-28',
     slug: 'ai-automation',
     name: 'AI automation',
-    title: 'AI and WhatsApp Automation for Business',
+    title: 'AI Automation Services in Hyderabad',
     metaDescription:
       'WTFearB automates repetitive business work, from WhatsApp order updates to CRM and document steps, and adds AI where a step needs reading or writing.',
     h1: 'AI automation for business',
@@ -220,10 +229,78 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-28',
+    slug: 'whatsapp-automation',
+    name: 'WhatsApp automation',
+    title: 'WhatsApp Automation for Business in Hyderabad',
+    metaDescription:
+      'WTFearB sets up WhatsApp automation for businesses in Hyderabad and beyond: order updates, reminders and replies through the official WhatsApp Business API.',
+    h1: 'WhatsApp automation for business',
+    lead: 'WTFearB sets up WhatsApp automation that sends order updates, reminders and replies for you, through WhatsApp\u2019s official Business API. It is for shops, restaurants, clinics and service businesses whose team types the same messages all day, and the first step is a 30-minute call about the messages you send most.',
+    serviceType: 'WhatsApp business automation',
+    domain: 'ai-automation',
+    goodFitHeading: 'Messages worth automating',
+    goodFit: [
+      'Order updates: received, being prepared, on the way, delivered.',
+      'Appointment and payment reminders, so fewer people forget.',
+      'First replies to common questions, such as timings, prices and location.',
+      'New enquiries passed to the right person with the details already collected.',
+    ],
+    whatYouGet: [
+      'Setup on WhatsApp\u2019s official Business API, on accounts your business owns.',
+      'Message templates written with you and submitted to WhatsApp for approval.',
+      'A connection to your ordering system, CRM or calendar, so a message goes out when something really happens.',
+      'A clear hand-over to a person when a customer needs one.',
+      'Support after launch, including changes to your messages.',
+    ],
+    clientExample: {
+      name: 'Bangaru Vakili Family Restaurant, Nalgonda',
+      what: 'We built the restaurant\u2019s own ordering system. Customers get WhatsApp updates on every order automatically, from the kitchen to their door.',
+      href: '/work/bangaru-vakili',
+    },
+    ownProducts: [
+      {
+        name: 'CastorChat',
+        what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
+        demoUrl: 'https://castor-chat.vercel.app/',
+        projectPath: '/work',
+      },
+    ],
+    faq: [
+      {
+        question: 'How much does WhatsApp automation cost for a business?',
+        answer:
+          'There are two parts. Our work is priced on a call once we know which messages you need and what they connect to. Meta, which owns WhatsApp, also charges for messages sent through the Business API, and the rate depends on the type of message and the country. We go through both with you before you decide.',
+      },
+      {
+        question: 'Can we message anyone on WhatsApp?',
+        answer:
+          'No. WhatsApp\u2019s rules say people must have given you their number and agreed to hear from you. We build that permission step into your order or enquiry form, and we do not send bulk messages to bought lists.',
+      },
+      {
+        question: 'Do our messages need approval from WhatsApp?',
+        answer:
+          'Messages your business sends first must use a template that WhatsApp has approved. Once a customer writes to you, you can reply freely for 24 hours after their last message.',
+      },
+      {
+        question: 'Can we keep our current WhatsApp number?',
+        answer:
+          'Often, yes. It depends on how the number is used today, so we check it on the first call before anything is changed.',
+      },
+      {
+        question: 'Do I need this, or is the free WhatsApp Business app enough?',
+        answer:
+          'If one person answers a few chats a day, the free app with its quick replies and away messages may be enough, and we will tell you so. Automation makes sense when messages depend on orders, bookings or payments in another system.',
+      },
+      TIMELINE_FAQ,
+      START_FAQ,
+    ],
+  },
+  {
+    updated: '2026-12-28',
     slug: 'mvp-development',
     name: 'MVP and SaaS development',
-    title: 'MVP and SaaS Development Company in India',
+    title: 'MVP and SaaS Development Company in Hyderabad',
     metaDescription:
       'WTFearB builds MVPs, prototypes and SaaS products for founders in Hyderabad and across India, from the data model to the screens, with support after launch.',
     h1: 'MVP, prototype and SaaS development',

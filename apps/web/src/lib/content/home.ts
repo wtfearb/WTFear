@@ -415,7 +415,7 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'Do you only work in Hyderabad?',
     answer:
-      'We\u2019re based in and serve Hyderabad, and we work with businesses elsewhere too, such as a restaurant in Nalgonda.',
+      'No. We\u2019re based in Hyderabad and work with businesses anywhere, such as a restaurant in Nalgonda.',
   },
 ];
 

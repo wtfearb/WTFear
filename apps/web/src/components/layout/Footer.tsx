@@ -1,4 +1,4 @@
-import { BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
+import { BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
 import { HERO } from '@/lib/content/home';
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import {
@@ -47,7 +47,7 @@ export function Footer(): React.ReactElement {
             <p>
               <b style={{ color: 'var(--dark-fg)' }}>{BRAND_TAGLINE}</b> {HERO.agenda}
             </p>
-            <p>Serves Hyderabad, India.</p>
+            <p>{BRAND_LOCATION}.</p>
           </div>
           <nav aria-label="Services">
             <h2>Services</h2>
