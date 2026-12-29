@@ -119,6 +119,28 @@ export function serviceNode(page: ServicePage): Record<string, unknown> {
   };
 }
 
+/**
+ * WebPage node for Home. primaryImageOfPage points search engines at the share card,
+ * so they stop picking a product photo as the result thumbnail.
+ */
+export function generateHomePageJsonLd(): Record<string, unknown> {
+  const baseUrl = SITE_URL;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${baseUrl}/#webpage`,
+    url: `${baseUrl}/`,
+    isPartOf: { '@id': `${baseUrl}/#website` },
+    publisher: { '@id': `${baseUrl}/#organization` },
+    primaryImageOfPage: {
+      '@type': 'ImageObject',
+      url: `${baseUrl}${shareImage('home')}`,
+      width: 1200,
+      height: 630,
+    },
+  };
+}
+
 /** Linked graph for one service page: WebPage, Breadcrumb, Service and FAQPage. */
 export function generateServicePageJsonLd(page: ServicePage): Record<string, unknown> {
   const baseUrl = SITE_URL;

@@ -30,7 +30,7 @@ import {
 import { LOOKS } from '@/lib/content/looks';
 import { altOf, toneOf } from '@/lib/content/photos';
 import { BUILT_COUNT } from '@/lib/content/work';
-import { generateFaqJsonLd } from '@/lib/schema/json-ld';
+import { generateFaqJsonLd, generateHomePageJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
 import Image, { getImageProps } from 'next/image';
 import type React from 'react';
@@ -413,6 +413,7 @@ export default function HomePage(): React.ReactElement {
 
         <Faq items={HOME_FAQ} />
         <script type="application/ld+json">{JSON.stringify(generateFaqJsonLd(HOME_FAQ))}</script>
+        <script type="application/ld+json">{JSON.stringify(generateHomePageJsonLd())}</script>
 
         <FinalCall source="home-final" />
       </main>
