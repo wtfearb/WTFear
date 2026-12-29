@@ -120,7 +120,6 @@ export default async function BlueprintPage({
             <div className="lv-in">
               <section aria-labelledby="problem-title">
                 <div>
-                  <p className="lv-label">{blueprint.badge}</p>
                   <h2 id="problem-title" className="lv-md">
                     The problem <em>it solves</em>
                   </h2>

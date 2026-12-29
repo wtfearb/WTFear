@@ -27,10 +27,7 @@ export default function WorkPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead
-          label={`(Work) \u2014 ${BUILT_COUNT} projects`}
-          lines={['Work that', 'moves *business*']}
-        >
+        <PageHead lines={['Work that', 'moves *business*']}>
           <p>
             Every project starts with your problem, not our tools. Business is what we built for
             clients. Tech is what we built ourselves, from AI agents to Instagram automation.
@@ -44,7 +41,6 @@ export default function WorkPage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">Selected work</p>
                 <Lines id="featured-title" size="md" lines={['Open one, *look inside*']} />
               </div>
               <p>
@@ -59,7 +55,6 @@ export default function WorkPage(): React.ReactElement {
         <section className="lv-sec lv-in" aria-labelledby="method-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">Before we build</p>
               <Lines id="method-title" size="md" lines={['The problem', 'comes *first*']} />
             </div>
             <p>How we get from your what if to something running.</p>
@@ -78,7 +73,6 @@ export default function WorkPage(): React.ReactElement {
         <section className="lv-sec lv-in" id="projects" aria-labelledby="projects-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">The full list</p>
               <Lines id="projects-title" size="md" lines={['Business,', '*tech* and tools']} />
             </div>
             <p>

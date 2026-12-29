@@ -6,17 +6,10 @@ export interface FaqItem {
 }
 
 /** Questions on native <details>: the heading stays in view, no script, keyboard friendly. */
-export function Faq({
-  items,
-  label = 'Questions',
-}: {
-  items: readonly FaqItem[];
-  label?: string;
-}): React.ReactElement {
+export function Faq({ items }: { items: readonly FaqItem[] }): React.ReactElement {
   return (
     <section className="lv-sec lv-in lv-ask" aria-labelledby="faq-heading">
       <div>
-        <p className="lv-label">{label}</p>
         <h2 id="faq-heading" className="lv-md">
           Frequently asked <em>questions</em>
         </h2>

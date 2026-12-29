@@ -41,7 +41,7 @@ export default function InsightsIndexPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead label="(Insights) — Questions, answered" lines={['Ask first,', 'build *later*']}>
+        <PageHead lines={['Ask first,', 'build *later*']}>
           <p>
             Plain answers for deciding how to build, then technical guides for the people who build
             it.

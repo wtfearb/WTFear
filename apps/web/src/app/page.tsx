@@ -20,7 +20,6 @@ import {
   DIRECT,
   GLANCE,
   HERO_BADGES,
-  HERO_LABEL,
   LIBRARY,
   SHOWCASE,
   TOOLS_LINE,
@@ -92,12 +91,6 @@ export default function HomePage(): React.ReactElement {
       <main id="main-content" className="home">
         <section className="lv-hero" aria-labelledby="hero-title">
           <div className="lv-in">
-            <div className="lv-hero-head">
-              <p>{HERO_LABEL}</p>
-              <p>
-                <i className="lv-live" /> Free first call
-              </p>
-            </div>
             <div className="lv-title">
               <HeroSites />
               <h1 id="hero-title" className="lv-display">
@@ -143,7 +136,6 @@ export default function HomePage(): React.ReactElement {
             </div>
           </div>
           <div className="lv-rail lv-in">
-            <p className="lv-label">(What people come to us with)</p>
             <div className="lv-loop">
               <div>
                 {[0, 1].map((copy) => (
@@ -172,7 +164,6 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-sec lv-in" id="understand" aria-labelledby="insight-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">Business understanding</p>
               <Lines id="insight-title" size="lg" lines={['First we learn', 'your *business*']} />
             </div>
             <p>
@@ -187,7 +178,6 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">Business projects</p>
                 <Lines id="work-title" lines={['Built around', 'the *business*']} />
               </div>
               <p>
@@ -200,13 +190,11 @@ export default function HomePage(): React.ReactElement {
         </section>
 
         <section className="lv-sec lv-in" aria-label="Why we exist">
-          <p className="lv-label">What the fear brains</p>
           <Manifesto />
         </section>
 
         <section className="lv-sec lv-in lv-glance" id="about" aria-labelledby="glance-title">
           <div>
-            <p className="lv-label">At a glance</p>
             <h2 id="glance-title" className="lv-md">
               What is <em>{cased('WTFearB?')}</em>
             </h2>
@@ -250,7 +238,6 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-sec lv-in" id="services" aria-labelledby="services-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">Solutions</p>
               <Lines
                 id="services-title"
                 size="lg"
@@ -281,7 +268,6 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-split">
               <div>
-                <p className="lv-label">Engineering</p>
                 <Lines id="stack-title" lines={['Plain words,', '*serious*', 'engineering']} />
                 <p className="lv-lede">
                   You talk about the problem in your own words. We handle the tools, write it down
@@ -294,12 +280,11 @@ export default function HomePage(): React.ReactElement {
           </div>
         </section>
 
-        <Stages label="How it runs" />
+        <Stages />
 
         <section className="lv-sec lv-in" aria-labelledby="library-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">Tech projects</p>
               <Lines id="library-title" size="md" lines={['Agents that do', 'the *work*']} />
             </div>
             <div>
@@ -374,7 +359,6 @@ export default function HomePage(): React.ReactElement {
 
         <section className="lv-sec lv-in lv-decoded" aria-labelledby="report-title">
           <div>
-            <p className="lv-label">Instagram automation</p>
             <Lines id="report-title" size="md" lines={['Every', '*comment,*', 'answered']} />
             <p className="lv-lede">
               Instaauto watches the comments under your reels and sends the right DM within seconds.
@@ -401,7 +385,6 @@ export default function HomePage(): React.ReactElement {
         {kind.length ? (
           <section className="lv-sec lv-kind" aria-labelledby="kind-title">
             <div className="lv-in">
-              <p className="lv-label">Kind words</p>
               <Lines id="kind-title" lines={['Clients *say* it', 'better']} />
             </div>
             <div className="lv-loop">

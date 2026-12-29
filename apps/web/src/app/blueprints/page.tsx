@@ -70,10 +70,7 @@ export default function BlueprintsIndexPage(): React.ReactElement {
       <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       <Header />
       <main id="main-content">
-        <PageHead
-          label="(Blueprints) — For the technical reader"
-          lines={['Drawn', '*before* built']}
-        >
+        <PageHead lines={['Drawn', '*before* built']}>
           <p>
             Three reference designs for AI agents, business portals and event-driven backends, with
             their boundaries, failure modes and the targets we would test against. They are our own
@@ -98,9 +95,6 @@ export default function BlueprintsIndexPage(): React.ReactElement {
             {BLUEPRINT_CATALOG.map((b, i) => (
               <section key={b.id} id={`bp-${b.id}`} aria-labelledby={`${b.id}-title`}>
                 <div>
-                  <p className="lv-label">
-                    Sheet {two(i + 1)} / {two(BLUEPRINT_CATALOG.length)} · {b.badge}
-                  </p>
                   <h2 id={`${b.id}-title`} className="lv-md">
                     {cased(b.title)}
                   </h2>

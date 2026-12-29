@@ -97,7 +97,6 @@ export default async function InsightPage({
 
           <Reader parts={['Short answer', ...playbook.sections.map((x) => x.heading)]}>
             <section id="short-answer" className="lv-hot lv-answer">
-              <p className="lv-label">Short answer</p>
               <h2 className="lv-sm">{playbook.questionHeading}</h2>
               <p>{playbook.answerFirst}</p>
             </section>

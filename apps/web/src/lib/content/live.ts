@@ -5,8 +5,6 @@
  */
 import type { LookId } from './looks';
 
-export const HERO_LABEL = 'Business understanding, business growth & business solutions worldwide';
-
 const OWN = '/work/products';
 const PHOTO = '/work/photos';
 

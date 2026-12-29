@@ -55,10 +55,7 @@ export default function AboutPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead
-          label={`(About) \u2014 ${BRAND_NAME} is short for`}
-          lines={['What the', '*fear* brains']}
-        >
+        <PageHead lines={['What the', '*fear* brains']}>
           <p>
             &ldquo;What if&rdquo; is the question that stops people from starting and stops
             businesses from scaling. Our agenda: make &lsquo;what if&rsquo; work. {HERO.agenda}
@@ -67,7 +64,6 @@ export default function AboutPage(): React.ReactElement {
         </PageHead>
 
         <section className="lv-sec lv-in" aria-label="Why we exist">
-          <p className="lv-label">Why we exist</p>
           <Manifesto />
         </section>
 
@@ -75,7 +71,6 @@ export default function AboutPage(): React.ReactElement {
 
         <section className="lv-sec lv-in lv-ask" aria-labelledby="facts-title">
           <div>
-            <p className="lv-label">At a glance</p>
             <h2 id="facts-title" className="lv-md">
               The facts <em>people check</em>
             </h2>
@@ -120,7 +115,6 @@ export default function AboutPage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">How we treat your project</p>
                 <Lines
                   id="count-title"
                   size="md"

@@ -1,6 +1,6 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { BAND_BUSINESS, BAND_TECH, HERO_LABEL } from '@/lib/content/live';
+import { BAND_BUSINESS, BAND_TECH } from '@/lib/content/live';
 import { describe, expect, it } from 'vitest';
 
 const read = (p: string) => readFileSync(join(__dirname, '..', p), 'utf8');
@@ -8,10 +8,8 @@ const css = ['app/live.css', 'app/world.css', 'app/site.css', 'app/globals.css']
 
 describe('hero (falcon, 2026-12-28)', () => {
   const home = read('app/page.tsx');
-  it('speaks about the business first', () => {
-    expect(HERO_LABEL).toBe(
-      'Business understanding, business growth & business solutions worldwide'
-    );
+  it('opens on the headline, with no small line above it (falcon, 2026-12-29)', () => {
+    expect(home).not.toMatch(/HERO_LABEL|lv-hero-head/);
   });
   it('has no pause button', () => {
     expect(home).not.toContain('StillButton');
@@ -21,6 +19,22 @@ describe('hero (falcon, 2026-12-28)', () => {
     expect(home).toContain('words={BAND_BUSINESS}');
     expect(home).toContain('words={BAND_TECH}');
     expect(BAND_BUSINESS.filter((w) => BAND_TECH.includes(w))).toEqual([]);
+  });
+});
+
+describe('section titles stand alone (falcon, 2026-12-29)', () => {
+  const files = (dir: string): string[] =>
+    readdirSync(join(__dirname, '..', dir), { withFileTypes: true }).flatMap((f) =>
+      f.isDirectory() ? files(`${dir}/${f.name}`) : [`${dir}/${f.name}`]
+    );
+  it('has no small label above a title on any page', () => {
+    for (const f of [...files('app'), ...files('components')]) {
+      // The three numbered cards keep theirs: they carry "Example data" and "Sample screen".
+      if (!f.endsWith('.tsx') || /admin|Insight/.test(f)) continue;
+      expect(read(f), f).not.toMatch(
+        /className="lv-label"[^>]*>(?:(?!<\/p>)[\s\S])*<\/p>\s*<(Lines|h1|h2|h3|Manifesto)\b/
+      );
+    }
   });
 });
 

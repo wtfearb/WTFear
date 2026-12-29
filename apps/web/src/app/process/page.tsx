@@ -24,7 +24,7 @@ export default function ProcessPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead label="(Process)" lines={['From questions', 'to *solutions*']}>
+        <PageHead lines={['From questions', 'to *solutions*']}>
           <p>{PROCESS.intro}</p>
           <ul className="lv-tags">
             {COMMITMENTS.map((c) => (
@@ -33,12 +33,11 @@ export default function ProcessPage(): React.ReactElement {
           </ul>
         </PageHead>
 
-        <Stages label="The five steps" />
+        <Stages />
 
         <section className="lv-sec lv-in" aria-labelledby="gets-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">What you hold</p>
               <Lines id="gets-title" size="md" lines={['Something in', 'hand, *every step*']} />
             </div>
             <p>You are never left guessing what is happening.</p>
@@ -59,7 +58,6 @@ export default function ProcessPage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">Ways to work together</p>
                 <Lines id="start-title" size="md" lines={['Four ways', 'to *start*']} />
               </div>
               <p>{ENGAGEMENT.intro}</p>

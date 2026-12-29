@@ -12,7 +12,6 @@ export function People(): React.ReactElement {
       <div className="lv-in">
         <div className="lv-head">
           <div>
-            <p className="lv-label">Who you work with</p>
             <Lines id="people-title" size="md" lines={['Brilliant *minds,*', 'on your side']} />
           </div>
           <p>

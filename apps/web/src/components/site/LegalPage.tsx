@@ -28,8 +28,9 @@ export function LegalPage({
     <>
       <Header />
       <main id="main-content">
-        <PageHead label={`Last updated: ${updated}`} lines={[title]}>
+        <PageHead lines={[title]}>
           <p>{intro}</p>
+          <p className="lv-label">Last updated: {updated}</p>
         </PageHead>
         <Reader parts={sections.map((s) => s.heading)}>
           {sections.map((s) => (

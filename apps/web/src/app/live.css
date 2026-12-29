@@ -631,20 +631,6 @@ h2.lv-md.lv-lines {
 .lv-hero {
   padding: clamp(96px, 9vw, 126px) 0 54px;
 }
-.lv-hero-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-bottom: clamp(1rem, 2.5vw, 2.2rem);
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--edge);
-  font: 400 0.75rem / 1.6 var(--mono);
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-}
-.lv-hero-head p:last-child {
-  flex-shrink: 0;
-}
 .lv-row {
   display: flex;
   align-items: center;
@@ -748,10 +734,6 @@ h2.lv-md.lv-lines {
   gap: 12px;
 }
 .lv-rail {
-  display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  align-items: center;
-  gap: 24px;
   margin-top: clamp(1.4rem, 2.6vw, 2.2rem);
 }
 .lv-loop {
@@ -2017,12 +1999,6 @@ h2.lv-md.lv-lines {
   .lv-hero {
     padding: 92px 0 24px;
   }
-  .lv-hero-head {
-    font-size: 0.75rem;
-  }
-  .lv-hero-head p:first-child {
-    text-wrap: balance;
-  }
   .home .lv-display {
     font-size: 11.6vw;
     line-height: 0.9;
@@ -2078,9 +2054,6 @@ h2.lv-md.lv-lines {
   .lv-pitch .lv-btn {
     flex: 1;
     padding-inline: 1rem;
-  }
-  .lv-rail {
-    display: block;
   }
   .lv-rail .lv-loop {
     margin: 8px calc(-1 * var(--gut)) 0;
@@ -2922,12 +2895,6 @@ main:not(.home) :is(.lv-xs, .lv-sm) {
   .lv-js .lv-top .lv-lines > span > span {
     transform: none;
     animation: lv-letter 1.05s var(--expo) calc(var(--i) * 90ms + 60ms) backwards;
-  }
-}
-@media (max-width: 600px) {
-  .lv-hero-head p:last-child,
-  .lv-hero-head p > span {
-    display: none;
   }
 }
 /* ---------- phones: second pass (2026-12-28) ---------- */

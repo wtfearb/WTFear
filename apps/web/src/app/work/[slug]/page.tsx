@@ -95,7 +95,7 @@ export default async function WorkProjectPage({
             aria-labelledby="what-if"
           >
             <div className="lv-in">
-              <h2 id="what-if" className="lv-label">
+              <h2 id="what-if" className="visually-hidden">
                 The what if
               </h2>
               <p className="lv-ask-big">{project.whatIf}</p>
@@ -203,7 +203,6 @@ export default async function WorkProjectPage({
 
           <section className="lv-in lv-sec lv-ask" aria-labelledby="engineering-title">
             <div>
-              <p className="lv-label">For the technical reader</p>
               <h2 id="engineering-title" className="lv-md">
                 How it is <em>engineered</em>
               </h2>

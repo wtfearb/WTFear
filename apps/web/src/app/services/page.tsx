@@ -1,7 +1,7 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Lines, cased } from '@/components/live/Lines';
-import { PageHead, Stages, two } from '@/components/live/Parts';
+import { PageHead, Stages } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
@@ -53,7 +53,7 @@ export default function ServicesPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead label="(Solutions)" lines={['Look into', 'your *what if*']}>
+        <PageHead lines={['Look into', 'your *what if*']}>
           <p>
             Pick the part that&rsquo;s costing you customers or time. Each solution says what it
             fixes, what you get and how to start. Most businesses begin with one and add the rest
@@ -68,7 +68,7 @@ export default function ServicesPage(): React.ReactElement {
           </nav>
         </PageHead>
 
-        {SERVICE_GROUPS.map((group, g) => (
+        {SERVICE_GROUPS.map((group) => (
           <section
             key={group.id}
             id={group.id}
@@ -76,7 +76,6 @@ export default function ServicesPage(): React.ReactElement {
             className="lv-group lv-in"
           >
             <div>
-              <p className="lv-label">{`(${two(g + 1)}/${two(SERVICE_GROUPS.length)})`}</p>
               <Lines id={`${group.id}-title`} size="md" lines={[group.name]} />
               <p className="lv-lede">{group.summary}</p>
             </div>
@@ -114,7 +113,7 @@ export default function ServicesPage(): React.ReactElement {
           Not on the list? Ask anyway: leave your number and we will write to you.
         </p>
 
-        <Stages label="How it runs" />
+        <Stages />
 
         <Faq items={[BRAND_NAME_FAQ, ...SERVICES_FAQ]} />
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>

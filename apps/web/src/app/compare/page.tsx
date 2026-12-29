@@ -41,7 +41,7 @@ export default function CompareIndexPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead label="(Compare) — Before you choose" lines={['This one', '*or* that one']}>
+        <PageHead lines={['This one', '*or* that one']}>
           <p>
             Every what if has more than one way to make it work. These pages lay out the trade-offs
             in plain words, including when another option is the better fit for you.

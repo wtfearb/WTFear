@@ -52,7 +52,6 @@ export function Explorer(): React.ReactElement {
             data-on={i === at || undefined}
             inert={i !== at}
           >
-            <p className="lv-label">{`(0${i + 1}/0${SERVICE_TABS.length}) \u2014 Solutions`}</p>
             <h3 className="lv-md">{s.name}</h3>
             <p>{s.text}</p>
             <ul className="lv-ticks">

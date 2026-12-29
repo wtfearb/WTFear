@@ -107,13 +107,12 @@ export function Stack(): React.ReactElement {
 }
 
 /** The five steps, moving sideways while the section is pinned. */
-export function Stages({ label }: { label: string }): React.ReactElement {
+export function Stages(): React.ReactElement {
   return (
     <section className="lv-dark lv-side" data-side="" aria-labelledby="stages-title">
       <div className="lv-pin">
         <div className="lv-in lv-head">
           <div>
-            <p className="lv-label">{label}</p>
             <Lines id="stages-title" size="md" lines={['Question *to*', 'solution']} />
           </div>
           <p>
@@ -166,13 +165,11 @@ export function Crumb({
 
 /** The opening of an inner page. `long` is for titles that are sentences. */
 export function PageHead({
-  label,
   crumb,
   lines,
   long,
   children,
 }: {
-  label?: string;
   crumb?: { readonly to: string; readonly href: string; readonly here: string };
   lines: readonly string[];
   long?: boolean;
@@ -180,7 +177,7 @@ export function PageHead({
 }): React.ReactElement {
   return (
     <header className={`lv-top lv-in${long ? ' lv-top-long' : ''}`}>
-      {crumb ? <Crumb {...crumb} /> : <p className="lv-label">{label ? cased(label) : null}</p>}
+      {crumb ? <Crumb {...crumb} /> : null}
       <Lines as="h1" lines={lines} />
       <div className="lv-top-say">{children}</div>
     </header>

@@ -12,11 +12,10 @@ export function FinalCall({ source }: { source: string }): React.ReactElement {
       <div>
         {/* Reaching the closing section means the visitor scrolled the whole story. */}
         <TrackOnReach event={STORY_EVENT.storyComplete} props={{ source }} />
-        <p className="lv-label">Have a complex problem worth solving?</p>
         <Lines id="final-call" lines={['Got a', 'what if?', '*Let’s* talk.']} />
         <p className="lv-lede">
-          Finish the sentence and send it. We usually reply in 10–20 minutes, and the first call is
-          free.
+          Have a complex problem worth solving? Finish the sentence and send it. We usually reply in
+          10–20 minutes, and the first call is free.
         </p>
         <p className="lv-reach">
           <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
