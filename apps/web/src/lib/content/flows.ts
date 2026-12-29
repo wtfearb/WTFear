@@ -45,48 +45,9 @@ export interface Flow {
   readonly back?: readonly [from: string, to: string, label: string];
 }
 
-export type FlowId = 'funnel' | 'orders' | 'comments' | 'leads';
+export type FlowId = 'orders' | 'comments' | 'leads';
 
 export const FLOWS: Readonly<Record<FlowId, Flow>> = {
-  funnel: {
-    alt: 'Ads and posts bring people into one inbox for Instagram, WhatsApp and Messenger. From there they go to the website and the CRM, which share data. Follow-ups bring them back to buy again.',
-    nodes: [
-      {
-        id: 'ads',
-        icon: 'horn',
-        col: 1,
-        title: 'Ads & content',
-        items: ['Meta ads', 'Reels and posts'],
-      },
-      {
-        id: 'inbox',
-        icon: 'chat',
-        col: 2,
-        title: 'One inbox',
-        items: ['Instagram', 'WhatsApp', 'Messenger'],
-        tone: 'night',
-      },
-      { id: 'site', icon: 'page', col: 3, title: 'Website', items: ['Offer page', 'Checkout'] },
-      { id: 'crm', icon: 'people', col: 3, title: 'CRM', items: ['One profile', 'All orders'] },
-      {
-        id: 'follow',
-        icon: 'bell',
-        col: 4,
-        title: 'Follow-up',
-        items: ['Reminders', 'Reviews', 'Next offer'],
-        tone: 'hot',
-      },
-    ],
-    links: [
-      ['ads', 'inbox'],
-      ['inbox', 'site'],
-      ['inbox', 'crm'],
-      ['site', 'crm'],
-      ['site', 'follow'],
-      ['crm', 'follow'],
-    ],
-    back: ['follow', 'inbox', 'Repeat sales'],
-  },
   orders: {
     alt: 'A customer orders in English or Telugu. The counter accepts it, the kitchen ticket and the bill print, a rider confirms with a code and the owner sees the cash settled. WhatsApp updates go back to the customer.',
     nodes: [

@@ -73,10 +73,10 @@ describe('B3: the words around the popup match the popup', () => {
 });
 
 describe('B1 and B2: the first screen', () => {
-  it('opens the phone cards on what is running, and preloads that same card', () => {
+  it('opens the phone cards on client work, and preloads that same card', () => {
     const deck = read('components/live/Deck.tsx');
-    expect(deck.indexOf("name: 'Running'")).toBeLessThan(deck.indexOf("name: 'In design'"));
-    expect(read('app/page.tsx')).toContain("c.stage === 'running'");
+    expect(deck.indexOf('GROUP_LABEL.client')).toBeLessThan(deck.indexOf('GROUP_LABEL.own'));
+    expect(read('app/page.tsx')).toContain('const front = SHOWCASE[0]');
   });
 
   it('keeps the round buttons inside the page margin on laptops', () => {

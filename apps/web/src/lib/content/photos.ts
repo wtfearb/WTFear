@@ -19,20 +19,15 @@ const photo = (slug: string, tone: string, scene: string): ProductPhoto => ({
 export const PHOTO_SIZE = { width: 1600, height: 900 } as const;
 
 export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
-  'wtfearb-crm': photo(
-    'wtfearb-crm',
+  'crm-funnel': photo(
+    'crm-funnel',
     '#df5b2d',
-    'WTFearB CRM on a laptop and a phone: approvals, replies, calls and overdue money for today.'
+    'CRM Funnel on a laptop and a phone: approvals, replies, calls and overdue money for today.'
   ),
   'bangaru-vakili': photo(
     'bangaru-vakili',
     '#d2a654',
     'An order on its way on a phone, beside a kitchen ticket printer and a parcel.'
-  ),
-  'dm-growth-funnel': photo(
-    'dm-growth-funnel',
-    '#563bab',
-    'Three phones on rising steps: a chat, an offer, then a list of repeat orders.'
   ),
   instaauto: photo(
     'instaauto',

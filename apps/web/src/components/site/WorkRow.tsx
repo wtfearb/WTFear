@@ -1,6 +1,6 @@
 import { cased } from '@/components/live/Lines';
 import Link from '@/components/site/Link';
-import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
+import { GROUP_LABEL, OWNERSHIP_LABEL } from '@/lib/content/ownership';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
 import type { WorkProject } from '@/lib/content/work';
 import Image from 'next/image';
@@ -20,7 +20,7 @@ function hostOf(url: string): string {
 export function OwnershipTag({ project }: { project: ListedProject }): React.ReactElement {
   return (
     <span className={`own${project.ownership === 'client' ? '' : ' product'}`}>
-      {OWNERSHIP_LABEL[project.ownership]}
+      {GROUP_LABEL[project.ownership]}
     </span>
   );
 }
@@ -50,7 +50,9 @@ export function WorkRow({
       ) : null}
       <div>
         <OwnershipTag project={project} />
-        {project.status ? <p className="tools">{project.status}</p> : null}
+        <p className="tools">
+          {[OWNERSHIP_LABEL[project.ownership], project.status].filter(Boolean).join('. ')}
+        </p>
       </div>
       <div>
         <H>{cased(project.name)}</H>

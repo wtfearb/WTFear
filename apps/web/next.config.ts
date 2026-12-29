@@ -41,6 +41,10 @@ export const nextConfig: NextConfig = {
       { source: '/projects/instaauto', destination: '/work/instaauto', permanent: true },
       // In-house builds have no story page; their row on /work has the demo and code links.
       { source: '/projects/:slug', destination: '/work', permanent: true },
+      // The CRM is client work under its own name; the DM funnel is no longer shown.
+      { source: '/work/wtfearb-crm', destination: '/work/crm-funnel', permanent: true },
+      { source: '/og/wtfearb-crm.jpg', destination: '/og/crm-funnel.jpg', permanent: true },
+      { source: '/work/dm-growth-funnel', destination: '/work', permanent: false },
       { source: '/playbooks', destination: '/insights', permanent: true },
       { source: '/playbooks/:slug', destination: '/insights/:slug', permanent: true },
       { source: '/audit', destination: '/contact', permanent: true },

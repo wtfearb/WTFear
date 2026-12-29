@@ -82,11 +82,11 @@ ${servicePageLines}
 
 Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts.
 
-## Client work
+## Business projects (client work)
 
 ${clientLines}
 
-## Our own products
+## Tech projects (our own products)
 
 These are products WTFearB built and runs itself. They are labelled "Our product" on the site. Instaauto is set up per client and runs for one client who is not named; the others have no client results attached.
 

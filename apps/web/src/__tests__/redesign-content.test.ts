@@ -12,7 +12,7 @@ describe('Work content rules (CLAUDE.md section 1)', () => {
 
   it('only marks confirmed client work as client work', () => {
     const client = WORK_PROJECTS.filter((p) => p.ownership === 'client').map((p) => p.slug);
-    expect(client).toEqual(['bangaru-vakili']);
+    expect(client).toEqual(['crm-funnel', 'foodleads', 'bangaru-vakili']);
   });
 
   it('lists client work before our own products', () => {

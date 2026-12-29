@@ -1,13 +1,13 @@
 'use client';
 
-import { OWNERSHIP_LABEL, type Ownership } from '@/lib/content/ownership';
+import { GROUP_LABEL, type Ownership } from '@/lib/content/ownership';
 import type React from 'react';
 import { useMemo, useState } from 'react';
 import { type ListedProject, WorkRow } from './WorkRow';
 
 type OwnershipFilter = 'all' | Ownership;
 
-/** Filter row for /work: All, Client work, Our products, then by service (REQUIREMENTS 6.3). */
+/** Filter row for /work: All, Business, Tech, then by service (REQUIREMENTS 6.3). */
 export function WorkFilter({
   projects,
 }: { projects: readonly ListedProject[] }): React.ReactElement {
@@ -30,8 +30,8 @@ export function WorkFilter({
 
   const ownershipOptions: readonly { id: OwnershipFilter; label: string }[] = [
     { id: 'all', label: 'All' },
-    { id: 'client', label: OWNERSHIP_LABEL.client },
-    { id: 'own', label: 'Our products' },
+    { id: 'client', label: GROUP_LABEL.client },
+    { id: 'own', label: GROUP_LABEL.own },
   ];
 
   return (

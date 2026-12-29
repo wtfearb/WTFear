@@ -10,15 +10,17 @@ import type { Metadata } from 'next';
 import type React from 'react';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Work: client projects and our own products',
+  title: 'Work: business and tech projects',
   description:
-    'How WTFearB understands a problem and designs its solution, then the work: client projects first, then our own products, each with languages, tools and links.',
+    'How WTFearB understands a problem and designs its solution, then the work: business projects for clients, then tech projects of our own, with languages and links.',
   path: '/work',
   ogSlug: 'work',
 });
 
 /** The list is sent to the browser, so our own notes stay behind. */
 const LISTED = WORK_PROJECTS.map(({ placeholders: _, ...p }) => p);
+
+const CLIENTS = WORK_PROJECTS.filter((p) => p.ownership === 'client').length;
 
 export default function WorkPage(): React.ReactElement {
   return (
@@ -30,8 +32,8 @@ export default function WorkPage(): React.ReactElement {
           lines={['Work that', 'moves *business*']}
         >
           <p>
-            Every project starts with your problem, not our tools. Client work, our own products and
-            the three we are designing now, each labelled for what it is.
+            Every project starts with your problem, not our tools. Business is what we built for
+            clients. Tech is what we built ourselves.
           </p>
           <a className="lv-btn lv-btn-ink" href="#projects">
             See the full list <span aria-hidden="true">↓</span>
@@ -46,8 +48,8 @@ export default function WorkPage(): React.ReactElement {
                 <Lines id="featured-title" size="md" lines={['Open one, *look inside*']} />
               </div>
               <p>
-                Each one is labelled: live, demo or still in design. Demos and designs show sample
-                data.
+                Three systems our clients use today. The screens show sample data, so what belongs
+                to a client stays with the client.
               </p>
             </div>
             <Stack />
@@ -77,12 +79,12 @@ export default function WorkPage(): React.ReactElement {
           <div className="lv-head">
             <div>
               <p className="lv-label">The full list</p>
-              <Lines id="projects-title" size="md" lines={['Client work, then', 'our *own*']} />
+              <Lines id="projects-title" size="md" lines={['Business', 'and *tech*']} />
             </div>
             <p>
-              One client project so far, and {WORK_PROJECTS.length - 1} products of our own,
-              labelled as ours with no client results attached. Three of them are still in design,
-              and say so. The screens in the photos are samples.
+              {CLIENTS} business projects for clients, and {WORK_PROJECTS.length - CLIENTS} tech
+              projects of our own, with no client results attached. The screens in the photos are
+              samples.
             </p>
           </div>
           <WorkFilter projects={LISTED} />

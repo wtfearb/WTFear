@@ -138,7 +138,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
       slug: project.slug,
       title: project.title,
       badge: OWNERSHIP_LABEL.own,
-      duration: 'Built in-house by WTFearB',
+      duration: 'Made by WTFearB',
     };
   }
 

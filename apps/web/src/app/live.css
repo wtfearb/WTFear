@@ -1439,7 +1439,7 @@ h2.lv-md.lv-lines {
 /* ---------- the shelf ---------- */
 .lv-shelf {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 .lv-shelf a {
@@ -2111,9 +2111,6 @@ h2.lv-md.lv-lines {
   .nav-clock {
     display: none;
   }
-  .lv-shelf {
-    grid-template-columns: repeat(4, 1fr);
-  }
 }
 @media (max-width: 900px) {
   .nav-links,
@@ -2407,6 +2404,13 @@ h2.lv-md.lv-lines {
   rotate: -5deg;
   scale: 0.9;
   translate: -6px -34px;
+}
+/* Only three cards show at a time; the rest wait unseen behind them. */
+.lv-hand-card:not([data-pos="0"], [data-pos="1"], [data-pos="2"]) {
+  --p: 5;
+  visibility: hidden;
+  scale: 0.9;
+  translate: 0 -34px;
 }
 .lv-hand-top,
 .lv-hand-name {
@@ -2858,37 +2862,18 @@ main:not(.home) .band {
   margin-bottom: 16px;
   border-radius: 28px;
 }
-.lv-three {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: 1.6rem;
-}
-.lv-three li {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.3rem, 2.2vw, 2rem);
-  border: 1px solid var(--edge);
-  border-radius: 28px;
-  background: #151416;
-}
-.lv-three .lv-label {
+.lv-names {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-}
-.lv-three i {
-  display: block;
-  margin: clamp(1rem, 3vw, 2.5rem) 0;
-  color: var(--hot);
-  font: italic 400 clamp(9rem, 20vw, 19rem) / 0.86 var(--serif);
-  transition: translate 0.8s var(--expo), rotate 0.8s var(--expo);
-}
-.lv-three h3 {
-  font-size: clamp(2rem, 3.6vw, 3.4rem);
-}
-.lv-three h3 + p {
-  margin-top: 0.5rem;
-  color: var(--mid);
+  gap: 0.1em 0.5em;
+  padding-top: clamp(1.4rem, 3vw, 2.6rem);
+  border-top: 1px solid var(--edge);
+  font-size: clamp(3.4rem, 7.4vw, 7rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 .lv-facts .facts-table,
 .lv-facts .facts-table > div {
@@ -3002,10 +2987,6 @@ main:not(.home) :is(.lv-xs, .lv-sm) {
     background: var(--night);
     color: var(--paper);
   }
-  .lv-three li:hover i {
-    translate: 0 -8px;
-    rotate: -4deg;
-  }
 }
 @media (max-width: 900px) {
   .lv-top-say {
@@ -3029,22 +3010,6 @@ main:not(.home) :is(.lv-xs, .lv-sm) {
   }
   .lv-group > div {
     position: static;
-  }
-  .lv-three {
-    grid-template-columns: 1fr;
-  }
-  .lv-three i {
-    position: absolute;
-    top: 0;
-    right: 1.4rem;
-    margin: 1.6rem 0 0;
-    font-size: 8rem;
-  }
-  .lv-three .lv-label span + span {
-    display: none;
-  }
-  .lv-three h3 {
-    margin-top: 3.4rem;
   }
   .lv-rows li {
     grid-template-columns: 2.2rem minmax(0, 1fr);

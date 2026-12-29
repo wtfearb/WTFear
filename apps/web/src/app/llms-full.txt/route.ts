@@ -115,7 +115,7 @@ Each project is priced on its scope. Price, timeline and, for partnerships, the 
 
 ${storiesMarkdown}
 
-## 4b. Our other own products
+## 4b. Our other tech projects
 
 These are products WTFearB built and runs itself to show how we work. They are not client projects and have no client results attached.
 

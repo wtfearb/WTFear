@@ -25,7 +25,7 @@ describe('product photos (falcon, 2026-12-29)', () => {
     for (const p of live.LIBRARY) expect(p.image, p.name).toContain('/work/photos/');
     for (const [l, look] of Object.entries(LOOKS))
       expect(look.photo, l).toMatch(/^\/work\/photos\//);
-    expect(read('components/live/Deck.tsx')).toContain('LOOKS[c.look].photo');
+    expect(read('components/live/Deck.tsx')).toMatch(/LOOKS\[c\.look\]\.photo[\s\S]*p\.image/);
     expect(read('app/page.tsx')).toContain('LOOKS[front.look].photo');
     expect(read('components/site/WorkRow.tsx')).toContain('PHOTOS[project.slug]');
     expect(read('app/work/[slug]/page.tsx')).toContain('PHOTOS[project.slug]');
@@ -33,7 +33,7 @@ describe('product photos (falcon, 2026-12-29)', () => {
   it('say on the page that the screens are samples', () => {
     expect(read('app/work/[slug]/page.tsx')).toMatch(/sample screen/i);
     expect(read('app/page.tsx')).toMatch(/Demo screens show sample/);
-    expect(read('app/work/page.tsx')).toMatch(/screens in the photos are samples/i);
+    expect(read('app/work/page.tsx')).toMatch(/screens in the photos are\s+samples/i);
   });
   it('no longer show the old demo screens with invented customers', () => {
     const all = JSON.stringify([live.HERO_SITES, live.LIBRARY, live.LEAKS]);

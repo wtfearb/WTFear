@@ -1,23 +1,23 @@
 import { Lines } from '@/components/live/Lines';
-import { at, two } from '@/components/live/Parts';
-import { COMMITMENTS, FOUNDERS, FOUNDERS_PHOTO } from '@/lib/content/home';
+import { at } from '@/components/live/Parts';
+import { FOUNDERS, FOUNDERS_PHOTO } from '@/lib/content/home';
 import Image from 'next/image';
 import type React from 'react';
 
-/** Who you work with. The photo space is labelled until the real one exists; no stand-in faces. */
+/** Who you work with: three names and one sentence (falcon, 2026-12-29). No cards, no stand-in faces. */
 export function People(): React.ReactElement {
   const [a, b, c] = FOUNDERS;
   return (
-    <section className="lv-dark lv-sheet lv-people" aria-labelledby="people-title">
+    <section className="lv-dark lv-sheet" aria-labelledby="people-title">
       <div className="lv-in">
         <div className="lv-head">
           <div>
             <p className="lv-label">Who you work with</p>
-            <Lines id="people-title" size="md" lines={['Three founders,', 'no *handoffs*']} />
+            <Lines id="people-title" size="md" lines={['Brilliant *minds,*', 'on your side']} />
           </div>
           <p>
-            You are never passed to an account manager or a junior. From the first 30-minute call,
-            you talk to the three people who plan and build your project.
+            They understand your problem first. Then they help your business grow, scale and solve
+            what is already slowing it down.
           </p>
         </div>
         {FOUNDERS_PHOTO ? (
@@ -30,22 +30,11 @@ export function People(): React.ReactElement {
             sizes="(max-width: 1520px) 100vw, 1440px"
           />
         ) : null}
-        <ul className="lv-three">
+        <ul className="lv-names">
           {FOUNDERS.map((f, i) => (
             <li key={f.name} data-rise="" style={at(i)}>
-              <p className="lv-label">
-                <span>Founder</span>
-                <span>{two(i + 1)}</span>
-              </p>
-              {FOUNDERS_PHOTO ? null : <i aria-hidden="true">{f.name[0]}</i>}
-              <h3 className="lv-md">{f.name}</h3>
-              <p>{f.role}</p>
+              {f.name}
             </li>
-          ))}
-        </ul>
-        <ul className="lv-tags">
-          {COMMITMENTS.map((p) => (
-            <li key={p}>{p}</li>
           ))}
         </ul>
       </div>

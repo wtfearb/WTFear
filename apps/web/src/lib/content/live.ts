@@ -12,11 +12,11 @@ const PHOTO = '/work/photos';
 
 /** The small browser at the top of Home: our websites and systems, one after another. */
 export const HERO_SITES: readonly { readonly name: string; readonly src: string }[] = [
-  { name: 'WTFearB CRM', src: `${OWN}/crm-today.webp` },
+  { name: 'CRM Funnel', src: `${OWN}/crm-today.webp` },
   { name: 'PolarisERP', src: `${OWN}/polaris-screen.webp` },
-  { name: 'DM Growth Funnel', src: `${OWN}/funnel-inbox.webp` },
-  { name: 'CapellaBI', src: `${OWN}/capella-screen.webp` },
   { name: 'FoodLeads', src: `${OWN}/foodleads-desk.webp` },
+  { name: 'CapellaBI', src: `${OWN}/capella-screen.webp` },
+  { name: 'NexusAudit', src: `${OWN}/nexus-screen.webp` },
 ];
 
 /** Close-ups of systems we have built: Bangaru Vakili, Instaauto and CastorChat. */
@@ -62,8 +62,6 @@ export const BAND_TECH: readonly string[] = [
 ];
 
 export interface Showcase {
-  /** Which phone-hero group it sits in. */
-  readonly stage: 'design' | 'running';
   readonly kind: string;
   readonly tag: string;
   readonly name: string;
@@ -79,23 +77,35 @@ export interface Showcase {
   readonly look: LookId;
 }
 
+/** Business: our client work, in falcon's order. Tech is LIBRARY, below. */
 export const SHOWCASE: readonly Showcase[] = [
   {
-    stage: 'design',
-    kind: 'Our product \u00b7 In design',
-    tag: 'Client CRM',
-    name: 'WTFearB CRM',
+    kind: 'Client work \u00b7 Client management',
+    tag: 'Live for a client',
+    name: 'CRM Funnel',
     look: 'crm',
-    text: 'From finding a client to getting paid, in one place. Every morning it tells the owner who needs a reply, what needs approval and who still owes money.',
-    points: ['No lead forgotten', 'AI drafts, a person approves', 'No invoice left unchased'],
+    text: 'Client management from lead to closing, in one place. Every morning it tells the owner who needs a reply, what needs approval and which deals are close.',
+    points: ['No lead forgotten', 'AI drafts, a person approves', 'Every deal followed to closing'],
     tools: ['Next.js', 'TypeScript', 'Postgres'],
-    address: 'crm \u00b7 sample data',
-    href: '/work/wtfearb-crm',
-    cta: 'See the design',
-    note: 'Our design with sample data',
+    address: 'crm funnel \u00b7 sample data',
+    href: '/work/crm-funnel',
+    cta: 'Read the story',
+    note: 'Sample data, not the client\u2019s',
   },
   {
-    stage: 'running',
+    kind: 'Client work \u00b7 Lead finding',
+    tag: 'Live for a client',
+    name: 'FoodLeads',
+    look: 'leads',
+    text: 'Finds buyers for a food business. It reads tenders, events and office lists, removes the duplicates and scores what is left, so the day starts with the few buyers worth calling.',
+    points: ['Finds buyers in many places', 'Four checks before a call', 'Shows which source pays'],
+    tools: ['Python', 'Postgres', 'Redis'],
+    address: 'foodleads \u00b7 sample data',
+    href: '/work/foodleads',
+    cta: 'Read the story',
+    note: 'Sample data, not the client\u2019s',
+  },
+  {
     kind: 'Client work \u00b7 Direct sales channel',
     tag: 'Live, taking orders',
     name: 'Bangaru Vakili',
@@ -113,52 +123,6 @@ export const SHOWCASE: readonly Showcase[] = [
     cta: 'Visit live',
     note: 'Illustration of the order flow',
   },
-  {
-    stage: 'design',
-    kind: 'Our product \u00b7 In design',
-    tag: 'Ads to repeat sales',
-    name: 'DM Growth Funnel',
-    look: 'funnel',
-    text: 'Ads and reels open a chat, one inbox answers it, the website and the CRM share what they know, and follow-ups bring people back to buy again.',
-    points: [
-      'Every channel in one inbox',
-      'Each sale traced to its ad',
-      'Nobody goes quiet unnoticed',
-    ],
-    tools: ['Instagram API', 'WhatsApp API', 'CRM'],
-    address: 'growth funnel \u00b7 illustration',
-    href: '/work/dm-growth-funnel',
-    cta: 'See the design',
-    note: 'Our design with sample data',
-  },
-  {
-    stage: 'running',
-    kind: 'Our product \u00b7 Instagram automation',
-    tag: 'Live for a client',
-    name: 'Instaauto',
-    look: 'comments',
-    text: 'Someone comments a keyword under a reel, and the link reaches their DMs within seconds. Built straight on Instagram\u2019s official API, one private copy per business.',
-    points: ['Comment-to-DM rules', 'No third-party tool fee', 'Checkout inside the funnel'],
-    tools: ['Next.js', 'Supabase', 'Instagram API'],
-    address: 'instaauto \u00b7 private setup',
-    href: '/work/instaauto',
-    cta: 'Read the story',
-    note: 'Illustration of the flow',
-  },
-  {
-    stage: 'design',
-    kind: 'Our product \u00b7 In design',
-    tag: 'Lead finding',
-    name: 'FoodLeads',
-    look: 'leads',
-    text: 'Reads tenders, events and office lists, removes the duplicates and scores what is left, so the day starts with the few buyers worth calling.',
-    points: ['Finds buyers in many places', 'Four checks before a call', 'Shows which source pays'],
-    tools: ['Python', 'Postgres', 'Redis'],
-    address: 'foodleads \u00b7 sample data',
-    href: '/work/foodleads',
-    cta: 'See the design',
-    note: 'Our design with sample data',
-  },
 ];
 
 /** Lit word by word as the visitor scrolls. *Marked* words get the highlighter. */
@@ -174,7 +138,7 @@ export const GLANCE = {
     ['We build', 'Websites, apps, MVPs, AI agents and management systems'],
     ['We look after', 'Updates, fixes and support, even for systems someone else built'],
     ['Tech we use', 'Next.js, React, TypeScript, Python, PostgreSQL'],
-    ['Client work', 'Bangaru Vakili Family Restaurant'],
+    ['Client work', 'CRM Funnel, FoodLeads and Bangaru Vakili Family Restaurant'],
   ],
   services: [
     ['Websites', 'Fast pages people can find and act on', 'Next.js, React'],
@@ -323,6 +287,7 @@ export const STAGES: readonly {
   },
 ];
 
+/** Tech: the best of our own products. The rest are in the full list on /work. */
 export const LIBRARY: readonly {
   /** Its row on the Work page. */
   readonly slug: string;
@@ -333,16 +298,16 @@ export const LIBRARY: readonly {
   readonly image: string;
 }[] = [
   {
-    slug: 'sirius-iq',
-    name: 'SiriusIQ',
-    what: 'AI task runner',
-    tag: 'AI',
+    slug: 'instaauto',
+    name: 'Instaauto',
+    what: 'Instagram replies',
+    tag: 'Instagram',
     facts: [
-      ['Runs', 'Tasks'],
-      ['Checks', 'Steps'],
-      ['For', 'Teams'],
+      ['Answers', 'Comments'],
+      ['Sends', 'Links'],
+      ['For', 'Brands'],
     ],
-    image: `${PHOTO}/sirius-iq.webp`,
+    image: `${PHOTO}/instaauto.webp`,
   },
   {
     slug: 'castor-chat',
@@ -369,16 +334,16 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/polaris-erp.webp`,
   },
   {
-    slug: 'nexus-audit',
-    name: 'NexusAudit',
-    what: 'Site checker',
-    tag: 'Visibility',
+    slug: 'vega-docs',
+    name: 'VegaDocs',
+    what: 'Document answers',
+    tag: 'AI',
     facts: [
-      ['Checks', 'Speed'],
-      ['Lists', 'Fixes'],
-      ['For', 'Websites'],
+      ['Reads', 'Files'],
+      ['Cites', 'Pages'],
+      ['For', 'Offices'],
     ],
-    image: `${PHOTO}/nexus-audit.webp`,
+    image: `${PHOTO}/vega-docs.webp`,
   },
   {
     slug: 'capella-bi',
@@ -403,54 +368,6 @@ export const LIBRARY: readonly {
       ['For', 'Shops'],
     ],
     image: `${PHOTO}/antares-erp.webp`,
-  },
-  {
-    slug: 'altair-commerce',
-    name: 'AltairCommerce',
-    what: 'Online store',
-    tag: 'Selling',
-    facts: [
-      ['Sells', 'Online'],
-      ['Pays', 'Vendors'],
-      ['For', 'Brands'],
-    ],
-    image: `${PHOTO}/altair-commerce.webp`,
-  },
-  {
-    slug: 'vega-docs',
-    name: 'VegaDocs',
-    what: 'Document answers',
-    tag: 'AI',
-    facts: [
-      ['Reads', 'Files'],
-      ['Cites', 'Pages'],
-      ['For', 'Offices'],
-    ],
-    image: `${PHOTO}/vega-docs.webp`,
-  },
-  {
-    slug: 'nexus-voice',
-    name: 'NexusVoice',
-    what: 'Voice AI',
-    tag: 'Calls',
-    facts: [
-      ['Hears', 'Speech'],
-      ['Speaks', 'Back'],
-      ['For', 'Phones'],
-    ],
-    image: `${PHOTO}/nexus-voice.webp`,
-  },
-  {
-    slug: 'nexus-persona',
-    name: 'NexusPersona',
-    what: 'Simulation',
-    tag: 'Research',
-    facts: [
-      ['Plays', 'Roles'],
-      ['Tests', 'Ideas'],
-      ['For', 'Teams'],
-    ],
-    image: `${PHOTO}/nexus-persona.webp`,
   },
 ];
 
@@ -627,7 +544,7 @@ export const COUNTS: readonly {
   readonly suffix: string;
   readonly label: string;
 }[] = [
-  { value: 12, suffix: '', label: 'Systems built' },
+  { value: 14, suffix: '', label: 'Systems built' },
   { value: 5, suffix: '', label: 'Portals in one client system' },
   { value: 30, suffix: ' min', label: 'Free first call' },
   { value: 100, suffix: '%', label: 'Code & data you own' },

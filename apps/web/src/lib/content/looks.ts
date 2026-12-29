@@ -2,7 +2,7 @@
  * Every project has its own colours and its own moving picture (falcon, 2026-12-28), so no two look
  * alike. The loops are drawn by us with sample data; each has a still for reduced motion.
  */
-export type LookId = 'crm' | 'orders' | 'funnel' | 'comments' | 'leads';
+export type LookId = 'crm' | 'orders' | 'comments' | 'leads';
 
 export interface Look {
   /** Darkest colour: frames, buttons and the story's opening sheet. */
@@ -21,7 +21,7 @@ export interface Look {
 
 export const LOOKS: Readonly<Record<LookId, Look>> = {
   crm: {
-    photo: '/work/photos/wtfearb-crm.webp',
+    photo: '/work/photos/crm-funnel.webp',
     deep: '#17120f',
     main: '#ff4d1c',
     on: '#17120f',
@@ -37,15 +37,6 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     pop: '#94660a',
     soft: '#fbf1de',
     alt: 'An order is placed on a phone, the kitchen ticket prints, the rider leaves, and the customer code marks it delivered. Sample data.',
-  },
-  funnel: {
-    photo: '/work/photos/dm-growth-funnel.webp',
-    deep: '#22085f',
-    main: '#6a35f0',
-    on: '#ffffff',
-    pop: '#6a35f0',
-    soft: '#eee8ff',
-    alt: 'Questions from Instagram, WhatsApp and Messenger fall into one funnel and come out as orders. One buyer comes back again. Sample data.',
   },
   comments: {
     photo: '/work/photos/instaauto.webp',

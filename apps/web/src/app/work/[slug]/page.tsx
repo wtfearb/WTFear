@@ -4,12 +4,11 @@ import { Flow } from '@/components/live/Flow';
 import { Lines } from '@/components/live/Lines';
 import { Loop, lookStyle } from '@/components/live/Loop';
 import { Crumb, Next, two } from '@/components/live/Parts';
-import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
 import { TrackOnOpen } from '@/components/site/StoryEvent';
 import { STORY_EVENT } from '@/lib/analytics/story-events';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
-import { OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
+import { GROUP_LABEL, OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
@@ -61,7 +60,6 @@ export default async function WorkProjectPage({
 
   const heroImage = project.look ? undefined : project.images[0];
   const moreImages = project.images.slice(heroImage ? 1 : 0);
-  const design = project.status === 'In design';
   const photo = PHOTOS[project.slug];
   return (
     <>
@@ -75,7 +73,8 @@ export default async function WorkProjectPage({
           <header className="lv-top lv-in lv-top-long lv-story">
             <Crumb to="Work" href="/work" here={project.name} />
             <p className="lv-tags">
-              <span className="lv-tag lv-tag-hot">{OWNERSHIP_LABEL[project.ownership]}</span>
+              <span className="lv-tag lv-tag-hot">{GROUP_LABEL[project.ownership]}</span>
+              <span className="lv-tag">{OWNERSHIP_LABEL[project.ownership]}</span>
               {project.status ? <span className="lv-tag">{project.status}</span> : null}
             </p>
             <Lines as="h1" lines={[project.name]} />
@@ -128,11 +127,7 @@ export default async function WorkProjectPage({
           </section>
 
           <section className="lv-in lv-sec lv-hurt" aria-labelledby="hurt-title">
-            <Lines
-              id="hurt-title"
-              size="md"
-              lines={['Where', design ? 'it *hurts*' : 'it *hurt*']}
-            />
+            <Lines id="hurt-title" size="md" lines={['Where', 'it *hurt*']} />
             <ul>
               {project.problemPoints.map((pt) => (
                 <li key={pt} data-rise="">
@@ -158,8 +153,8 @@ export default async function WorkProjectPage({
                 />
                 <figcaption>
                   {project.ownership === 'client'
-                    ? 'Sample screen: our drawing of how an order moves, not their app.'
-                    : 'Sample screen. Our design, example names and numbers.'}
+                    ? 'Sample screen: our drawing with example names and numbers, not the client\u2019s own data.'
+                    : 'Sample screen. Example names and numbers.'}
                 </figcaption>
               </figure>
             ) : null}
@@ -202,23 +197,12 @@ export default async function WorkProjectPage({
 
           <section className="lv-hot lv-sheet lv-now" aria-labelledby="now-title">
             <div className="lv-in">
-              <Lines
-                id="now-title"
-                size="md"
-                lines={design ? ['Where it', '*stands*'] : ['What it', 'does *today*']}
-              />
+              <Lines id="now-title" size="md" lines={['Where it', 'is *today*']} />
               <ul>
                 {project.result.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
               </ul>
-              {design ? (
-                <DiscussButton
-                  source={`design-${project.slug}`}
-                  variant="ink"
-                  label="Want this first? Tell us"
-                />
-              ) : null}
             </div>
           </section>
 
@@ -226,9 +210,9 @@ export default async function WorkProjectPage({
             <div>
               <p className="lv-label">For the technical reader</p>
               <h2 id="engineering-title" className="lv-md">
-                How it is <em>{design ? 'planned' : 'engineered'}</em>
+                How it is <em>engineered</em>
               </h2>
-              <ul className="lv-tags" aria-label={design ? 'Planned with' : 'Built with'}>
+              <ul className="lv-tags" aria-label="Built with">
                 {[...project.languages, ...project.tools].map((t) => (
                   <li key={t}>{t}</li>
                 ))}
@@ -245,10 +229,8 @@ export default async function WorkProjectPage({
                   </details>
                 ))}
               </div>
-              {!design && !project.links.live && !project.links.repo ? (
-                <p className="lv-lede">
-                  No public link: it runs privately on the client&rsquo;s own accounts.
-                </p>
+              {!project.links.live && !project.links.repo ? (
+                <p className="lv-lede">No public link: it runs privately for the client.</p>
               ) : null}
             </div>
           </section>

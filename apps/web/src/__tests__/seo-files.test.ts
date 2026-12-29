@@ -88,7 +88,7 @@ describe('share images', () => {
     expect(read('app/work/[slug]/page.tsx')).toContain('ogSlug: project.slug');
   });
 
-  it('designs that are not built say so', () => {
+  it('say what state the project is in', () => {
     for (const p of STORY_PROJECTS)
       if (p.status) expect(OG_ALLOWLIST[p.slug]?.badge).toContain(p.status);
   });

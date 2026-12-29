@@ -5,7 +5,7 @@
  * - `ownership: 'client'` only for work falcon confirmed as client work.
  * - `outcome` and `result` hold only what falcon confirmed. Facts still owed
  *   are listed in `placeholders` as notes for the team; they are not shown.
- * - The Instaauto client is never named.
+ * - The Instaauto, CRM Funnel and FoodLeads clients are never named.
  */
 
 import { demoLink } from './demos';
@@ -263,27 +263,27 @@ const INSTAAUTO: WorkProject = {
 };
 
 const CRM: WorkProject = {
-  slug: 'wtfearb-crm',
+  slug: 'crm-funnel',
   look: 'crm',
-  name: 'WTFearB CRM',
-  ownership: 'own',
-  status: 'In design',
-  headline: 'From finding a client to getting paid, in one place.',
+  name: 'CRM Funnel',
+  ownership: 'client',
+  status: 'Live for a client',
+  headline: 'Every client, from the first lead to closing, in one place.',
   purpose:
-    'One place for a small service business to find clients, win them, deliver the work and get paid.',
+    'Client management from lead to closing: every enquiry, follow-up, proposal and payment in one place.',
   metaDescription:
-    'WTFearB CRM, our own product in design: one place for small service businesses to find clients, win them, deliver the work and get paid.',
+    'CRM Funnel, client work by WTFearB: client management from lead to closing, with every enquiry, follow-up, proposal and payment in one place.',
   whatIf:
-    'What if no lead was forgotten, no message went out without permission, and no invoice went unchased?',
-  problem: 'Small teams run sales, delivery and payments across chats, sheets and memory.',
+    'What if no lead was forgotten, every follow-up went out on time, and the owner could see each deal move towards closing?',
+  problem: 'Leads, follow-ups and payments were spread across chats, sheets and memory.',
   problemPoints: [
     'Enquiries arrive on WhatsApp, email and calls, and nobody sees them all.',
     'Follow-ups depend on someone remembering.',
     'Proposals, contracts and invoices live in different tools.',
-    'The owner finds out what is overdue only by asking.',
+    'The owner finds out what is stuck only by asking.',
   ],
   solution:
-    'The owner opens one screen every morning. It says who needs a reply, what needs approval and who owes money. AI sorts, drafts and summarises. A person decides prices, sends money and approves messages.',
+    'One funnel from the first enquiry to a closed deal. The owner opens one screen every morning. It says who needs a reply, what needs approval and which deals are close. AI sorts, drafts and summarises. A person decides prices and approves messages.',
   built: [
     { title: 'Today', detail: 'Approvals, replies, calls and overdue bills in one short list.' },
     {
@@ -291,15 +291,14 @@ const CRM: WorkProject = {
       detail: 'WhatsApp, email and form enquiries in one line, each with a next step.',
     },
     {
-      title: 'Deals',
+      title: 'The funnel',
       detail: 'Every client from first hello to signed, with the reason a deal was won or lost.',
     },
     {
       title: 'Proposals and contracts',
       detail: 'Drafted from the brief, approved by a person, then signed online.',
     },
-    { title: 'Money', detail: 'Deposits, milestones, polite reminders and profit by client.' },
-    { title: 'Delivery and growth', detail: 'Handover, renewals and the next piece of work.' },
+    { title: 'Closing', detail: 'Deposits, payments due and polite reminders, client by client.' },
   ],
   engineering: [
     {
@@ -308,7 +307,7 @@ const CRM: WorkProject = {
     },
     {
       title: 'Events link the stages',
-      detail: 'A signed contract asks for the deposit. A confirmed payment starts onboarding.',
+      detail: 'A signed contract asks for the deposit. A confirmed payment closes the deal.',
     },
     {
       title: 'People stay in charge',
@@ -316,10 +315,10 @@ const CRM: WorkProject = {
     },
   ],
   result: [
-    'The requirements, screens and architecture are written.',
-    'It is not built yet. The screens here are our design, with sample data.',
-    'It is planned first for agencies and software studios.',
+    'Live, and in use by a client. The client is not named here.',
+    'The screens on this page are our drawings with sample data, so nothing of the client\u2019s is shown.',
   ],
+  outcome: 'Live and in use by a client, who is not named.',
   languages: ['TypeScript', 'SQL'],
   tools: ['Next.js', 'PostgreSQL'],
   links: {},
@@ -327,108 +326,29 @@ const CRM: WorkProject = {
   images: [
     {
       src: '/work/products/crm-today.webp',
-      alt: 'Design of the CRM Today screen: approvals, replies, calls, overdue bills and what to do next',
+      alt: 'Sample of the Today screen: approvals, replies, calls, overdue bills and what to do next',
       width: 1600,
       height: 953,
-      caption: 'Today: what needs you this morning. Our design, sample data.',
+      caption: 'Today: what needs you this morning. Sample data.',
     },
     {
       src: '/work/products/crm-deals.webp',
-      alt: 'Design of the CRM deals board, from qualified to won',
+      alt: 'Sample of the funnel board, from qualified to won',
       width: 1600,
       height: 953,
-      caption: 'Deals, from hello to paid. Our design, sample data.',
+      caption: 'The funnel, from hello to paid. Sample data.',
     },
     {
       src: '/work/products/crm-money.webp',
-      alt: 'Design of the CRM money screen with payments due, overdue and profit by client',
+      alt: 'Sample of the money screen with payments due, overdue and profit by client',
       width: 1600,
       height: 953,
-      caption: 'Money: what is due, what is late. Our design, sample data.',
+      caption: 'Closing: what is due, what is late. Sample data.',
     },
   ],
-  placeholders: ['[to confirm: product name, launch date]'],
-};
-
-const FUNNEL: WorkProject = {
-  slug: 'dm-growth-funnel',
-  look: 'funnel',
-  name: 'DM Growth Funnel',
-  ownership: 'own',
-  status: 'In design',
-  flow: 'funnel',
-  headline: 'From an ad or a reel to a sale, and then the next sale.',
-  purpose:
-    'Joins ads, Instagram, WhatsApp and Messenger, the website and the CRM, so every chat can become a sale and a repeat sale.',
-  metaDescription:
-    'DM Growth Funnel, designed by WTFearB: ads, Instagram, WhatsApp, website and CRM joined in one flow, from the first message to the repeat sale.',
-  whatIf: 'What if every message from an ad or a reel was answered, followed up and remembered?',
-  problem:
-    'People ask in the DMs, then get lost between the inbox, the website and the order book.',
-  problemPoints: [
-    'Ads bring messages, but nobody knows which ad brought the sale.',
-    'Instagram, WhatsApp and Messenger are three inboxes on three phones.',
-    'People who ask for a price and go quiet are never asked again.',
-    'A past customer looks the same as a stranger.',
+  placeholders: [
+    '[to confirm: may the client be named, start date, numbers since launch, tools used]',
   ],
-  solution:
-    'Four stages joined in one loop. Ads and posts open a chat, one inbox answers it, the website and the CRM share what they know, and follow-ups bring people back. A person takes over whenever a question needs one.',
-  built: [
-    {
-      title: 'Ads and content',
-      detail:
-        'Click-to-chat ads, comment keywords on reels, and tracking that ties each sale to the ad or post behind it.',
-    },
-    {
-      title: 'One inbox',
-      detail:
-        'Instagram, WhatsApp and Messenger together. A greeting within seconds asks what they need, then hands over to a person.',
-    },
-    {
-      title: 'Website and CRM',
-      detail:
-        'Fast offer pages with checkout. Orders and unfinished carts flow into one profile per person.',
-    },
-    {
-      title: 'Follow-up',
-      detail:
-        'A nudge after an hour, a day and three days, order updates, review requests and the next offer.',
-    },
-  ],
-  engineering: [
-    {
-      title: 'Only official channels',
-      detail: 'Meta\u2019s own APIs for Instagram, WhatsApp and Messenger. No risky workarounds.',
-    },
-    {
-      title: 'Permission first',
-      detail:
-        'WhatsApp opt-in is recorded, approved templates are used after 24 hours, and STOP always works.',
-    },
-    {
-      title: 'Numbers that matter',
-      detail: 'Cost per chat, chats that become sales, and sales from people who came back.',
-    },
-  ],
-  result: [
-    'The four stages and their checklist are written.',
-    'It is not built as one product yet. The screen here is our design, with sample data.',
-    'The comment-to-DM part already runs today, in Instaauto.',
-  ],
-  languages: ['TypeScript', 'SQL'],
-  tools: ['Instagram API', 'WhatsApp Cloud API', 'Meta Conversions API'],
-  links: {},
-  services: ['AI automation', 'Digital visibility'],
-  images: [
-    {
-      src: '/work/products/funnel-inbox.webp',
-      alt: 'Design of the funnel inbox: Instagram, WhatsApp and Messenger chats in one list, with stages from new lead to repeat customer',
-      width: 1600,
-      height: 953,
-      caption: 'One inbox, five stages. Our design, sample data.',
-    },
-  ],
-  placeholders: ['[to confirm: public name, first business to run it for]'],
 };
 
 const FOODLEADS: WorkProject = {
@@ -436,13 +356,13 @@ const FOODLEADS: WorkProject = {
   look: 'leads',
   flow: 'leads',
   name: 'FoodLeads',
-  ownership: 'own',
-  status: 'In design',
+  ownership: 'client',
+  status: 'Live for a client',
   headline: 'Finds the buyers worth calling, and says why.',
   purpose:
-    'Finds business buyers in tenders, events and office lists, scores them and says who to contact today.',
+    'Finds business buyers for a food business in tenders, events and office lists, scores them and says who to contact today.',
   metaDescription:
-    'FoodLeads, designed by WTFearB: a system that finds business buyers in tenders, events and office lists, scores them and says who to contact today.',
+    'FoodLeads, client work by WTFearB: it finds business buyers in tenders, events and office lists, scores them and says who to contact today.',
   whatIf: 'What if the right buyers were already on a list each morning, with the reason to call?',
   problem: 'Good contracts are public, but spread over many places and gone in days.',
   problemPoints: [
@@ -475,10 +395,11 @@ const FOODLEADS: WorkProject = {
     },
   ],
   result: [
-    'The research, requirements and architecture are written.',
-    'It is not built yet. The screens here are our design, with sample data.',
+    'Live, and in use by a client, a food business. The client is not named here.',
+    'The screens on this page are our drawings with sample data, so nothing of the client\u2019s is shown.',
     'The same engine can fit any business that sells to other businesses.',
   ],
+  outcome: 'Live and in use by a client, a food business that is not named.',
   languages: ['Python', 'SQL'],
   tools: ['PostgreSQL', 'Redis'],
   links: {},
@@ -486,20 +407,20 @@ const FOODLEADS: WorkProject = {
   images: [
     {
       src: '/work/products/foodleads-desk.webp',
-      alt: 'Design of the FoodLeads desk: buyers found, scored and ready to contact today',
+      alt: 'Sample of the FoodLeads desk: buyers found, scored and ready to contact today',
       width: 1600,
       height: 953,
-      caption: 'Who to contact today, and why. Our design, sample data.',
+      caption: 'Who to contact today, and why. Sample data.',
     },
     {
       src: '/work/products/foodleads-tenders.webp',
-      alt: 'Design of the FoodLeads tender desk with deadlines and checks',
+      alt: 'Sample of the FoodLeads tender desk with deadlines and checks',
       width: 1600,
       height: 953,
-      caption: 'The tender desk. Our design, sample data.',
+      caption: 'The tender desk. Sample data.',
     },
   ],
-  placeholders: ['[to confirm: public name; whether to show it at all]'],
+  placeholders: ['[to confirm: numbers since launch, tools used]'],
 };
 
 interface OwnBuild {
@@ -625,10 +546,10 @@ function ownBuildToProject(b: OwnBuild): WorkProject {
     slug: b.slug,
     name: b.name,
     ownership: 'own',
-    status: live ? 'Live demo' : 'Built in-house',
+    status: live ? 'Live demo' : undefined,
     headline: b.purpose,
     purpose: b.purpose,
-    metaDescription: `${b.name}, a product WTFearB built in-house: ${b.purpose}`,
+    metaDescription: `${b.name}, a product by WTFearB: ${b.purpose}`,
     whatIf: '',
     problem: b.purpose,
     problemPoints: [],
@@ -645,33 +566,26 @@ function ownBuildToProject(b: OwnBuild): WorkProject {
   };
 }
 
-/** Client work first, then our own products with the CRM leading (falcon, 2026-12-28). */
+/** Business (client work) in falcon's order, then Tech (our own products). */
 export const WORK_PROJECTS: readonly WorkProject[] = [
-  BANGARU_VAKILI,
   CRM,
-  FUNNEL,
-  INSTAAUTO,
   FOODLEADS,
+  BANGARU_VAKILI,
+  INSTAAUTO,
   ...OWN_BUILDS.map(ownBuildToProject),
 ];
 
-/** Designs are shown, but never counted as systems built. */
-export const BUILT_COUNT = WORK_PROJECTS.filter((p) => p.status !== 'In design').length;
+/** Everything listed is built. Never list a project that is not. */
+export const BUILT_COUNT = WORK_PROJECTS.length;
 
 /** Projects with a full story page. The rest link out to their demo or code. */
-export const STORY_PROJECTS: readonly WorkProject[] = [
-  BANGARU_VAKILI,
-  CRM,
-  FUNNEL,
-  INSTAAUTO,
-  FOODLEADS,
-];
+export const STORY_PROJECTS: readonly WorkProject[] = [CRM, FOODLEADS, BANGARU_VAKILI, INSTAAUTO];
 
 export function getWorkProject(slug: string): WorkProject | undefined {
   return STORY_PROJECTS.find((p) => p.slug === slug);
 }
 
-export { OWNERSHIP_LABEL } from './ownership';
+export { GROUP_LABEL, OWNERSHIP_LABEL } from './ownership';
 
 /** REQUIREMENTS 6.3 item 1: how we work, before what we built. */
 export const WORK_METHOD: readonly { readonly title: string; readonly detail: string }[] = [

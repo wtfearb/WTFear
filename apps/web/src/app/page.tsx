@@ -30,7 +30,7 @@ import {
 } from '@/lib/content/live';
 import { LOOKS } from '@/lib/content/looks';
 import { altOf, toneOf } from '@/lib/content/photos';
-import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
+import { BUILT_COUNT } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
 import Image, { getImageProps } from 'next/image';
@@ -71,7 +71,7 @@ function Band({ words }: { words: readonly string[] }): React.ReactElement {
 export default function HomePage(): React.ReactElement {
   const kind = visibleKindWords();
   // The front card of the phone hero is the biggest thing on that screen, so phones fetch it first.
-  const front = SHOWCASE.find((c) => c.stage === 'running');
+  const front = SHOWCASE[0];
   const card = front
     ? getImageProps({ src: LOOKS[front.look].photo, alt: '', fill: true, sizes: '360px' }).props
     : undefined;
@@ -187,12 +187,12 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">Selected work</p>
+                <p className="lv-label">Business projects</p>
                 <Lines id="work-title" lines={['Built around', 'the *business*']} />
               </div>
               <p>
-                A CRM that forgets no lead. A sales channel with no middleman. A page that answers
-                itself. Each one is labelled: live, demo or still in design.
+                Three systems our clients use today. One takes a lead to closing, one finds the next
+                buyer, and one sells without a middleman. The screens show sample data.
               </p>
             </div>
             <Stack />
@@ -299,14 +299,13 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-sec lv-in" aria-labelledby="library-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">Our own shelf</p>
+              <p className="lv-label">Tech projects</p>
               <Lines id="library-title" size="md" lines={['Built once,', '*ready* to adapt']} />
             </div>
             <div>
               <p>
-                Built in-house to solve one problem well. Demo screens show sample data, and any of
-                them can be the starting point for yours. In all, {WORK_PROJECTS.length} projects:{' '}
-                {BUILT_COUNT} built, {WORK_PROJECTS.length - BUILT_COUNT} in design.
+                Our own products, each made to solve one problem well. Demo screens show sample
+                data, and any of them can be the starting point for yours.
               </p>
               <Link className="lv-btn lv-btn-ink" href="/work#projects">
                 Open the full list <span aria-hidden="true">→</span>
@@ -315,14 +314,14 @@ export default function HomePage(): React.ReactElement {
           </div>
           <ul className="lv-shelf">
             {LIBRARY.map((p, i) => (
-              <li key={p.name} data-rise="" style={at(i % 5)}>
+              <li key={p.name} data-rise="" style={at(i % 3)}>
                 <Link href={`/work#${p.slug}`}>
                   <span className="lv-shelf-pic" style={{ backgroundColor: toneOf(p.image) }}>
                     <Image
                       src={p.image}
                       alt={altOf(p.image)}
                       fill
-                      sizes="(max-width: 900px) 70vw, 460px"
+                      sizes="(max-width: 900px) 70vw, 480px"
                     />
                   </span>
                   <span className="lv-tag">{p.tag}</span>
@@ -340,6 +339,9 @@ export default function HomePage(): React.ReactElement {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="lv-in" aria-label="A client result">
           <div className="lv-big lv-dark" data-rise="">
             <div>
               <span className="lv-tag">Live client</span>

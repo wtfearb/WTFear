@@ -4,32 +4,14 @@ import { FLOWS } from '@/lib/content/flows';
 import * as home from '@/lib/content/home';
 import * as live from '@/lib/content/live';
 import { LOOKS, loopOf, stillOf } from '@/lib/content/looks';
-import { BUILT_COUNT, STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
+import { STORY_PROJECTS } from '@/lib/content/work';
 import { describe, expect, it } from 'vitest';
 
 const src = join(__dirname, '..');
 const read = (p: string) => readFileSync(join(src, p), 'utf8');
 const pub = (p: string) => existsSync(join(src, '../public', p));
 
-describe('the CRM comes first (falcon, 2026-12-28)', () => {
-  it('opens the showcase and the list of our own products', () => {
-    expect(live.SHOWCASE[0]?.name).toBe('WTFearB CRM');
-    expect(WORK_PROJECTS.find((p) => p.ownership === 'own')?.slug).toBe('wtfearb-crm');
-  });
-  it('labels the CRM, the funnel and FoodLeads as designs, with sample screens', () => {
-    for (const slug of ['wtfearb-crm', 'dm-growth-funnel', 'foodleads']) {
-      const p = STORY_PROJECTS.find((x) => x.slug === slug);
-      expect(p?.status).toBe('In design');
-      expect(p?.links).toEqual({});
-      for (const i of p?.images ?? []) expect(i.caption).toMatch(/sample data/i);
-      const card = live.SHOWCASE.find((c) => c.href === `/work/${slug}`);
-      expect(card?.kind).toMatch(/In design/);
-      expect(card?.note).toMatch(/sample data/i);
-    }
-  });
-  it('does not count designs as systems built', () => {
-    expect(BUILT_COUNT).toBe(WORK_PROJECTS.length - 3);
-  });
+describe('pictures', () => {
   it('has every picture it names', () => {
     for (const s of [
       ...live.HERO_SITES.map((h) => h.src),

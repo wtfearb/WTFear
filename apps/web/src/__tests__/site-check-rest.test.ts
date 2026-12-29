@@ -120,7 +120,6 @@ describe('words', () => {
     expect(live.DIRECT.title).toBe('screens, one system. No middleman.');
     expect(home).toContain('The biggest single loss is before the first reply');
     expect(home).not.toMatch(/Ten systems/);
-    expect(home).toContain('in design.');
   });
 
   it('W8: a live link every week, never just "demos"', () => {
