@@ -1,8 +1,8 @@
 'use client';
 
 import { DiscussLink } from '@/components/site/DiscussLink';
+import Link from '@/components/site/Link';
 import { STUDIO_EMAIL, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import type React from 'react';
 import { useEffect, useRef, useState } from 'react';

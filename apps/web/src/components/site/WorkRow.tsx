@@ -1,8 +1,8 @@
+import Link from '@/components/site/Link';
 import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
 import type { WorkProject } from '@/lib/content/work';
 import Image from 'next/image';
-import Link from 'next/link';
 import type React from 'react';
 
 /** What a row needs. Team notes (`placeholders`) never leave the server. */
@@ -42,8 +42,9 @@ export function WorkRow({
           className="work-pic"
           src={photo.src}
           alt=""
+          style={{ backgroundColor: photo.tone }}
           {...PHOTO_SIZE}
-          sizes="(max-width: 900px) 94vw, 300px"
+          sizes="(max-width: 900px) 66vw, 300px"
         />
       ) : null}
       <div>

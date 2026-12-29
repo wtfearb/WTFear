@@ -4,10 +4,10 @@ import { Header } from '@/components/layout/Header';
 import { Lines } from '@/components/live/Lines';
 import { PageHead, at, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { generateBlueprintsCatalogJsonLd } from '@/lib/schema/json-ld';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 const ENGINEERING_PRINCIPLES: readonly { readonly title: string; readonly detail: string }[] = [

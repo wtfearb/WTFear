@@ -26,8 +26,8 @@ export function Loop({ id, now }: { id: LookId; now?: boolean }): React.ReactEle
       height={572}
       sizes="(max-width: 900px) 94vw, 960px"
       loading={now ? 'eager' : 'lazy'}
-      data-loop={loopOf(id)}
-      data-loop-phone={phoneLoopOf(id)}
+      data-loop={`${loopOf(id)}?v=${process.env.PICS_V}`}
+      data-loop-phone={`${phoneLoopOf(id)}?v=${process.env.PICS_V}`}
     />
   );
 }

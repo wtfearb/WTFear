@@ -11,6 +11,7 @@ import { Terminal } from '@/components/live/Terminal';
 import { DiscussLink } from '@/components/site/DiscussLink';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { HERO, HOME_FAQ } from '@/lib/content/home';
 import {
   AI_CARDS,
@@ -29,11 +30,11 @@ import {
   visibleKindWords,
 } from '@/lib/content/live';
 import { LOOKS } from '@/lib/content/looks';
+import { toneOf } from '@/lib/content/photos';
 import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
 import Image, { getImageProps } from 'next/image';
-import Link from 'next/link';
 import type React from 'react';
 
 const at = (i: number) => ({ '--i': i }) as React.CSSProperties;
@@ -367,7 +368,7 @@ export default function HomePage(): React.ReactElement {
             {LIBRARY.map((p, i) => (
               <li key={p.name} data-rise="" style={at(i % 5)}>
                 <Link href="/work#projects">
-                  <span className="lv-shelf-pic">
+                  <span className="lv-shelf-pic" style={{ backgroundColor: toneOf(p.image) }}>
                     <Image src={p.image} alt="" fill sizes="(max-width: 900px) 70vw, 460px" />
                   </span>
                   <span className="lv-tag">{p.tag}</span>

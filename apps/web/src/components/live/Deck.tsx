@@ -1,9 +1,9 @@
 'use client';
 
+import Link from '@/components/site/Link';
 import { SHOWCASE } from '@/lib/content/live';
 import { LOOKS } from '@/lib/content/looks';
 import Image from 'next/image';
-import Link from 'next/link';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 import { lookStyle } from './Loop';

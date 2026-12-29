@@ -1,24 +1,37 @@
 import type { NextConfig } from 'next';
+import { PHASE_DEVELOPMENT_SERVER, PHASE_PRODUCTION_BUILD } from 'next/constants';
+import { WIDTHS, makePictures, version } from './src/lib/pictures';
 
-const nextConfig: NextConfig = {
+const KEEP = [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }];
+
+export const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   compress: true,
   experimental: {
     optimizePackageImports: ['@wtfear/contracts'],
   },
+  // Every size is a ready-made file: nothing is resized while a visitor waits.
+  env: { PICS_V: version(process.cwd()) },
   images: {
-    formats: ['image/avif', 'image/webp'],
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'www.wtfearb.com',
-      },
-      {
-        protocol: 'https',
-        hostname: 'wtfearb.com',
-      },
-    ],
+    loader: 'custom',
+    loaderFile: './src/lib/picture-loader.ts',
+    imageSizes: WIDTHS.slice(0, 3),
+    deviceSizes: WIDTHS.slice(3),
+  },
+  async rewrites() {
+    return {
+      // Browsers that can read AVIF get the smaller file at the same address.
+      beforeFiles: [
+        {
+          source: '/pics/:path*/:width(\\d+).webp',
+          has: [{ type: 'header', key: 'accept', value: '.*image/avif.*' }],
+          destination: '/pics/:path*/:width.avif',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [
@@ -76,8 +89,15 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      { source: '/pics/:path*', headers: [...KEEP, { key: 'Vary', value: 'Accept' }] },
+      { source: '/work/motion/:path*', headers: KEEP },
     ];
   },
 };
 
-export default nextConfig;
+/** The sizes are made here, so they exist whichever command starts the build. */
+export default async function config(phase: string): Promise<NextConfig> {
+  if (phase === PHASE_PRODUCTION_BUILD || phase === PHASE_DEVELOPMENT_SERVER)
+    await makePictures(process.cwd());
+  return nextConfig;
+}

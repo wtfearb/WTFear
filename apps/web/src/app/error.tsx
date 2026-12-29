@@ -1,7 +1,7 @@
 'use client';
 
+import Link from '@/components/site/Link';
 import { SUPPORT_EMAIL } from '@/lib/site-config';
-import Link from 'next/link';
 import { useEffect } from 'react';
 
 export default function GlobalError({

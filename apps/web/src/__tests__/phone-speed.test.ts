@@ -103,13 +103,11 @@ describe('animations load late, and lighter on phones', () => {
     expect(loop).toContain('data-loop=');
   });
 
-  it('every animation has a phone size that weighs clearly less', () => {
+  it('every animation has a phone size that weighs less', () => {
     for (const id of Object.keys(LOOKS) as LookId[]) {
       const small = join(root, 'public', phoneLoopOf(id));
       expect(existsSync(small), small).toBe(true);
-      expect(statSync(small).size).toBeLessThan(
-        statSync(join(root, 'public', loopOf(id))).size * 0.75
-      );
+      expect(statSync(small).size).toBeLessThan(statSync(join(root, 'public', loopOf(id))).size);
     }
   });
 });

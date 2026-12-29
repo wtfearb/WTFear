@@ -1,5 +1,5 @@
+import Link from '@/components/site/Link';
 import { MANIFESTO, SHOWCASE, STAGES } from '@/lib/content/live';
-import Link from 'next/link';
 import type React from 'react';
 import { Lines } from './Lines';
 import { Loop, lookStyle } from './Loop';

@@ -5,6 +5,7 @@ import { Lines } from '@/components/live/Lines';
 import { Manifesto, PageHead, at, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME } from '@/lib/brand';
 import { HERO } from '@/lib/content/home';
 import { generateAboutJsonLd } from '@/lib/schema/json-ld';
@@ -16,7 +17,6 @@ import {
   WHATSAPP_URL,
 } from '@/lib/site-config';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 export const metadata: Metadata = pageMetadata({

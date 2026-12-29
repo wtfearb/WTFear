@@ -1,7 +1,7 @@
 'use client';
 
+import Link from '@/components/site/Link';
 import { SERVICE_TABS, STACK } from '@/lib/content/live';
-import Link from 'next/link';
 import type React from 'react';
 import { type KeyboardEvent, useState } from 'react';
 

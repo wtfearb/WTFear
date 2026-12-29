@@ -150,6 +150,7 @@ export default async function WorkProjectPage({
               <figure className="lv-photo">
                 <Image
                   src={photo.src}
+                  style={{ backgroundColor: photo.tone }}
                   alt={photo.alt}
                   {...PHOTO_SIZE}
                   sizes="(min-width: 1520px) 1420px, 94vw"

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import nextConfig from '../../next.config';
+import { nextConfig } from '../../next.config';
 import { BRAND_ALTERNATE_NAMES, BRAND_LOCATION } from '../lib/brand';
 import { SERVICE_PAGES_BY_SLUG } from '../lib/content/service-pages';
 import { SERVICE_GROUPS } from '../lib/content/services-catalog';

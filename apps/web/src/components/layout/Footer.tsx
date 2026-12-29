@@ -1,5 +1,6 @@
 import { Lines } from '@/components/live/Lines';
 import { DiscussLink } from '@/components/site/DiscussLink';
+import Link from '@/components/site/Link';
 import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
 import { TRACKS } from '@/lib/content/home';
 import {
@@ -12,7 +13,6 @@ import {
   WHATSAPP_URL,
   X_URL,
 } from '@/lib/site-config';
-import Link from 'next/link';
 import type React from 'react';
 import { PhoneIcon, WhatsAppIcon } from '../icons/ContactIcons';
 import { Wordmark } from './Header';

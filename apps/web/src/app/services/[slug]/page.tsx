@@ -5,12 +5,12 @@ import { Next, PageHead, at, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { SERVICE_WHAT_IF } from '@/lib/content/live';
 import { HOW_WE_WORK, SERVICE_PAGES, SERVICE_PAGES_BY_SLUG } from '@/lib/content/service-pages';
 import { generateServicePageJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL, WHATSAPP_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
 export const dynamicParams = false;

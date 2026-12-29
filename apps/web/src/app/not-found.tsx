@@ -1,8 +1,8 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 export const metadata: Metadata = {

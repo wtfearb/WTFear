@@ -67,7 +67,7 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
   },
 };
 
-export const loopOf = (id: LookId): string => `/work/motion/${id}.webp`;
+export const loopOf = (id: LookId): string => `/work/motion/${id}.avif`;
 /** The same animation at 720 px, for phones. */
-export const phoneLoopOf = (id: LookId): string => `/work/motion/${id}-phone.webp`;
+export const phoneLoopOf = (id: LookId): string => `/work/motion/${id}-phone.avif`;
 export const stillOf = (id: LookId): string => `/work/motion/${id}-still.webp`;

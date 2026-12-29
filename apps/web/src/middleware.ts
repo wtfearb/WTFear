@@ -1,6 +1,6 @@
+import { ADMIN_COOKIE_NAME, verifyAdminToken } from '@/lib/auth/admin-auth';
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
-import { ADMIN_COOKIE_NAME, verifyAdminToken } from '@/lib/auth/admin-auth';
 
 export async function middleware(request: NextRequest): Promise<NextResponse> {
   const pathname = request.nextUrl.pathname;
@@ -72,7 +72,9 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
     frame-src 'self' https://challenges.cloudflare.com https://calendly.com;
     connect-src 'self' https://challenges.cloudflare.com https://calendly.com https://vitals.vercel-insights.com;
     upgrade-insecure-requests;
-  `.replace(/\s{2,}/g, ' ').trim();
+  `
+    .replace(/\s{2,}/g, ' ')
+    .trim();
 
   // Clone request headers, inject CSP and pass x-pathname for telemetry context
   const requestHeaders = new Headers(request.headers);
@@ -98,9 +100,9 @@ export async function middleware(request: NextRequest): Promise<NextResponse> {
 export const config = {
   matcher: [
     /*
-     * Match all request paths except static asset optimization bundles and root favicon.
+     * Match all request paths except static bundles, pictures and the root favicon.
      * Prefetch exclusions are intentionally removed so /about/admin/* and /api/admin/* are always gated.
      */
-    '/((?!_next/static|_next/image|favicon.ico).*)',
+    '/((?!_next/static|_next/image|favicon.ico|pics/|work/.+\\.(?:avif|webp|png)$).*)',
   ],
 };

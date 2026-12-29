@@ -4,9 +4,9 @@ import { Lines } from '@/components/live/Lines';
 import { PageHead, at, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 const PAGE_TITLE = 'Insights: comparisons and technical guides';

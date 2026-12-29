@@ -1,8 +1,8 @@
 'use client';
 
+import Link from '@/components/site/Link';
 import { LEAKS } from '@/lib/content/live';
 import Image from 'next/image';
-import Link from 'next/link';
 import type React from 'react';
 import { useRef, useState } from 'react';
 

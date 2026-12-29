@@ -3,10 +3,10 @@ import { Header } from '@/components/layout/Header';
 import { PageHead } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { COMPARISON_LIST } from '@/lib/content/aeo-catalog';
 import { sides } from '@/lib/content/sides';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 const PAGE_TITLE = 'Comparisons: your options, side by side';

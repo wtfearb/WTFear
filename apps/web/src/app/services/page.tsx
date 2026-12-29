@@ -5,12 +5,12 @@ import { PageHead, Stages, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
+import Link from '@/components/site/Link';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import { generateFaqJsonLd, generateServicesJsonLd } from '@/lib/schema/json-ld';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 import type React from 'react';
 
 export const metadata: Metadata = pageMetadata({

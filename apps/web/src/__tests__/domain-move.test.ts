@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import nextConfig from '../../next.config';
+import { nextConfig } from '../../next.config';
 import { SITE_URL, STUDIO_EMAIL } from '../lib/site-config';
 
 describe('move to wtfearb.com', () => {

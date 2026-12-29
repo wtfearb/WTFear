@@ -14,7 +14,7 @@ import {
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
 import { organizationNode } from '@/lib/schema/json-ld';
 import { describe, expect, it } from 'vitest';
-import nextConfig from '../../next.config';
+import { nextConfig } from '../../next.config';
 
 const src = (p: string): string => readFileSync(path.resolve(__dirname, '..', p), 'utf8');
 const everything = JSON.stringify([HERO, BOTTLENECKS, COMPOSER, FOUNDERS, PILLARS, TRACKS]);

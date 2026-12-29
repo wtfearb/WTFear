@@ -74,3 +74,6 @@ WTFearB_Logo_Refinements/
 # Internal Strategy & Security Audit Artifacts (never ship to repo)
 wtfear_master_playbook_v3.md
 .sentinel/
+
+# Picture sizes, made by every build (apps/web/src/lib/pictures.ts)
+apps/web/public/pics/

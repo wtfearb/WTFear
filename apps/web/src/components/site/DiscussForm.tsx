@@ -1,6 +1,7 @@
 'use client';
 
 import { getVisitorSessionId } from '@/components/TelemetryTracker';
+import Link from '@/components/site/Link';
 import {
   DISCUSS_DOMAINS,
   DISCUSS_LABEL,
@@ -18,7 +19,6 @@ import {
   bookingUrlFor,
 } from '@/lib/site-config';
 import { track } from '@vercel/analytics';
-import Link from 'next/link';
 import type React from 'react';
 import { useId, useRef, useState } from 'react';
 import { readConsent } from './ConsentBanner';

@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import Link from '@/components/site/Link';
 import type React from 'react';
 import { useEffect, useState } from 'react';
 

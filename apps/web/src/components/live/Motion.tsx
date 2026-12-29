@@ -25,6 +25,7 @@ function loops(quiet: boolean): () => void {
         const el = e.target as HTMLImageElement;
         eye.unobserve(el);
         const next = new Image();
+        next.fetchPriority = 'low';
         next.src = (phone ? el.dataset.loopPhone : el.dataset.loop) ?? '';
         next
           .decode()

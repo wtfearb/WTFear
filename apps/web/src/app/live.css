@@ -2668,6 +2668,7 @@ h2.lv-md.lv-lines {
 }
 .lv-hand-shot {
   position: relative;
+  background: var(--main);
   display: block;
   aspect-ratio: 1.75;
 }
