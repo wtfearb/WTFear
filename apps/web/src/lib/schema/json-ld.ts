@@ -7,7 +7,6 @@ import {
   BRAND_ALTERNATE_NAMES,
   BRAND_FULL_NAME,
   BRAND_NAME,
-  BRAND_NAME_FAQ,
   BRAND_SAME_AS,
   BRAND_SERVICES,
   BRAND_SUMMARY,
@@ -16,6 +15,7 @@ import {
 import { FOUNDERS } from '@/lib/content/home';
 import { SERVICE_PAGES, type ServicePage } from '@/lib/content/service-pages';
 import { SERVICE_GROUPS } from '@/lib/content/services-catalog';
+import { shareImage } from '@/lib/og/og-registry';
 import { SITE_URL, STUDIO_EMAIL, SUPPORT_EMAIL, WHATSAPP_NUMBER_E164 } from '@/lib/site-config';
 
 export interface ContactPointJsonLd {
@@ -187,6 +187,8 @@ export function generateBlueprintJsonLd(params: {
   readonly title: string;
   readonly summary: string;
   readonly stack: readonly string[];
+  readonly published: string;
+  readonly updated: string;
 }): Record<string, unknown> {
   const baseUrl = SITE_URL;
   return {
@@ -196,6 +198,9 @@ export function generateBlueprintJsonLd(params: {
     headline: params.title,
     description: params.summary,
     url: `${baseUrl}/blueprints/${params.id}`,
+    image: `${baseUrl}${shareImage(params.id)}`,
+    datePublished: params.published,
+    dateModified: params.updated,
     author: {
       '@id': `${baseUrl}/#organization`,
     },
@@ -329,30 +334,18 @@ export function generateAboutJsonLd(): Record<string, unknown> {
   };
 }
 
+/** Pass only questions the page shows: Google asks for the two to match. */
 export function generateFaqJsonLd(
   items: readonly { readonly question: string; readonly answer: string }[]
 ): Record<string, unknown> {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: BRAND_NAME_FAQ.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: BRAND_NAME_FAQ.answer,
-        },
-      },
-      ...items.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    ],
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
   };
 }
 

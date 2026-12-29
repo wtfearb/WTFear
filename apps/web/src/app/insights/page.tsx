@@ -6,6 +6,7 @@ import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { shareImage } from '@/lib/og/og-registry';
 import type { Metadata } from 'next';
 import type React from 'react';
 
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
     url: '/insights',
     siteName: 'WTFearB',
     type: 'website',
-    images: [{ url: '/api/og?slug=insights', width: 1200, height: 630, alt: PAGE_TITLE }],
+    images: [{ url: shareImage('insights'), width: 1200, height: 630, alt: PAGE_TITLE }],
   },
   twitter: {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ['/api/og?slug=insights'],
+    images: [shareImage('insights')],
   },
 };
 

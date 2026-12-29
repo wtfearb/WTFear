@@ -7,7 +7,6 @@ import {
   renameSync,
   writeFileSync,
 } from 'node:fs';
-import { createRequire } from 'node:module';
 import { availableParallelism } from 'node:os';
 import { dirname, join } from 'node:path';
 
@@ -40,17 +39,32 @@ export function version(root: string): string {
 }
 
 interface Sharp {
-  resize(o: { width: number; withoutEnlargement: boolean }): Sharp;
+  resize(o: {
+    width: number;
+    height?: number;
+    fit?: 'cover';
+    position?: string;
+    withoutEnlargement?: boolean;
+  }): Sharp;
   webp(o: { quality: number; effort: number }): Sharp;
   avif(o: { quality: number; effort: number }): Sharp;
+  jpeg(o: { quality: number }): Sharp;
   toBuffer(): Promise<Buffer>;
+}
+
+/**
+ * sharp comes with Next.js itself, so it is found from there. `getBuiltinModule` keeps the bundler
+ * from replacing createRequire in the route that draws the share images.
+ */
+export function findSharp(root: string): (b: Buffer) => Sharp {
+  const { createRequire } = process.getBuiltinModule('node:module');
+  const from = createRequire(join(root, 'package.json'));
+  return createRequire(from.resolve('next/package.json'))('sharp');
 }
 
 /** Makes the missing sizes. Finished ones are kept in .next/cache, which survives between builds. */
 export async function makePictures(root: string): Promise<number> {
-  const from = createRequire(join(root, 'package.json'));
-  // sharp comes with Next.js itself, so it is found from there.
-  const sharp = createRequire(from.resolve('next/package.json'))('sharp') as (b: Buffer) => Sharp;
+  const sharp = findSharp(root);
   const cache = join(root, '.next/cache/pics');
   mkdirSync(cache, { recursive: true });
   const put = (file: string, data: Buffer) => {

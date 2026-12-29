@@ -41,7 +41,7 @@ export function WorkRow({
         <Image
           className="work-pic"
           src={photo.src}
-          alt=""
+          alt={photo.alt}
           style={{ backgroundColor: photo.tone }}
           {...PHOTO_SIZE}
           sizes="(max-width: 900px) 66vw, 300px"

@@ -6,6 +6,7 @@ import { TelemetryTracker } from '@/components/TelemetryTracker';
 import { Motion } from '@/components/live/Motion';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { DiscussProvider } from '@/components/site/DiscussProvider';
+import { shareImage } from '@/lib/og/og-registry';
 import { OPENING } from '@/lib/opening';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
 import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/lib/site-config';
@@ -36,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_TITLE = 'WTFearB — Custom Software, AI Automation & Tech Partner';
 const SITE_DESCRIPTION =
-  'WTFearB (What The Fear Brains) helps businesses solve bottlenecks with websites, custom apps, AI automation, and ongoing tech support. Based in Hyderabad, partnering everywhere.';
+  'WTFearB (What The Fear Brains) helps businesses grow with websites, custom apps, AI automation and support after launch. Based in Hyderabad, India.';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -70,7 +71,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/api/og?slug=home',
+        url: shareImage('home'),
         width: 1200,
         height: 630,
         alt: 'WTFearB: make ‘what if’ work',
@@ -81,7 +82,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
-    images: ['/api/og?slug=home'],
+    images: [shareImage('home')],
   },
   robots: {
     index: true,

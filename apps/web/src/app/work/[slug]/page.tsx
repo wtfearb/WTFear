@@ -32,7 +32,7 @@ export async function generateMetadata({
     title: `${project.name}: ${OWNERSHIP_LABEL[project.ownership].toLowerCase()}`,
     description: project.metaDescription,
     path: `/work/${project.slug}`,
-    ogSlug: 'work',
+    ogSlug: project.slug,
   });
 }
 

@@ -5,6 +5,7 @@ import { Lines } from '@/components/live/Lines';
 import { PageHead, at, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
+import { shareImage } from '@/lib/og/og-registry';
 import { generateBlueprintsCatalogJsonLd } from '@/lib/schema/json-ld';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 import type { Metadata } from 'next';
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/api/og?slug=blueprints',
+        url: shareImage('blueprints'),
         width: 1200,
         height: 630,
         alt: 'WTFearB AI & Distributed Engineering Blueprints',
@@ -57,7 +58,7 @@ export const metadata: Metadata = {
     title: 'AI & Distributed Engineering Blueprints',
     description:
       'Reference architectures for governed RAG triage agents, multi-tenant Postgres SaaS portals, and distributed integration pipelines.',
-    images: ['/api/og?slug=blueprints'],
+    images: [shareImage('blueprints')],
   },
 };
 

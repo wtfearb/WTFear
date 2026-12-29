@@ -57,7 +57,7 @@ export const BRAND_CONTACT = {
   contactPage: `${SITE_URL}/contact`,
 } as const;
 
-/** The first FAQ answer every FAQPage on the site carries. */
+/** Shown with the questions on /services. */
 export const BRAND_NAME_FAQ = {
   question: 'What does WTFearB stand for?',
   answer: BRAND_MEANING,

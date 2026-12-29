@@ -30,7 +30,7 @@ import {
   visibleKindWords,
 } from '@/lib/content/live';
 import { LOOKS } from '@/lib/content/looks';
-import { toneOf } from '@/lib/content/photos';
+import { altOf, toneOf } from '@/lib/content/photos';
 import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
@@ -369,7 +369,12 @@ export default function HomePage(): React.ReactElement {
               <li key={p.name} data-rise="" style={at(i % 5)}>
                 <Link href="/work#projects">
                   <span className="lv-shelf-pic" style={{ backgroundColor: toneOf(p.image) }}>
-                    <Image src={p.image} alt="" fill sizes="(max-width: 900px) 70vw, 460px" />
+                    <Image
+                      src={p.image}
+                      alt={altOf(p.image)}
+                      fill
+                      sizes="(max-width: 900px) 70vw, 460px"
+                    />
                   </span>
                   <span className="lv-tag">{p.tag}</span>
                   <h3>{p.name}</h3>

@@ -5,6 +5,8 @@ import { Lines } from '@/components/live/Lines';
 import { Next, PageHead, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
+import { formatReviewedDate } from '@/lib/content/aeo-catalog';
+import { shareImage } from '@/lib/og/og-registry';
 import { generateBlueprintJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL } from '@/lib/site-config';
 import { BLUEPRINT_CATALOG, type BlueprintId } from '@/lib/state/blueprints-machine';
@@ -27,7 +29,7 @@ export async function generateMetadata({
   if (!blueprint) return {};
 
   const canonicalUrl = `${SITE_URL}/blueprints/${blueprint.id}`;
-  const ogImageUrl = `${SITE_URL}/api/og?slug=${encodeURIComponent(blueprint.id)}`;
+  const ogImageUrl = `${SITE_URL}${shareImage(blueprint.id)}`;
 
   const cleanSummary =
     blueprint.summary.length > 150 ? `${blueprint.summary.slice(0, 147)}...` : blueprint.summary;
@@ -67,12 +69,7 @@ export default async function BlueprintPage({
     notFound();
   }
 
-  const jsonLd = generateBlueprintJsonLd({
-    id: blueprint.id,
-    title: blueprint.title,
-    summary: blueprint.summary,
-    stack: blueprint.stack,
-  });
+  const jsonLd = generateBlueprintJsonLd(blueprint);
 
   const breadcrumbJsonLd = {
     '@context': 'https://schema.org',
@@ -112,6 +109,10 @@ export default async function BlueprintPage({
             lines={[blueprint.title]}
           >
             <p>{blueprint.summary}</p>
+            <p className="lv-label">
+              By WTFearB · Updated{' '}
+              <time dateTime={blueprint.updated}>{formatReviewedDate(blueprint.updated)}</time>
+            </p>
             <DiscussButton source={`blueprint:${blueprint.id}`} size="lg" />
           </PageHead>
 

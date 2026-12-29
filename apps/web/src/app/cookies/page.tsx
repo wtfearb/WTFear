@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'What this site stores in your browser, what is optional and how to change your choice.',
   path: '/cookies',
-  ogSlug: 'home',
+  ogSlug: 'cookies',
 });
 
 export default function CookiesPage() {

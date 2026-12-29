@@ -6,6 +6,7 @@ import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
 import { COMPARISONS, COMPARISON_LIST, formatReviewedDate } from '@/lib/content/aeo-catalog';
 import { sides } from '@/lib/content/sides';
+import { shareImage } from '@/lib/og/og-registry';
 import { generateTechArticleJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_LABEL, SITE_URL, bookingUrlFor } from '@/lib/site-config';
 import type { Metadata } from 'next';
@@ -26,7 +27,7 @@ export async function generateMetadata({
   const comp = COMPARISONS[slug];
   if (!comp) return {};
 
-  const ogImageUrl = `${SITE_URL}/api/og?slug=${encodeURIComponent(slug)}`;
+  const ogImageUrl = `${SITE_URL}${shareImage(slug)}`;
 
   return {
     title: comp.shortTitle,

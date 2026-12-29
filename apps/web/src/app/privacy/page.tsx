@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'What WTFearB collects when you visit or contact us, why, where it is kept and your rights.',
   path: '/privacy',
-  ogSlug: 'home',
+  ogSlug: 'privacy',
 });
 
 export default function PrivacyPage() {

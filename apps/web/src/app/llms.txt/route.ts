@@ -61,7 +61,7 @@ ${BRAND_MEANING}
 
 Tagline: "${BRAND_TAGLINE}" ${BRAND_LOCATION}.
 
-Founders: ${founderLine}. Clients work directly with them.
+Founders: ${founderLine}. Clients work directly with them. More: [About ${BRAND_NAME}](${SITE_URL}/about).
 
 ## Five ways to work with WTFearB
 

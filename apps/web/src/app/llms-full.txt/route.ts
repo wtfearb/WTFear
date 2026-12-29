@@ -7,10 +7,8 @@ import {
   BRAND_TAGLINE,
 } from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
-import { demoLink } from '@/lib/content/demos';
 import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
-import { STORY_PROJECTS } from '@/lib/content/work';
-import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
+import { STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
 import {
   LINKEDIN_URL,
   SITE_URL,
@@ -23,7 +21,7 @@ import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 
 export async function GET(): Promise<Response> {
   const blueprintMarkdown = BLUEPRINT_CATALOG.map(
-    (bp) => `### ${bp.title} (\`/${bp.id}\`)
+    (bp) => `### ${bp.title} (${SITE_URL}/blueprints/${bp.id})
 - **Category:** ${bp.badge} | **Type:** ${bp.durationLabel}
 - **Problem Solved:** ${bp.problemStatement}
 - **Stack:** ${bp.stack.join(', ')}
@@ -32,16 +30,17 @@ export async function GET(): Promise<Response> {
 ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`).join('\n')}`
   ).join('\n\n');
 
-  const portfolioMarkdown = SEED_PORTFOLIO_PROJECTS.map(
-    (p) => `### ${p.title} (${SITE_URL}/work)
-- **Type:** Our own product, built by WTFearB. Not a client project.
-- **Area:** ${p.category}
-${demoLink(p.liveUrl) ? `- **Link:** ${p.liveUrl}\n` : ''}- **Code:** ${p.repoUrl}
-- **Summary:** ${p.summary}
-- **Stack:** ${p.stackTags.join(', ')}
-- **Key Capabilities:**
-${p.keyFeatures.map((f) => `  - ${f}`).join('\n')}`
-  ).join('\n\n');
+  // The same plain words the Work page uses.
+  const portfolioMarkdown = WORK_PROJECTS.filter((p) => !STORY_PROJECTS.includes(p))
+    .map(
+      (p) => `### ${p.name} (${SITE_URL}/work)
+- **Type:** Our own product${p.status ? ` (${p.status})` : ''}. Not a client project.
+- **What it does:** ${p.purpose}
+- **Languages:** ${p.languages.join(', ')}
+- **Tools:** ${p.tools.join(', ')}
+- **Code:** ${p.links.repo}${p.links.live ? `\n- **Live demo:** ${p.links.live}` : ''}`
+    )
+    .join('\n\n');
 
   const storiesMarkdown = STORY_PROJECTS.map(
     (p) => `### ${p.name} (${SITE_URL}/work/${p.slug})
@@ -56,14 +55,14 @@ ${p.result.map((r) => `  - ${r}`).join('\n')}
   ).join('\n\n');
 
   const comparisonsMarkdown = COMPARISON_LIST.map(
-    (c) => `### ${c.title} (\`/compare/${c.slug}\`)
+    (c) => `### ${c.title} (${SITE_URL}/compare/${c.slug})
 - **Question:** ${c.questionHeading}
 - **Answer:** ${c.answerFirst}
 - **In short:** ${c.inShort}`
   ).join('\n\n');
 
   const playbooksMarkdown = PLAYBOOKS_LIST.map(
-    (pb) => `### ${pb.title} (\`/insights/${pb.slug}\`)
+    (pb) => `### ${pb.title} (${SITE_URL}/insights/${pb.slug})
 - **For:** ${pb.forWho}
 - **Question:** ${pb.questionHeading}
 - **Answer:** ${pb.answerFirst}
@@ -99,6 +98,7 @@ This file collects the facts on ${SITE_URL} in one place for AI assistants and r
 - **Where:** Based in India (Hyderabad), working with clients in India and worldwide.
 - **Services:** ${BRAND_SERVICES.join('; ')}.
 - **Contact:** ${STUDIO_EMAIL} for new projects, ${SUPPORT_EMAIL} for support, WhatsApp ${WHATSAPP_NUMBER_DISPLAY}, ${SITE_URL}/contact
+- **About us:** ${SITE_URL}/about
 - **Profiles:** LinkedIn ${LINKEDIN_URL}, X ${X_URL}, GitHub https://github.com/wtfearb and https://github.com/wtfear, Dev.to https://dev.to/wtfearb
 
 ## 2. Services

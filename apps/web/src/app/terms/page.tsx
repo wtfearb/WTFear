@@ -8,7 +8,7 @@ export const metadata: Metadata = pageMetadata({
   description:
     'The terms for using www.wtfearb.com. Project work is covered by a separate written agreement.',
   path: '/terms',
-  ogSlug: 'home',
+  ogSlug: 'terms',
 });
 
 export default function TermsPage() {

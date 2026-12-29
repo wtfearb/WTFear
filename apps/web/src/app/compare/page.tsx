@@ -6,6 +6,7 @@ import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
 import { COMPARISON_LIST } from '@/lib/content/aeo-catalog';
 import { sides } from '@/lib/content/sides';
+import { shareImage } from '@/lib/og/og-registry';
 import type { Metadata } from 'next';
 import type React from 'react';
 
@@ -25,13 +26,13 @@ export const metadata: Metadata = {
     url: '/compare',
     siteName: 'WTFearB',
     type: 'website',
-    images: [{ url: '/api/og?slug=compare', width: 1200, height: 630, alt: PAGE_TITLE }],
+    images: [{ url: shareImage('compare'), width: 1200, height: 630, alt: PAGE_TITLE }],
   },
   twitter: {
     card: 'summary_large_image',
     title: PAGE_TITLE,
     description: PAGE_DESCRIPTION,
-    images: ['/api/og?slug=compare'],
+    images: [shareImage('compare')],
   },
 };
 

@@ -8,6 +8,7 @@ import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
 import { SERVICE_WHAT_IF } from '@/lib/content/live';
 import { HOW_WE_WORK, SERVICE_PAGES, SERVICE_PAGES_BY_SLUG } from '@/lib/content/service-pages';
+import { shareImage } from '@/lib/og/og-registry';
 import { generateServicePageJsonLd } from '@/lib/schema/json-ld';
 import { SITE_URL, WHATSAPP_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
@@ -39,13 +40,13 @@ export async function generateMetadata({
       url,
       siteName: 'WTFearB',
       type: 'website',
-      images: [{ url: '/api/og?slug=services', width: 1200, height: 630, alt: page.h1 }],
+      images: [{ url: shareImage(slug), width: 1200, height: 630, alt: page.h1 }],
     },
     twitter: {
       card: 'summary_large_image',
       title: page.title,
       description: page.metaDescription,
-      images: ['/api/og?slug=services'],
+      images: [shareImage(slug)],
     },
   };
 }

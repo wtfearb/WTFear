@@ -1,3 +1,4 @@
+import { shareImage } from '@/lib/og/og-registry';
 import type { Metadata } from 'next';
 
 /**
@@ -16,7 +17,7 @@ export function pageMetadata({
   ogSlug: string;
 }): Metadata {
   const fullTitle = `${title} | WTFearB`;
-  const image = `/api/og?slug=${ogSlug}`;
+  const image = shareImage(ogSlug);
   return {
     title,
     description,

@@ -5,6 +5,10 @@
  */
 
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { LOOKS, type LookId } from '@/lib/content/looks';
+import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
+import { SERVICE_PAGES } from '@/lib/content/service-pages';
+import { STORY_PROJECTS } from '@/lib/content/work';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
 import { BLUEPRINT_CATALOG } from '@/lib/state/blueprints-machine';
 
@@ -13,81 +17,93 @@ export interface OgCardSpec {
   readonly title: string;
   readonly badge: string;
   readonly duration: string;
+  /** A project's product photo and colours. */
+  readonly photo?: string;
+  readonly look?: LookId;
 }
+
+/** Where a page's share image lives. All of them are drawn during the build (app/og). */
+export const shareImage = (slug: string): string => `/og/${slug}.jpg`;
 
 const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'home',
     title: 'Make ‘What If’ Work.',
-    badge: 'WTFEARB · WHAT THE FEAR BRAINS',
+    badge: 'What The Fear Brains',
     duration: 'Based in Hyderabad, partnering with businesses everywhere',
   },
   {
     slug: 'process',
     title: 'From questions to solutions',
-    badge: 'PROCESS',
-    duration: 'A free 30-minute call, a fixed scope, weekly progress, support after launch',
+    badge: 'How we work',
+    duration: 'Free first call, fixed scope, weekly progress',
   },
   {
     slug: 'services',
-    title: 'Look into your what if: build, automate, grow visibility, support',
-    badge: 'SERVICES',
+    title: 'Look into your what if',
+    badge: 'Solutions',
     duration: 'From questions to solutions, including maintenance',
   },
   {
     slug: 'work',
-    title: 'Work that speaks through execution',
-    badge: 'CLIENT WORK AND OUR PRODUCTS',
+    title: 'Work that moves business',
+    badge: 'Client work and our products',
     duration: 'Each project labelled, with languages and links',
   },
   {
     slug: 'blueprints',
-    title: 'Engineering Blueprints: principles and reference architectures',
-    badge: 'ENGINEERING BLUEPRINTS',
+    title: 'Engineering blueprints',
+    badge: 'Blueprints',
     duration: 'The engineering depth behind our work',
   },
   {
     slug: 'projects',
-    title: 'Work that speaks through execution',
-    badge: 'CLIENT WORK AND OUR PRODUCTS',
+    title: 'Work that moves business',
+    badge: 'Client work and our products',
     duration: 'Each project labelled, with languages and links',
   },
   {
     slug: 'about',
-    title: 'Why WTFearB exists: the fear behind every what if',
-    badge: 'ABOUT',
+    title: 'The fear behind every what if',
+    badge: 'About',
     duration: 'What The Fear Brains',
   },
   {
     slug: 'contact',
     title: 'Discuss your what if',
-    badge: 'CONTACT',
+    badge: 'Contact',
     duration: 'WhatsApp · Email · 30-minute call',
   },
   {
     slug: 'audit',
     title: 'Discuss your what if',
-    badge: 'CONTACT',
+    badge: 'Contact',
     duration: 'WhatsApp · Email · 30-minute call',
   },
   {
     slug: 'insights',
-    title: 'Insights: buyer guides and technical playbooks',
-    badge: 'INSIGHTS',
+    title: 'Guides for buyers and builders',
+    badge: 'Insights',
     duration: 'Plain answers to the questions buyers ask',
   },
   {
     slug: 'playbooks',
-    title: 'Insights: buyer guides and technical playbooks',
-    badge: 'INSIGHTS',
+    title: 'Guides for buyers and builders',
+    badge: 'Insights',
     duration: 'Plain answers to the questions buyers ask',
   },
   {
     slug: 'compare',
-    title: 'Comparisons: your options, side by side',
-    badge: 'COMPARISONS',
+    title: 'Your options, side by side',
+    badge: 'Comparisons',
     duration: 'Trade-offs in plain words',
   },
+  ...(['Privacy Policy', 'Terms', 'Cookie Policy'] as const).map((title) => ({
+    slug: title.split(' ')[0].toLowerCase().replace('cookie', 'cookies'),
+    title,
+    badge: 'The small print',
+    duration: 'In plain words',
+  })),
 ];
 
 function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
@@ -97,11 +113,31 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[card.slug] = card;
   }
 
+  for (const s of SERVICE_PAGES) {
+    entries[s.slug] = {
+      slug: s.slug,
+      title: s.h1,
+      badge: 'Solutions',
+      duration: 'Free 30-minute first call',
+    };
+  }
+
+  for (const p of STORY_PROJECTS) {
+    entries[p.slug] = {
+      slug: p.slug,
+      title: p.name,
+      badge: [OWNERSHIP_LABEL[p.ownership], p.status].filter(Boolean).join(' · '),
+      duration: p.headline,
+      photo: p.look ? LOOKS[p.look].photo : undefined,
+      look: p.look,
+    };
+  }
+
   for (const project of SEED_PORTFOLIO_PROJECTS) {
     entries[project.slug] = {
       slug: project.slug,
       title: project.title,
-      badge: `PLATFORM ${String(project.indexNumber).padStart(2, '0')} · ${project.category.toUpperCase()}`,
+      badge: OWNERSHIP_LABEL.own,
       duration: 'Built in-house by WTFearB',
     };
   }
@@ -110,7 +146,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[bp.id] = {
       slug: bp.id,
       title: bp.title,
-      badge: `BLUEPRINT · ${bp.badge}`,
+      badge: 'Blueprint',
       duration: 'How we design the systems we build',
     };
   }
@@ -119,7 +155,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[pb.slug] = {
       slug: pb.slug,
       title: pb.title,
-      badge: 'TECHNICAL GUIDE',
+      badge: 'Guide',
       duration: 'A plain guide from WTFearB',
     };
   }
@@ -128,7 +164,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[comp.slug] = {
       slug: comp.slug,
       title: comp.title,
-      badge: 'COMPARISON',
+      badge: 'Comparison',
       duration: 'Trade-offs in plain words',
     };
   }

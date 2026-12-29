@@ -7,65 +7,68 @@ import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = SITE_URL;
-  const lastModified = new Date('2026-11-28T00:00:00.000Z');
-  const redesigned = new Date('2026-12-22T00:00:00.000Z');
-  const rebuilt = new Date('2026-12-28T00:00:00.000Z');
+  // Every page changed in the live redesign. Move this date on after a change to all pages; pages
+  // with their own `updated` date use that when it is later.
+  const rebuilt = '2026-12-29';
+  const latest = (updated: string) =>
+    new Date(`${updated > rebuilt ? updated : rebuilt}T00:00:00.000Z`);
+  const lastModified = latest(rebuilt);
 
   const coreRoutes: MetadataRoute.Sitemap = [
-    { url: `${baseUrl}/`, lastModified: rebuilt, changeFrequency: 'weekly', priority: 1.0 },
+    { url: `${baseUrl}/`, lastModified, changeFrequency: 'weekly', priority: 1.0 },
     {
       url: `${baseUrl}/services`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
     {
       url: `${baseUrl}/process`,
-      lastModified: rebuilt,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blueprints`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.95,
     },
-    { url: `${baseUrl}/work`, lastModified: redesigned, changeFrequency: 'weekly', priority: 0.95 },
+    { url: `${baseUrl}/work`, lastModified, changeFrequency: 'weekly', priority: 0.95 },
     {
       url: `${baseUrl}/about`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/compare`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
     {
       url: `${baseUrl}/insights`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: `${baseUrl}/privacy`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
-    { url: `${baseUrl}/terms`, lastModified: redesigned, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified, changeFrequency: 'yearly', priority: 0.3 },
     {
       url: `${baseUrl}/cookies`,
-      lastModified: redesigned,
+      lastModified,
       changeFrequency: 'yearly',
       priority: 0.3,
     },
@@ -73,35 +76,35 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const servicePageRoutes: MetadataRoute.Sitemap = SERVICE_PAGES.map((s) => ({
     url: `${baseUrl}/services/${s.slug}`,
-    lastModified: new Date(`${s.updated}T00:00:00.000Z`),
+    lastModified: latest(s.updated),
     changeFrequency: 'monthly',
     priority: 0.95,
   }));
 
   const comparisonRoutes: MetadataRoute.Sitemap = COMPARISON_LIST.map((item) => ({
     url: `${baseUrl}/compare/${item.slug}`,
-    lastModified: new Date(`${item.updated}T00:00:00.000Z`),
+    lastModified: latest(item.updated),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const playbookRoutes: MetadataRoute.Sitemap = PLAYBOOKS_LIST.map((pb) => ({
     url: `${baseUrl}/insights/${pb.slug}`,
-    lastModified: new Date(`${pb.updated}T00:00:00.000Z`),
+    lastModified: latest(pb.updated),
     changeFrequency: 'monthly',
     priority: 0.85,
   }));
 
   const blueprintRoutes: MetadataRoute.Sitemap = BLUEPRINT_CATALOG.map((bp) => ({
     url: `${baseUrl}/blueprints/${bp.id}`,
-    lastModified,
+    lastModified: latest(bp.updated),
     changeFrequency: 'monthly',
     priority: 0.9,
   }));
 
   const projectRoutes: MetadataRoute.Sitemap = STORY_PROJECTS.map((p) => ({
     url: `${baseUrl}/work/${p.slug}`,
-    lastModified: redesigned,
+    lastModified,
     changeFrequency: 'monthly',
     priority: 0.85,
   }));

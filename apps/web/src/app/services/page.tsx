@@ -47,7 +47,7 @@ const SERVICES_FAQ = [
 /** Services hub "Look into your what if" (REQUIREMENTS section 6.2). */
 export default function ServicesPage(): React.ReactElement {
   const jsonLd = generateServicesJsonLd();
-  const faqJsonLd = generateFaqJsonLd(SERVICES_FAQ);
+  const faqJsonLd = generateFaqJsonLd([BRAND_NAME_FAQ, ...SERVICES_FAQ]);
 
   return (
     <>

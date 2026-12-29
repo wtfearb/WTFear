@@ -103,6 +103,6 @@ export const config = {
      * Match all request paths except static bundles, pictures and the root favicon.
      * Prefetch exclusions are intentionally removed so /about/admin/* and /api/admin/* are always gated.
      */
-    '/((?!_next/static|_next/image|favicon.ico|pics/|work/.+\\.(?:avif|webp|png)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|pics/|og/|work/.+\\.(?:avif|webp|png)$).*)',
   ],
 };

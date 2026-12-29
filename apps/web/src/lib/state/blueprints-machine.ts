@@ -25,11 +25,16 @@ export interface BlueprintItem {
   readonly stack: readonly string[];
   readonly verificationGate: string;
   readonly checklist: readonly BlueprintChecklistStep[];
+  /** ISO dates. Move `updated` on when the page changes; the page and the sitemap show it. */
+  readonly published: string;
+  readonly updated: string;
 }
 
 export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
   {
     id: 'ai-triage',
+    published: '2026-11-16',
+    updated: '2026-12-29',
     title: 'Governed Support & Ops Triage Agent',
     badge: 'AI AGENTS',
     category: 'AI AGENTS',
@@ -61,6 +66,8 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
   },
   {
     id: 'saas-portal',
+    published: '2026-11-16',
+    updated: '2026-12-29',
     title: 'Multi-Tenant SaaS Portal',
     badge: 'SAAS & PORTALS',
     category: 'SAAS & PORTALS',
@@ -92,6 +99,8 @@ export const BLUEPRINT_CATALOG: readonly BlueprintItem[] = [
   },
   {
     id: 'event-spine',
+    published: '2026-11-16',
+    updated: '2026-12-29',
     title: 'Event-Driven Sync & Observability Spine',
     badge: 'SYSTEMS',
     category: 'SYSTEMS',

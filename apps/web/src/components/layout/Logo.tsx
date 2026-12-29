@@ -5,7 +5,7 @@ import type React from 'react';
  * The outlines are printed once per page (LogoSprite) and every other logo points at them, so the
  * header needs no script for it. Black letters take the text colour; T and B stay brand red.
  */
-const GLYPHS = [
+export const LOGO_GLYPHS = [
   ['w', 'M2 2L78 161L112 161L163 63L212 160L234 104L184 4L148 4L98 99L50 2Z'],
   ['t', 'M423 3L245 3L228 41L264 41L265 44L238 98L212 161L249 161L310 41L394 41Z'],
   ['f', 'M291 99L351 99L372 64L309 64Z'],
@@ -24,14 +24,14 @@ const GLYPHS = [
   ],
 ] as const;
 
-export const LOGO_PARTS = GLYPHS.map(([id]) => `#logo-${id}`);
+export const LOGO_PARTS = LOGO_GLYPHS.map(([id]) => `#logo-${id}`);
 export const LOGO_BOX = '0 0 878 163';
 
 export function LogoSprite(): React.ReactElement {
   return (
     <svg className="logo-sprite" width="0" height="0" aria-hidden="true">
       <defs>
-        {GLYPHS.map(([id, d]) => (
+        {LOGO_GLYPHS.map(([id, d]) => (
           <path
             key={id}
             id={`logo-${id}`}
@@ -53,7 +53,7 @@ export function LogoSprite(): React.ReactElement {
           <path d="M1 1L8 5L1 9Z" fill="#a39b90" />
         </marker>
         <g id="logo-all">
-          {GLYPHS.map(([id]) => (
+          {LOGO_GLYPHS.map(([id]) => (
             <use key={id} href={`#logo-${id}`} />
           ))}
         </g>

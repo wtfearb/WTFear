@@ -96,6 +96,10 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
   ),
 };
 
+const bySrc = (src: string) => Object.values(PHOTOS).find((p) => p?.src === src);
+
 /** The colour to show while this photo loads. */
-export const toneOf = (src: string): string | undefined =>
-  Object.values(PHOTOS).find((p) => p?.src === src)?.tone;
+export const toneOf = (src: string): string | undefined => bySrc(src)?.tone;
+
+/** What the photo shows, in words. */
+export const altOf = (src: string): string => bySrc(src)?.alt ?? '';
