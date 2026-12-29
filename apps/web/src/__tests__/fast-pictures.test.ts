@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { SHOWCASE } from '@/lib/content/live';
 import { LOOKS, type LookId, loopOf, phoneLoopOf } from '@/lib/content/looks';
 import { PHOTOS } from '@/lib/content/photos';
 import pictureLoader from '@/lib/picture-loader';
@@ -55,7 +56,9 @@ describe('nothing pushes in front of the pictures', () => {
       expect(kb(phoneLoopOf(id)), id).toBeLessThan(90);
       expect(kb(loopOf(id)), id).toBeLessThan(115);
     }
-    expect(ids.reduce((n, id) => n + kb(phoneLoopOf(id)), 0)).toBeLessThan(270);
+    // Home and Work play the client loops together; a story plays only its own.
+    const together = SHOWCASE.map((c) => c.look);
+    expect(together.reduce((n, id) => n + kb(phoneLoopOf(id)), 0)).toBeLessThan(270);
     expect(
       readdirSync(join(root, 'public/work/motion')).filter(
         (f) => /webp$/.test(f) && !/still/.test(f)

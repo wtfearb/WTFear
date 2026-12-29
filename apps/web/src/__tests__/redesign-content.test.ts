@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 describe('Work content rules (CLAUDE.md section 1)', () => {
   it('labels every project and lists languages', () => {
     for (const p of WORK_PROJECTS) {
-      expect(['client', 'own']).toContain(p.ownership);
+      expect(['client', 'own', 'open']).toContain(p.ownership);
       expect(p.languages.length).toBeGreaterThan(0);
     }
   });

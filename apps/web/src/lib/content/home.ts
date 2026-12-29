@@ -132,21 +132,21 @@ export interface Pillar {
 export const PILLARS: readonly Pillar[] = [
   {
     id: 'operations',
-    label: 'Client work \u00b7 Direct operations',
+    label: 'Direct operations',
     name: 'Bangaru Vakili',
     outcome: 'Direct ordering and kitchen operations without aggregator commissions.',
     href: '/work/bangaru-vakili',
   },
   {
     id: 'leads',
-    label: 'Our product \u00b7 Live',
+    label: 'Instagram automation',
     name: 'Instaauto',
     outcome: 'Turns Instagram reel comments into immediate DM conversations.',
     href: '/work/instaauto',
   },
   {
     id: 'systems',
-    label: 'Built in-house \u00b7 Architecture',
+    label: 'Architecture',
     name: 'Governed AI & Scaling Systems',
     outcome: 'AI workflows and custom business software built with clear guardrails.',
     href: '/work#projects',

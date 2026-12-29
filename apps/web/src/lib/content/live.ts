@@ -13,17 +13,17 @@ const PHOTO = '/work/photos';
 /** The small browser at the top of Home: our websites and systems, one after another. */
 export const HERO_SITES: readonly { readonly name: string; readonly src: string }[] = [
   { name: 'CRM Funnel', src: `${OWN}/crm-today.webp` },
-  { name: 'PolarisERP', src: `${OWN}/polaris-screen.webp` },
+  { name: 'InfraGenie', src: `${OWN}/infra-screen.webp` },
   { name: 'FoodLeads', src: `${OWN}/foodleads-desk.webp` },
-  { name: 'CapellaBI', src: `${OWN}/capella-screen.webp` },
-  { name: 'NexusAudit', src: `${OWN}/nexus-screen.webp` },
+  { name: 'DM Growth Funnel', src: `${OWN}/funnel-inbox.webp` },
+  { name: 'CareerGuide', src: `${OWN}/career-screen.webp` },
 ];
 
-/** Close-ups of systems we have built: Bangaru Vakili, Instaauto and CastorChat. */
+/** Close-ups of systems we have built: Bangaru Vakili, Instaauto and InfraGenie. */
 export const HERO_BADGES: readonly string[] = [
   `${OWN}/badge-bvr.webp`,
   `${OWN}/badge-reel.webp`,
-  `${OWN}/badge-send.webp`,
+  `${OWN}/badge-agent.webp`,
 ];
 
 /** The questions owners arrive with. Not quotes from clients. */
@@ -63,7 +63,6 @@ export const BAND_TECH: readonly string[] = [
 
 export interface Showcase {
   readonly kind: string;
-  readonly tag: string;
   readonly name: string;
   readonly text: string;
   readonly points: readonly string[];
@@ -80,8 +79,7 @@ export interface Showcase {
 /** Business: our client work, in falcon's order. Tech is LIBRARY, below. */
 export const SHOWCASE: readonly Showcase[] = [
   {
-    kind: 'Client work \u00b7 Client management',
-    tag: 'Live for a client',
+    kind: 'Client management',
     name: 'CRM Funnel',
     look: 'crm',
     text: 'Client management from lead to closing, in one place. Every morning it tells the owner who needs a reply, what needs approval and which deals are close.',
@@ -93,8 +91,7 @@ export const SHOWCASE: readonly Showcase[] = [
     note: 'Sample data, not the client\u2019s',
   },
   {
-    kind: 'Client work \u00b7 Lead finding',
-    tag: 'Live for a client',
+    kind: 'Lead finding',
     name: 'FoodLeads',
     look: 'leads',
     text: 'Finds buyers for a food business. It reads tenders, events and office lists, removes the duplicates and scores what is left, so the day starts with the few buyers worth calling.',
@@ -106,8 +103,7 @@ export const SHOWCASE: readonly Showcase[] = [
     note: 'Sample data, not the client\u2019s',
   },
   {
-    kind: 'Client work \u00b7 Direct sales channel',
-    tag: 'Live, taking orders',
+    kind: 'Direct sales channel',
     name: 'Bangaru Vakili',
     look: 'orders',
     text: 'A family restaurant in Nalgonda now takes orders straight from its own customers. Orders, printing, riders and payments run in one system, with no commission to a middleman.',
@@ -138,7 +134,7 @@ export const GLANCE = {
     ['We build', 'Websites, apps, MVPs, AI agents and management systems'],
     ['We look after', 'Updates, fixes and support, even for systems someone else built'],
     ['Tech we use', 'Next.js, React, TypeScript, Python, PostgreSQL'],
-    ['Client work', 'CRM Funnel, FoodLeads and Bangaru Vakili Family Restaurant'],
+    ['Clients', 'CRM Funnel, FoodLeads and Bangaru Vakili Family Restaurant'],
   ],
   services: [
     ['Websites', 'Fast pages people can find and act on', 'Next.js, React'],
@@ -287,87 +283,62 @@ export const STAGES: readonly {
   },
 ];
 
-/** Tech: the best of our own products. The rest are in the full list on /work. */
+/** Tech: our own products, the agents first. Each opens its story. */
 export const LIBRARY: readonly {
-  /** Its row on the Work page. */
   readonly slug: string;
   readonly name: string;
   readonly what: string;
-  readonly tag: string;
   readonly facts: readonly (readonly [string, string])[];
   readonly image: string;
+  readonly look: LookId;
 }[] = [
+  {
+    slug: 'infragenie',
+    name: 'InfraGenie',
+    what: 'Cloud agents',
+    facts: [
+      ['Agents', 'Five'],
+      ['Builds', 'Servers'],
+      ['Asks', 'You'],
+    ],
+    image: `${PHOTO}/infragenie.webp`,
+    look: 'infra',
+  },
+  {
+    slug: 'career-guide',
+    name: 'CareerGuide',
+    what: 'Job search agents',
+    facts: [
+      ['Agents', 'Three'],
+      ['Scores', 'Jobs'],
+      ['Writes', 'Resumes'],
+    ],
+    image: `${PHOTO}/career-guide.webp`,
+    look: 'career',
+  },
+  {
+    slug: 'dm-growth-funnel',
+    name: 'DM Growth Funnel',
+    what: 'Ads to repeat sales',
+    facts: [
+      ['Joins', 'Inboxes'],
+      ['Sends', 'Offers'],
+      ['Brings', 'Buyers back'],
+    ],
+    image: `${PHOTO}/dm-growth-funnel.webp`,
+    look: 'funnel',
+  },
   {
     slug: 'instaauto',
     name: 'Instaauto',
     what: 'Instagram replies',
-    tag: 'Instagram',
     facts: [
       ['Answers', 'Comments'],
       ['Sends', 'Links'],
       ['For', 'Brands'],
     ],
     image: `${PHOTO}/instaauto.webp`,
-  },
-  {
-    slug: 'castor-chat',
-    name: 'CastorChat',
-    what: 'Service desk',
-    tag: 'WhatsApp',
-    facts: [
-      ['Joins', 'Chats'],
-      ['Drafts', 'Replies'],
-      ['For', 'Support'],
-    ],
-    image: `${PHOTO}/castor-chat.webp`,
-  },
-  {
-    slug: 'polaris-erp',
-    name: 'PolarisERP',
-    what: 'CRM + ERP',
-    tag: 'Operations',
-    facts: [
-      ['Tracks', 'Orders'],
-      ['Matches', 'Bills'],
-      ['For', 'Owners'],
-    ],
-    image: `${PHOTO}/polaris-erp.webp`,
-  },
-  {
-    slug: 'vega-docs',
-    name: 'VegaDocs',
-    what: 'Document answers',
-    tag: 'AI',
-    facts: [
-      ['Reads', 'Files'],
-      ['Cites', 'Pages'],
-      ['For', 'Offices'],
-    ],
-    image: `${PHOTO}/vega-docs.webp`,
-  },
-  {
-    slug: 'capella-bi',
-    name: 'CapellaBI',
-    what: 'Dashboards',
-    tag: 'Reports',
-    facts: [
-      ['Runs', 'Browser'],
-      ['Reads', 'SQL'],
-      ['For', 'Managers'],
-    ],
-    image: `${PHOTO}/capella-bi.webp`,
-  },
-  {
-    slug: 'antares-erp',
-    name: 'AntaresERP',
-    what: 'Shop + stock',
-    tag: 'Retail',
-    facts: [
-      ['Counts', 'Stock'],
-      ['Bills', 'POS'],
-      ['For', 'Shops'],
-    ],
-    image: `${PHOTO}/antares-erp.webp`,
+    look: 'comments',
   },
 ];
 
@@ -544,7 +515,7 @@ export const COUNTS: readonly {
   readonly suffix: string;
   readonly label: string;
 }[] = [
-  { value: 14, suffix: '', label: 'Systems built' },
+  { value: 7, suffix: '', label: 'Systems built' },
   { value: 5, suffix: '', label: 'Portals in one client system' },
   { value: 30, suffix: ' min', label: 'Free first call' },
   { value: 100, suffix: '%', label: 'Code & data you own' },

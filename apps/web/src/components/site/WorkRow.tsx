@@ -1,6 +1,5 @@
 import { cased } from '@/components/live/Lines';
 import Link from '@/components/site/Link';
-import { GROUP_LABEL, OWNERSHIP_LABEL } from '@/lib/content/ownership';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
 import type { WorkProject } from '@/lib/content/work';
 import Image from 'next/image';
@@ -17,16 +16,8 @@ function hostOf(url: string): string {
   }
 }
 
-export function OwnershipTag({ project }: { project: ListedProject }): React.ReactElement {
-  return (
-    <span className={`own${project.ownership === 'client' ? '' : ' product'}`}>
-      {GROUP_LABEL[project.ownership]}
-    </span>
-  );
-}
-
 /**
- * One line of work: label, purpose, languages and tools, links
+ * One line of work: purpose, languages and tools, links
  * (REQUIREMENTS 6.1 item 8 and 6.3 item 3).
  */
 export function WorkRow({
@@ -49,12 +40,6 @@ export function WorkRow({
         />
       ) : null}
       <div>
-        <OwnershipTag project={project} />
-        <p className="tools">
-          {[OWNERSHIP_LABEL[project.ownership], project.status].filter(Boolean).join('. ')}
-        </p>
-      </div>
-      <div>
         <H>{cased(project.name)}</H>
         <p className="tools">{[...project.languages, ...project.tools.slice(0, 4)].join(', ')}</p>
       </div>
@@ -75,7 +60,7 @@ export function WorkRow({
               rel="noopener noreferrer"
               className="mono-link"
             >
-              {project.ownership === 'client' ? `Live: ${hostOf(project.links.live)}` : 'Live demo'}
+              Live: {hostOf(project.links.live)}
               <span className="visually-hidden"> for {project.name} (opens in a new tab)</span>
             </a>
           </li>

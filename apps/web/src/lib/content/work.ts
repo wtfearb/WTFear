@@ -2,13 +2,13 @@
  * Everything shown on /work and /work/[slug] (docs/REQUIREMENTS.md sections 6.3, 6.4, 9).
  *
  * Rules (CLAUDE.md section 1):
- * - `ownership: 'client'` only for work falcon confirmed as client work.
+ * - `ownership: 'client'` only for work falcon confirmed as client work, `'open'` for open-source
+ *   tools we set up but did not make.
  * - `outcome` and `result` hold only what falcon confirmed. Facts still owed
  *   are listed in `placeholders` as notes for the team; they are not shown.
  * - The Instaauto, CRM Funnel and FoodLeads clients are never named.
  */
 
-import { demoLink } from './demos';
 import type { FlowId } from './flows';
 import type { LookId } from './looks';
 import type { Ownership } from './ownership';
@@ -27,8 +27,6 @@ export interface WorkProject {
   readonly slug: string;
   readonly name: string;
   readonly ownership: Ownership;
-  /** Extra label shown beside the ownership tag, for example "Live for a client". */
-  readonly status?: string;
   readonly headline: string;
   readonly purpose: string;
   /** Search description, 160 characters at most. */
@@ -60,7 +58,6 @@ const BANGARU_VAKILI: WorkProject = {
   flow: 'orders',
   name: 'Bangaru Vakili Family Restaurant',
   ownership: 'client',
-  status: 'Live and taking orders',
   headline: 'Their own ordering and delivery system, in English and Telugu.',
   purpose:
     'Online ordering, kitchen printing, riders and payments for a family restaurant in Nalgonda, Telangana.',
@@ -181,7 +178,6 @@ const INSTAAUTO: WorkProject = {
   flow: 'comments',
   name: 'Instaauto',
   ownership: 'own',
-  status: 'Live for a client',
   headline: 'Instagram comments that turn into conversations and sales, within seconds.',
   purpose:
     'Instagram automation for company pages, built straight on Instagram\u2019s official API with no third-party automation tool in between.',
@@ -262,12 +258,242 @@ const INSTAAUTO: WorkProject = {
   placeholders: ['[to confirm: comments handled, DMs sent and sales made since launch]'],
 };
 
+const FUNNEL: WorkProject = {
+  slug: 'dm-growth-funnel',
+  look: 'funnel',
+  name: 'DM Growth Funnel',
+  ownership: 'own',
+  flow: 'funnel',
+  headline: 'From an ad or a reel to a sale, and then the next sale.',
+  purpose:
+    'Joins ads, Instagram, WhatsApp and Messenger, the website and the CRM, so every chat can become a sale and a repeat sale.',
+  metaDescription:
+    'DM Growth Funnel by WTFearB: ads, Instagram, WhatsApp, website and CRM joined in one flow, from the first message to the repeat sale.',
+  whatIf: 'What if every message from an ad or a reel was answered, followed up and remembered?',
+  problem:
+    'People ask in the DMs, then get lost between the inbox, the website and the order book.',
+  problemPoints: [
+    'Ads bring messages, but nobody knows which ad brought the sale.',
+    'Instagram, WhatsApp and Messenger are three inboxes on three phones.',
+    'People who ask for a price and go quiet are never asked again.',
+    'A past customer looks the same as a stranger.',
+  ],
+  solution:
+    'Four stages joined in one loop. Ads and posts open a chat, one inbox answers it, the website and the CRM share what they know, and follow-ups bring people back. A person takes over whenever a question needs one.',
+  built: [
+    {
+      title: 'Ads and content',
+      detail:
+        'Click-to-chat ads, comment keywords on reels, and tracking that ties each sale to the ad or post behind it.',
+    },
+    {
+      title: 'One inbox',
+      detail:
+        'Instagram, WhatsApp and Messenger together. A greeting within seconds asks what they need, then hands over to a person.',
+    },
+    {
+      title: 'Website and CRM',
+      detail:
+        'Fast offer pages with checkout. Orders and unfinished carts flow into one profile per person.',
+    },
+    {
+      title: 'Follow-up',
+      detail:
+        'A nudge after an hour, a day and three days, order updates, review requests and the next offer.',
+    },
+  ],
+  engineering: [
+    {
+      title: 'Only official channels',
+      detail: 'Meta\u2019s own APIs for Instagram, WhatsApp and Messenger. No risky workarounds.',
+    },
+    {
+      title: 'Permission first',
+      detail:
+        'WhatsApp opt-in is recorded, approved templates are used after 24 hours, and STOP always works.',
+    },
+    {
+      title: 'Numbers that matter',
+      detail: 'Cost per chat, chats that become sales, and sales from people who came back.',
+    },
+  ],
+  result: [
+    'Four stages in one loop: ads and content, one inbox, website and CRM, follow-up.',
+    'The first stage, comment to DM, is the same engine as Instaauto.',
+    'The screens on this page are our drawings with sample data.',
+  ],
+  languages: ['TypeScript', 'SQL'],
+  tools: ['Instagram API', 'WhatsApp Cloud API', 'Meta Conversions API'],
+  links: {},
+  services: ['AI automation', 'Digital visibility'],
+  images: [
+    {
+      src: '/work/products/funnel-inbox.webp',
+      alt: 'Sample of the funnel inbox: Instagram, WhatsApp and Messenger chats in one list, with stages from new lead to repeat customer',
+      width: 1600,
+      height: 953,
+      caption: 'One inbox, five stages. Sample data.',
+    },
+  ],
+  placeholders: ['[to confirm: which business runs it, start date, numbers]'],
+};
+
+const INFRAGENIE: WorkProject = {
+  slug: 'infragenie',
+  look: 'infra',
+  flow: 'infra',
+  name: 'InfraGenie',
+  ownership: 'own',
+  headline: 'Ask for a server in plain words. Agents build it, after you say yes.',
+  purpose:
+    'Five AI agents that plan, check, build and watch cloud servers from a plain request, with a person approving.',
+  metaDescription:
+    'InfraGenie by WTFearB: five AI agents that plan, check, build and watch cloud servers from a plain request. Nothing is built before a person approves.',
+  whatIf:
+    'What if you could ask for what you need in one sentence, and get it built safely, without waiting for a cloud specialist?',
+  problem:
+    'Small changes to servers wait for the one person who knows how, or go wrong without them.',
+  problemPoints: [
+    'A simple request waits days for the one person who knows the cloud.',
+    'Changes made by hand are never written down.',
+    'A wrong setting can leave private files open to everyone.',
+    'The bill grows, and nobody notices until the end of the month.',
+  ],
+  solution:
+    'One agent listens and four do the work. The Planner writes the plan, Security checks it, the Executor builds it and the Monitor keeps watch. You see the plan first, and new things are built only after you approve.',
+  built: [
+    {
+      title: 'Orchestrator',
+      detail: 'Reads the request, decides who does what and when to ask you.',
+    },
+    {
+      title: 'Planner',
+      detail: 'Turns plain English into a Terraform plan, using past work as a guide.',
+    },
+    {
+      title: 'Security',
+      detail: 'Reads every plan for open doors and risky settings. A bad plan stops here.',
+    },
+    {
+      title: 'Executor',
+      detail: 'Builds the approved plan. If a step fails, it corrects it and tries again.',
+    },
+    { title: 'Monitor', detail: 'Watches use and cost, and points out what looks wrong.' },
+  ],
+  engineering: [
+    {
+      title: 'Four levels of thinking',
+      detail:
+        'Fixed rules answer first, then past work, then the full AI model. The fourth level is always a person.',
+    },
+    {
+      title: 'Limits the agents cannot cross',
+      detail:
+        'Budget, allowed regions and required labels are rules in code. Production changes and deletions always need a person.',
+    },
+    {
+      title: 'Everything is written down',
+      detail:
+        'Requests, decisions and results go into a log, and progress shows live on the screen.',
+    },
+  ],
+  result: [
+    'It works from end to end in our own tests: a request, a plan, the checks, a yes, and the build on AWS.',
+    'It can be set up on your own cloud account, with your own limits.',
+    'The screens on this page are our drawings with sample data.',
+  ],
+  languages: ['Python', 'JavaScript'],
+  tools: ['FastAPI', 'Google Gemini', 'ChromaDB', 'Terraform', 'AWS', 'React', 'SQLite'],
+  links: {},
+  services: ['AI agents', 'AI automation'],
+  images: [
+    {
+      src: '/work/products/infra-screen.webp',
+      alt: 'Sample of the InfraGenie request screen: the plan is written, security has passed, and it waits for a person to approve',
+      width: 1600,
+      height: 953,
+      caption: 'One request, waiting for a yes. Sample data.',
+    },
+  ],
+  placeholders: ['[to confirm: who built it, first business using it, public link]'],
+};
+
+const CAREER_GUIDE: WorkProject = {
+  slug: 'career-guide',
+  look: 'career',
+  flow: 'career',
+  name: 'CareerGuide',
+  ownership: 'own',
+  headline: 'Three agents look for the right job, so people only read the good ones.',
+  purpose:
+    'A team of AI agents that searches job boards, scores each job against a person\u2019s skills and prepares the resume.',
+  metaDescription:
+    'CareerGuide by WTFearB: AI agents that search job boards, score each job against your skills and prepare a resume for it. You choose where to apply.',
+  whatIf: 'What if the right jobs came to you each morning, with the reason they fit?',
+  problem: 'Job seekers read hundreds of posts to find the few that fit.',
+  problemPoints: [
+    'The same job is posted on five boards under five names.',
+    'Most posts are not a fit, and it takes a minute each to find out.',
+    'One resume goes to every company, so it fits none of them.',
+    'Good posts close before anyone sees them.',
+  ],
+  solution:
+    'The agents work one after another. The Planner decides where to look, the Scraper collects the jobs, and the Monitor scores every one from 0 to 100 against the person\u2019s profile. The best come first, and the person decides.',
+  built: [
+    { title: 'Profile', detail: 'Upload a resume, and it reads the skills, roles and projects.' },
+    {
+      title: 'Planner',
+      detail: 'Picks the job boards, company pages and search words for this person.',
+    },
+    { title: 'Scraper', detail: 'Collects jobs from many places and removes the repeats.' },
+    { title: 'Monitor', detail: 'Scores each job, says why it fits and keeps the best.' },
+    {
+      title: 'Resume',
+      detail: 'Writes a version of the resume for the chosen job, ready as a PDF.',
+    },
+  ],
+  engineering: [
+    {
+      title: 'Agents in a fixed order',
+      detail:
+        'A LangGraph pipeline passes one shared record from agent to agent, so each step can be checked.',
+    },
+    {
+      title: 'Keeps working without the AI',
+      detail: 'If the model is busy or slow, plain rules plan the search and score the jobs.',
+    },
+    {
+      title: 'A person applies',
+      detail: 'It finds, scores and prepares. It never sends an application by itself.',
+    },
+  ],
+  result: [
+    'The search, the scoring and the resume work together in one app.',
+    'Some job boards block automatic reading, so it also searches the open web.',
+    'The same three steps can look for tenders, suppliers or buyers.',
+    'The screens on this page are our drawings with sample data.',
+  ],
+  languages: ['Python', 'JavaScript'],
+  tools: ['LangGraph', 'LangChain', 'Google Gemini', 'FastAPI', 'ChromaDB', 'React', 'Docker'],
+  links: {},
+  services: ['AI agents', 'Web app'],
+  images: [
+    {
+      src: '/work/products/career-screen.webp',
+      alt: 'Sample of the CareerGuide jobs screen: three good matches with scores and the reason for the best one',
+      width: 1600,
+      height: 953,
+      caption: 'The best match first, with the reason. Sample data.',
+    },
+  ],
+  placeholders: ['[to confirm: who built it, number of users, public link]'],
+};
+
 const CRM: WorkProject = {
   slug: 'crm-funnel',
   look: 'crm',
   name: 'CRM Funnel',
   ownership: 'client',
-  status: 'Live for a client',
   headline: 'Every client, from the first lead to closing, in one place.',
   purpose:
     'Client management from lead to closing: every enquiry, follow-up, proposal and payment in one place.',
@@ -357,7 +583,6 @@ const FOODLEADS: WorkProject = {
   flow: 'leads',
   name: 'FoodLeads',
   ownership: 'client',
-  status: 'Live for a client',
   headline: 'Finds the buyers worth calling, and says why.',
   purpose:
     'Finds business buyers for a food business in tenders, events and office lists, scores them and says who to contact today.',
@@ -423,169 +648,144 @@ const FOODLEADS: WorkProject = {
   placeholders: ['[to confirm: numbers since launch, tools used]'],
 };
 
-interface OwnBuild {
+interface OpenTool {
   readonly slug: string;
   readonly name: string;
   readonly purpose: string;
   readonly languages: readonly string[];
   readonly tools: readonly string[];
-  readonly live?: string;
   readonly repo: string;
   readonly services: readonly string[];
 }
 
 /**
- * WTFearB's in-house builds (lib/seed-data.ts). Labelled "Our product":
- * no client, no results, no "case study" wording.
+ * Open-source tools we set up and shape for a business, shown under our own names (falcon,
+ * 2026-12-29). Never write that we made or invented them, and never count them as systems we built.
+ * Each code repository keeps its licence file. A tool without one does not belong on this list.
  */
-const OWN_BUILDS: readonly OwnBuild[] = [
+const OPEN_TOOLS: readonly OpenTool[] = [
   {
     slug: 'polaris-erp',
     name: 'PolarisERP',
-    purpose: 'CRM and ERP for invoices, reconciliation and day-to-day operations.',
+    purpose: 'Customers, sales, orders and invoices in one system for the whole team.',
     languages: ['TypeScript', 'SQL'],
-    tools: ['Next.js 15', 'PostgreSQL 16', 'Drizzle ORM'],
-    live: 'https://polaris-erp-wheat.vercel.app/',
+    tools: ['Next.js', 'PostgreSQL'],
     repo: 'https://github.com/wtfear/PolarisERP',
     services: ['Management system'],
   },
   {
+    slug: 'castor-chat',
+    name: 'CastorChat',
+    purpose: 'One inbox for WhatsApp and website chats, where a person can take over at any time.',
+    languages: ['Ruby', 'JavaScript'],
+    tools: ['Ruby on Rails', 'Vue.js', 'PostgreSQL', 'Redis'],
+    repo: 'https://github.com/wtfear/CastorChat',
+    services: ['AI automation'],
+  },
+  {
     slug: 'vega-docs',
     name: 'VegaDocs',
-    purpose: 'Private search and answers across contracts and filings, with page-level sources.',
-    languages: ['TypeScript', 'Python'],
-    tools: ['Next.js 15', 'pgvector', 'ParadeDB', 'Pydantic'],
-    live: 'https://vegadocs.vercel.app/',
+    purpose: 'Ask your own documents a question and get the answer with its source.',
+    languages: ['JavaScript'],
+    tools: ['Node.js', 'React'],
     repo: 'https://github.com/wtfear/VegaDocs',
     services: ['AI agents'],
   },
   {
-    slug: 'castor-chat',
-    name: 'CastorChat',
-    purpose: 'A WhatsApp customer service desk where a person can take over any chat.',
-    languages: ['TypeScript'],
-    tools: ['Next.js 15', 'WhatsApp Business API', 'Redis Streams', 'PostgreSQL'],
-    live: 'https://castor-chat.vercel.app/',
-    repo: 'https://github.com/wtfear/CastorChat',
-    services: ['AI agents', 'AI automation'],
-  },
-  {
-    slug: 'nexus-audit',
-    name: 'NexusAudit',
-    purpose: 'Checks a website\u2019s security, speed and search setup, and lists what to fix.',
-    languages: ['TypeScript'],
-    tools: ['Next.js 15', 'Playwright'],
-    live: 'https://nexusaudit.vercel.app/',
-    repo: 'https://github.com/wtfear/NexusAudit',
-    services: ['Digital visibility'],
-  },
-  {
-    slug: 'capella-bi',
-    name: 'CapellaBI',
+    slug: 'sirius-iq',
+    name: 'SiriusIQ',
     purpose:
-      'Business dashboards that run analysis in the browser, with no data warehouse to pay for.',
-    languages: ['TypeScript', 'SQL'],
-    tools: ['DuckDB-WASM', 'React 19', 'Apache Arrow'],
-    live: 'https://capellabi.vercel.app/',
-    repo: 'https://github.com/wtfear/CapellaBI',
-    services: ['Internal tool'],
+      'An AI assistant that works from a company\u2019s own files and apps, with a person in charge.',
+    languages: ['Python', 'TypeScript'],
+    tools: ['FastAPI', 'Next.js', 'PostgreSQL'],
+    repo: 'https://github.com/wtfear/SiriusIQ',
+    services: ['AI agents'],
   },
   {
     slug: 'altair-commerce',
     name: 'AltairCommerce',
-    purpose: 'An online store and multi-vendor marketplace with checkout and vendor payouts.',
-    languages: ['TypeScript', 'SQL'],
-    tools: ['Next.js 15', 'React 19', 'Tailwind CSS v4', 'PostgreSQL'],
-    live: 'https://altair-commerce.vercel.app/',
+    purpose: 'An online shop with a catalogue, cart and checkout.',
+    languages: ['PHP', 'JavaScript'],
+    tools: ['Laravel', 'MySQL'],
     repo: 'https://github.com/wtfear/AltairCommerce',
     services: ['Web app'],
   },
   {
     slug: 'antares-erp',
     name: 'AntaresERP',
-    purpose: 'Point of sale and stock across several warehouses, including offline checkout.',
-    languages: ['TypeScript', 'SQL'],
-    tools: ['Next.js 15', 'IndexedDB', 'PostgreSQL'],
-    live: 'https://antares-erp.vercel.app/',
+    purpose: 'Stock, sales, purchases and accounts for shops and warehouses.',
+    languages: ['PHP'],
+    tools: ['Laravel', 'Filament'],
     repo: 'https://github.com/wtfear/AntaresERP',
     services: ['Management system'],
   },
   {
-    slug: 'sirius-iq',
-    name: 'SiriusIQ',
-    purpose: 'Runs multi-step AI tasks with checks before anything changes in your systems.',
-    languages: ['TypeScript'],
-    tools: ['Next.js 15', 'Zod', 'OpenTelemetry'],
-    live: 'https://sirius-iq.vercel.app/',
-    repo: 'https://github.com/wtfear/SiriusIQ',
-    services: ['AI agents'],
+    slug: 'nexus-audit',
+    name: 'NexusAudit',
+    purpose: 'Checks a website\u2019s security, speed and search setup, and lists what to fix.',
+    languages: ['JavaScript'],
+    tools: ['React', 'Node.js'],
+    repo: 'https://github.com/wtfear/NexusAudit',
+    services: ['Digital visibility'],
   },
   {
     slug: 'nexus-voice',
     name: 'NexusVoice',
-    purpose: 'A voice AI that answers and routes phone calls.',
+    purpose: 'A starting point for an AI that talks with callers.',
     languages: ['Python'],
-    tools: ['FastAPI', 'WebRTC', 'SIP'],
+    tools: ['LiveKit'],
     repo: 'https://github.com/wtfear/NexusVoice',
     services: ['AI agents'],
   },
-  {
-    slug: 'nexus-persona',
-    name: 'NexusPersona',
-    purpose: 'Simulates groups of users and reviewers to test ideas before you build them.',
-    languages: ['Python', 'SQL'],
-    tools: ['FastAPI', 'Pydantic', 'PostgreSQL'],
-    repo: 'https://github.com/wtfear/NexusPersona',
-    services: ['AI agents', 'Prototype'],
-  },
 ];
 
-function ownBuildToProject(b: OwnBuild): WorkProject {
-  const live = demoLink(b.live);
+function toolToProject(t: OpenTool): WorkProject {
   return {
-    slug: b.slug,
-    name: b.name,
-    ownership: 'own',
-    status: live ? 'Live demo' : undefined,
-    headline: b.purpose,
-    purpose: b.purpose,
-    metaDescription: `${b.name}, a product by WTFearB: ${b.purpose}`,
+    slug: t.slug,
+    name: t.name,
+    ownership: 'open',
+    headline: t.purpose,
+    purpose: t.purpose,
+    metaDescription: `${t.name}, an open-source tool WTFearB sets up for you: ${t.purpose}`,
     whatIf: '',
-    problem: b.purpose,
+    problem: t.purpose,
     problemPoints: [],
-    solution: b.purpose,
+    solution: t.purpose,
     built: [],
     engineering: [],
     result: [],
-    languages: b.languages,
-    tools: b.tools,
-    links: { live, repo: b.repo },
-    services: b.services,
+    languages: t.languages,
+    tools: t.tools,
+    links: { repo: t.repo },
+    services: t.services,
     images: [],
     placeholders: [],
   };
 }
 
-/** Business (client work) in falcon's order, then Tech (our own products). */
-export const WORK_PROJECTS: readonly WorkProject[] = [
+/** Projects with a full story page: Business in falcon's order, then Tech with the agents first. */
+export const STORY_PROJECTS: readonly WorkProject[] = [
   CRM,
   FOODLEADS,
   BANGARU_VAKILI,
+  INFRAGENIE,
+  CAREER_GUIDE,
+  FUNNEL,
   INSTAAUTO,
-  ...OWN_BUILDS.map(ownBuildToProject),
 ];
 
-/** Everything listed is built. Never list a project that is not. */
-export const BUILT_COUNT = WORK_PROJECTS.length;
+export const OPEN_SOURCE: readonly WorkProject[] = OPEN_TOOLS.map(toolToProject);
 
-/** Projects with a full story page. The rest link out to their demo or code. */
-export const STORY_PROJECTS: readonly WorkProject[] = [CRM, FOODLEADS, BANGARU_VAKILI, INSTAAUTO];
+export const WORK_PROJECTS: readonly WorkProject[] = [...STORY_PROJECTS, ...OPEN_SOURCE];
+
+/** What we built ourselves. Open-source tools are not counted. */
+export const BUILT_COUNT = STORY_PROJECTS.length;
 
 export function getWorkProject(slug: string): WorkProject | undefined {
   return STORY_PROJECTS.find((p) => p.slug === slug);
 }
 
-export { GROUP_LABEL, OWNERSHIP_LABEL } from './ownership';
+export { GROUP_LABEL } from './ownership';
 
 /** REQUIREMENTS 6.3 item 1: how we work, before what we built. */
 export const WORK_METHOD: readonly { readonly title: string; readonly detail: string }[] = [

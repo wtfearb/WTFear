@@ -77,9 +77,9 @@ describe('Home content', () => {
 
   it('labels the three pillars honestly and keeps the INSTAAUTO client anonymous', () => {
     expect(PILLARS.map((p) => p.label)).toEqual([
-      'Client work · Direct operations',
-      'Our product · Live',
-      'Built in-house · Architecture',
+      'Direct operations',
+      'Instagram automation',
+      'Architecture',
     ]);
     // Only tools that are in these builds. LangGraph is not used in any of them.
     expect(everything).not.toMatch(/langgraph/i);

@@ -37,10 +37,10 @@ describe('layout', () => {
     }
   });
 
-  it('B6: every card on the shelf opens its own row', () => {
+  it('B6: every card on the shelf opens its own story', () => {
     const slugs = WORK_PROJECTS.map((p) => p.slug);
     for (const p of live.LIBRARY) expect(slugs).toContain(p.slug);
-    expect(read('app/page.tsx')).toContain('href={`/work#${p.slug}`}');
+    expect(read('app/page.tsx')).toContain('href={`/work/${p.slug}`}');
   });
 
   it('B8: a page closes once', () => {

@@ -391,131 +391,12 @@ h2.lv-md.lv-lines {
 .lv-dock a:last-child {
   display: none;
 }
-/* ---------- the opening ---------- */
-.lv-pre {
-  display: none;
-}
-.lv-js:not(.lv-seen) .lv-pre:not([hidden]) {
-  position: fixed;
-  z-index: 150;
-  inset: 0;
-  display: block;
-  color: var(--paper);
-  background: var(--night);
-}
-.lv-pre > p {
-  position: absolute;
-  inset: 0 0 auto;
-  display: flex;
-  justify-content: space-between;
-  padding: 1.5rem var(--gut);
-  font: 400 0.75rem / 1.4 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.lv-pre > p span + span {
-  width: 9.6rem;
-  white-space: nowrap;
-}
-.lv-pre > em {
-  position: absolute;
-  bottom: 1.4rem;
-  left: var(--gut);
-  color: var(--hot);
-  font: italic 400 clamp(2.4rem, 7vw, 6rem) / 1 var(--serif);
-}
-.lv-pre > b {
-  position: absolute;
-  bottom: 0;
-  left: calc(100% - var(--gut) - 1.78em);
-  font-size: clamp(7rem, 24vw, 21rem);
-  font-variant-numeric: tabular-nums;
-  font-weight: 800;
-  letter-spacing: -0.06em;
-  line-height: 0.95;
-}
-.lv-pre > i {
-  position: absolute;
-  inset: auto 0 0;
-  height: 5px;
-  background: var(--hot);
-  transform: scaleX(0);
-  transform-origin: 0 0;
-}
-.lv-js:not(.lv-seen) .lv-pre[data-out] {
-  background: none;
-  pointer-events: none;
-}
-.lv-pre[data-out] > * {
+/* Never longer than 0.4 s (app/layout.tsx), and never without the script that ends it. */
+.lv-wait :is(.nav-float, main, .lv-dock) {
   visibility: hidden;
 }
-/* Five panels leave one after another: the stepped edge. */
-.lv-pre[data-out]::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(var(--night) 0 0) no-repeat, linear-gradient(var(--night) 0 0)
-    no-repeat, linear-gradient(var(--night) 0 0) no-repeat, linear-gradient(var(--night) 0 0)
-    no-repeat, linear-gradient(var(--night) 0 0) no-repeat;
-  background-position: 0 0, 25% 0, 50% 0, 75% 0, 100% 0;
-  background-size: 20.1% var(--a), 20.1% var(--b), 20.1% var(--c), 20.1% var(--d), 20.1% var(--e);
-  animation: lv-steps 0.85s linear both;
-}
-@property --a {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --b {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --c {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --d {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@property --e {
-  syntax: "<percentage>";
-  inherits: false;
-  initial-value: 100%;
-}
-@keyframes lv-steps {
-  0% {
-    --a: 100%;
-    --b: 100%;
-    --c: 100%;
-    --d: 100%;
-    --e: 100%;
-    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
-  }
-  55% {
-    --a: 0%;
-    --b: 16%;
-    --c: 38%;
-    --d: 64%;
-    --e: 88%;
-  }
-  75% {
-    --a: 0%;
-    --b: 0%;
-    --c: 6%;
-    --d: 24%;
-    --e: 50%;
-  }
-  100% {
-    --a: 0%;
-    --b: 0%;
-    --c: 0%;
-    --d: 0%;
-    --e: 0%;
-  }
+.lv-wait .lv-letters > span {
+  animation-play-state: paused;
 }
 /* ---------- the bar ---------- */
 .nav-float {
@@ -1439,8 +1320,13 @@ h2.lv-md.lv-lines {
 /* ---------- the shelf ---------- */
 .lv-shelf {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 16px;
+}
+@media (max-width: 1200px) {
+  .lv-shelf {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 .lv-shelf a {
   display: block;
@@ -1460,10 +1346,6 @@ h2.lv-md.lv-lines {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--night);
-}
-/* The label sits under the photo, never on the screen in it. */
-.lv-shelf a > .lv-tag {
-  margin: 14px 14px 0;
 }
 .lv-shelf-pic img {
   object-fit: cover;
@@ -2423,7 +2305,7 @@ h2.lv-md.lv-lines {
   font: 400 0.75rem var(--mono);
   text-transform: uppercase;
 }
-.lv-hand-top span + span {
+.lv-hand-top span {
   color: var(--soft, var(--hot));
 }
 .lv-hand-shot {
@@ -2501,10 +2383,6 @@ h2.lv-md.lv-lines {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* Under the opening sheet the page waits, so late fonts never nudge what people see. */
-  .lv-js:not(.lv-ready):not(.lv-seen) :is(.nav-float, main, .lv-dock) {
-    visibility: hidden;
-  }
   .lv-js .lv-lines > span > span {
     transform: translateY(112%) rotate(4deg);
     transition: transform 1.05s var(--expo) calc(var(--i) * 90ms);
@@ -2526,7 +2404,7 @@ h2.lv-md.lv-lines {
   .lv-js .lv-name[data-in] use {
     transform: none;
   }
-  .lv-ready .lv-letters > span {
+  .lv-js .lv-letters > span {
     animation: lv-letter 0.95s var(--expo) calc(var(--i) * 32ms) backwards;
   }
   .lv-word em {
@@ -2590,9 +2468,6 @@ h2.lv-md.lv-lines {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lv-js .lv-pre {
-    display: none !important;
-  }
   .lv-live {
     animation: none;
   }
@@ -2916,10 +2791,10 @@ main .work-row h3 {
 }
 @media (min-width: 901px) {
   main .work-row[data-photo] {
-    grid-template-columns: 300px 130px 1.1fr 1.4fr 150px;
+    grid-template-columns: 300px 1.1fr 1.4fr 150px;
   }
   main .work-row:not([data-photo]) {
-    grid-template-columns: 454px 1.1fr 1.4fr 150px;
+    grid-template-columns: 1.1fr 1.4fr 150px;
   }
 }
 /* Older page parts, in the same voice. */
@@ -3790,7 +3665,7 @@ main:not(.home) article > .lv-sheet {
   flex-direction: column;
   align-items: flex-start;
   height: 100%;
-  min-height: 300px;
+  min-height: 220px;
   padding: clamp(1.2rem, 2.2vw, 2rem);
   border: 1px solid var(--edge-2);
   border-radius: 28px;
@@ -3799,8 +3674,7 @@ main:not(.home) article > .lv-sheet {
   transition: background 0.4s, color 0.4s;
 }
 .lv-proof h3 {
-  margin: auto 0 0.8rem;
-  padding-top: 2rem;
+  margin: 0 0 0.8rem;
   font-size: clamp(1.6rem, 2.8vw, 2.6rem);
   font-weight: 800;
   letter-spacing: -0.045em;
@@ -3811,7 +3685,8 @@ main:not(.home) article > .lv-sheet {
   line-height: 1.5;
 }
 .lv-proof li b {
-  margin-top: 1.2rem;
+  margin-top: auto;
+  padding-top: 1.4rem;
 }
 /* Case stories. */
 .lv-story .lv-tags {

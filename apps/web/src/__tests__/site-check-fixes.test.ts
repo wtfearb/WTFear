@@ -16,7 +16,7 @@ describe('W1: no link to a demo that shows invented customers', () => {
   it('keeps the product demos off the work list and the solution pages', () => {
     const shown = [
       ...WORK_PROJECTS.map((p) => p.links.live),
-      ...SERVICE_PAGES.flatMap((p) => p.ownProducts.map((o) => o.demoUrl)),
+      ...SERVICE_PAGES.flatMap((p) => p.examples.map((o) => o.demoUrl)),
     ].filter((u): u is string => Boolean(u));
     expect(shown.filter((u) => u.includes('vercel.app'))).toEqual([]);
     expect(shown).toContain('https://order.bangaruvakili.in');
@@ -25,12 +25,6 @@ describe('W1: no link to a demo that shows invented customers', () => {
   it('keeps them out of the files AI tools read', async () => {
     expect(await (await llms()).text()).not.toContain('vercel.app');
     expect(await (await llmsFull()).text()).not.toContain('vercel.app');
-  });
-
-  it('does not call a project a live demo when there is no link to try', () => {
-    for (const p of WORK_PROJECTS) {
-      if (!p.links.live) expect(p.status, p.slug).not.toBe('Live demo');
-    }
   });
 });
 

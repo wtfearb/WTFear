@@ -8,7 +8,7 @@ import {
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { FOUNDERS, TRACKS } from '@/lib/content/home';
 import { SERVICE_PAGES } from '@/lib/content/service-pages';
-import { STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
+import { OPEN_SOURCE, STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
 import {
   LINKEDIN_URL,
   SITE_URL,
@@ -47,11 +47,11 @@ export async function GET(): Promise<Response> {
   const ownProductLines = WORK_PROJECTS.filter((p) => p.ownership === 'own')
     .map((p) => {
       const where = STORY_PROJECTS.includes(p) ? storyUrl(p.slug) : `${SITE_URL}/work`;
-      const link = p.links.live ? ` Live demo: ${p.links.live}` : '';
-      const status = p.status ? ` (${p.status})` : '';
-      return `- [${p.name}](${where})${status}: ${p.purpose}${link}`;
+      return `- [${p.name}](${where}): ${p.purpose}`;
     })
     .join('\n');
+
+  const openLines = OPEN_SOURCE.map((p) => `- ${p.name}: ${p.purpose}`).join('\n');
 
   const content = `# ${BRAND_NAME}
 
@@ -88,9 +88,15 @@ ${clientLines}
 
 ## Tech projects (our own products)
 
-These are products WTFearB built and runs itself. They are labelled "Our product" on the site. Instaauto is set up per client and runs for one client who is not named; the others have no client results attached.
+These are products WTFearB built itself. They are not client projects. Instaauto is set up per client and runs for one client who is not named.
 
 ${ownProductLines}
+
+## Open-source tools
+
+Open-source software that WTFearB sets up and shapes for a business. The list is on ${SITE_URL}/work.
+
+${openLines}
 
 ## Guides and comparisons
 

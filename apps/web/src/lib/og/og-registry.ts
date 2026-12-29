@@ -6,7 +6,7 @@
 
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { LOOKS, type LookId } from '@/lib/content/looks';
-import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
+import { GROUP_LABEL } from '@/lib/content/ownership';
 import { SERVICE_PAGES } from '@/lib/content/service-pages';
 import { STORY_PROJECTS } from '@/lib/content/work';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
@@ -47,8 +47,8 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'work',
     title: 'Work that moves business',
-    badge: 'Client work and our products',
-    duration: 'Each project labelled, with languages and links',
+    badge: 'Business and tech projects',
+    duration: 'What we built, with languages and links',
   },
   {
     slug: 'blueprints',
@@ -59,8 +59,8 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'projects',
     title: 'Work that moves business',
-    badge: 'Client work and our products',
-    duration: 'Each project labelled, with languages and links',
+    badge: 'Business and tech projects',
+    duration: 'What we built, with languages and links',
   },
   {
     slug: 'about',
@@ -126,7 +126,7 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[p.slug] = {
       slug: p.slug,
       title: p.name,
-      badge: [OWNERSHIP_LABEL[p.ownership], p.status].filter(Boolean).join(' · '),
+      badge: `${GROUP_LABEL[p.ownership]} project`,
       duration: p.headline,
       photo: p.look ? LOOKS[p.look].photo : undefined,
       look: p.look,
@@ -137,8 +137,8 @@ function buildOgAllowlist(): Readonly<Record<string, OgCardSpec>> {
     entries[project.slug] = {
       slug: project.slug,
       title: project.title,
-      badge: OWNERSHIP_LABEL.own,
-      duration: 'Made by WTFearB',
+      badge: 'Tools we set up',
+      duration: 'Set up and shaped for your business',
     };
   }
 

@@ -7,7 +7,7 @@ import { type ListedProject, WorkRow } from './WorkRow';
 
 type OwnershipFilter = 'all' | Ownership;
 
-/** Filter row for /work: All, Business, Tech, then by service (REQUIREMENTS 6.3). */
+/** Filter row for /work: All, Business, Tech, Open source, then by service (REQUIREMENTS 6.3). */
 export function WorkFilter({
   projects,
 }: { projects: readonly ListedProject[] }): React.ReactElement {
@@ -32,6 +32,7 @@ export function WorkFilter({
     { id: 'all', label: 'All' },
     { id: 'client', label: GROUP_LABEL.client },
     { id: 'own', label: GROUP_LABEL.own },
+    { id: 'open', label: GROUP_LABEL.open },
   ];
 
   return (

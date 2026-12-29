@@ -135,7 +135,7 @@ function count(el: HTMLElement): void {
   el.style.minWidth = `${el.offsetWidth}px`;
   const t0 = performance.now();
   const step = (t: number) => {
-    const p = clamp((t - t0) / 1500);
+    const p = clamp((t - t0) / 900);
     el.textContent = Math.round(end * (1 - (1 - p) ** 4)).toLocaleString('en-IN');
     if (p < 1) requestAnimationFrame(step);
   };

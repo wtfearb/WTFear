@@ -7,7 +7,6 @@ import { Motion } from '@/components/live/Motion';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { DiscussProvider } from '@/components/site/DiscussProvider';
 import { shareImage } from '@/lib/og/og-registry';
-import { OPENING } from '@/lib/opening';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
 import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/lib/site-config';
 import { Analytics } from '@vercel/analytics/next';
@@ -32,6 +31,9 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   display: 'swap',
   preload: false,
+  // Stand-ins of the same width (0.6em a letter), so labels never re-wrap when the font arrives.
+  adjustFontFallback: false,
+  fallback: ['Menlo', 'Courier New', 'monospace'],
   variable: '--font-jetbrains-mono',
 });
 
@@ -106,10 +108,13 @@ export const metadata: Metadata = {
   manifest: '/site.webmanifest',
 };
 
-/** Runs before the first paint: turns the moving styles on, and skips the opening if it was seen. */
 // Marks the page as able to move. If the rest of the script never arrives, everything shows as is.
 const ON =
-  "(function(c){c.add('lv-js');try{sessionStorage.getItem('lv-seen')&&c.add('lv-seen')}catch(e){}setTimeout(function(){c.contains('lv-on')||c.remove('lv-js')},5000)})(document.documentElement.classList)";
+  "(function(c){c.add('lv-js');setTimeout(function(){c.contains('lv-on')||c.remove('lv-js')},5000)})(document.documentElement.classList)";
+
+// Holds the first picture back for the two headline fonts, 0.4 s at most, so no letter jumps.
+const FONTS =
+  "(function(c,f){function d(){c.remove('lv-wait')}if(!f||!f.load)return;c.add('lv-wait');setTimeout(d,400);Promise.all(['800 1em \\'Inter Tight\\'','italic 1em \\'Instrument Serif\\''].map(function(x){return f.load(x)})).then(d,d)})(document.documentElement.classList,document.fonts)";
 
 export default function RootLayout({
   children,
@@ -129,17 +134,8 @@ export default function RootLayout({
         <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>
       </head>
       <body className="min-h-screen overflow-x-clip antialiased selection:bg-[var(--color-accent-signal)] selection:text-white">
+        <script>{FONTS}</script>
         <DiscussProvider>
-          <div className="lv-pre" aria-hidden="true" suppressHydrationWarning>
-            <p>
-              <span>WTFearB ©2026</span>
-              <span>Loading what if</span>
-            </p>
-            <em suppressHydrationWarning>Ask.</em>
-            <b suppressHydrationWarning>000</b>
-            <i suppressHydrationWarning />
-          </div>
-          <script>{OPENING}</script>
           <TelemetryTracker />
           {children}
           <Motion />

@@ -300,12 +300,12 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-head">
             <div>
               <p className="lv-label">Tech projects</p>
-              <Lines id="library-title" size="md" lines={['Built once,', '*ready* to adapt']} />
+              <Lines id="library-title" size="md" lines={['Agents that do', 'the *work*']} />
             </div>
             <div>
               <p>
-                Our own products, each made to solve one problem well. Demo screens show sample
-                data, and any of them can be the starting point for yours.
+                AI agents and automation of our own. They do the steps, and a person keeps the last
+                word. Demo screens show sample data.
               </p>
               <Link className="lv-btn lv-btn-ink" href="/work#projects">
                 Open the full list <span aria-hidden="true">→</span>
@@ -314,17 +314,16 @@ export default function HomePage(): React.ReactElement {
           </div>
           <ul className="lv-shelf">
             {LIBRARY.map((p, i) => (
-              <li key={p.name} data-rise="" style={at(i % 3)}>
-                <Link href={`/work#${p.slug}`}>
+              <li key={p.name} data-rise="" style={at(i % 4)}>
+                <Link href={`/work/${p.slug}`}>
                   <span className="lv-shelf-pic" style={{ backgroundColor: toneOf(p.image) }}>
                     <Image
                       src={p.image}
                       alt={altOf(p.image)}
                       fill
-                      sizes="(max-width: 900px) 70vw, 480px"
+                      sizes="(max-width: 900px) 70vw, (max-width: 1200px) 46vw, 360px"
                     />
                   </span>
-                  <span className="lv-tag">{p.tag}</span>
                   <h3>{cased(p.name)}</h3>
                   <small>{p.what}</small>
                   <dl>
@@ -344,7 +343,6 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-in" aria-label="A client result">
           <div className="lv-big lv-dark" data-rise="">
             <div>
-              <span className="lv-tag">Live client</span>
               <h3>
                 <b data-count={DIRECT.count}>{DIRECT.count}</b>
                 <span className="lv-sm">{DIRECT.title}</span>
@@ -392,7 +390,7 @@ export default function HomePage(): React.ReactElement {
               <div key={c.label}>
                 <dt className="lv-label">{c.label}</dt>
                 <dd>
-                  <span data-count={c.value}>{c.value}</span>
+                  <span data-count={c.suffix ? undefined : c.value}>{c.value}</span>
                   <i>{c.suffix}</i>
                 </dd>
               </div>

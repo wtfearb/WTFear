@@ -5,11 +5,10 @@
  * Rules for this file:
  * - Only facts already on the site or confirmed by the founder.
  * - No client names, numbers, testimonials, prices or timelines until they are confirmed.
- * - Our own products are always labelled as our own products, never as client work.
+ * - `examples` holds only what we built (work.ts), never the open-source tools we set up.
  */
 
 import { SUPPORT_EMAIL } from '@/lib/site-config';
-import { demoLink } from './demos';
 import type { DiscussDomainId } from './discuss';
 
 export interface ServiceFaq {
@@ -17,7 +16,7 @@ export interface ServiceFaq {
   readonly answer: string;
 }
 
-export interface OwnProductExample {
+export interface BuiltExample {
   readonly name: string;
   readonly what: string;
   /** Left out while the demo is off the site (lib/content/demos.ts). */
@@ -52,7 +51,7 @@ export interface ServicePage {
   readonly goodFit: readonly string[];
   readonly whatYouGet: readonly string[];
   readonly clientExample?: ClientExample;
-  readonly ownProducts: readonly OwnProductExample[];
+  readonly examples: readonly BuiltExample[];
   readonly faq: readonly ServiceFaq[];
 }
 
@@ -119,7 +118,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
     domain: 'ai-agents',
-    goodFitHeading: 'Tasks our own products handle',
+    goodFitHeading: 'Tasks an agent can take on',
     goodFit: [
       'Customer support on WhatsApp and chat, with the agent drafting the first reply and a person taking over when needed.',
       'Answering questions from contracts, policies and other long documents, with the source page shown.',
@@ -132,18 +131,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'A clear hand-off to a person when the agent is not sure.',
       'The code, the documents and simple notes on how to run it, all yours.',
     ],
-    ownProducts: [
+    examples: [
       {
-        name: 'CastorChat',
-        what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
-        demoUrl: demoLink('https://castor-chat.vercel.app/'),
-        projectPath: '/work#castor-chat',
+        name: 'InfraGenie',
+        what: 'Five AI agents that plan, check, build and watch cloud servers, with a person approving.',
+        projectPath: '/work/infragenie',
       },
       {
-        name: 'VegaDocs',
-        what: 'Answers questions from legal and compliance documents and cites the source page.',
-        demoUrl: demoLink('https://vegadocs.vercel.app/'),
-        projectPath: '/work#vega-docs',
+        name: 'CareerGuide',
+        what: 'Three AI agents that find jobs, score them and prepare the resume.',
+        projectPath: '/work/career-guide',
       },
     ],
     faq: [
@@ -192,18 +189,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Approval points where a person signs off before anything important goes out.',
       'Failed steps that are kept and retried instead of lost.',
     ],
-    ownProducts: [
+    examples: [
       {
-        name: 'CastorChat',
-        what: 'Takes in WhatsApp messages, drafts replies and keeps the customer record in step.',
-        demoUrl: demoLink('https://castor-chat.vercel.app/'),
-        projectPath: '/work#castor-chat',
+        name: 'Instaauto',
+        what: 'Answers keyword comments on Instagram and sends the link by DM within seconds.',
+        projectPath: '/work/instaauto',
       },
       {
-        name: 'NexusAudit',
-        what: 'Checks public websites for security headers, speed and SEO gaps and writes up the fixes.',
-        demoUrl: demoLink('https://nexusaudit.vercel.app/'),
-        projectPath: '/work#nexus-audit',
+        name: 'DM Growth Funnel',
+        what: 'Joins ads, Instagram, WhatsApp and Messenger with the website and the CRM, up to the repeat sale.',
+        projectPath: '/work/dm-growth-funnel',
       },
     ],
     faq: [
@@ -263,12 +258,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       what: 'We built the restaurant\u2019s own ordering system. Customers get WhatsApp updates on every order automatically, from the kitchen to their door.',
       href: '/work/bangaru-vakili',
     },
-    ownProducts: [
+    examples: [
       {
-        name: 'CastorChat',
-        what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
-        demoUrl: demoLink('https://castor-chat.vercel.app/'),
-        projectPath: '/work#castor-chat',
+        name: 'DM Growth Funnel',
+        what: 'Joins ads, Instagram, WhatsApp and Messenger with the website and the CRM, up to the repeat sale.',
+        projectPath: '/work/dm-growth-funnel',
       },
     ],
     faq: [
@@ -326,18 +320,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Automatic tests on the things your customers do most, such as signing up and paying.',
       'A live link every week from the start, so you can open the work and try it, and support after launch.',
     ],
-    ownProducts: [
+    examples: [
       {
-        name: 'PolarisERP',
-        what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
-        demoUrl: demoLink('https://polaris-erp-wheat.vercel.app/'),
-        projectPath: '/work#polaris-erp',
+        name: 'CareerGuide',
+        what: 'Three AI agents that find jobs, score them and prepare the resume.',
+        projectPath: '/work/career-guide',
       },
       {
-        name: 'AltairCommerce',
-        what: 'A multi-vendor marketplace with catalog filters, checkout and vendor commission splits.',
-        demoUrl: demoLink('https://altair-commerce.vercel.app/'),
-        projectPath: '/work#altair-commerce',
+        name: 'Instaauto',
+        what: 'Answers keyword comments on Instagram and sends the link by DM within seconds.',
+        projectPath: '/work/instaauto',
       },
     ],
     faq: [
@@ -381,7 +373,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Visitor analytics, so you can see which pages bring people in.',
       'Maintenance and improvements after launch.',
     ],
-    ownProducts: [
+    examples: [
       {
         name: 'wtfearb.com',
         what: 'This site: designed, built and run by us, on Next.js and Vercel.',
@@ -441,18 +433,16 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Training for your team and documentation at handover.',
       'Support and improvements after launch.',
     ],
-    ownProducts: [
+    examples: [
       {
-        name: 'PolarisERP',
-        what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
-        demoUrl: demoLink('https://polaris-erp-wheat.vercel.app/'),
-        projectPath: '/work#polaris-erp',
+        name: 'CRM Funnel',
+        what: 'Client management from the first lead to closing, made for a client.',
+        projectPath: '/work/crm-funnel',
       },
       {
-        name: 'AntaresERP',
-        what: 'Point of sale and stock across several warehouses, including offline checkout.',
-        demoUrl: demoLink('https://antares-erp.vercel.app/'),
-        projectPath: '/work#antares-erp',
+        name: 'FoodLeads',
+        what: 'Finds and scores business buyers for a client, a food business.',
+        projectPath: '/work/foodleads',
       },
     ],
     faq: [
@@ -496,7 +486,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'One consistent set of business facts across your site, your Google Business Profile and directories.',
       'A plan for reviews and listings that point back to you, since AI tools often quote directories and review sites.',
     ],
-    ownProducts: [],
+    examples: [],
     faq: [
       {
         question: 'Can you guarantee a top Google ranking or a mention in ChatGPT?',
@@ -547,7 +537,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Small improvements agreed with you, one at a time.',
       `A support inbox, ${SUPPORT_EMAIL}, alongside WhatsApp.`,
     ],
-    ownProducts: [],
+    examples: [],
     faq: [
       {
         question: 'Can you support a site or app that another team built?',
@@ -586,7 +576,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Code and documentation handed over in the way you and your client agree.',
       'Support and maintenance after launch, under your brand if you want it.',
     ],
-    ownProducts: [],
+    examples: [],
     faq: [
       {
         question: 'What does white-label development mean?',

@@ -45,7 +45,7 @@ export interface Flow {
   readonly back?: readonly [from: string, to: string, label: string];
 }
 
-export type FlowId = 'orders' | 'comments' | 'leads';
+export type FlowId = 'orders' | 'comments' | 'leads' | 'funnel' | 'infra' | 'career';
 
 export const FLOWS: Readonly<Record<FlowId, Flow>> = {
   orders: {
@@ -175,5 +175,114 @@ export const FLOWS: Readonly<Record<FlowId, Flow>> = {
       ['checks', 'call'],
     ],
     back: ['call', 'list', 'Which source paid'],
+  },
+  funnel: {
+    alt: 'Ads and posts bring people into one inbox for Instagram, WhatsApp and Messenger. From there they go to the website and the CRM, which share data. Follow-ups bring them back to buy again.',
+    nodes: [
+      {
+        id: 'ads',
+        icon: 'horn',
+        col: 1,
+        title: 'Ads & content',
+        items: ['Meta ads', 'Reels and posts'],
+      },
+      {
+        id: 'inbox',
+        icon: 'chat',
+        col: 2,
+        title: 'One inbox',
+        items: ['Instagram', 'WhatsApp', 'Messenger'],
+        tone: 'night',
+      },
+      { id: 'site', icon: 'page', col: 3, title: 'Website', items: ['Offer page', 'Checkout'] },
+      { id: 'crm', icon: 'people', col: 3, title: 'CRM', items: ['One profile', 'All orders'] },
+      {
+        id: 'follow',
+        icon: 'bell',
+        col: 4,
+        title: 'Follow-up',
+        items: ['Reminders', 'Reviews', 'Next offer'],
+        tone: 'hot',
+      },
+    ],
+    links: [
+      ['ads', 'inbox'],
+      ['inbox', 'site'],
+      ['inbox', 'crm'],
+      ['site', 'crm'],
+      ['site', 'follow'],
+      ['crm', 'follow'],
+    ],
+    back: ['follow', 'inbox', 'Repeat sales'],
+  },
+  infra: {
+    alt: 'You ask in plain words. The Planner agent writes the plan and the Security agent checks it. You approve it, the Executor agent builds it, and the Monitor agent keeps watch and reports back to you.',
+    nodes: [
+      { id: 'ask', icon: 'chat', col: 1, title: 'You ask', items: ['In plain words'], tone: 'hot' },
+      { id: 'plan', icon: 'file', col: 2, title: 'Planner', items: ['Writes the plan'] },
+      { id: 'check', icon: 'sieve', col: 2, title: 'Security', items: ['Finds the risks'] },
+      {
+        id: 'yes',
+        icon: 'tick',
+        col: 3,
+        title: 'You approve',
+        items: ['Or change it'],
+        tone: 'hot',
+      },
+      { id: 'build', icon: 'bolt', col: 4, title: 'Executor', items: ['Builds it'], tone: 'night' },
+      {
+        id: 'watch',
+        icon: 'bell',
+        col: 4,
+        title: 'Monitor',
+        items: ['Use and cost'],
+        tone: 'night',
+      },
+    ],
+    links: [
+      ['ask', 'plan'],
+      ['plan', 'check'],
+      ['check', 'yes'],
+      ['yes', 'build'],
+      ['build', 'watch'],
+    ],
+    back: ['watch', 'ask', 'Tells you first'],
+  },
+  career: {
+    alt: 'A person adds a resume. The Planner agent chooses where to look, the Scraper agent collects the jobs, and the Monitor agent scores each one. The person picks a job and gets a resume written for it.',
+    nodes: [
+      {
+        id: 'me',
+        icon: 'person',
+        col: 1,
+        title: 'Profile',
+        items: ['Skills', 'Projects'],
+        tone: 'hot',
+      },
+      { id: 'plan', icon: 'list', col: 2, title: 'Planner', items: ['Where to look'] },
+      { id: 'find', icon: 'page', col: 2, title: 'Scraper', items: ['Collects jobs'] },
+      {
+        id: 'score',
+        icon: 'sieve',
+        col: 3,
+        title: 'Monitor',
+        items: ['Scores 0 to 100', 'Says why'],
+        tone: 'night',
+      },
+      {
+        id: 'cv',
+        icon: 'file',
+        col: 4,
+        title: 'Resume',
+        items: ['For that job', 'You apply'],
+        tone: 'hot',
+      },
+    ],
+    links: [
+      ['me', 'plan'],
+      ['plan', 'find'],
+      ['find', 'score'],
+      ['score', 'cv'],
+    ],
   },
 };

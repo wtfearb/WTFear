@@ -74,9 +74,9 @@ export const TERMS_SECTIONS: readonly LegalSection[] = [
     ],
   },
   {
-    heading: 'Our products and demos',
+    heading: 'Projects and demos',
     paragraphs: [
-      'Projects labelled "Our product" are built and run by WTFearB. Live demos may change or go offline at any time and are provided as they are.',
+      'Projects under Business and Tech are made by WTFearB. Tools under Open source are open-source software that we set up and adapt, each under its own licence. Demos may change or go offline at any time and are provided as they are.',
     ],
   },
   {

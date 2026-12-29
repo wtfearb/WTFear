@@ -4,6 +4,7 @@ import { GET as llmsFull } from '@/app/llms-full.txt/route';
 import { GET as llms } from '@/app/llms.txt/route';
 import sitemap from '@/app/sitemap';
 import { BRAND_NAME_FAQ } from '@/lib/brand';
+import { GROUP_LABEL } from '@/lib/content/ownership';
 import { SERVICE_PAGES } from '@/lib/content/service-pages';
 import { STORY_PROJECTS } from '@/lib/content/work';
 import { OG_ALLOWLIST, shareImage } from '@/lib/og/og-registry';
@@ -88,9 +89,9 @@ describe('share images', () => {
     expect(read('app/work/[slug]/page.tsx')).toContain('ogSlug: project.slug');
   });
 
-  it('say what state the project is in', () => {
+  it('say which group the project is in', () => {
     for (const p of STORY_PROJECTS)
-      if (p.status) expect(OG_ALLOWLIST[p.slug]?.badge).toContain(p.status);
+      expect(OG_ALLOWLIST[p.slug]?.badge).toBe(`${GROUP_LABEL[p.ownership]} project`);
   });
 
   it('show the real logo, never the name typed as one', () => {

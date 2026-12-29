@@ -63,7 +63,6 @@ export function Stack(): React.ReactElement {
               </div>
               <div className="lv-case-say">
                 <div>
-                  <span className="lv-tag lv-tag-hot">★ {c.tag}</span>
                   <h3 className="lv-md">{cased(c.name)}</h3>
                   <p>{c.text}</p>
                 </div>

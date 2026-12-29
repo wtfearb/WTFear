@@ -4,7 +4,7 @@ import { Lines } from '@/components/live/Lines';
 import { PageHead, Stack, at, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
 import { WorkFilter } from '@/components/site/WorkFilter';
-import { WORK_METHOD, WORK_PROJECTS } from '@/lib/content/work';
+import { BUILT_COUNT, OPEN_SOURCE, WORK_METHOD, WORK_PROJECTS } from '@/lib/content/work';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import type { Metadata } from 'next';
 import type React from 'react';
@@ -12,7 +12,7 @@ import type React from 'react';
 export const metadata: Metadata = pageMetadata({
   title: 'Work: business and tech projects',
   description:
-    'How WTFearB understands a problem and designs its solution, then the work: business projects for clients, then tech projects of our own, with languages and links.',
+    'How WTFearB understands a problem, then the work: business projects for clients, tech projects of our own with AI agents, and open-source tools we set up.',
   path: '/work',
   ogSlug: 'work',
 });
@@ -28,12 +28,12 @@ export default function WorkPage(): React.ReactElement {
       <Header />
       <main id="main-content">
         <PageHead
-          label={`(Work) \u2014 ${WORK_PROJECTS.length} projects`}
+          label={`(Work) \u2014 ${BUILT_COUNT} projects`}
           lines={['Work that', 'moves *business*']}
         >
           <p>
             Every project starts with your problem, not our tools. Business is what we built for
-            clients. Tech is what we built ourselves.
+            clients. Tech is what we built ourselves, from AI agents to Instagram automation.
           </p>
           <a className="lv-btn lv-btn-ink" href="#projects">
             See the full list <span aria-hidden="true">↓</span>
@@ -79,12 +79,12 @@ export default function WorkPage(): React.ReactElement {
           <div className="lv-head">
             <div>
               <p className="lv-label">The full list</p>
-              <Lines id="projects-title" size="md" lines={['Business', 'and *tech*']} />
+              <Lines id="projects-title" size="md" lines={['Business,', '*tech* and tools']} />
             </div>
             <p>
-              {CLIENTS} business projects for clients, and {WORK_PROJECTS.length - CLIENTS} tech
-              projects of our own, with no client results attached. The screens in the photos are
-              samples.
+              {CLIENTS} business projects for clients, {BUILT_COUNT - CLIENTS} tech projects of our
+              own, and {OPEN_SOURCE.length} open-source tools we set up and shape around your
+              business. The screens in the photos are samples.
             </p>
           </div>
           <WorkFilter projects={LISTED} />

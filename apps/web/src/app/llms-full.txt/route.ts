@@ -8,7 +8,7 @@ import {
 } from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
 import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
-import { STORY_PROJECTS, WORK_PROJECTS } from '@/lib/content/work';
+import { OPEN_SOURCE, STORY_PROJECTS } from '@/lib/content/work';
 import {
   LINKEDIN_URL,
   SITE_URL,
@@ -31,20 +31,18 @@ ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`
   ).join('\n\n');
 
   // The same plain words the Work page uses.
-  const portfolioMarkdown = WORK_PROJECTS.filter((p) => !STORY_PROJECTS.includes(p))
-    .map(
-      (p) => `### ${p.name} (${SITE_URL}/work)
-- **Type:** Our own product${p.status ? ` (${p.status})` : ''}. Not a client project.
+  const portfolioMarkdown = OPEN_SOURCE.map(
+    (p) => `### ${p.name} (${SITE_URL}/work)
+- **Type:** Open-source tool that WTFearB sets up and shapes for a business.
 - **What it does:** ${p.purpose}
 - **Languages:** ${p.languages.join(', ')}
 - **Tools:** ${p.tools.join(', ')}
-- **Code:** ${p.links.repo}${p.links.live ? `\n- **Live demo:** ${p.links.live}` : ''}`
-    )
-    .join('\n\n');
+- **Code:** ${p.links.repo}`
+  ).join('\n\n');
 
   const storiesMarkdown = STORY_PROJECTS.map(
     (p) => `### ${p.name} (${SITE_URL}/work/${p.slug})
-- **Type:** ${p.ownership === 'client' ? 'Client work' : 'Our own product'}${p.status ? ` (${p.status})` : ''}
+- **Type:** ${p.ownership === 'client' ? 'Business project, for a client' : 'Tech project, our own product'}
 - **The what if:** ${p.whatIf}
 - **What we built:** ${p.solution}
 ${p.built.map((b) => `  - ${b.title}: ${b.detail}`).join('\n')}
@@ -111,13 +109,13 @@ ${HOW_WE_WORK.map((s, i) => `${i + 1}. **${s.step}:** ${s.detail}`).join('\n')}
 
 Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts. The client owns the code, the data and the accounts, and the agreement says so before work starts.
 
-## 4. Work: client work and stories
+## 4. Work: business and tech projects
 
 ${storiesMarkdown}
 
-## 4b. Our other tech projects
+## 4b. Open-source tools
 
-These are products WTFearB built and runs itself to show how we work. They are not client projects and have no client results attached.
+Open-source software that WTFearB sets up and shapes for a business. They are not client projects.
 
 ${portfolioMarkdown}
 

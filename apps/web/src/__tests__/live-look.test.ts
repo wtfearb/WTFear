@@ -21,8 +21,8 @@ describe('sample content', () => {
 });
 
 describe('work shown on Home', () => {
-  it('says who each project belongs to', () => {
-    for (const c of SHOWCASE) expect(c.kind).toMatch(/^(Client work|Our product|Built in-house)/);
+  it('says what each project is for', () => {
+    for (const c of SHOWCASE) expect(c.kind).toMatch(/^[A-Z][a-z ]+$/);
   });
   it('lists only products that exist on the Work page', () => {
     const known = WORK_PROJECTS.map((p) => p.name);

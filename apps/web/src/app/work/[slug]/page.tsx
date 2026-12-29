@@ -8,7 +8,7 @@ import { FinalCall } from '@/components/site/FinalCall';
 import { TrackOnOpen } from '@/components/site/StoryEvent';
 import { STORY_EVENT } from '@/lib/analytics/story-events';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
-import { GROUP_LABEL, OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
+import { GROUP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
@@ -29,7 +29,7 @@ export async function generateMetadata({
   const project = getWorkProject(slug);
   if (!project) return {};
   return pageMetadata({
-    title: `${project.name}: ${OWNERSHIP_LABEL[project.ownership].toLowerCase()}`,
+    title: `${project.name}: ${GROUP_LABEL[project.ownership].toLowerCase()} project`,
     description: project.metaDescription,
     path: `/work/${project.slug}`,
     ogSlug: project.slug,
@@ -72,11 +72,6 @@ export default async function WorkProjectPage({
         <article>
           <header className="lv-top lv-in lv-top-long lv-story">
             <Crumb to="Work" href="/work" here={project.name} />
-            <p className="lv-tags">
-              <span className="lv-tag lv-tag-hot">{GROUP_LABEL[project.ownership]}</span>
-              <span className="lv-tag">{OWNERSHIP_LABEL[project.ownership]}</span>
-              {project.status ? <span className="lv-tag">{project.status}</span> : null}
-            </p>
             <Lines as="h1" lines={[project.name]} />
             <div className="lv-top-say">
               <p>{project.headline}</p>
@@ -229,7 +224,7 @@ export default async function WorkProjectPage({
                   </details>
                 ))}
               </div>
-              {!project.links.live && !project.links.repo ? (
+              {project.ownership === 'client' && !project.links.live ? (
                 <p className="lv-lede">No public link: it runs privately for the client.</p>
               ) : null}
             </div>

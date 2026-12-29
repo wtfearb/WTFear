@@ -147,21 +147,17 @@ export default async function ServiceDetailPage({
             </ol>
           </section>
 
-          {page.clientExample || page.ownProducts.length > 0 ? (
+          {page.clientExample || page.examples.length > 0 ? (
             <section className="lv-dark lv-sheet lv-proof" aria-labelledby="proof-title">
               <div className="lv-in">
                 <div className="lv-head">
                   <Lines id="proof-title" size="md" lines={['Already', '*built*']} />
-                  <p>
-                    Client work is marked as client work. Our own products are built and run by us
-                    and are not client projects.
-                  </p>
+                  <p>Projects we built that do this kind of work. Open one to see how it works.</p>
                 </div>
                 <ul>
                   {page.clientExample ? (
                     <li>
                       <Link href={page.clientExample.href}>
-                        <span className="lv-tag lv-tag-hot">Client work</span>
                         <h3>{cased(page.clientExample.name)}</h3>
                         <p>{page.clientExample.what}</p>
                         <b>
@@ -170,11 +166,10 @@ export default async function ServiceDetailPage({
                       </Link>
                     </li>
                   ) : null}
-                  {page.ownProducts.map((p) => (
+                  {page.examples.map((p) => (
                     <li key={p.name}>
                       {p.demoUrl ? (
                         <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">
-                          <span className="lv-tag">Our product</span>
                           <h3>{cased(p.name)}</h3>
                           <p>{p.what}</p>
                           <b>
@@ -185,7 +180,6 @@ export default async function ServiceDetailPage({
                         </a>
                       ) : (
                         <Link href={p.projectPath}>
-                          <span className="lv-tag">Our product</span>
                           <h3>{cased(p.name)}</h3>
                           <p>{p.what}</p>
                           <b>

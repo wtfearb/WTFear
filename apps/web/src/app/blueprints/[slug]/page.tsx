@@ -126,8 +126,8 @@ export default async function BlueprintPage({
                   </h2>
                   <p>{blueprint.problemStatement}</p>
                   <p>
-                    Built and tested in-house as a reference. Timelines and ownership terms are
-                    agreed in writing for each project.
+                    A reference design. Timelines and ownership terms are agreed in writing for each
+                    project.
                   </p>
                 </div>
                 <Drawing blueprint={blueprint} />

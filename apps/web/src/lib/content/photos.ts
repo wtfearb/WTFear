@@ -1,6 +1,6 @@
 /**
- * One product photo per project (falcon, 2026-12-29). falcon generated the scenes; the screens in
- * them are ours, drawn with sample names and numbers, so every page that shows one says so.
+ * One product photo per project (falcon, 2026-12-29). falcon generated most scenes, we
+ * drew two; the screens in them are ours, drawn with sample names and numbers, so every page that shows one says so.
  * Regenerate with our own screens, never with invented ones.
  */
 export interface ProductPhoto {
@@ -39,6 +39,21 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
     '#acc46f',
     'FoodLeads on a tablet beside a desk phone: scored buyers, best ones first.'
   ),
+  infragenie: photo(
+    'infragenie',
+    '#5aa9e2',
+    'InfraGenie on a monitor beside three stacked blocks: a plan that waits for a person to approve.'
+  ),
+  'career-guide': photo(
+    'career-guide',
+    '#4bbfae',
+    'CareerGuide on a monitor beside two printed resumes: jobs scored, the best match first.'
+  ),
+  'dm-growth-funnel': photo(
+    'dm-growth-funnel',
+    '#563bab',
+    'Three phones on rising steps: a chat, an offer, then a list of repeat orders.'
+  ),
   'castor-chat': photo(
     'castor-chat',
     '#267b7e',
@@ -59,11 +74,6 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
     '#99c8dd',
     'NexusAudit on a laptop beside a magnifying glass: website scores and a list of fixes.'
   ),
-  'capella-bi': photo(
-    'capella-bi',
-    '#b0c6b7',
-    'CapellaBI on a monitor beside four rising cylinders: monthly sales and orders by day.'
-  ),
   'antares-erp': photo(
     'antares-erp',
     '#8a563a',
@@ -83,11 +93,6 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
     'nexus-voice',
     '#e4acae',
     'NexusVoice on a tablet and a phone beside a microphone: calls answered and passed on today.'
-  ),
-  'nexus-persona': photo(
-    'nexus-persona',
-    '#b0a8cf',
-    'NexusPersona on a laptop beside six wooden pegs: simulated users say yes, maybe or no.'
   ),
 };
 

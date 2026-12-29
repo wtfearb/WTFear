@@ -2,7 +2,7 @@
  * Every project has its own colours and its own moving picture (falcon, 2026-12-28), so no two look
  * alike. The loops are drawn by us with sample data; each has a still for reduced motion.
  */
-export type LookId = 'crm' | 'orders' | 'comments' | 'leads';
+export type LookId = 'crm' | 'orders' | 'comments' | 'leads' | 'funnel' | 'infra' | 'career';
 
 export interface Look {
   /** Darkest colour: frames, buttons and the story's opening sheet. */
@@ -55,6 +55,33 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     pop: '#1c7a4f',
     soft: '#eaf5dc',
     alt: 'A list of leads is scanned and scored. The best three rise to the top, ready to call. Sample data.',
+  },
+  funnel: {
+    photo: '/work/photos/dm-growth-funnel.webp',
+    deep: '#22085f',
+    main: '#6a35f0',
+    on: '#ffffff',
+    pop: '#6a35f0',
+    soft: '#eee8ff',
+    alt: 'Questions from Instagram, WhatsApp and Messenger fall into one funnel and come out as orders. One buyer comes back again. Sample data.',
+  },
+  infra: {
+    photo: '/work/photos/infragenie.webp',
+    deep: '#06263f',
+    main: '#3db2ff',
+    on: '#06263f',
+    pop: '#0b6fb3',
+    soft: '#e4f2fd',
+    alt: 'Someone types a request. The Planner and Security agents finish, a person presses Approve, and the Executor builds it. Sample data.',
+  },
+  career: {
+    photo: '/work/photos/career-guide.webp',
+    deep: '#07302e',
+    main: '#35d0ba',
+    on: '#07302e',
+    pop: '#0d7a6c',
+    soft: '#dff6f1',
+    alt: 'Agents read a profile, collect jobs, score them and put the best match on top with a resume ready. Sample data.',
   },
 };
 
