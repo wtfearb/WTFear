@@ -89,10 +89,6 @@ export default function AboutPage(): React.ReactElement {
                 </dd>
               </div>
               <div>
-                <dt>Company name</dt>
-                <dd>WTFearB</dd>
-              </div>
-              <div>
                 <dt>Where</dt>
                 <dd>
                   {BRAND_LOCATION}, such as{' '}
@@ -120,7 +116,7 @@ export default function AboutPage(): React.ReactElement {
           </div>
         </section>
 
-        <section className="lv-hot lv-sec" aria-labelledby="count-title">
+        <section className="lv-hot lv-sheet" aria-labelledby="count-title">
           <div className="lv-in">
             <div className="lv-head">
               <div>

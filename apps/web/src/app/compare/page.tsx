@@ -46,7 +46,7 @@ export default function CompareIndexPage(): React.ReactElement {
             Every what if has more than one way to make it work. These pages lay out the trade-offs
             in plain words, including when another option is the better fit for you.
           </p>
-          <DiscussButton source="compare-hero" size="lg" />
+          <DiscussButton source="compare-hero" />
         </PageHead>
 
         <section aria-label="Comparisons" className="lv-in">

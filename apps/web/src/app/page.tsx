@@ -1,10 +1,10 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { Deck } from '@/components/live/Deck';
-import { Explorer, StackGrid } from '@/components/live/Explorer';
+import { Explorer } from '@/components/live/Explorer';
 import { HeroSites, HeroWord } from '@/components/live/HeroMoves';
 import { Insight } from '@/components/live/Insight';
-import { Lines } from '@/components/live/Lines';
+import { Lines, cased } from '@/components/live/Lines';
 import { Manifesto, Stack, Stages } from '@/components/live/Parts';
 import { Report } from '@/components/live/Report';
 import { Terminal } from '@/components/live/Terminal';
@@ -14,8 +14,6 @@ import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
 import { HERO, HOME_FAQ } from '@/lib/content/home';
 import {
-  AI_CARDS,
-  ALSO_BUILT,
   BAND_BUSINESS,
   BAND_TECH,
   COUNTS,
@@ -25,6 +23,7 @@ import {
   HERO_LABEL,
   LIBRARY,
   SHOWCASE,
+  TOOLS_LINE,
   WHAT_IFS,
   WHO_FOR,
   visibleKindWords,
@@ -38,7 +37,6 @@ import Image, { getImageProps } from 'next/image';
 import type React from 'react';
 
 const at = (i: number) => ({ '--i': i }) as React.CSSProperties;
-const two = (n: number) => String(n).padStart(2, '0');
 
 function letters(word: string, from: number): React.ReactElement {
   return (
@@ -95,10 +93,7 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-hero" aria-labelledby="hero-title">
           <div className="lv-in">
             <div className="lv-hero-head">
-              <p>
-                <span>(01) — </span>
-                {HERO_LABEL}
-              </p>
+              <p>{HERO_LABEL}</p>
               <p>
                 <i className="lv-live" /> Free first call
               </p>
@@ -128,7 +123,7 @@ export default function HomePage(): React.ReactElement {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  Start a 30{'\u2011'}min chat <span aria-hidden="true">↗</span>
+                  Book a free 30{'\u2011'}min call <span aria-hidden="true">↗</span>
                 </a>
                 <Link className="lv-btn lv-btn-line" href="/work">
                   See our work
@@ -177,7 +172,7 @@ export default function HomePage(): React.ReactElement {
         <section className="lv-sec lv-in" id="understand" aria-labelledby="insight-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">(02) — Business understanding</p>
+              <p className="lv-label">Business understanding</p>
               <Lines id="insight-title" size="lg" lines={['First we learn', 'your *business*']} />
             </div>
             <p>
@@ -192,7 +187,7 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-head">
               <div>
-                <p className="lv-label">(03) — Selected work</p>
+                <p className="lv-label">Selected work</p>
                 <Lines id="work-title" lines={['Built around', 'the *business*']} />
               </div>
               <p>
@@ -201,40 +196,19 @@ export default function HomePage(): React.ReactElement {
               </p>
             </div>
             <Stack />
-            <div className="lv-also">
-              <header>
-                <p className="lv-sm">
-                  Also <em>built</em> in-house
-                </p>
-                <Link className="lv-label" href="/work">
-                  (All {WORK_PROJECTS.length} projects)
-                </Link>
-              </header>
-              {ALSO_BUILT.map(([name, what, img], i) => (
-                <Link key={name} href="/work#projects" data-rise="">
-                  <small>{two(i + SHOWCASE.length + 1)}</small>
-                  <span>
-                    <b className="lv-md">{name}</b>
-                    <small>{what}</small>
-                  </span>
-                  <Image src={img} alt="" width={240} height={150} sizes="240px" />
-                  <i aria-hidden="true">↗</i>
-                </Link>
-              ))}
-            </div>
           </div>
         </section>
 
         <section className="lv-sec lv-in" aria-label="Why we exist">
-          <p className="lv-label">(04) — What the fear brains</p>
+          <p className="lv-label">What the fear brains</p>
           <Manifesto />
         </section>
 
         <section className="lv-sec lv-in lv-glance" id="about" aria-labelledby="glance-title">
           <div>
-            <p className="lv-label">(05) — At a glance</p>
+            <p className="lv-label">At a glance</p>
             <h2 id="glance-title" className="lv-md">
-              What is <em>WTFearB?</em>
+              What is <em>{cased('WTFearB?')}</em>
             </h2>
             <p className="lv-lede">{GLANCE.about}</p>
             <dl>
@@ -247,13 +221,13 @@ export default function HomePage(): React.ReactElement {
             </dl>
           </div>
           <div>
-            <h3 className="lv-xs">What does WTFearB build?</h3>
+            <h3 className="lv-xs">{cased('What does WTFearB build?')}</h3>
             <div className="lv-table">
               <table>
-                <caption className="lv-label">Services at a glance</caption>
+                <caption className="lv-label">Solutions at a glance</caption>
                 <thead>
                   <tr>
-                    <th scope="col">Service</th>
+                    <th scope="col">Solution</th>
                     <th scope="col">What you get</th>
                     <th scope="col">Built with</th>
                   </tr>
@@ -269,25 +243,14 @@ export default function HomePage(): React.ReactElement {
                 </tbody>
               </table>
             </div>
-            <h3 className="lv-xs">How do you start a project with us?</h3>
-            <ol className="lv-steps">
-              {GLANCE.start.map(([a, b], i) => (
-                <li key={a}>
-                  <small>{two(i + 1)}</small>
-                  <span>
-                    <b>{a}</b> {b}
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <DiscussLink source="home-glance" className="lv-btn lv-btn-ink" />
+            <DiscussLink source="home-glance" className="lv-btn lv-btn-hot" />
           </div>
         </section>
 
         <section className="lv-sec lv-in" id="services" aria-labelledby="services-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">(06) — What we do</p>
+              <p className="lv-label">Solutions</p>
               <Lines
                 id="services-title"
                 size="lg"
@@ -299,21 +262,6 @@ export default function HomePage(): React.ReactElement {
               Start with the part that costs you the most time.
             </p>
           </div>
-          {/* biome-ignore lint/a11y/noNoninteractiveTabindex: scrolls sideways on phones */}
-          <ul className="lv-trio" tabIndex={0} aria-label="Three things we take off your hands">
-            {AI_CARDS.map((c, i) => (
-              <li key={c.name} data-rise="" style={at(i)}>
-                <span className="lv-tag lv-tag-hot">✦ {two(i + 1)}</span>
-                <h3 className="lv-sm">{c.name}</h3>
-                <p>{c.line}</p>
-                <ul>
-                  {c.points.map((p) => (
-                    <li key={p}>{p}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
           <Explorer />
           <div className="lv-who">
             <h3 className="lv-sm">
@@ -333,41 +281,42 @@ export default function HomePage(): React.ReactElement {
           <div className="lv-in">
             <div className="lv-split">
               <div>
-                <p className="lv-label">(07) — Engineering</p>
+                <p className="lv-label">Engineering</p>
                 <Lines id="stack-title" lines={['Plain words,', '*serious*', 'engineering']} />
                 <p className="lv-lede">
-                  You talk about the problem in your own words. We handle the tools below, write it
-                  down properly, and the code is yours.
+                  You talk about the problem in your own words. We handle the tools, write it down
+                  properly, and the code is yours.
                 </p>
+                <p className="lv-label lv-tools">{TOOLS_LINE}</p>
               </div>
               <Terminal />
             </div>
-            <StackGrid />
           </div>
         </section>
 
-        <Stages label="(08) — How it runs" />
+        <Stages label="How it runs" />
 
         <section className="lv-sec lv-in" aria-labelledby="library-title">
           <div className="lv-head">
             <div>
-              <p className="lv-label">(09) — Our own shelf</p>
-              <Lines id="library-title" size="md" lines={['Ten systems,', '*ready* to adapt']} />
+              <p className="lv-label">Our own shelf</p>
+              <Lines id="library-title" size="md" lines={['Built once,', '*ready* to adapt']} />
             </div>
             <div>
               <p>
                 Built in-house to solve one problem well. Demo screens show sample data, and any of
-                them can be the starting point for yours.
+                them can be the starting point for yours. In all, {WORK_PROJECTS.length} projects:{' '}
+                {BUILT_COUNT} built, {WORK_PROJECTS.length - BUILT_COUNT} in design.
               </p>
               <Link className="lv-btn lv-btn-ink" href="/work#projects">
-                Open the full list <span aria-hidden="true">↗</span>
+                Open the full list <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
           <ul className="lv-shelf">
             {LIBRARY.map((p, i) => (
               <li key={p.name} data-rise="" style={at(i % 5)}>
-                <Link href="/work#projects">
+                <Link href={`/work#${p.slug}`}>
                   <span className="lv-shelf-pic" style={{ backgroundColor: toneOf(p.image) }}>
                     <Image
                       src={p.image}
@@ -377,7 +326,7 @@ export default function HomePage(): React.ReactElement {
                     />
                   </span>
                   <span className="lv-tag">{p.tag}</span>
-                  <h3>{p.name}</h3>
+                  <h3>{cased(p.name)}</h3>
                   <small>{p.what}</small>
                   <dl>
                     {p.facts.map(([k, v]) => (
@@ -401,7 +350,7 @@ export default function HomePage(): React.ReactElement {
               <p>{DIRECT.text}</p>
               <div className="lv-go">
                 <Link className="lv-btn lv-btn-hot" href="/work/bangaru-vakili">
-                  Read the story <span aria-hidden="true">↗</span>
+                  Read the story <span aria-hidden="true">→</span>
                 </Link>
                 <a
                   className="lv-btn lv-btn-line"
@@ -425,7 +374,7 @@ export default function HomePage(): React.ReactElement {
 
         <section className="lv-sec lv-in lv-decoded" aria-labelledby="report-title">
           <div>
-            <p className="lv-label">(10) — Instagram automation</p>
+            <p className="lv-label">Instagram automation</p>
             <Lines id="report-title" size="md" lines={['Every', '*comment,*', 'answered']} />
             <p className="lv-lede">
               Instaauto watches the comments under your reels and sends the right DM within seconds.
@@ -437,9 +386,9 @@ export default function HomePage(): React.ReactElement {
 
         <section className="lv-in lv-counts" aria-label="In numbers">
           <dl>
-            {COUNTS.map((c, i) => (
+            {COUNTS.map((c) => (
               <div key={c.label}>
-                <dt className="lv-label">{`(${two(i + 1)}) ${c.label}`}</dt>
+                <dt className="lv-label">{c.label}</dt>
                 <dd>
                   <span data-count={c.value}>{c.value}</span>
                   <i>{c.suffix}</i>
@@ -452,7 +401,7 @@ export default function HomePage(): React.ReactElement {
         {kind.length ? (
           <section className="lv-sec lv-kind" aria-labelledby="kind-title">
             <div className="lv-in">
-              <p className="lv-label">(11) — Kind words</p>
+              <p className="lv-label">Kind words</p>
               <Lines id="kind-title" lines={['Clients *say* it', 'better']} />
             </div>
             <div className="lv-loop">
@@ -479,7 +428,7 @@ export default function HomePage(): React.ReactElement {
           </section>
         ) : null}
 
-        <Faq items={HOME_FAQ} label={`(${kind.length ? 11 : 10}) \u2014 Questions`} />
+        <Faq items={HOME_FAQ} />
         <script type="application/ld+json">{JSON.stringify(generateFaqJsonLd(HOME_FAQ))}</script>
 
         <FinalCall source="home-final" />

@@ -222,7 +222,7 @@ export function generateBlueprintsCatalogJsonLd(): Record<string, unknown> {
         url: `${baseUrl}/blueprints`,
         name: 'Engineering Blueprints | WTFearB',
         description:
-          'Reference designs WTFearB built and tested in-house for AI agents, multi-tenant business portals and event-driven backends, with boundaries, failure modes and checks written down. Own work, not client projects.',
+          'Reference designs from WTFearB for AI agents, multi-tenant business portals and event-driven backends, with boundaries, failure modes and test targets written down. Own work, not client projects.',
         isPartOf: {
           '@id': `${baseUrl}/#website`,
         },

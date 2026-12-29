@@ -30,7 +30,7 @@ export function DiscussLink({
         open({ source });
       }}
     >
-      {DISCUSS_LABEL} <span aria-hidden="true">↗</span>
+      {DISCUSS_LABEL}
     </a>
   );
 }

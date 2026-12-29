@@ -50,7 +50,7 @@ export default function InsightsIndexPage(): React.ReactElement {
             <a href="#choose">Choosing how to build</a>
             <a href="#guides">Technical guides</a>
           </nav>
-          <DiscussButton source="insights-hero" size="lg" />
+          <DiscussButton source="insights-hero" />
         </PageHead>
 
         <section id="choose" aria-labelledby="choose-title" className="lv-in lv-sec">
@@ -65,7 +65,7 @@ export default function InsightsIndexPage(): React.ReactElement {
                   <small>{two(i + 1)}</small>
                   <h3>{c.title}</h3>
                   <p>{c.inShort}</p>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}

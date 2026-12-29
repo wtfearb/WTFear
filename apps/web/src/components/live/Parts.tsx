@@ -1,7 +1,7 @@
 import Link from '@/components/site/Link';
 import { MANIFESTO, SHOWCASE, STAGES } from '@/lib/content/live';
 import type React from 'react';
-import { Lines } from './Lines';
+import { Lines, cased } from './Lines';
 import { Loop, lookStyle } from './Loop';
 
 export const at = (i: number) => ({ '--i': i }) as React.CSSProperties;
@@ -64,7 +64,7 @@ export function Stack(): React.ReactElement {
               <div className="lv-case-say">
                 <div>
                   <span className="lv-tag lv-tag-hot">★ {c.tag}</span>
-                  <h3 className="lv-md">{c.name}</h3>
+                  <h3 className="lv-md">{cased(c.name)}</h3>
                   <p>{c.text}</p>
                 </div>
                 <ol>
@@ -93,7 +93,7 @@ export function Stack(): React.ReactElement {
                     </a>
                   ) : (
                     <Link className="lv-btn lv-btn-ink" href={c.href}>
-                      {c.cta} <span aria-hidden="true">↗</span>
+                      {c.cta} <span aria-hidden="true">→</span>
                       <span className="visually-hidden">: {c.name}</span>
                     </Link>
                   )}
@@ -160,7 +160,7 @@ export function Crumb({
     <nav aria-label="Breadcrumb" className="lv-crumb lv-label">
       <Link href={href}>{to}</Link>
       <span aria-hidden="true">/</span>
-      <span aria-current="page">{here}</span>
+      <span aria-current="page">{cased(here)}</span>
     </nav>
   );
 }
@@ -181,7 +181,7 @@ export function PageHead({
 }): React.ReactElement {
   return (
     <header className={`lv-top lv-in${long ? ' lv-top-long' : ''}`}>
-      {crumb ? <Crumb {...crumb} /> : <p className="lv-label">{label}</p>}
+      {crumb ? <Crumb {...crumb} /> : <p className="lv-label">{label ? cased(label) : null}</p>}
       <Lines as="h1" lines={lines} />
       <div className="lv-top-say">{children}</div>
     </header>
@@ -234,7 +234,7 @@ export function Next({
         {links.map((l) => (
           <li key={l.href}>
             <Link href={l.href}>
-              {l.name} <span aria-hidden="true">↗</span>
+              {l.name} <span aria-hidden="true">→</span>
             </Link>
           </li>
         ))}

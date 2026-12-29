@@ -75,7 +75,7 @@ export function Deck(): React.ReactElement {
               <i key={c.name} data-on={i === at || undefined} />
             ))}
           </span>
-          <Link href="/work">All work ↗</Link>
+          <Link href="/work">All work →</Link>
         </p>
       ) : null}
     </div>

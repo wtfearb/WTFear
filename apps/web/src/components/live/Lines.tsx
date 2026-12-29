@@ -1,10 +1,28 @@
+import { isName } from '@/lib/cased';
 import type React from 'react';
+
+/** Text for an all-capitals heading in which names keep their own capitals. */
+export const cased = (text: string): React.ReactNode =>
+  isName(text)
+    ? text.split(/(\s+)/).map((w, i) =>
+        isName(w) ? (
+          // biome-ignore lint/suspicious/noArrayIndexKey: words of a fixed text
+          <span key={i} className="lv-name-as-is">
+            {w}
+          </span>
+        ) : (
+          w
+        )
+      )
+    : text;
 
 /** `one *word* set apart` becomes that word in the serif italic. */
 const mark = (line: string): React.ReactNode[] =>
   line
     .split(/(\*[^*]+\*)/)
-    .map((part) => (part.startsWith('*') ? <em key={part}>{part.slice(1, -1)}</em> : part));
+    .map((part) =>
+      part.startsWith('*') ? <em key={part}>{cased(part.slice(1, -1))}</em> : cased(part)
+    );
 
 /** A display heading whose lines rise from behind their own edge when it scrolls into view. */
 export function Lines({

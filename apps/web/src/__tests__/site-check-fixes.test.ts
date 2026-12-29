@@ -3,7 +3,7 @@ import { resolve } from 'node:path';
 import { GET as llmsFull } from '@/app/llms-full.txt/route';
 import { GET as llms } from '@/app/llms.txt/route';
 import { HOME_FAQ, PROCESS } from '@/lib/content/home';
-import { GLANCE, STAGES } from '@/lib/content/live';
+import { STAGES } from '@/lib/content/live';
 import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
 import { WORK_METHOD, WORK_PROJECTS } from '@/lib/content/work';
 import { describe, expect, it } from 'vitest';
@@ -40,7 +40,6 @@ describe('M1: one set of project steps', () => {
     expect(PROCESS.stages.map((s) => s.name)).toEqual(STEPS);
     expect(HOW_WE_WORK.map((s) => s.step)).toEqual(STEPS);
     expect(WORK_METHOD.map((s) => s.title)).toEqual(STEPS);
-    expect(GLANCE.start.map(([name]) => name.replace('.', ''))).toEqual(STEPS);
     expect(read('app/services/[slug]/page.tsx')).not.toContain('four steps');
   });
 

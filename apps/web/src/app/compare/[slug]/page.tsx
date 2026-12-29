@@ -1,6 +1,6 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { Lines } from '@/components/live/Lines';
+import { Lines, cased } from '@/components/live/Lines';
 import { Ask, Crumb, Next } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
@@ -102,7 +102,7 @@ export default async function CompareDetailPage({
 
           <section aria-labelledby="short-answer" className="lv-in lv-sec lv-verdict">
             <h2 id="short-answer" className="lv-sm">
-              {comp.questionHeading}
+              {cased(comp.questionHeading)}
             </h2>
             <div>
               <p>{comp.answerFirst}</p>
@@ -142,10 +142,10 @@ export default async function CompareDetailPage({
           <Ask lines={['Not sure', 'which *fits?*']}>
             <p>
               Tell us what you are trying to do. We will say honestly which option fits, even if it
-              is not us. Every project is priced by its scope and agreed on a call.
+              is not us. The first call is free, and you see the price before any work starts.
             </p>
             <div className="lv-go">
-              <DiscussButton source={`compare-${comp.slug}`} size="lg" variant="ink" />
+              <DiscussButton source={`compare-${comp.slug}`} variant="ink" />
               <a
                 className="lv-btn lv-btn-line"
                 href={bookingUrlFor()}

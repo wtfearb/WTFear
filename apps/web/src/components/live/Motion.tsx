@@ -171,7 +171,7 @@ function follow(quiet: boolean): () => void {
   const size = () => {
     if (side && track)
       side.style.height = wide.matches
-        ? `${Math.max(0, track.scrollWidth - root.clientWidth) + innerHeight}px`
+        ? `${Math.max(0, track.scrollWidth - side.clientWidth) + innerHeight}px`
         : '';
     dirty = true;
     wake();
@@ -189,6 +189,7 @@ function follow(quiet: boolean): () => void {
         head.toggleAttribute('data-solid', y > 40);
         if (Math.abs(y - last) > 2) head.toggleAttribute('data-hide', y > last && y > 260);
       }
+      dock?.toggleAttribute('data-wait', y < 40);
       dock?.toggleAttribute('data-off', y + h * 1.4 > root.scrollHeight);
       for (const el of drift) {
         const p = wide.matches ? clamp(y / (h * 1.05)) : 0;

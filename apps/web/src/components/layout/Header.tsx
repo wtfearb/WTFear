@@ -83,7 +83,7 @@ export function Header(): React.ReactElement {
           </nav>
           <div className="nav-end">
             <Clock />
-            <DiscussLink source="header" className="lv-btn lv-btn-ink" />
+            <DiscussLink source="header" className="lv-btn lv-btn-hot" />
           </div>
           <button
             type="button"

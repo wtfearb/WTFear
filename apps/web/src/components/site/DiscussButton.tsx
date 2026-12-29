@@ -8,17 +8,23 @@ export interface DiscussButtonProps {
   readonly source: string;
   readonly domains?: readonly string[];
   readonly variant?: 'primary' | 'ink' | 'outline' | 'link';
-  readonly size?: 'md' | 'lg';
   readonly label?: string;
   readonly className?: string;
 }
+
+/** Orange asks for the conversation, black is the second choice, a line is the third. */
+const LOOK = {
+  primary: 'lv-btn lv-btn-hot',
+  ink: 'lv-btn lv-btn-ink',
+  outline: 'lv-btn lv-btn-line',
+  link: 'mono-link',
+} as const;
 
 /** The one primary action on every page. Opens the popup, never changes page. */
 export function DiscussButton({
   source,
   domains,
   variant = 'primary',
-  size = 'md',
   label = DISCUSS_LABEL,
   className = '',
 }: DiscussButtonProps): React.ReactElement {
@@ -28,7 +34,7 @@ export function DiscussButton({
       type="button"
       onClick={() => open({ domains, source })}
       aria-haspopup="dialog"
-      className={`${variant === 'link' ? 'mono-link' : `btn btn-${variant}`} ${size === 'lg' ? 'btn-lg' : ''} ${className}`.trim()}
+      className={`${LOOK[variant]} ${className}`.trim()}
     >
       {label}
     </button>

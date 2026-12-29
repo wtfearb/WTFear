@@ -1,6 +1,6 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { Lines } from '@/components/live/Lines';
+import { Lines, cased } from '@/components/live/Lines';
 import { Next, PageHead, at, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
@@ -88,7 +88,7 @@ export default async function ServiceDetailPage({
           >
             <p>{page.lead}</p>
             <div className="lv-go">
-              <DiscussButton source={`service-${page.slug}`} domains={domains} size="lg" />
+              <DiscussButton source={`service-${page.slug}`} domains={domains} />
               <a
                 className="lv-btn lv-btn-line"
                 href={WHATSAPP_URL}
@@ -162,10 +162,10 @@ export default async function ServiceDetailPage({
                     <li>
                       <Link href={page.clientExample.href}>
                         <span className="lv-tag lv-tag-hot">Client work</span>
-                        <h3>{page.clientExample.name}</h3>
+                        <h3>{cased(page.clientExample.name)}</h3>
                         <p>{page.clientExample.what}</p>
                         <b>
-                          See how it works <span aria-hidden="true">↗</span>
+                          See how it works <span aria-hidden="true">→</span>
                         </b>
                       </Link>
                     </li>
@@ -175,7 +175,7 @@ export default async function ServiceDetailPage({
                       {p.demoUrl ? (
                         <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">
                           <span className="lv-tag">Our product</span>
-                          <h3>{p.name}</h3>
+                          <h3>{cased(p.name)}</h3>
                           <p>{p.what}</p>
                           <b>
                             {p.projectPath === '/' ? 'Visit' : 'Try the live demo'}{' '}
@@ -186,10 +186,10 @@ export default async function ServiceDetailPage({
                       ) : (
                         <Link href={p.projectPath}>
                           <span className="lv-tag">Our product</span>
-                          <h3>{p.name}</h3>
+                          <h3>{cased(p.name)}</h3>
                           <p>{p.what}</p>
                           <b>
-                            See it in our work <span aria-hidden="true">↗</span>
+                            See it in our work <span aria-hidden="true">→</span>
                           </b>
                         </Link>
                       )}

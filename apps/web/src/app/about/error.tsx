@@ -18,12 +18,12 @@ export default function AboutError({
     <main className="min-h-[70vh] bg-[#F9F9FB] text-[#0A0A0C] flex items-center justify-center px-6 py-24">
       <div className="w-full max-w-2xl border border-[#D4D6DC] bg-[#FFFFFF] p-8 sm:p-10">
         <div className="flex items-center justify-between gap-4 border-b border-[#E4E6EC] pb-4 mb-6">
-          <div className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-[#C83E1B]">
+          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.14em] text-[#C83E1B]">
             <span className="h-2 w-2 rounded-full bg-[#C83E1B]" aria-hidden="true" />
             <span>STUDIO MONOGRAPH // RECOVERY</span>
           </div>
           {error.digest && (
-            <span className="font-mono text-[11px] text-[#52555E]">
+            <span className="font-mono text-xs text-[#52555E]">
               REF: {error.digest}
             </span>
           )}
@@ -42,19 +42,19 @@ export default function AboutError({
           <button
             type="button"
             onClick={() => reset()}
-            className="inline-flex items-center justify-center rounded-[2px] bg-[#C83E1B] hover:bg-[#B33516] text-white font-mono text-[11px] uppercase tracking-[0.08em] px-4 py-2.5 transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center rounded-[2px] bg-[#C83E1B] hover:bg-[#B33516] text-white font-mono text-xs uppercase tracking-[0.08em] px-4 py-2.5 transition-colors cursor-pointer"
           >
             Retry
           </button>
           <Link
             href="/services"
-            className="inline-flex items-center justify-center rounded-[2px] border border-[#0A0A0C] bg-[#0A0A0C] text-white font-mono text-[11px] uppercase tracking-[0.08em] px-4 py-2.5 transition-colors hover:bg-[#1E2028]"
+            className="inline-flex items-center justify-center rounded-[2px] border border-[#0A0A0C] bg-[#0A0A0C] text-white font-mono text-xs uppercase tracking-[0.08em] px-4 py-2.5 transition-colors hover:bg-[#1E2028]"
           >
             Explore Services
           </Link>
           <a
             href="mailto:hello@wtfearb.com?subject=WTFearB%20About%20Route%20Issue"
-            className="inline-flex items-center justify-center rounded-[2px] border border-[#D4D6DC] bg-[#F9F9FB] text-[#0A0A0C] hover:border-[#0A0A0C] font-mono text-[11px] uppercase tracking-[0.08em] px-4 py-2.5 transition-colors"
+            className="inline-flex items-center justify-center rounded-[2px] border border-[#D4D6DC] bg-[#F9F9FB] text-[#0A0A0C] hover:border-[#0A0A0C] font-mono text-xs uppercase tracking-[0.08em] px-4 py-2.5 transition-colors"
           >
             hello@wtfearb.com
           </a>

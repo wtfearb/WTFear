@@ -5,7 +5,7 @@
  * - `ownership: 'client'` only for work falcon confirmed as client work.
  * - `outcome` and `result` hold only what falcon confirmed. Facts still owed
  *   are listed in `placeholders` as notes for the team; they are not shown.
- * - The INSTAAUTO client is never named.
+ * - The Instaauto client is never named.
  */
 
 import { demoLink } from './demos';
@@ -151,25 +151,25 @@ const BANGARU_VAKILI: WorkProject = {
   services: ['Web app', 'Management system', 'AI automation', 'Payments'],
   images: [
     {
-      src: '/work/bangaru-vakili/menu-desktop-en.png',
+      src: '/work/bangaru-vakili/live-en.webp',
       alt: 'Bangaru Vakili ordering site on a desktop, showing the biryani section of the menu with portion choices and Add buttons.',
-      width: 1389,
-      height: 868,
+      width: 1280,
+      height: 853,
       caption: 'The menu on desktop, in English.',
     },
     {
-      src: '/work/bangaru-vakili/menu-desktop-te.png',
-      alt: 'The same Bangaru Vakili menu switched to Telugu.',
-      width: 1389,
-      height: 868,
-      caption: 'One tap switches the menu to Telugu.',
-    },
-    {
-      src: '/work/bangaru-vakili/menu-mobile.png',
+      src: '/work/bangaru-vakili/phone-en.webp',
       alt: 'Bangaru Vakili ordering site on a phone, showing search, filters and the menu.',
       width: 500,
-      height: 900,
+      height: 1082,
       caption: 'The same menu on a phone.',
+    },
+    {
+      src: '/work/bangaru-vakili/phone-te.webp',
+      alt: 'The same Bangaru Vakili menu on a phone, switched to Telugu.',
+      width: 500,
+      height: 1082,
+      caption: 'One tap, and it is in Telugu.',
     },
   ],
   placeholders: ['[to confirm: a one or two line quote from the owner]'],
@@ -179,14 +179,14 @@ const INSTAAUTO: WorkProject = {
   slug: 'instaauto',
   look: 'comments',
   flow: 'comments',
-  name: 'INSTAAUTO',
+  name: 'Instaauto',
   ownership: 'own',
   status: 'Live for a client',
   headline: 'Instagram comments that turn into conversations and sales, within seconds.',
   purpose:
     'Instagram automation for company pages, built straight on Instagram\u2019s official API with no third-party automation tool in between.',
   metaDescription:
-    'INSTAAUTO turns Instagram comments into DMs and sales, built on Instagram\u2019s official API with no third-party automation tool, set up privately for each business.',
+    'Instaauto turns Instagram comments into DMs and sales, built on Instagram\u2019s official API with no third-party automation tool, set up privately for each business.',
   whatIf:
     'What if every person who comments \u201cLINK\u201d under a reel got the link in their DMs within seconds, and could buy right there, without anyone typing a single reply?',
   problem:
@@ -413,7 +413,7 @@ const FUNNEL: WorkProject = {
   result: [
     'The four stages and their checklist are written.',
     'It is not built as one product yet. The screen here is our design, with sample data.',
-    'The comment-to-DM part already runs today, in INSTAAUTO.',
+    'The comment-to-DM part already runs today, in Instaauto.',
   ],
   languages: ['TypeScript', 'SQL'],
   tools: ['Instagram API', 'WhatsApp Cloud API', 'Meta Conversions API'],

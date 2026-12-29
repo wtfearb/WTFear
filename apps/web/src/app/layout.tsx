@@ -35,7 +35,7 @@ const jetbrainsMono = JetBrains_Mono({
   variable: '--font-jetbrains-mono',
 });
 
-const SITE_TITLE = 'WTFearB — Custom Software, AI Automation & Tech Partner';
+const SITE_TITLE = 'WTFearB: Websites, Apps & AI Automation in Hyderabad';
 const SITE_DESCRIPTION =
   'WTFearB (What The Fear Brains) helps businesses grow with websites, custom apps, AI automation and support after launch. Based in Hyderabad, India.';
 

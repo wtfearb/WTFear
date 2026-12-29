@@ -55,7 +55,7 @@ export default function ProcessPage(): React.ReactElement {
           </ul>
         </section>
 
-        <section className="lv-hot lv-sec" aria-labelledby="start-title">
+        <section className="lv-hot lv-sheet" aria-labelledby="start-title">
           <div className="lv-in">
             <div className="lv-head">
               <div>

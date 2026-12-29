@@ -1,4 +1,5 @@
 import { LOGO_BOX, LOGO_GLYPHS } from '@/components/layout/Logo';
+import { isName } from '@/lib/cased';
 import { LOOKS } from '@/lib/content/looks';
 import type { OgCardSpec } from '@/lib/og/og-registry';
 import type React from 'react';
@@ -119,11 +120,11 @@ export function ShareCard({
                     color: accent,
                   }}
                 >
-                  {/^[A-Z]{2,}/.test(w) ? w : w.toLowerCase()}
+                  {/^[A-Z]{2,}/.test(w) || isName(w) ? w : w.toLowerCase()}
                 </span>
               ) : (
                 <span key={w} style={{ fontWeight: 800 }}>
-                  {w.toUpperCase()}
+                  {isName(w) ? w : w.toUpperCase()}
                 </span>
               )
             )}

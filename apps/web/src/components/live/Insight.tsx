@@ -105,7 +105,7 @@ export function Insight(): React.ReactElement {
               ))}
             </ul>
             <Link className="lv-link" href={l.href}>
-              How we do it <span aria-hidden="true">↗</span>
+              How we do it <span aria-hidden="true">→</span>
             </Link>
           </div>
         </li>

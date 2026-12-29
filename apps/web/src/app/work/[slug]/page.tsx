@@ -4,6 +4,7 @@ import { Flow } from '@/components/live/Flow';
 import { Lines } from '@/components/live/Lines';
 import { Loop, lookStyle } from '@/components/live/Loop';
 import { Crumb, Next, two } from '@/components/live/Parts';
+import { DiscussButton } from '@/components/site/DiscussButton';
 import { FinalCall } from '@/components/site/FinalCall';
 import { TrackOnOpen } from '@/components/site/StoryEvent';
 import { STORY_EVENT } from '@/lib/analytics/story-events';
@@ -186,7 +187,11 @@ export default async function WorkProjectPage({
                       alt={img.alt}
                       width={img.width}
                       height={img.height}
-                      sizes="(min-width: 900px) 46vw, 94vw"
+                      sizes={
+                        img.height > img.width
+                          ? '(min-width: 900px) 20vw, 46vw'
+                          : '(min-width: 900px) 62vw, 94vw'
+                      }
                     />
                     <figcaption>{img.caption}</figcaption>
                   </figure>
@@ -207,6 +212,13 @@ export default async function WorkProjectPage({
                   <li key={r}>{r}</li>
                 ))}
               </ul>
+              {design ? (
+                <DiscussButton
+                  source={`design-${project.slug}`}
+                  variant="ink"
+                  label="Want this first? Tell us"
+                />
+              ) : null}
             </div>
           </section>
 

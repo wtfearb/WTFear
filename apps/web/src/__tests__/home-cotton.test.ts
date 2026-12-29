@@ -99,7 +99,7 @@ describe('Home content', () => {
 
   it('has no old domain, percentages, prices or star ratings in visible copy', () => {
     expect(everything).not.toMatch(/wtfearb\.tech|[₹$€£]\s?\d|★|\d\s?x faster/i);
-    expect(BRAND_TAGLINE).toBe('Make ‘What If’ Work.');
+    expect(BRAND_TAGLINE).toBe('Make your what if work.');
     expect(BRAND_LOCATION).toBe('Based in Hyderabad, working with businesses everywhere');
   });
 

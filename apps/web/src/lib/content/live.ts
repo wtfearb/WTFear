@@ -101,7 +101,7 @@ export const SHOWCASE: readonly Showcase[] = [
     tag: 'Live, taking orders',
     name: 'Bangaru Vakili',
     look: 'orders',
-    text: 'A family business in Nalgonda now sells straight to its own customers. Orders, printing, riders and payments run in one system, with no commission to a middleman.',
+    text: 'A family restaurant in Nalgonda now takes orders straight from its own customers. Orders, printing, riders and payments run in one system, with no commission to a middleman.',
     points: [
       'Customers, counter, kitchen, riders, owner',
       'Works in English and Telugu',
@@ -162,25 +162,6 @@ export const SHOWCASE: readonly Showcase[] = [
   },
 ];
 
-export const ALSO_BUILT: readonly (readonly [string, string, string])[] = [
-  [
-    'PolarisERP',
-    'ERP + CRM \u00b7 Orders, stock, sales and the ledger together',
-    `${PHOTO}/polaris-erp.webp`,
-  ],
-  [
-    'CastorChat',
-    'Service desk \u00b7 WhatsApp, web chat and email in one inbox',
-    `${PHOTO}/castor-chat.webp`,
-  ],
-  [
-    'SiriusIQ',
-    'AI task runner \u00b7 Every step checked before anything changes',
-    `${PHOTO}/sirius-iq.webp`,
-  ],
-  ['NexusAudit', 'Website checker \u00b7 Security, speed and search', `${PHOTO}/nexus-audit.webp`],
-];
-
 /** Lit word by word as the visitor scrolls. *Marked* words get the highlighter. */
 export const MANIFESTO =
   'Every business has a *what if.* Too often it turns into a reason to *wait:* too technical, too expensive, too risky. We learn how yours really works, *read the numbers,* build what moves them, and stay to keep it *working.*';
@@ -205,46 +186,7 @@ export const GLANCE = {
     ['Management systems', 'Orders, stock, billing and staff in one place', 'PostgreSQL, Redis'],
     ['Visibility', 'Google, Maps and AI search basics done properly', 'Schema, local SEO'],
   ],
-  start: [
-    ['Discover.', 'Tell us your what if, then talk with us for 30 minutes. Free.'],
-    ['Plan.', 'You see what we will build and the price before any work.'],
-    ['Build.', 'A live link every week, so you watch it take shape.'],
-    ['Launch.', 'It goes live, and the code and data are yours.'],
-    ['Maintain.', 'We keep it running and improve what works.'],
-  ],
 } as const;
-
-export const AI_CARDS: readonly {
-  readonly name: string;
-  readonly line: string;
-  readonly points: readonly string[];
-}[] = [
-  {
-    name: 'Answer',
-    line: 'Replies that go out while you sleep.',
-    points: [
-      'WhatsApp and web chat',
-      'Instagram comment-to-DM',
-      'Answers from your documents',
-      'Hand over to a person',
-    ],
-  },
-  {
-    name: 'Run',
-    line: 'The daily work, without the notebook.',
-    points: [
-      'Orders and billing',
-      'Stock and staff',
-      'Reminders and follow-ups',
-      'Reports that write themselves',
-    ],
-  },
-  {
-    name: 'Grow',
-    line: 'Be found, then be chosen.',
-    points: ['Websites that load fast', 'Google and Maps', 'AI search visibility', 'Lead capture'],
-  },
-];
 
 export interface ServiceTab {
   readonly name: string;
@@ -339,54 +281,17 @@ export const WHO_FOR: readonly string[] = [
   'One person with an idea',
 ];
 
+/** 32 characters a line at most, so it is readable on the smallest phone. */
 export const TERMINAL: readonly string[] = [
-  '$ wtfearb start "what if orders came to us?"',
-  '> listening to the problem ......... done',
-  '> scope and price agreed ........... done',
-  '> weekly link sent ................. live',
-  '> code and data owned by ........... you',
+  '$ start "what if it just works?"',
+  '> problem understood ...... done',
+  '> scope and price agreed .. done',
+  '> weekly link sent ........ live',
+  '> code and data owned by ... you',
 ];
 
-export const STACK: readonly { readonly name: string; readonly items: readonly string[] }[] = [
-  {
-    name: 'Front',
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind', 'Vite', 'Web apps', 'Figma', 'Motion'],
-  },
-  {
-    name: 'Back',
-    items: ['Node.js', 'Fastify', 'Python', 'FastAPI', 'Go', 'Redis', 'pg-boss', 'Zod'],
-  },
-  {
-    name: 'Data',
-    items: ['PostgreSQL', 'Drizzle', 'Supabase', 'Neon', 'DuckDB', 'pgvector', 'ParadeDB', 'Arrow'],
-  },
-  {
-    name: 'Connect',
-    items: [
-      'WhatsApp',
-      'Instagram',
-      'Cashfree',
-      'Razorpay',
-      'Resend',
-      'HubSpot',
-      'Calendly',
-      'Cloudinary',
-    ],
-  },
-  {
-    name: 'Run',
-    items: [
-      'Vercel',
-      'Cloudflare',
-      'AWS',
-      'GitHub',
-      'Playwright',
-      'Vitest',
-      'Lighthouse',
-      'Search Console',
-    ],
-  },
-];
+export const TOOLS_LINE =
+  'React, Next.js, TypeScript, Python, PostgreSQL, WhatsApp, Instagram and payments';
 
 export const STAGES: readonly {
   readonly name: string;
@@ -421,6 +326,8 @@ export const STAGES: readonly {
 ];
 
 export const LIBRARY: readonly {
+  /** Its row on the Work page. */
+  readonly slug: string;
   readonly name: string;
   readonly what: string;
   readonly tag: string;
@@ -428,6 +335,7 @@ export const LIBRARY: readonly {
   readonly image: string;
 }[] = [
   {
+    slug: 'sirius-iq',
     name: 'SiriusIQ',
     what: 'AI task runner',
     tag: 'AI',
@@ -439,6 +347,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/sirius-iq.webp`,
   },
   {
+    slug: 'castor-chat',
     name: 'CastorChat',
     what: 'Service desk',
     tag: 'WhatsApp',
@@ -450,6 +359,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/castor-chat.webp`,
   },
   {
+    slug: 'polaris-erp',
     name: 'PolarisERP',
     what: 'CRM + ERP',
     tag: 'Operations',
@@ -461,6 +371,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/polaris-erp.webp`,
   },
   {
+    slug: 'nexus-audit',
     name: 'NexusAudit',
     what: 'Site checker',
     tag: 'Visibility',
@@ -472,6 +383,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/nexus-audit.webp`,
   },
   {
+    slug: 'capella-bi',
     name: 'CapellaBI',
     what: 'Dashboards',
     tag: 'Reports',
@@ -483,6 +395,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/capella-bi.webp`,
   },
   {
+    slug: 'antares-erp',
     name: 'AntaresERP',
     what: 'Shop + stock',
     tag: 'Retail',
@@ -494,6 +407,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/antares-erp.webp`,
   },
   {
+    slug: 'altair-commerce',
     name: 'AltairCommerce',
     what: 'Online store',
     tag: 'Selling',
@@ -505,6 +419,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/altair-commerce.webp`,
   },
   {
+    slug: 'vega-docs',
     name: 'VegaDocs',
     what: 'Document answers',
     tag: 'AI',
@@ -516,6 +431,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/vega-docs.webp`,
   },
   {
+    slug: 'nexus-voice',
     name: 'NexusVoice',
     what: 'Voice AI',
     tag: 'Calls',
@@ -527,6 +443,7 @@ export const LIBRARY: readonly {
     image: `${PHOTO}/nexus-voice.webp`,
   },
   {
+    slug: 'nexus-persona',
     name: 'NexusPersona',
     what: 'Simulation',
     tag: 'Research',
@@ -542,8 +459,8 @@ export const LIBRARY: readonly {
 /** One client, told as a business result. */
 export const DIRECT = {
   count: 5,
-  title: 'teams on one system. No middleman.',
-  text: 'Bangaru Vakili, a family business in Nalgonda, takes orders straight from its own customers. The counter, the kitchen, the riders and the owner all work from the same system.',
+  title: 'screens, one system. No middleman.',
+  text: 'Bangaru Vakili, a family restaurant in Nalgonda, takes orders straight from its own customers. The customers, the counter, the kitchen, the riders and the owner each have a screen made for them.',
   points: [
     'No commission on every order',
     'The customer list belongs to the business',
@@ -581,7 +498,7 @@ export const LEAKS: readonly {
       ['Won', 12],
     ],
     gap: [38, 'never hear back'],
-    found: 'Most are lost before the first reply, not at the price.',
+    found: 'The biggest single loss is before the first reply, not at the price.',
     build: 'One inbox and a CRM that says who to call today.',
     parts: ['WhatsApp + email inbox', 'Follow-up reminders', 'Deals board'],
     href: '/services/management-systems',
@@ -643,7 +560,7 @@ export const LEAKS: readonly {
   },
 ];
 
-/** The INSTAAUTO dashboard, acted out with made-up example numbers and labelled as such. */
+/** The Instaauto dashboard, acted out with made-up example numbers and labelled as such. */
 export const REPORTS: readonly {
   readonly keyword: string;
   readonly reel: string;

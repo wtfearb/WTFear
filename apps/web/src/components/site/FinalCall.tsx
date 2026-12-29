@@ -19,12 +19,8 @@ export function FinalCall({ source }: { source: string }): React.ReactElement {
           free.
         </p>
         <p className="lv-reach">
-          <a href={`mailto:${STUDIO_EMAIL}`}>
-            {STUDIO_EMAIL} <span aria-hidden="true">↗</span>
-          </a>
-          <a href={`tel:${WHATSAPP_NUMBER_E164}`}>
-            {WHATSAPP_NUMBER_DISPLAY} <span aria-hidden="true">↗</span>
-          </a>
+          <a href={`mailto:${STUDIO_EMAIL}`}>{STUDIO_EMAIL}</a>
+          <a href={`tel:${WHATSAPP_NUMBER_E164}`}>{WHATSAPP_NUMBER_DISPLAY}</a>
         </p>
       </div>
       <div className="lv-dark lv-form">

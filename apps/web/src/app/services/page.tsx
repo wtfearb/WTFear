@@ -1,6 +1,6 @@
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { Lines } from '@/components/live/Lines';
+import { Lines, cased } from '@/components/live/Lines';
 import { PageHead, Stages, two } from '@/components/live/Parts';
 import { DiscussButton } from '@/components/site/DiscussButton';
 import { Faq } from '@/components/site/Faq';
@@ -14,7 +14,7 @@ import type { Metadata } from 'next';
 import type React from 'react';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Services: AI automation, apps, websites, support',
+  title: 'Solutions: AI automation, apps, websites, support',
   description:
     'Websites, apps, MVPs, management systems, AI automation, search and AI visibility, and support after launch, from WTFearB in Hyderabad.',
   path: '/services',
@@ -55,11 +55,11 @@ export default function ServicesPage(): React.ReactElement {
       <main id="main-content">
         <PageHead label="(Solutions)" lines={['Look into', 'your *what if*']}>
           <p>
-            Pick the part that&rsquo;s costing you customers or time. Each service says what it
+            Pick the part that&rsquo;s costing you customers or time. Each solution says what it
             fixes, what you get and how to start. Most businesses begin with one and add the rest
             later.
           </p>
-          <nav aria-label="Service groups" className="lv-jump">
+          <nav aria-label="Solution groups" className="lv-jump">
             {SERVICE_GROUPS.map((g) => (
               <a key={g.id} href={`#${g.id}`}>
                 {g.name}
@@ -83,7 +83,7 @@ export default function ServicesPage(): React.ReactElement {
             <ul>
               {group.services.map((svc) => (
                 <li key={svc.name}>
-                  <h3 className="lv-sm">{svc.name}</h3>
+                  <h3 className="lv-sm">{cased(svc.name)}</h3>
                   <p className="lv-serif">{svc.problem}</p>
                   <dl>
                     <dt>You get</dt>
@@ -96,12 +96,11 @@ export default function ServicesPage(): React.ReactElement {
                       source={`services-${group.id}`}
                       domains={[svc.domain]}
                       variant="outline"
-                      className="btn-sm"
                       label="Ask about this"
                     />
                     {svc.page ? (
                       <Link href={svc.page} className="lv-link">
-                        Service details <span aria-hidden="true">↗</span>
+                        See the details <span aria-hidden="true">→</span>
                         <span className="visually-hidden">: {svc.name}</span>
                       </Link>
                     ) : null}

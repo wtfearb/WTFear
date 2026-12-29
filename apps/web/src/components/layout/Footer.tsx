@@ -1,10 +1,9 @@
-import { Lines } from '@/components/live/Lines';
+import { cased } from '@/components/live/Lines';
 import { DiscussLink } from '@/components/site/DiscussLink';
 import Link from '@/components/site/Link';
 import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
 import { TRACKS } from '@/lib/content/home';
 import {
-  BOOKING_URL,
   LINKEDIN_URL,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
@@ -23,30 +22,19 @@ const PAGES: readonly (readonly [string, string])[] = [
   ['Work', '/work'],
   ['Solutions', '/services'],
   ['Process', '/process'],
-  ['Blueprints', '/blueprints'],
-  ['Insights', '/insights'],
   ['About', '/about'],
   ['Contact', '/contact'],
+  ['Compare', '/compare'],
+  ['Insights', '/insights'],
+  ['Blueprints', '/blueprints'],
 ];
 
-/** The last dark sheet: one big line, every link, and the name at full width. */
+/** The last dark sheet: every link, and the name at full width. */
 export function Footer(): React.ReactElement {
   return (
     <>
       <footer className="foot lv-dark">
         <div className="lv-in">
-          <div className="lv-last">
-            <div>
-              <p className="lv-label">
-                <i className="lv-live" /> Free 30-minute diagnosis
-              </p>
-              <Lines as="p" lines={['Make your', '*what if* happen']} />
-            </div>
-            <a className="lv-round" href={BOOKING_URL} target="_blank" rel="noopener noreferrer">
-              <span aria-hidden="true">↗</span>
-              Start a 30{'\u2011'}min chat
-            </a>
-          </div>
           <div className="foot-in">
             <div className="foot-brand">
               <Wordmark />
@@ -100,7 +88,7 @@ export function Footer(): React.ReactElement {
           </div>
           <div className="foot-base">
             <p>
-              © {new Date().getFullYear()} {BRAND_NAME}
+              © {new Date().getFullYear()} {cased(BRAND_NAME)}
             </p>
             <nav aria-label="Legal">
               <Link href="/privacy">Privacy</Link>
@@ -116,7 +104,8 @@ export function Footer(): React.ReactElement {
           ))}
         </svg>
       </footer>
-      <aside className="lv-dock" aria-label="Quick contact">
+      {/* `data-wait` keeps the bar off a phone held sideways until the first scroll (Motion.tsx). */}
+      <aside className="lv-dock" data-wait="" aria-label="Quick contact">
         <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp us">
           <WhatsAppIcon />
         </a>

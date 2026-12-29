@@ -23,7 +23,6 @@ describe('product photos (falcon, 2026-12-29)', () => {
   });
   it('are used on the cards, the shelf, the list and the stories', () => {
     for (const p of live.LIBRARY) expect(p.image, p.name).toContain('/work/photos/');
-    for (const [, , img] of live.ALSO_BUILT) expect(img).toContain('/work/photos/');
     for (const [l, look] of Object.entries(LOOKS))
       expect(look.photo, l).toMatch(/^\/work\/photos\//);
     expect(read('components/live/Deck.tsx')).toContain('LOOKS[c.look].photo');
@@ -37,12 +36,12 @@ describe('product photos (falcon, 2026-12-29)', () => {
     expect(read('app/work/page.tsx')).toMatch(/screens in the photos are samples/i);
   });
   it('no longer show the old demo screens with invented customers', () => {
-    const all = JSON.stringify([live.HERO_SITES, live.ALSO_BUILT, live.LIBRARY, live.LEAKS]);
+    const all = JSON.stringify([live.HERO_SITES, live.LIBRARY, live.LEAKS]);
     for (const s of ['castor-chat', 'polaris-erp', 'sirius-iq', 'nexus-audit', 'capella-bi'])
       expect(all).not.toContain(`/work/products/${s}.webp`);
   });
   it('describe SiriusIQ the same way everywhere', () => {
-    expect(JSON.stringify([live.ALSO_BUILT, live.LIBRARY])).not.toMatch(/workplace search/i);
+    expect(JSON.stringify([live.LIBRARY])).not.toMatch(/workplace search/i);
   });
   it('keep team notes out of the Work page data', () => {
     expect(read('app/work/page.tsx')).toMatch(/placeholders: _/);

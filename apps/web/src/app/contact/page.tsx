@@ -53,10 +53,7 @@ export default function ContactPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead
-          label="(Contact) — Hyderabad, India"
-          lines={['Leave a number,', 'we’ll *reply*']}
-        >
+        <PageHead label="(Contact) — Hyderabad, India" lines={['Leave a number,', 'we’ll *reply*']}>
           <p>
             No brief needed. Tell us what is slowing your business down and we will ask the right
             questions.
@@ -106,7 +103,7 @@ export default function ContactPage(): React.ReactElement {
                   >
                     <small>{c.label}</small>
                     <b>{c.value}</b>
-                    <span aria-hidden="true">↗</span>
+                    <span aria-hidden="true">{c.external ? '↗' : '→'}</span>
                   </a>
                 </li>
               ))}

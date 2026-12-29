@@ -116,7 +116,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB builds AI agents and AI chatbots for websites and WhatsApp that answer from your own data and hand over to a person when unsure. Based in Hyderabad.',
     h1: 'AI agent development',
-    lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders, CTOs and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
+    lead: 'WTFearB builds AI agents that take on one clear business task, such as answering customer questions from your own documents or drafting support replies for a person to approve. We work with founders and growing businesses, and the first step is a 30-minute call about the task you want the agent to handle.',
     serviceType: 'AI agent development',
     domain: 'ai-agents',
     goodFitHeading: 'Tasks our own products handle',
@@ -128,9 +128,9 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     whatYouGet: [
       'An agent designed around one task you choose, not a general chatbot.',
       'Answers grounded in your own documents and data, found with combined meaning-based and keyword search.',
-      'Checks on every answer before it reaches a customer: a fixed answer format, confidence thresholds and grounding rules.',
+      'Every answer is checked against your own information before a customer sees it.',
       'A clear hand-off to a person when the agent is not sure.',
-      'The source code, architecture documentation and run notes at handover.',
+      'The code, the documents and simple notes on how to run it, all yours.',
     ],
     ownProducts: [
       {
@@ -155,7 +155,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         question: 'Will an AI agent make things up?',
         answer:
-          'Language models can, so we do not let the agent answer on its own word. It looks up your own data first, each answer is checked against a fixed format and confidence and grounding thresholds, and the question goes to a person when the answer is not well supported.',
+          'Language models can, so we do not let the agent answer on its own word. It looks up your own data first, each answer is checked against what it found, and the question goes to a person when the answer is not well supported.',
       },
       {
         question: 'Can you add an AI chatbot to our website?',
@@ -225,7 +225,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         question: 'Can you automate Instagram comments and DMs?',
         answer:
-          'Yes. Our own product, INSTAAUTO, sends a link by DM to everyone who comments a keyword under a reel. It runs on Instagram\u2019s official API with no third-party automation tool, and we set up a private copy for each business.',
+          'Yes. Our own product, Instaauto, sends a link by DM to everyone who comments a keyword under a reel. It runs on Instagram\u2019s official API with no third-party automation tool, and we set up a private copy for each business.',
       },
       COST_FAQ,
       TIMELINE_FAQ,
@@ -309,7 +309,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     metaDescription:
       'WTFearB builds MVPs, prototypes and SaaS products for founders in Hyderabad and across India, from the data model to the screens, with support after launch.',
     h1: 'MVP, prototype and SaaS development',
-    lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from the data model and sign-in to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 30-minute call about what the first version has to do.',
+    lead: 'WTFearB designs and builds MVPs, prototypes and full SaaS products, from how the information is kept to the screens your users see. It is for founders and teams who want a working product in front of real users, and the first step is a 30-minute call about what the first version has to do.',
     serviceType: 'Software product development',
     domain: 'mvp',
     goodFitHeading: 'What we build',
@@ -320,11 +320,11 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       'Management systems and internal tools for your own team.',
     ],
     whatYouGet: [
-      'The data model, sign-in and role-based access worked out before the screens.',
+      'Who signs in and what each person can see, worked out before the screens.',
       'Responsive screens that work on phones and desktops.',
       'Connections to the services your product depends on, such as payments or messaging.',
-      'Automated end-to-end tests on the main user journeys.',
-      'Repository access from day one, working demos along the way, and support after launch.',
+      'Automatic tests on the things your customers do most, such as signing up and paying.',
+      'A live link every week from the start, so you can open the work and try it, and support after launch.',
     ],
     ownProducts: [
       {

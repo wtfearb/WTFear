@@ -1,7 +1,7 @@
 import { Drawing } from '@/components/blueprints/Drawing';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
-import { Lines } from '@/components/live/Lines';
+import { Lines, cased } from '@/components/live/Lines';
 import { PageHead, at, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
 import Link from '@/components/site/Link';
@@ -75,9 +75,9 @@ export default function BlueprintsIndexPage(): React.ReactElement {
           lines={['Drawn', '*before* built']}
         >
           <p>
-            Three reference designs we built and tested in-house for AI agents, business portals and
-            event-driven backends, with their boundaries, failure modes and checks written down.
-            They are our own work, not client projects.
+            Three reference designs for AI agents, business portals and event-driven backends, with
+            their boundaries, failure modes and the targets we would test against. They are our own
+            drawings, not client projects.
           </p>
           <nav className="lv-jump" aria-label="On this page">
             {BLUEPRINT_CATALOG.map((b) => (
@@ -85,7 +85,8 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                 {b.badge
                   .toLowerCase()
                   .replace(/^\w/, (c) => c.toUpperCase())
-                  .replace('Ai', 'AI')}
+                  .replace('Ai', 'AI')
+                  .replace('Saas', 'SaaS')}
               </a>
             ))}
             <a href="#bp-matrix">Which one fits</a>
@@ -101,12 +102,12 @@ export default function BlueprintsIndexPage(): React.ReactElement {
                     Sheet {two(i + 1)} / {two(BLUEPRINT_CATALOG.length)} · {b.badge}
                   </p>
                   <h2 id={`${b.id}-title`} className="lv-md">
-                    {b.title}
+                    {cased(b.title)}
                   </h2>
                   <p>{b.summary}</p>
                   <p>{b.problemStatement}</p>
-                  <Link className="lv-btn lv-btn-hot" href={`/blueprints/${b.id}`}>
-                    Open the drawing <span aria-hidden="true">↗</span>
+                  <Link className="lv-btn lv-btn-paper" href={`/blueprints/${b.id}`}>
+                    Open the drawing <span aria-hidden="true">→</span>
                     <span className="visually-hidden">: {b.title}</span>
                   </Link>
                 </div>

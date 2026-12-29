@@ -113,7 +113,7 @@ export default async function BlueprintPage({
               By WTFearB · Updated{' '}
               <time dateTime={blueprint.updated}>{formatReviewedDate(blueprint.updated)}</time>
             </p>
-            <DiscussButton source={`blueprint:${blueprint.id}`} size="lg" />
+            <DiscussButton source={`blueprint:${blueprint.id}`} />
           </PageHead>
 
           <div className="lv-draw lv-dark lv-sheet">

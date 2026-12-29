@@ -69,20 +69,6 @@ html {
   -webkit-user-select: none;
   user-select: none;
 }
-:is(
-    .lv-btn,
-    .lv-round,
-    .lv-dock a,
-    .lv-tabs button,
-    .lv-seg button,
-    .nav-toggle,
-    .pill,
-    .btn,
-    .chip,
-    .blank
-  ):active {
-  scale: 0.97;
-}
 @media (pointer: coarse) {
   :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
     font-size: max(16px, 1em);
@@ -147,9 +133,12 @@ h2.lv-md.lv-lines {
 .lv-start .lv-xl em {
   color: inherit;
 }
+.lv-name-as-is {
+  text-transform: none;
+}
 .lv-label {
   color: var(--mid);
-  font: 400 clamp(0.68rem, 1.2vw, 0.75rem) / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
@@ -235,6 +224,13 @@ h2.lv-md.lv-lines {
 .lv-btn-hot::before {
   background: var(--paper);
 }
+.lv-btn-paper {
+  background: var(--paper);
+  color: var(--night);
+}
+.lv-btn-paper::before {
+  background: var(--hot);
+}
 .lv-btn-line {
   border-color: currentcolor;
 }
@@ -264,7 +260,7 @@ h2.lv-md.lv-lines {
   padding: 5px 12px;
   border: 1px solid var(--edge-2);
   border-radius: 999px;
-  font: 400 0.72rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -413,7 +409,7 @@ h2.lv-md.lv-lines {
   display: flex;
   justify-content: space-between;
   padding: 1.5rem var(--gut);
-  font: 400 0.72rem / 1.4 var(--mono);
+  font: 400 0.75rem / 1.4 var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -607,13 +603,13 @@ h2.lv-md.lv-lines {
 }
 .nav-end .lv-btn {
   height: 44px;
-  font-size: 0.82rem;
+  font-size: 0.875rem;
 }
 .nav-clock {
   min-width: 13ch;
   text-align: right;
   color: var(--mid);
-  font: 400 0.69rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
   letter-spacing: 0.06em;
 }
 .nav-pill .nav-toggle {
@@ -738,7 +734,7 @@ h2.lv-md.lv-lines {
   gap: 14px;
   padding: 0;
   border: 0;
-  font: 400 0.82rem var(--mono);
+  font: 400 0.875rem var(--mono);
 }
 .drawer-foot a {
   color: #c9c3ba;
@@ -916,7 +912,7 @@ h2.lv-md.lv-lines {
 }
 .lv-rail b {
   display: block;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.25;
@@ -924,7 +920,7 @@ h2.lv-md.lv-lines {
 .lv-rail li small {
   display: block;
   color: var(--mid);
-  font: 400 0.68rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
@@ -1065,7 +1061,7 @@ h2.lv-md.lv-lines {
   border-radius: 6px;
   background: #2a2a2a;
   color: #bbb;
-  font: 400 0.7rem / 1.6 var(--mono);
+  font: 400 0.75rem / 1.6 var(--mono);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -1104,11 +1100,10 @@ h2.lv-md.lv-lines {
 }
 .lv-case-say ol small,
 .lv-steps small,
-.lv-also a > small,
 .lv-tabs small,
 .lv-pick button small {
   color: var(--mid);
-  font: 400 0.7rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
 }
 .lv-case-say footer {
   display: flex;
@@ -1116,67 +1111,9 @@ h2.lv-md.lv-lines {
   justify-content: space-between;
   gap: 16px;
 }
-.lv-also {
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-.lv-also header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 16px;
-  padding-bottom: 20px;
-}
-.lv-also > a {
-  position: relative;
-  display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  align-items: center;
-  padding: clamp(1.2rem, 2.4vw, 2rem) 0;
-  border-top: 1px solid var(--edge);
-  text-decoration: none;
-}
-.lv-also > a:last-child {
-  border-bottom: 1px solid var(--edge);
-}
-.lv-also b {
-  display: block;
-  font-size: clamp(1.8rem, 4vw, 3.6rem);
-  transition: translate 0.5s var(--expo), color 0.3s;
-}
-.lv-also span small {
-  color: var(--mid);
-  font-size: 0.9rem;
-}
-.lv-also img {
-  position: absolute;
-  top: 50%;
-  right: 9rem;
-  height: 150px;
-  border-radius: 12px;
-  object-fit: cover;
-  object-position: 0 0;
-  opacity: 0;
-  translate: 0 -40%;
-  rotate: 5deg;
-  scale: 0.9;
-  transition: opacity 0.35s, translate 0.5s var(--expo), scale 0.5s var(--expo);
-}
-.lv-also i {
-  font-size: 1.5rem;
-  font-style: normal;
-}
 @media (hover: hover) and (pointer: fine) {
   .lv-stack article:hover .lv-browser {
     transform: none;
-  }
-  .lv-also a:hover b {
-    color: var(--hot);
-    translate: 14px 0;
-  }
-  .lv-also a:hover img {
-    opacity: 1;
-    translate: 0 -50%;
-    scale: 1;
   }
 }
 /* ---------- the line that lights up ---------- */
@@ -1221,12 +1158,12 @@ h2.lv-md.lv-lines {
 }
 .lv-glance dt {
   color: var(--mid);
-  font: 400 0.72rem / 1.7 var(--mono);
+  font: 400 0.75rem / 1.7 var(--mono);
   letter-spacing: 0.07em;
   text-transform: uppercase;
 }
 .lv-glance dd {
-  font-size: 0.98rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 .lv-table {
@@ -1238,7 +1175,7 @@ h2.lv-md.lv-lines {
 .lv-table table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   line-height: 1.45;
 }
 .lv-table caption {
@@ -1255,7 +1192,7 @@ h2.lv-md.lv-lines {
 }
 .lv-table thead th {
   color: var(--mid);
-  font: 400 0.7rem var(--mono);
+  font: 400 0.75rem var(--mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -1271,61 +1208,10 @@ h2.lv-md.lv-lines {
   border-bottom: 1px solid var(--edge);
 }
 /* ---------- what we do ---------- */
-.lv-trio {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-  margin-bottom: clamp(3rem, 6vw, 5rem);
-}
-.lv-trio > li {
-  position: relative;
-  overflow: hidden;
-  padding: clamp(1.4rem, 2.4vw, 2.1rem);
-  border-radius: 24px;
-  background: var(--night);
-  color: var(--paper);
-}
-.lv-trio > li::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 160px;
-  height: 160px;
-  border-radius: 0 0 0 100%;
-  background: #1b1a1c;
-  transition: scale 0.8s var(--expo), background 0.5s;
-  transform-origin: 100% 0;
-}
-.lv-trio > li > * {
-  position: relative;
-}
-.lv-trio h3 {
-  margin: 1.6rem 0 0.5rem;
-  font-size: clamp(1.9rem, 3.4vw, 3rem);
-}
-.lv-trio p {
-  color: #a8a29a;
-}
-.lv-trio ul {
-  margin-top: 1.6rem;
-}
-.lv-trio ul li {
-  padding: 0.75rem 0;
-  border-top: 1px solid rgb(250 248 245 / 0.13);
-  font-size: 0.95rem;
-}
-.lv-trio ul li::before,
 .lv-ticks li::before {
   content: "✓" / "";
   margin-right: 10px;
   color: var(--hot);
-}
-@media (hover: hover) and (pointer: fine) {
-  .lv-trio > li:hover::before {
-    scale: 1.5;
-    background: var(--hot);
-  }
 }
 .lv-explorer {
   display: grid;
@@ -1475,7 +1361,7 @@ h2.lv-md.lv-lines {
   margin: 0;
   overflow: hidden;
   padding: 22px 18px;
-  font: 400 clamp(0.68rem, 1vw, 0.92rem) / 2.1 var(--mono);
+  font: 400 clamp(0.75rem, 1vw, 0.95rem) / 2.1 var(--mono);
 }
 .lv-term code {
   display: block;
@@ -1488,83 +1374,8 @@ h2.lv-md.lv-lines {
 .lv-term code:first-child {
   color: var(--hot);
 }
-.lv-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 16px;
-  padding: 0;
-  border: 0;
-}
-.lv-chips button {
-  min-height: 44px;
-  padding: 0 1.15rem;
-  border: 1.5px solid var(--night);
-  border-radius: 999px;
-  background: none;
-  color: var(--night);
-  font: 600 0.92rem var(--sans);
-  transition: background 0.3s, color 0.3s;
-}
-.lv-chips button[aria-pressed="true"] {
-  background: var(--night);
-  color: var(--paper);
-}
-.lv-chips small,
 .lv-seg small {
-  font: 400 0.65rem var(--mono);
-}
-.lv-tiles {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  border: solid var(--night);
-  border-width: 1.5px 0 0 1.5px;
-}
-.lv-tiles li {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 1.25rem;
-  min-height: clamp(96px, 12.5vw, 178px);
-  overflow: hidden;
-  padding: clamp(0.9rem, 2vw, 1.6rem);
-  border: solid var(--night);
-  border-width: 0 1.5px 1.5px 0;
-  transition: color 0.4s var(--inout);
-}
-.lv-tiles li::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  background: var(--night);
-  transform: translateY(101%);
-  transition: transform 0.5s var(--inout);
-}
-.lv-tiles small {
-  font: 400 0.68rem var(--mono);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.lv-tiles b {
-  font-size: clamp(1.15rem, 2.6vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  transition: translate 0.5s var(--expo);
-}
-@media (hover: hover) and (pointer: fine) {
-  .lv-tiles li:hover {
-    color: var(--hot);
-  }
-  .lv-tiles li:hover::before {
-    transform: none;
-  }
-  .lv-tiles li:hover b {
-    translate: 8px 0;
-  }
+  font: 400 0.75rem var(--mono);
 }
 /* ---------- five steps, sideways ---------- */
 .lv-pin {
@@ -1671,7 +1482,7 @@ h2.lv-md.lv-lines {
 }
 .lv-shelf a > small {
   color: var(--mid);
-  font: 400 0.72rem var(--mono);
+  font: 400 0.75rem var(--mono);
 }
 .lv-shelf dl {
   display: grid;
@@ -1682,13 +1493,13 @@ h2.lv-md.lv-lines {
   border-top: 1px solid var(--edge);
 }
 .lv-shelf dd {
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.02em;
 }
 .lv-shelf dt {
   color: var(--mid);
-  font: 400 0.68rem var(--mono);
+  font: 400 0.75rem var(--mono);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -1787,7 +1598,7 @@ h2.lv-md.lv-lines {
   padding: 3px 11px;
   border: 1px solid currentcolor;
   border-radius: 999px;
-  font: 400 0.72rem var(--mono);
+  font: 400 0.75rem var(--mono);
 }
 .lv-pick button[aria-pressed="true"] {
   background: var(--hot);
@@ -1875,7 +1686,7 @@ h2.lv-md.lv-lines {
 }
 .lv-report dt {
   color: var(--mid);
-  font: 400 0.66rem var(--mono);
+  font: 400 0.75rem var(--mono);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -1927,7 +1738,7 @@ h2.lv-md.lv-lines {
 }
 .lv-dm small {
   display: block;
-  font: 400 0.66rem var(--mono);
+  font: 400 0.75rem var(--mono);
   text-transform: uppercase;
 }
 /* ---------- numbers, words, questions ---------- */
@@ -2025,7 +1836,7 @@ h2.lv-md.lv-lines {
 }
 .lv-kind li p small {
   display: block;
-  font: 400 0.68rem var(--mono);
+  font: 400 0.75rem var(--mono);
   text-transform: uppercase;
 }
 .lv-ask,
@@ -2199,56 +2010,14 @@ h2.lv-md.lv-lines {
   background: var(--night);
   color: var(--paper);
 }
-.lv-last {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  padding-bottom: clamp(2.4rem, 5vw, 4.4rem);
-}
-.lv-last .lv-label {
-  margin-bottom: 1.2rem;
-}
-.lv-round {
-  display: grid;
-  flex-shrink: 0;
-  place-content: center;
-  justify-items: center;
-  gap: 8px;
-  width: clamp(130px, 14vw, 200px);
-  aspect-ratio: 1;
-  padding: 1rem;
-  border-radius: 50%;
-  background: var(--hot);
-  color: var(--night);
-  font-weight: 700;
-  line-height: 1.15;
-  text-align: center;
-  text-decoration: none;
-  transition: scale 0.5s var(--expo), background 0.3s;
-}
-.lv-round span {
-  font-size: 1.9rem;
-  line-height: 1;
-  transition: rotate 0.5s var(--expo);
-}
-@media (hover: hover) and (pointer: fine) {
-  .lv-round:hover {
-    scale: 1.08;
-    background: var(--paper);
-  }
-  .lv-round:hover span {
-    rotate: 45deg;
-  }
-}
 .foot .foot-in {
   display: grid;
   grid-template-columns: 1.4fr 0.8fr 1fr 0.8fr 1.2fr;
   gap: 2.5rem;
   max-width: none;
   margin: 0;
-  padding: clamp(2rem, 4vw, 3.5rem) 0;
-  border-top: 1px solid var(--edge);
+  padding: clamp(1rem, 2vw, 2rem) 0 clamp(2rem, 4vw, 3.5rem);
+  border-top: 0;
 }
 .foot .foot-brand p {
   max-width: 21em;
@@ -2261,7 +2030,7 @@ h2.lv-md.lv-lines {
 .foot h2 {
   margin-bottom: 1rem;
   color: #a8a29a;
-  font: 400 0.72rem var(--mono);
+  font: 400 0.75rem var(--mono);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -2277,16 +2046,11 @@ h2.lv-md.lv-lines {
 .foot .foot-contact small {
   display: block;
   color: #a8a29a;
-  font-size: 0.78rem;
+  font-size: 0.75rem;
 }
 @media (hover: hover) and (pointer: fine) {
   .foot a:hover {
     color: var(--hot);
-  }
-}
-@media (hover: hover) and (pointer: fine) {
-  .foot .lv-round:hover {
-    color: var(--night);
   }
 }
 .foot .foot-base {
@@ -2375,7 +2139,7 @@ h2.lv-md.lv-lines {
     padding: 92px 0 24px;
   }
   .lv-hero-head {
-    font-size: 0.68rem;
+    font-size: 0.75rem;
   }
   .lv-hero-head p:first-child {
     text-wrap: balance;
@@ -2472,13 +2236,9 @@ h2.lv-md.lv-lines {
     align-items: flex-start;
     flex-direction: column;
   }
-  .lv-also img {
-    display: none;
-  }
   .lv-glance dl > div {
     grid-template-columns: 7.5rem 1fr;
   }
-  .lv-trio,
   .lv-shelf,
   .lv-side ol {
     display: flex;
@@ -2493,7 +2253,6 @@ h2.lv-md.lv-lines {
   .lv-side ol {
     margin-inline: 0;
   }
-  .lv-trio > li,
   .lv-side li {
     flex: 0 0 84%;
     scroll-snap-align: start;
@@ -2513,10 +2272,7 @@ h2.lv-md.lv-lines {
     flex-shrink: 0;
     padding: 0.7rem 1rem;
     border: 1px solid var(--edge-2);
-    font-size: 0.92rem;
-  }
-  .lv-tiles {
-    grid-template-columns: 1fr 1fr;
+    font-size: 0.95rem;
   }
   .lv-term {
     box-shadow: 8px 8px 0 rgb(11 11 13 / 0.85);
@@ -2660,7 +2416,7 @@ h2.lv-md.lv-lines {
   padding: 12px 16px;
 }
 .lv-hand-top {
-  font: 400 0.7rem var(--mono);
+  font: 400 0.75rem var(--mono);
   text-transform: uppercase;
 }
 .lv-hand-top span + span {
@@ -2804,9 +2560,6 @@ h2.lv-md.lv-lines {
   }
   .lv-panel[data-on] :is(h3, .lv-ticks li) {
     animation: lv-rise 0.55s var(--expo) calc(var(--i, 0) * 45ms) backwards;
-  }
-  .lv-tiles b {
-    animation: lv-rise 0.5s var(--expo) calc(var(--i) * 35ms) backwards;
   }
   .lv-report dd,
   .lv-dm p {
@@ -3078,7 +2831,7 @@ main:not(.home) .band {
 }
 .lv-group dt {
   color: var(--mid);
-  font: 400 0.72rem / 1.6rem var(--mono);
+  font: 400 0.75rem / 1.6rem var(--mono);
   letter-spacing: 0.05em;
   text-transform: uppercase;
 }
@@ -3230,17 +2983,6 @@ main:not(.home) :is(.lv-xs, .lv-sm) {
   font-weight: 800;
   text-transform: uppercase;
 }
-main:not(.home) .btn:not(.btn-outline) {
-  border-color: transparent;
-}
-main:not(.home) .btn-primary {
-  background: var(--hot);
-  color: var(--night);
-}
-main:not(.home) .btn-outline {
-  border-color: var(--night);
-  color: var(--night);
-}
 @media (hover: hover) and (pointer: fine) {
   .lv-jump a:hover {
     background: var(--night);
@@ -3258,10 +3000,6 @@ main:not(.home) .btn-outline {
     --hot-text: var(--hot);
     --edge-2: rgb(250 248 245 / 0.26);
     background: var(--night);
-    color: var(--paper);
-  }
-  .lv-group li:hover .btn-outline {
-    border-color: var(--paper);
     color: var(--paper);
   }
   .lv-three li:hover i {
@@ -3354,24 +3092,11 @@ main:not(.home) .btn-outline {
 }
 /* ---------- phones: second pass (2026-12-28) ---------- */
 @media (max-width: 900px) {
-  .lv-also header {
-    flex-wrap: wrap;
-  }
-  .lv-also header > *,
-  .lv-last .lv-label {
-    white-space: nowrap;
-  }
   .foot .foot-base a {
     padding: 10px 0;
   }
-  .lv-last > div {
-    min-width: 0;
-  }
-  .lv-also header .lv-label {
-    padding-block: 10px;
-  }
   .home button small {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   .bp-table a {
     min-height: 40px;
@@ -3387,36 +3112,28 @@ main:not(.home) .btn-outline {
   }
   .lv-seg small,
   .lv-tabs small {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
   [class*="text-[9px]"],
   [class*="text-[9.5px]"],
   [class*="text-[10px]"],
   [class*="text-[10.5px]"] {
-    font-size: 11.5px;
+    font-size: 12px;
   }
 }
 @media (max-width: 600px) {
-  /* The longest typed line is 44 characters: it always fits. */
+  /* The longest typed line is 32 characters: it always fits. */
   .lv-term pre {
-    font-size: min(0.8rem, calc((100vw - 74px) / 26.6));
+    font-size: min(0.875rem, calc((100vw - 74px) / 19.4));
   }
   .lv-pitch > div {
     flex-wrap: wrap;
     gap: 8px;
   }
-  .lv-last {
-    gap: 10px;
-  }
-  .lv-last .lv-round {
-    width: clamp(92px, 29vw, 130px);
-    height: clamp(92px, 29vw, 130px);
-    font-size: clamp(0.78rem, 3.6vw, 0.95rem);
-  }
   .lv-pitch .lv-btn {
     flex: 1 0 auto;
     padding-inline: 0.8rem;
-    font-size: clamp(0.84rem, 3.8vw, 0.95rem);
+    font-size: clamp(0.875rem, 3.8vw, 0.95rem);
   }
   /* The comparison table reads as one card per design. */
   .bp-table thead {
@@ -3453,7 +3170,7 @@ main:not(.home) .btn-outline {
     margin-bottom: 2px;
     color: var(--mid);
     content: "Solves";
-    font: 400 0.72rem var(--mono);
+    font: 400 0.75rem var(--mono);
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -3510,9 +3227,16 @@ main:not(.home) .btn-outline {
 }
 /* ================= inner pages, each with its own idea (falcon, 2026-12-28) ================= */
 main:not(.home) > .lv-sheet,
+main:not(.home) > .lv-side,
 main:not(.home) article > .lv-sheet {
   width: calc(100% - 2 * clamp(0px, 1.2vw, 18px));
   margin-inline: auto;
+}
+main:not(.home) > .lv-side {
+  border-radius: clamp(28px, 4vw, 56px);
+}
+main:not(.home) > .lv-sheet,
+main:not(.home) article > .lv-sheet {
   padding-block: clamp(3rem, 6.5vw, 6rem);
 }
 .lv-crumb {
@@ -3936,7 +3660,7 @@ main:not(.home) article > .lv-sheet {
   border-radius: 20px;
   background: var(--night);
   color: var(--paper);
-  font: 400 0.84rem / 1.65 var(--mono);
+  font: 400 0.875rem / 1.65 var(--mono);
 }
 .lv-read .lv-tags {
   padding-top: 1.6rem;
@@ -4146,7 +3870,7 @@ main:not(.home) article > .lv-sheet {
 :is(.lv-ifs, .lv-shots, .lv-photo) figcaption {
   margin-top: 0.8rem;
   color: var(--mid);
-  font: 400 0.78rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
 }
 .lv-hurt {
   display: grid;
@@ -4196,16 +3920,20 @@ main:not(.home) article > .lv-sheet {
 .lv-shots {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem 16px;
+  gap: 1.4rem 16px;
   margin-top: clamp(2rem, 4vw, 3.5rem);
+}
+/* One desktop and two phones: the widths follow their shapes, so all three stand equally tall. */
+@media (min-width: 901px) {
+  .lv-shots:has(> [data-tall]) {
+    grid-template-columns: 1.5006fr 0.4621fr 0.4621fr;
+  }
+}
+.lv-now .lv-btn {
+  justify-self: start;
 }
 .lv-shots img {
   border: 1px solid var(--edge);
-}
-.lv-shots figure[data-tall] img {
-  width: auto;
-  max-width: 100%;
-  max-height: 640px;
 }
 .lv-now > .lv-in {
   display: grid;
@@ -4258,7 +3986,7 @@ main:not(.home) article > .lv-sheet {
 .lv-drawing {
   border: 1.5px solid var(--paper);
   background: var(--night);
-  font: 400 0.82rem / 1.45 var(--mono);
+  font: 400 0.875rem / 1.45 var(--mono);
 }
 .lv-drawing ol {
   padding: clamp(1.2rem, 2.6vw, 2.4rem);
@@ -4287,7 +4015,7 @@ main:not(.home) article > .lv-sheet {
 .lv-drawing small {
   display: block;
   color: var(--mid);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
 }
 .lv-drawing figcaption {
   display: grid;
@@ -4547,8 +4275,8 @@ main:not(.home) article > .lv-sheet {
   .lv-board li > div:nth-child(n) {
     border-radius: 18px;
   }
-  .lv-shots {
-    grid-template-columns: minmax(0, 1fr);
+  .lv-shots figure:not([data-tall]) {
+    grid-column: 1 / -1;
   }
   .lv-fits tbody th {
     width: auto;
@@ -4761,7 +4489,7 @@ main:not(.home) article > .lv-sheet {
 .lv-sites p span {
   margin-left: 8px;
   color: #d8d2c8;
-  font: 400 0.7rem / 1.4 var(--mono);
+  font: 400 0.75rem / 1.4 var(--mono);
   white-space: nowrap;
 }
 .lv-sites > div {
@@ -4802,7 +4530,7 @@ main:not(.home) article > .lv-sheet {
 .lv-badges span {
   width: 4.4em;
   margin-left: 11px;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.15;
@@ -4846,7 +4574,7 @@ main:not(.home) article > .lv-sheet {
   display: block;
   margin-bottom: 0.25rem;
   color: var(--hot-text);
-  font: 400 0.72rem / 1.4 var(--mono);
+  font: 400 0.75rem / 1.4 var(--mono);
 }
 .lv-gap {
   display: flex;
@@ -4983,7 +4711,7 @@ main:not(.home) article > .lv-sheet {
   .lv-hurts button,
   .lv-hurts button[aria-pressed="true"] {
     padding: 0 13px;
-    font-size: 0.86rem;
+    font-size: 0.875rem;
   }
 }
 /* ---------- each project in its own colours (falcon, 2026-12-28) ---------- */
@@ -5032,7 +4760,7 @@ main:not(.home) article > .lv-sheet {
 .lv-route figcaption {
   padding: 0 1.4rem 1.2rem;
   color: #56524c;
-  font: 400 0.78rem / 1.5 var(--mono);
+  font: 400 0.75rem / 1.5 var(--mono);
 }
 .lv-hand-card[style] {
   background: var(--deep);
@@ -5120,7 +4848,7 @@ main:not(.home) article > .lv-sheet {
   align-items: center;
   gap: 12px;
   color: #5d574f;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 .ask-or::before,
 .ask-or::after {
@@ -5171,7 +4899,7 @@ main:not(.home) article > .lv-sheet {
   border-radius: 999px;
   background: #fff;
   color: var(--night);
-  font: 600 0.9rem / 1.15 var(--sans);
+  font: 600 0.95rem / 1.15 var(--sans);
 }
 .ask-box fieldset button[aria-pressed="true"] {
   border-color: var(--night);
@@ -5190,7 +4918,7 @@ main:not(.home) article > .lv-sheet {
 }
 .ask-box .ask-small {
   color: #5d574f;
-  font-size: 0.9rem;
+  font-size: 0.95rem;
 }
 .ask-small a {
   color: var(--night);
@@ -5211,5 +4939,29 @@ main:not(.home) article > .lv-sheet {
   }
   .discuss-inner {
     padding-bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* With a phone held sideways the bar would cover the headline, so it comes with the first scroll. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .lv-js .lv-dock[data-wait]:not(:focus-within) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+.lv-tools {
+  max-width: 34em;
+  margin-top: 1.2rem;
+}
+@media (hover: hover) and (pointer: fine) {
+  .lv-group li:hover .lv-btn-line {
+    border-color: var(--paper);
+    color: var(--paper);
+  }
+  .lv-group li:hover .lv-btn-line::before {
+    background: var(--paper);
+  }
+  .lv-group li .lv-btn-line:hover {
+    color: var(--night);
   }
 }

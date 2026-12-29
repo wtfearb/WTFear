@@ -39,7 +39,7 @@ export default function NotFound(): React.ReactElement {
                 <Link href={href}>
                   <h2>{name}</h2>
                   <p>{what}</p>
-                  <span aria-hidden="true">↗</span>
+                  <span aria-hidden="true">→</span>
                 </Link>
               </li>
             ))}

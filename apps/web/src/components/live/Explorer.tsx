@@ -1,7 +1,7 @@
 'use client';
 
 import Link from '@/components/site/Link';
-import { SERVICE_TABS, STACK } from '@/lib/content/live';
+import { SERVICE_TABS } from '@/lib/content/live';
 import type React from 'react';
 import { type KeyboardEvent, useState } from 'react';
 
@@ -21,7 +21,7 @@ export function Explorer(): React.ReactElement {
     <div className="lv-explorer" data-rise="">
       <div
         role="tablist"
-        aria-label="What we do"
+        aria-label="Solutions"
         className="lv-tabs"
         onKeyDown={(e) => arrows(e, at, SERVICE_TABS.length, setAt)}
       >
@@ -52,7 +52,7 @@ export function Explorer(): React.ReactElement {
             data-on={i === at || undefined}
             inert={i !== at}
           >
-            <p className="lv-label">{`(0${i + 1}/0${SERVICE_TABS.length}) \u2014 What we do`}</p>
+            <p className="lv-label">{`(0${i + 1}/0${SERVICE_TABS.length}) \u2014 Solutions`}</p>
             <h3 className="lv-md">{s.name}</h3>
             <p>{s.text}</p>
             <ul className="lv-ticks">
@@ -68,39 +68,13 @@ export function Explorer(): React.ReactElement {
                   <li key={t}>{t}</li>
                 ))}
               </ul>
-              <Link className="lv-btn lv-btn-hot" href={s.href}>
-                See what’s inside <span aria-hidden="true">↗</span>
+              <Link className="lv-btn lv-btn-paper" href={s.href}>
+                See what’s inside <span aria-hidden="true">→</span>
               </Link>
             </div>
           </div>
         ))}
       </div>
-    </div>
-  );
-}
-
-/** Tools by layer. Tiles fill from below on hover. */
-export function StackGrid(): React.ReactElement {
-  const [at, setAt] = useState(0);
-  const group = STACK[at] ?? STACK[0];
-  return (
-    <div data-rise="">
-      <fieldset className="lv-chips">
-        <legend className="visually-hidden">Which tools to show</legend>
-        {STACK.map((g, i) => (
-          <button key={g.name} type="button" aria-pressed={i === at} onClick={() => setAt(i)}>
-            {g.name} <small>{g.items.length}</small>
-          </button>
-        ))}
-      </fieldset>
-      <ul className="lv-tiles" key={group?.name}>
-        {group?.items.map((t, i) => (
-          <li key={t} style={{ '--i': i } as React.CSSProperties}>
-            <small>{group.name}</small>
-            <b>{t}</b>
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }

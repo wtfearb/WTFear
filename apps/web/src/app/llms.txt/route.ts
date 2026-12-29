@@ -88,7 +88,7 @@ ${clientLines}
 
 ## Our own products
 
-These are products WTFearB built and runs itself. They are labelled "Our product" on the site. INSTAAUTO is set up per client and runs for one client who is not named; the others have no client results attached.
+These are products WTFearB built and runs itself. They are labelled "Our product" on the site. Instaauto is set up per client and runs for one client who is not named; the others have no client results attached.
 
 ${ownProductLines}
 

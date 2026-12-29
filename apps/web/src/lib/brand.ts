@@ -17,7 +17,7 @@ import {
 
 export const BRAND_NAME = 'WTFearB';
 export const BRAND_FULL_NAME = 'What The Fear Brains';
-export const BRAND_TAGLINE = 'Make ‘What If’ Work.';
+export const BRAND_TAGLINE = 'Make your what if work.';
 
 /** City only: the street address is not public. */
 export const BRAND_LOCATION = 'Based in Hyderabad, working with businesses everywhere';

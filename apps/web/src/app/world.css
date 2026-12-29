@@ -281,11 +281,6 @@ main:not(.home) :is(.h3, h3:not([class*="lv-"])) {
   letter-spacing: -0.02em;
   text-transform: none;
 }
-@media (hover: hover) and (pointer: fine) {
-  .btn-outline:hover {
-    background: rgb(220 56 31 / 0.05);
-  }
-}
 /* White cards on paper. */
 :is(
     .card,
@@ -324,20 +319,6 @@ main:not(.home) :is(.h3, h3:not([class*="lv-"])) {
   background: var(--subtle);
 }
 /* Everything you press is a pill. */
-:is(.btn, .jump a, .filters button, .chip span, .filter-select select, .close) {
-  border-radius: 999px;
-}
-.btn {
-  padding-inline: 22px;
-  font-weight: 600;
-}
-.btn-primary {
-  border-color: var(--ember);
-  background: var(--ember);
-}
-.btn-outline {
-  border-color: rgb(220 56 31 / 0.6);
-}
 :is(.tag, .own, .new-tag, .badge) {
   border-radius: 999px;
   padding-inline: 10px;

@@ -80,8 +80,9 @@ export default function WorkPage(): React.ReactElement {
               <Lines id="projects-title" size="md" lines={['Client work, then', 'our *own*']} />
             </div>
             <p>
-              Our own products are labelled as ours, with no client results attached. Three of them
-              are still in design, and say so. The screens in the photos are samples.
+              One client project so far, and {WORK_PROJECTS.length - 1} products of our own,
+              labelled as ours with no client results attached. Three of them are still in design,
+              and say so. The screens in the photos are samples.
             </p>
           </div>
           <WorkFilter projects={LISTED} />

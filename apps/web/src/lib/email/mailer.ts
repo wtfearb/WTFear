@@ -1,3 +1,4 @@
+import { BRAND_TAGLINE } from '@/lib/brand';
 import {
   BOOKING_LABEL,
   MAIL_FROM_ADDRESS,
@@ -268,7 +269,7 @@ ${adminUrl}
   // 2. Visitor Confirmation Email
   const visitorSubject = 'We got your what if';
   const greetingName = payload.name ? `Hello ${payload.name},` : 'Hello,';
-  const visitorText = `WTFearB — Make "What If" Work.
+  const visitorText = `WTFearB — ${BRAND_TAGLINE}
 
 ${greetingName}
 
@@ -332,7 +333,7 @@ ${SITE_URL}
 
     <div style="padding-top: 20px; border-top: 1px solid #E2E2E8; font-size: 12px; line-height: 1.6; color: #717684;">
       <p style="margin: 0 0 8px 0; color: #0A0A0C; font-weight: 600;">
-        WTFearB &mdash; Make "What If" Work.
+        WTFearB &mdash; ${BRAND_TAGLINE}
       </p>
       <p style="margin: 0 0 6px 0;">
         Need to update your request or need support? Email <a href="mailto:${SUPPORT_EMAIL}" style="color: #C83E1B; text-decoration: none;">${SUPPORT_EMAIL}</a>.

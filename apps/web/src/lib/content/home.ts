@@ -140,7 +140,7 @@ export const PILLARS: readonly Pillar[] = [
   {
     id: 'leads',
     label: 'Our product \u00b7 Live',
-    name: 'INSTAAUTO',
+    name: 'Instaauto',
     outcome: 'Turns Instagram reel comments into immediate DM conversations.',
     href: '/work/instaauto',
   },
@@ -162,7 +162,7 @@ export const ORDER_FLOW: readonly { readonly name: string; readonly what: string
   { name: 'Owner', what: 'Menu, prices, hours and settings are run from one place.' },
 ];
 
-/** INSTAAUTO, acted out. Example messages: never a client\u2019s own. */
+/** Instaauto, acted out. Example messages: never a client\u2019s own. */
 export const DM_EXAMPLES: readonly { readonly keyword: string; readonly reply: string }[] = [
   { keyword: 'PRICE', reply: 'Hi! Here\u2019s the full price list. Want help picking one?' },
   { keyword: 'DEMO', reply: 'Here\u2019s the demo video. Shall we book you a live one?' },
@@ -277,27 +277,27 @@ export const TURN = {
 export const PROCESS = {
   heading: 'From questions to solutions.',
   intro:
-    'We connect and understand your problem, research and plan around your interests, deliver faster, and maintain it.',
+    'We learn your problem, plan around what matters to you, build it in weekly pieces, and look after it.',
   stages: [
     {
       name: 'Discover',
       detail: 'A 30-minute call about your business and what\u2019s slowing it down.',
-      gets: 'Clear scope',
-      getsDetail: 'You know what you\u2019re getting.',
+      gets: 'A clear problem',
+      getsDetail: 'What is really slowing you down, in plain words.',
       illus: 'discover',
     },
     {
       name: 'Plan',
       detail: 'What we\u2019ll build, in what order, and the price, agreed before work starts.',
-      gets: 'Visible progress',
-      getsDetail: 'You see it working early.',
+      gets: 'A written plan and price',
+      getsDetail: 'You know what you\u2019re getting before work starts.',
       illus: 'scope',
     },
     {
       name: 'Build',
       detail: 'Working pieces you can try as we go, not one big reveal at the end.',
-      gets: 'Checked work',
-      getsDetail: 'Tested before it reaches customers.',
+      gets: 'Visible progress',
+      getsDetail: 'A live link every week, tested before customers see it.',
       illus: 'build',
     },
     {
@@ -328,8 +328,7 @@ export const PROCESS = {
 /** REQUIREMENTS 6.1 item 9. falcon (Dec 22): priced per project by scope. No figures. */
 export const ENGAGEMENT = {
   heading: 'Support that moves with your ambition.',
-  intro:
-    'Start small or go end to end. Every project is priced by its scope and agreed on a call, before anything is committed.',
+  intro: 'Start small or go end to end. Pick the one that sounds like you.',
   options: [
     {
       kicker: 'A first look',
@@ -363,7 +362,7 @@ export const ENGAGEMENT = {
     ['Support', 'Agreed in the plan'],
   ],
   priceNote:
-    'Every project is priced on its own scope. On a call we agree what we will build and the price, and for partnerships the share, before any work starts.',
+    'On a call we agree what we will build and the price, and for partnerships the share, before any work starts.',
 } as const;
 
 export const HOME_FAQ: readonly { readonly question: string; readonly answer: string }[] = [
@@ -399,6 +398,6 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'Do you only work in Hyderabad?',
     answer:
-      'No. We\u2019re based in Hyderabad and work with businesses everywhere, such as a family business in Nalgonda.',
+      'No. We\u2019re based in Hyderabad and work with businesses everywhere, such as a family restaurant in Nalgonda.',
   },
 ];

@@ -126,7 +126,7 @@ export default async function InsightPage({
               and agreed on a call before any work starts.
             </p>
             <div className="lv-go">
-              <DiscussButton source={`insight-${playbook.slug}`} size="lg" variant="ink" />
+              <DiscussButton source={`insight-${playbook.slug}`} variant="ink" />
               <a
                 className="lv-btn lv-btn-line"
                 href={bookingUrlFor()}

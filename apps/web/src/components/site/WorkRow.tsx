@@ -1,3 +1,4 @@
+import { cased } from '@/components/live/Lines';
 import Link from '@/components/site/Link';
 import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
 import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
@@ -52,7 +53,7 @@ export function WorkRow({
         {project.status ? <p className="tools">{project.status}</p> : null}
       </div>
       <div>
-        <H>{project.name}</H>
+        <H>{cased(project.name)}</H>
         <p className="tools">{[...project.languages, ...project.tools.slice(0, 4)].join(', ')}</p>
       </div>
       <p>{project.purpose}</p>

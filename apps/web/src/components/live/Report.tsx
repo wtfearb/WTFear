@@ -4,7 +4,7 @@ import { REPORTS } from '@/lib/content/live';
 import type React from 'react';
 import { useState } from 'react';
 
-/** What an INSTAAUTO owner sees. Every number here is an example, and says so. */
+/** What an Instaauto owner sees. Every number here is an example, and says so. */
 export function Report(): React.ReactElement {
   const [at, setAt] = useState(0);
   const r = REPORTS[at] ?? REPORTS[0];

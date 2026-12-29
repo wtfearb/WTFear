@@ -8,7 +8,7 @@ import type React from 'react';
 export function People(): React.ReactElement {
   const [a, b, c] = FOUNDERS;
   return (
-    <section className="lv-dark lv-sec lv-people" aria-labelledby="people-title">
+    <section className="lv-dark lv-sheet lv-people" aria-labelledby="people-title">
       <div className="lv-in">
         <div className="lv-head">
           <div>

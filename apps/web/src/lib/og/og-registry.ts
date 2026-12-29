@@ -28,7 +28,7 @@ export const shareImage = (slug: string): string => `/og/${slug}.jpg`;
 const CORE_OG_CARDS: readonly OgCardSpec[] = [
   {
     slug: 'home',
-    title: 'Make ‘What If’ Work.',
+    title: 'Make your what if work',
     badge: 'What The Fear Brains',
     duration: 'Based in Hyderabad, partnering with businesses everywhere',
   },
