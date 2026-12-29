@@ -318,6 +318,7 @@ const FUNNEL: WorkProject = {
     },
   ],
   result: [
+    'In use by a business, which is not named here.',
     'Four stages in one loop: ads and content, one inbox, website and CRM, follow-up.',
     'The first stage, comment to DM, is the same engine as Instaauto.',
     'The screens on this page are our drawings with sample data.',
@@ -335,7 +336,7 @@ const FUNNEL: WorkProject = {
       caption: 'One inbox, five stages. Sample data.',
     },
   ],
-  placeholders: ['[to confirm: which business runs it, start date, numbers]'],
+  placeholders: ['[to confirm: may the business be named, start date, numbers]'],
 };
 
 const INFRAGENIE: WorkProject = {
