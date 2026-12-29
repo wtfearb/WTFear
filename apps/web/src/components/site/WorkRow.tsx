@@ -1,7 +1,12 @@
 import { OWNERSHIP_LABEL } from '@/lib/content/ownership';
+import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
 import type { WorkProject } from '@/lib/content/work';
+import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
+
+/** What a row needs. Team notes (`placeholders`) never leave the server. */
+export type ListedProject = Omit<WorkProject, 'placeholders'>;
 
 function hostOf(url: string): string {
   try {
@@ -11,7 +16,7 @@ function hostOf(url: string): string {
   }
 }
 
-export function OwnershipTag({ project }: { project: WorkProject }): React.ReactElement {
+export function OwnershipTag({ project }: { project: ListedProject }): React.ReactElement {
   return (
     <span className={`own${project.ownership === 'client' ? '' : ' product'}`}>
       {OWNERSHIP_LABEL[project.ownership]}
@@ -26,11 +31,21 @@ export function OwnershipTag({ project }: { project: WorkProject }): React.React
 export function WorkRow({
   project,
   headingLevel = 'h3',
-}: { project: WorkProject; headingLevel?: 'h2' | 'h3' }): React.ReactElement {
+}: { project: ListedProject; headingLevel?: 'h2' | 'h3' }): React.ReactElement {
   const H = headingLevel;
   const hasStory = project.built.length > 0;
+  const photo = PHOTOS[project.slug];
   return (
-    <article className="work-row" id={project.slug}>
+    <article className="work-row" id={project.slug} data-photo={photo ? '' : undefined}>
+      {photo ? (
+        <Image
+          className="work-pic"
+          src={photo.src}
+          alt=""
+          {...PHOTO_SIZE}
+          sizes="(max-width: 900px) 94vw, 300px"
+        />
+      ) : null}
       <div>
         <OwnershipTag project={project} />
         {project.status ? <p className="tools">{project.status}</p> : null}

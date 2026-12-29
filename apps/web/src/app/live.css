@@ -1646,21 +1646,17 @@ h2.lv-md.lv-lines {
   position: relative;
   display: grid;
   place-items: center;
-  aspect-ratio: 0.9;
+  aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--night);
 }
-.lv-shelf-pic .lv-tag {
-  position: absolute;
-  z-index: 1;
-  top: 10px;
-  left: 10px;
+/* The label sits under the photo, never on the screen in it. */
+.lv-shelf a > .lv-tag {
+  margin: 14px 14px 0;
 }
 .lv-shelf-pic img {
   object-fit: cover;
-  object-position: 0 0;
   transition: scale 0.9s var(--expo);
-  transform-origin: 0 0;
 }
 .lv-shelf-pic > i {
   color: var(--hot);
@@ -3174,6 +3170,23 @@ main .work-row h3 {
   line-height: 1;
   text-transform: uppercase;
 }
+/* Product photos (falcon, 2026-12-29). */
+.work-pic {
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.lv-photo {
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+@media (min-width: 901px) {
+  main .work-row[data-photo] {
+    grid-template-columns: 300px 130px 1.1fr 1.4fr 150px;
+  }
+  main .work-row:not([data-photo]) {
+    grid-template-columns: 454px 1.1fr 1.4fr 150px;
+  }
+}
 /* Older page parts, in the same voice. */
 main:not(.home) .page-head {
   padding: clamp(8.5rem, 12vw, 11.5rem) 0 clamp(2rem, 4vw, 4rem);
@@ -4127,12 +4140,13 @@ main:not(.home) article > .lv-sheet {
   line-height: 1.06;
 }
 .lv-ifs img,
+.lv-photo img,
 .lv-shots img {
   width: 100%;
   height: auto;
   border-radius: clamp(14px, 1.8vw, 26px);
 }
-:is(.lv-ifs, .lv-shots) figcaption {
+:is(.lv-ifs, .lv-shots, .lv-photo) figcaption {
   margin-top: 0.8rem;
   color: var(--mid);
   font: 400 0.78rem / 1.5 var(--mono);

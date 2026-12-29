@@ -7,6 +7,7 @@ import { Crumb, Next, two } from '@/components/live/Parts';
 import { FinalCall } from '@/components/site/FinalCall';
 import { TrackOnOpen } from '@/components/site/StoryEvent';
 import { STORY_EVENT } from '@/lib/analytics/story-events';
+import { PHOTOS, PHOTO_SIZE } from '@/lib/content/photos';
 import { OWNERSHIP_LABEL, STORY_PROJECTS, getWorkProject } from '@/lib/content/work';
 import { pageMetadata } from '@/lib/seo/page-metadata';
 import { SITE_URL } from '@/lib/site-config';
@@ -60,6 +61,7 @@ export default async function WorkProjectPage({
   const heroImage = project.look ? undefined : project.images[0];
   const moreImages = project.images.slice(heroImage ? 1 : 0);
   const design = project.status === 'In design';
+  const photo = PHOTOS[project.slug];
   return (
     <>
       <Header />
@@ -144,6 +146,21 @@ export default async function WorkProjectPage({
               <Lines id="made-title" size="md" lines={['How we', '*designed* it']} />
               <p>{project.solution}</p>
             </div>
+            {photo ? (
+              <figure className="lv-photo">
+                <Image
+                  src={photo.src}
+                  alt={photo.alt}
+                  {...PHOTO_SIZE}
+                  sizes="(min-width: 1520px) 1420px, 94vw"
+                />
+                <figcaption>
+                  {project.ownership === 'client'
+                    ? 'Sample screen: our drawing of how an order moves, not their app.'
+                    : 'Sample screen. Our design, example names and numbers.'}
+                </figcaption>
+              </figure>
+            ) : null}
             {project.flow ? (
               <figure className="lv-route" style={lookStyle(project.look)}>
                 <Flow id={project.flow} />

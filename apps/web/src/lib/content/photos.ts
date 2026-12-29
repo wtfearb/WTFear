@@ -1,0 +1,67 @@
+/**
+ * One product photo per project (falcon, 2026-12-29). falcon generated the scenes; the screens in
+ * them are ours, drawn with sample names and numbers, so every page that shows one says so.
+ * Instaauto has no photo yet. Regenerate with our own screens, never with invented ones.
+ */
+export interface ProductPhoto {
+  readonly src: string;
+  readonly alt: string;
+}
+
+const photo = (slug: string, scene: string): ProductPhoto => ({
+  src: `/work/photos/${slug}.webp`,
+  alt: `${scene} Product photo with a sample screen.`,
+});
+
+export const PHOTO_SIZE = { width: 1600, height: 900 } as const;
+
+export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
+  'wtfearb-crm': photo(
+    'wtfearb-crm',
+    'WTFearB CRM on a laptop and a phone: approvals, replies, calls and overdue money for today.'
+  ),
+  'bangaru-vakili': photo(
+    'bangaru-vakili',
+    'An order on its way on a phone, beside a kitchen ticket printer and a parcel.'
+  ),
+  'dm-growth-funnel': photo(
+    'dm-growth-funnel',
+    'Three phones on rising steps: a chat, an offer, then a list of repeat orders.'
+  ),
+  foodleads: photo(
+    'foodleads',
+    'FoodLeads on a tablet beside a desk phone: scored buyers, best ones first.'
+  ),
+  'castor-chat': photo(
+    'castor-chat',
+    'CastorChat on a laptop and a phone beside a headset: customer chats with drafted replies.'
+  ),
+  'sirius-iq': photo(
+    'sirius-iq',
+    'SiriusIQ on a tablet beside a rubber stamp: a refund task waiting for a person to approve it.'
+  ),
+  'polaris-erp': photo(
+    'polaris-erp',
+    'PolarisERP on a monitor beside two ledgers: invoices that are paid, due and late.'
+  ),
+  'nexus-audit': photo(
+    'nexus-audit',
+    'NexusAudit on a laptop beside a magnifying glass: website scores and a list of fixes.'
+  ),
+  'capella-bi': photo(
+    'capella-bi',
+    'CapellaBI on a monitor beside four rising cylinders: monthly sales and orders by day.'
+  ),
+  'antares-erp': photo(
+    'antares-erp',
+    'AntaresERP on a tablet with a barcode scanner and boxes: a shop till with stock and a bill.'
+  ),
+  'altair-commerce': photo(
+    'altair-commerce',
+    'AltairCommerce on a laptop and a phone beside a parcel: an online shop and its cart.'
+  ),
+  'vega-docs': photo(
+    'vega-docs',
+    'VegaDocs on a tablet beside a stack of paper: a question answered from page 12 of a contract.'
+  ),
+};

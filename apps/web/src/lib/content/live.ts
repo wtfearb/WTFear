@@ -9,13 +9,14 @@ export const HERO_LABEL =
   'Business understanding, business growth & business solutions in Hyderabad';
 
 const OWN = '/work/products';
+const PHOTO = '/work/photos';
 
 /** The small browser at the top of Home: our websites and systems, one after another. */
 export const HERO_SITES: readonly { readonly name: string; readonly src: string }[] = [
   { name: 'WTFearB CRM', src: `${OWN}/crm-today.webp` },
-  { name: 'PolarisERP', src: `${OWN}/polaris-erp.webp` },
+  { name: 'PolarisERP', src: `${OWN}/polaris-screen.webp` },
   { name: 'DM Growth Funnel', src: `${OWN}/funnel-inbox.webp` },
-  { name: 'NexusAudit', src: `${OWN}/nexus-audit.webp` },
+  { name: 'CapellaBI', src: `${OWN}/capella-screen.webp` },
   { name: 'FoodLeads', src: `${OWN}/foodleads-desk.webp` },
 ];
 
@@ -165,15 +166,19 @@ export const ALSO_BUILT: readonly (readonly [string, string, string])[] = [
   [
     'PolarisERP',
     'ERP + CRM \u00b7 Orders, stock, sales and the ledger together',
-    `${OWN}/polaris-erp.webp`,
+    `${PHOTO}/polaris-erp.webp`,
   ],
   [
     'CastorChat',
     'Service desk \u00b7 WhatsApp, web chat and email in one inbox',
-    `${OWN}/castor-chat.webp`,
+    `${PHOTO}/castor-chat.webp`,
   ],
-  ['SiriusIQ', 'Workplace search \u00b7 Answers with their source shown', `${OWN}/sirius-iq.webp`],
-  ['NexusAudit', 'Website checker \u00b7 Security, speed and search', `${OWN}/nexus-audit.webp`],
+  [
+    'SiriusIQ',
+    'AI task runner \u00b7 Every step checked before anything changes',
+    `${PHOTO}/sirius-iq.webp`,
+  ],
+  ['NexusAudit', 'Website checker \u00b7 Security, speed and search', `${PHOTO}/nexus-audit.webp`],
 ];
 
 /** Lit word by word as the visitor scrolls. *Marked* words get the highlighter. */
@@ -424,14 +429,14 @@ export const LIBRARY: readonly {
 }[] = [
   {
     name: 'SiriusIQ',
-    what: 'Workplace search',
+    what: 'AI task runner',
     tag: 'AI',
     facts: [
-      ['Finds', 'Docs'],
-      ['Shows', 'Source'],
+      ['Runs', 'Tasks'],
+      ['Checks', 'Steps'],
       ['For', 'Teams'],
     ],
-    image: `${OWN}/sirius-iq.webp`,
+    image: `${PHOTO}/sirius-iq.webp`,
   },
   {
     name: 'CastorChat',
@@ -442,7 +447,7 @@ export const LIBRARY: readonly {
       ['Drafts', 'Replies'],
       ['For', 'Support'],
     ],
-    image: `${OWN}/castor-chat.webp`,
+    image: `${PHOTO}/castor-chat.webp`,
   },
   {
     name: 'PolarisERP',
@@ -453,7 +458,7 @@ export const LIBRARY: readonly {
       ['Matches', 'Bills'],
       ['For', 'Owners'],
     ],
-    image: `${OWN}/polaris-erp.webp`,
+    image: `${PHOTO}/polaris-erp.webp`,
   },
   {
     name: 'NexusAudit',
@@ -464,7 +469,7 @@ export const LIBRARY: readonly {
       ['Lists', 'Fixes'],
       ['For', 'Websites'],
     ],
-    image: `${OWN}/nexus-audit.webp`,
+    image: `${PHOTO}/nexus-audit.webp`,
   },
   {
     name: 'CapellaBI',
@@ -475,7 +480,7 @@ export const LIBRARY: readonly {
       ['Reads', 'SQL'],
       ['For', 'Managers'],
     ],
-    image: `${OWN}/capella-bi.webp`,
+    image: `${PHOTO}/capella-bi.webp`,
   },
   {
     name: 'AntaresERP',
@@ -486,7 +491,7 @@ export const LIBRARY: readonly {
       ['Bills', 'POS'],
       ['For', 'Shops'],
     ],
-    image: `${OWN}/antares-erp.webp`,
+    image: `${PHOTO}/antares-erp.webp`,
   },
   {
     name: 'AltairCommerce',
@@ -497,7 +502,7 @@ export const LIBRARY: readonly {
       ['Pays', 'Vendors'],
       ['For', 'Brands'],
     ],
-    image: `${OWN}/altair-commerce.webp`,
+    image: `${PHOTO}/altair-commerce.webp`,
   },
   {
     name: 'VegaDocs',
@@ -508,7 +513,7 @@ export const LIBRARY: readonly {
       ['Cites', 'Pages'],
       ['For', 'Offices'],
     ],
-    image: `${OWN}/vega-docs.webp`,
+    image: `${PHOTO}/vega-docs.webp`,
   },
   {
     name: 'NexusVoice',
@@ -614,7 +619,7 @@ export const LEAKS: readonly {
     build: 'One system where each fact is entered once.',
     parts: ['Orders, stock and staff', 'Reports that write themselves', 'A login per person'],
     href: '/services/management-systems',
-    screen: `${OWN}/polaris-erp.webp`,
+    screen: `${OWN}/polaris-screen.webp`,
   },
   {
     name: 'Nobody finds us',
@@ -632,7 +637,7 @@ export const LEAKS: readonly {
     build: 'A fast website that answers what buyers ask.',
     parts: ['A page per question', 'Google Business Profile', 'Enquiry tracking'],
     href: '/services/seo-and-ai-visibility',
-    screen: `${OWN}/nexus-audit.webp`,
+    screen: `${OWN}/nexus-screen.webp`,
   },
 ];
 

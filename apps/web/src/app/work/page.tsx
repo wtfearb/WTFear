@@ -17,6 +17,9 @@ export const metadata: Metadata = pageMetadata({
   ogSlug: 'work',
 });
 
+/** The list is sent to the browser, so our own notes stay behind. */
+const LISTED = WORK_PROJECTS.map(({ placeholders: _, ...p }) => p);
+
 export default function WorkPage(): React.ReactElement {
   return (
     <>
@@ -78,10 +81,10 @@ export default function WorkPage(): React.ReactElement {
             </div>
             <p>
               Our own products are labelled as ours, with no client results attached. Three of them
-              are still in design, and say so.
+              are still in design, and say so. The screens in the photos are samples.
             </p>
           </div>
-          <WorkFilter projects={WORK_PROJECTS} />
+          <WorkFilter projects={LISTED} />
         </section>
 
         <FinalCall source="work-final" />

@@ -28,7 +28,7 @@ import {
   WHO_FOR,
   visibleKindWords,
 } from '@/lib/content/live';
-import { stillOf } from '@/lib/content/looks';
+import { cardPic } from '@/lib/content/looks';
 import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
@@ -74,7 +74,7 @@ export default function HomePage(): React.ReactElement {
   // The front card of the phone hero is the biggest thing on that screen, so phones fetch it first.
   const front = SHOWCASE.find((c) => c.stage === 'running');
   const card = front
-    ? getImageProps({ src: stillOf(front.look), alt: '', fill: true, sizes: '360px' }).props
+    ? getImageProps({ src: cardPic(front.look), alt: '', fill: true, sizes: '360px' }).props
     : undefined;
   return (
     <>
@@ -368,13 +368,13 @@ export default function HomePage(): React.ReactElement {
               <li key={p.name} data-rise="" style={at(i % 5)}>
                 <Link href="/work#projects">
                   <span className="lv-shelf-pic">
-                    <span className="lv-tag lv-tag-hot">{p.tag}</span>
                     {p.image ? (
                       <Image src={p.image} alt="" fill sizes="(max-width: 900px) 70vw, 460px" />
                     ) : (
                       <i aria-hidden="true">{p.name.replace('Nexus', '')}</i>
                     )}
                   </span>
+                  <span className="lv-tag">{p.tag}</span>
                   <h3>{p.name}</h3>
                   <small>{p.what}</small>
                   <dl>

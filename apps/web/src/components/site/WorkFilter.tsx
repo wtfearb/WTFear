@@ -1,15 +1,16 @@
 'use client';
 
 import { OWNERSHIP_LABEL, type Ownership } from '@/lib/content/ownership';
-import type { WorkProject } from '@/lib/content/work';
 import type React from 'react';
 import { useMemo, useState } from 'react';
-import { WorkRow } from './WorkRow';
+import { type ListedProject, WorkRow } from './WorkRow';
 
 type OwnershipFilter = 'all' | Ownership;
 
 /** Filter row for /work: All, Client work, Our products, then by service (REQUIREMENTS 6.3). */
-export function WorkFilter({ projects }: { projects: readonly WorkProject[] }): React.ReactElement {
+export function WorkFilter({
+  projects,
+}: { projects: readonly ListedProject[] }): React.ReactElement {
   const [ownership, setOwnership] = useState<OwnershipFilter>('all');
   const [service, setService] = useState<string>('all');
   // Rows animate in only after the visitor has used the filter, never on page load.

@@ -15,10 +15,13 @@ export interface Look {
   /** Card background. */
   readonly soft: string;
   readonly alt: string;
+  /** Its product photo, for the small cards. Instaauto still needs one. */
+  readonly photo?: string;
 }
 
 export const LOOKS: Readonly<Record<LookId, Look>> = {
   crm: {
+    photo: '/work/photos/wtfearb-crm.webp',
     deep: '#17120f',
     main: '#ff4d1c',
     on: '#17120f',
@@ -27,6 +30,7 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     alt: 'A deal is dragged from Proposal to Signed. AI drafts the invoice, a person approves it, and the deal lands in Paid. Sample data.',
   },
   orders: {
+    photo: '/work/photos/bangaru-vakili.webp',
     deep: '#2b1b0d',
     main: '#e9b949',
     on: '#2b1b0d',
@@ -35,6 +39,7 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     alt: 'An order is placed on a phone, the kitchen ticket prints, the rider leaves, and the customer code marks it delivered. Sample data.',
   },
   funnel: {
+    photo: '/work/photos/dm-growth-funnel.webp',
     deep: '#22085f',
     main: '#6a35f0',
     on: '#ffffff',
@@ -51,6 +56,7 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     alt: 'Someone comments LINK on a reel. A message with the link lands in their inbox, and they buy there. Sample data.',
   },
   leads: {
+    photo: '/work/photos/foodleads.webp',
     deep: '#0b2f21',
     main: '#cdf56a',
     on: '#0b2f21',
@@ -64,3 +70,5 @@ export const loopOf = (id: LookId): string => `/work/motion/${id}.webp`;
 /** The same animation at 720 px, for phones. */
 export const phoneLoopOf = (id: LookId): string => `/work/motion/${id}-phone.webp`;
 export const stillOf = (id: LookId): string => `/work/motion/${id}-still.webp`;
+/** What a small card shows: the product photo, or the still until there is one. */
+export const cardPic = (id: LookId): string => LOOKS[id].photo ?? stillOf(id);
