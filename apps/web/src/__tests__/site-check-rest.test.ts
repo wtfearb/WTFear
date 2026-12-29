@@ -137,9 +137,9 @@ describe('words', () => {
     expect(home + JSON.stringify(HOME_FAQ)).not.toContain('family business in Nalgonda');
   });
 
-  it('W11: the Google title says what we make and where', () => {
+  it('W11: the Google title says what we make and for whom', () => {
     const title = read('app/layout.tsx').match(/SITE_TITLE = '([^']+)'/)?.[1] ?? '';
-    expect(title).toMatch(/^WTFearB: .*Hyderabad$/);
+    expect(title).toMatch(/^WTFearB: .*AI Automation for Business$/);
     expect(title.length).toBeLessThanOrEqual(60);
   });
 

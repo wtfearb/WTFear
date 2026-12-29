@@ -6,7 +6,7 @@
 import type { IllusKey } from '../illus';
 
 export const HERO = {
-  place: 'Based in Hyderabad \u00b7 Partnering with businesses everywhere',
+  place: 'Partnering with businesses worldwide',
   agenda: 'We help people and their businesses grow, even as technology moves this fast.',
   offer:
     'We learn how your business really works, read what its numbers are saying, then build the website, app, AI automation or system that helps it grow.',
@@ -396,8 +396,8 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
       'Yes. We\u2019ll look at it first and tell you honestly whether to repair it, improve it or replace it.',
   },
   {
-    question: 'Do you only work in Hyderabad?',
+    question: 'Where do you work?',
     answer:
-      'No. We\u2019re based in Hyderabad and work with businesses everywhere, such as a family restaurant in Nalgonda.',
+      'With businesses worldwide. We can talk on a call, or meet in person when we\u2019re in the same place.',
   },
 ];

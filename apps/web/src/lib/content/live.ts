@@ -5,8 +5,7 @@
  */
 import type { LookId } from './looks';
 
-export const HERO_LABEL =
-  'Business understanding, business growth & business solutions in Hyderabad';
+export const HERO_LABEL = 'Business understanding, business growth & business solutions worldwide';
 
 const OWN = '/work/products';
 const PHOTO = '/work/photos';
@@ -168,15 +167,14 @@ export const MANIFESTO =
 
 export const GLANCE = {
   about:
-    'WTFearB, short for What The Fear Brains, is a business development partner in Hyderabad. We learn how a business works, read what its numbers say, then build the website, app, automation or system that helps it grow, and look after it.',
+    'WTFearB, short for What The Fear Brains, is a business development partner for businesses worldwide. We learn how a business works, read what its numbers say, then build the website, app, automation or system that helps it grow, and look after it.',
   facts: [
-    ['Based in', 'Hyderabad, India'],
+    ['Works with', 'Businesses worldwide'],
     ['Founders', 'Pavan, Manjith and Tharun'],
     ['We build', 'Websites, apps, MVPs, AI agents and management systems'],
     ['We look after', 'Updates, fixes and support, even for systems someone else built'],
     ['Tech we use', 'Next.js, React, TypeScript, Python, PostgreSQL'],
     ['Client work', 'Bangaru Vakili Family Restaurant'],
-    ['Works with', 'Businesses everywhere'],
   ],
   services: [
     ['Websites', 'Fast pages people can find and act on', 'Next.js, React'],

@@ -30,7 +30,7 @@ const CORE_OG_CARDS: readonly OgCardSpec[] = [
     slug: 'home',
     title: 'Make your what if work',
     badge: 'What The Fear Brains',
-    duration: 'Based in Hyderabad, partnering with businesses everywhere',
+    duration: 'Partnering with businesses worldwide',
   },
   {
     slug: 'process',

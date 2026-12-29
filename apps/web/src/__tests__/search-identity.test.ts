@@ -17,11 +17,7 @@ describe('one name and one location, so Google can recognise the business', () =
     expect(BRAND_LOCATION).toBe('Based in Hyderabad, working with businesses everywhere');
   });
 
-  for (const path of [
-    'components/layout/Footer.tsx',
-    'app/about/page.tsx',
-    'app/contact/page.tsx',
-  ]) {
+  for (const path of ['app/about/page.tsx', 'app/contact/page.tsx']) {
     it(`${path} uses the shared location line`, () => {
       expect(source(path)).toContain('{BRAND_LOCATION}');
       expect(source(path)).not.toContain('Serves Hyderabad');

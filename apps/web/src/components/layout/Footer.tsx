@@ -1,7 +1,7 @@
 import { cased } from '@/components/live/Lines';
 import { DiscussLink } from '@/components/site/DiscussLink';
 import Link from '@/components/site/Link';
-import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
+import { BRAND_FULL_NAME, BRAND_NAME, BRAND_REACH, BRAND_TAGLINE } from '@/lib/brand';
 import { TRACKS } from '@/lib/content/home';
 import {
   LINKEDIN_URL,
@@ -39,7 +39,7 @@ export function Footer(): React.ReactElement {
             <div className="foot-brand">
               <Wordmark />
               <p>
-                {BRAND_FULL_NAME}. {BRAND_TAGLINE} <span>{BRAND_LOCATION}</span>.
+                {BRAND_FULL_NAME}. {BRAND_TAGLINE} <span>{BRAND_REACH}</span>.
               </p>
             </div>
             <nav aria-label="Pages">

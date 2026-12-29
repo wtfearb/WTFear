@@ -10,7 +10,7 @@ describe('hero (falcon, 2026-12-28)', () => {
   const home = read('app/page.tsx');
   it('speaks about the business first', () => {
     expect(HERO_LABEL).toBe(
-      'Business understanding, business growth & business solutions in Hyderabad'
+      'Business understanding, business growth & business solutions worldwide'
     );
   });
   it('has no pause button', () => {

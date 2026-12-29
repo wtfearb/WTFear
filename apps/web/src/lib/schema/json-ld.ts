@@ -51,6 +51,7 @@ const AREA_SERVED = [
   { '@type': 'City', name: 'Hyderabad', containedInPlace: { '@type': 'State', name: 'Telangana' } },
   { '@type': 'State', name: 'Telangana' },
   { '@type': 'Country', name: 'India' },
+  { '@type': 'Place', name: 'Worldwide' },
 ];
 
 export function organizationNode(): Record<string, unknown> {

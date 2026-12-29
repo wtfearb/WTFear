@@ -71,7 +71,7 @@ describe('what search engines and AI tools read', () => {
 
   it('the Home description fits in a search result', () => {
     const text = read('app/layout.tsx').match(/SITE_DESCRIPTION =\s*'([^']+)'/)?.[1] ?? '';
-    expect(text).toContain('Hyderabad');
+    expect(text).toContain('worldwide');
     expect(text.length).toBeGreaterThan(110);
     expect(text.length).toBeLessThanOrEqual(155);
   });

@@ -43,7 +43,7 @@ function Clock(): React.ReactElement {
     const id = setInterval(read, 15_000);
     return () => clearInterval(id);
   }, []);
-  return <span className="nav-clock">{now ? `HYD ${now} IST` : '\u00a0'}</span>;
+  return <span className="nav-clock">{now ? `${now} IST` : '\u00a0'}</span>;
 }
 
 /**

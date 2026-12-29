@@ -22,6 +22,9 @@ export const BRAND_TAGLINE = 'Make your what if work.';
 /** City only: the street address is not public. */
 export const BRAND_LOCATION = 'Based in Hyderabad, working with businesses everywhere';
 
+/** Home and the footer speak to every business, wherever it is (falcon, 2026-12-29). */
+export const BRAND_REACH = 'Working with businesses worldwide';
+
 export const BRAND_MEANING =
   'WTFearB stands for "What The Fear Brains". "What if" is the question that stops people from starting and scaling; WTFearB works with clients to push the limits and make their what if work.';
 
