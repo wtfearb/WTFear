@@ -25,7 +25,7 @@ const SERVICES_FAQ = [
   {
     question: 'Which service do I need?',
     answer:
-      'You do not have to know. Tell us the problem in a sentence and pick the closest area in the popup; we will suggest the right starting point on the first call.',
+      'You do not have to know. Leave your number and tell us the problem in a sentence; we will suggest the right starting point on the first call.',
   },
   {
     question: 'Can you work with what I already have?',
@@ -112,7 +112,7 @@ export default function ServicesPage(): React.ReactElement {
           </section>
         ))}
         <p className="lv-in lv-other">
-          Not on the list? Ask anyway: pick &ldquo;Something else&rdquo; in the popup.
+          Not on the list? Ask anyway: leave your number and we will write to you.
         </p>
 
         <Stages label="How it runs" />

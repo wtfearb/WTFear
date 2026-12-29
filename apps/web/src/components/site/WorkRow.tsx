@@ -30,7 +30,7 @@ export function WorkRow({
   const H = headingLevel;
   const hasStory = project.built.length > 0;
   return (
-    <article className="work-row">
+    <article className="work-row" id={project.slug}>
       <div>
         <OwnershipTag project={project} />
         {project.status ? <p className="tools">{project.status}</p> : null}

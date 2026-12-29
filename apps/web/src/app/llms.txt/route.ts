@@ -74,11 +74,11 @@ ${servicePageLines}
 
 ## [How a project runs: from questions to solutions](${SITE_URL}/process)
 
-1. Discover and diagnose: map the problem, the people involved and what success looks like.
-2. Plan and scope: agree what will be built, in what order, the timeline and the cost.
-3. Build and verify: regular demos, access to the work as it grows, testing before anything ships.
-4. Launch and hand over: deploy, train the team, hand over code and documentation.
-5. Maintain and improve: updates, fixes and improvements after launch.
+1. Discover: map the problem, the people involved and what success looks like.
+2. Plan: agree what will be built, in what order, the timeline and the cost.
+3. Build: a live link every week, access to the work as it grows, testing before anything ships.
+4. Launch: deploy, train the team, hand over code and documentation.
+5. Maintain: updates, fixes and improvements after launch.
 
 Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts.
 

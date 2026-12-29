@@ -8,6 +8,7 @@
  * - The INSTAAUTO client is never named.
  */
 
+import { demoLink } from './demos';
 import type { FlowId } from './flows';
 import type { LookId } from './looks';
 import type { Ownership } from './ownership';
@@ -619,11 +620,12 @@ const OWN_BUILDS: readonly OwnBuild[] = [
 ];
 
 function ownBuildToProject(b: OwnBuild): WorkProject {
+  const live = demoLink(b.live);
   return {
     slug: b.slug,
     name: b.name,
     ownership: 'own',
-    status: b.live ? 'Live demo' : 'Code only',
+    status: live ? 'Live demo' : 'Built in-house',
     headline: b.purpose,
     purpose: b.purpose,
     metaDescription: `${b.name}, a product WTFearB built in-house: ${b.purpose}`,
@@ -636,7 +638,7 @@ function ownBuildToProject(b: OwnBuild): WorkProject {
     result: [],
     languages: b.languages,
     tools: b.tools,
-    links: { live: b.live, repo: b.repo },
+    links: { live, repo: b.repo },
     services: b.services,
     images: [],
     placeholders: [],
@@ -674,16 +676,17 @@ export { OWNERSHIP_LABEL } from './ownership';
 /** REQUIREMENTS 6.3 item 1: how we work, before what we built. */
 export const WORK_METHOD: readonly { readonly title: string; readonly detail: string }[] = [
   {
-    title: 'Understand the problem',
+    title: 'Discover',
     detail: 'Who is stuck, where it hurts and what it costs them today.',
   },
   {
-    title: 'Design the solution',
+    title: 'Plan',
     detail: 'The smallest system that removes the pain, agreed with you before we build.',
   },
-  { title: 'Build it', detail: 'Working pieces early, tested as we go, with you seeing progress.' },
+  { title: 'Build', detail: 'Working pieces early, tested as we go, with you seeing progress.' },
+  { title: 'Launch', detail: 'It goes live, your team learns it, and you get the keys.' },
   {
-    title: 'Maintain it',
+    title: 'Maintain',
     detail: 'Keep it running after launch and improve it as the business grows.',
   },
 ];

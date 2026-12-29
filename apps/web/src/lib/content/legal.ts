@@ -8,7 +8,7 @@ import type { LegalSection } from '@/components/site/LegalPage';
  */
 import { STUDIO_EMAIL } from '@/lib/site-config';
 
-export const LEGAL_UPDATED = '22 December 2026';
+export const LEGAL_UPDATED = '29 December 2026';
 
 export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
@@ -20,8 +20,8 @@ export const PRIVACY_SECTIONS: readonly LegalSection[] = [
   {
     heading: 'What we collect, and why',
     paragraphs: [
-      'When you use "Discuss your what if" and choose Send by email, we collect your email address, the topics you picked and the sentence you wrote, so we can reply to you. We also record the page you sent it from, your approximate city and country, and a one-way scrambled version of your IP address that helps us spot spam.',
-      'When you choose Send on WhatsApp, your message goes from your own WhatsApp app to ours. WhatsApp is run by Meta and its own privacy policy applies.',
+      'When you use "Discuss your what if" and press Send, we collect the email address or phone number you typed, and any topics and sentence you added, so we can reply to you by email, WhatsApp or a call. We also record the page you sent it from, your approximate city and country, and a one-way scrambled version of your IP address that helps us spot spam.',
+      'When you choose WhatsApp, your message goes from your own WhatsApp app to ours. If you had also typed your email or number, we keep it so we can still reply. WhatsApp is run by Meta and its own privacy policy applies.',
       'When you book a call, the booking is handled by Calendly and its own privacy policy applies.',
       'Our hosting provider records basic technical logs, such as your IP address and browser, to keep the site running and secure.',
     ],

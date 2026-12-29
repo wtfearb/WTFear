@@ -5,8 +5,6 @@
  */
 import type { LookId } from './looks';
 
-export const PRELOAD_WORDS = ['Ask.', 'Plan.', 'Build.', 'Run.'] as const;
-
 export const HERO_LABEL =
   'Business understanding, business growth & business solutions in Hyderabad';
 
@@ -203,10 +201,11 @@ export const GLANCE = {
     ['Visibility', 'Google, Maps and AI search basics done properly', 'Schema, local SEO'],
   ],
   start: [
-    ['Tell us your what if.', 'Send one sentence on WhatsApp or email.'],
-    ['Talk for 30 minutes.', 'Free. We listen first and find the real bottleneck.'],
-    ['Agree a fixed scope.', 'You see what we will build and the price before any work.'],
-    ['Watch it take shape.', 'A live link every week until launch. You own the code and data.'],
+    ['Discover.', 'Tell us your what if, then talk with us for 30 minutes. Free.'],
+    ['Plan.', 'You see what we will build and the price before any work.'],
+    ['Build.', 'A live link every week, so you watch it take shape.'],
+    ['Launch.', 'It goes live, and the code and data are yours.'],
+    ['Maintain.', 'We keep it running and improve what works.'],
   ],
 } as const;
 

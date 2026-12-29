@@ -1,7 +1,7 @@
 import {
   BOOKING_LABEL,
-  SITE_URL,
   MAIL_FROM_ADDRESS,
+  SITE_URL,
   STUDIO_EMAIL,
   SUPPORT_EMAIL,
   bookingUrlFor,
@@ -10,7 +10,9 @@ import nodemailer from 'nodemailer';
 
 export interface AuditEmailPayload {
   readonly referenceId: string;
-  readonly email: string;
+  /** One of the two: where the visitor wants the reply. */
+  readonly email?: string;
+  readonly phone?: string;
   readonly name?: string;
   readonly organization?: string;
   readonly focusArea: string;
@@ -161,7 +163,12 @@ export async function sendAuditEmails(payload: AuditEmailPayload): Promise<Audit
   const supportInbox = process.env.SUPPORT_INBOX_EMAIL || SUPPORT_EMAIL;
 
   const focusArea = payload.focusArea || 'Not chosen';
-  const visitorLabel = payload.name || payload.email;
+  const contact = payload.email ?? payload.phone ?? '';
+  const visitorLabel = payload.name || contact;
+  const contactLabel = payload.email ? 'Email' : 'WhatsApp / phone';
+  const contactUrl = payload.email
+    ? `mailto:${payload.email}`
+    : `https://wa.me/${contact.replace(/\D/g, '')}`;
   const sourcePage = payload.sourcePage || (payload.source === 'modal' ? '/' : '/contact');
   const sessionIdLabel = payload.sessionId || 'Direct Session';
   const bookingUrl = bookingUrlFor({ email: payload.email, name: payload.name });
@@ -175,13 +182,13 @@ export async function sendAuditEmails(payload: AuditEmailPayload): Promise<Audit
 Reference ID: ${payload.referenceId}
 Timestamp: ${timestamp}
 Sent from: ${payload.source === 'modal' ? 'Discuss your what if popup' : '/contact form'}
-Sent by: ${viaWhatsApp ? 'WhatsApp (opened WhatsApp; check it, and email them if no message arrives)' : 'Email'}
+Sent by: ${viaWhatsApp ? 'WhatsApp (opened WhatsApp; check it, and write to them if no message arrives)' : 'The website'}
 Source Page: ${sourcePage}
 Session ID: ${sessionIdLabel}
 
 VISITOR DETAILS:
 ${payload.name ? `- Visitor Name: ${payload.name}` : '- Visitor Name: (Not provided)'}
-- Visitor Email: ${payload.email}
+- Visitor ${contactLabel}: ${contact}${payload.email ? '' : `\n- Reply on WhatsApp: ${contactUrl}`}
 ${payload.organization ? `- Domain / Org: ${payload.organization}` : ''}
 
 WHAT IT IS ABOUT:
@@ -222,8 +229,8 @@ ${adminUrl}
           : ''
       }
       <tr>
-        <td style="padding: 8px 0; color: #717684; font-family: monospace; font-size: 11px; width: 140px;">VISITOR EMAIL:</td>
-        <td style="padding: 8px 0; font-weight: bold; color: #0A0A0C;"><a href="mailto:${escapeHtml(payload.email)}" style="color: #0A0A0C; text-decoration: underline;">${escapeHtml(payload.email)}</a></td>
+        <td style="padding: 8px 0; color: #717684; font-family: monospace; font-size: 11px; width: 140px;">VISITOR ${contactLabel.toUpperCase()}:</td>
+        <td style="padding: 8px 0; font-weight: bold; color: #0A0A0C;"><a href="${escapeHtml(contactUrl)}" style="color: #0A0A0C; text-decoration: underline;">${escapeHtml(contact)}</a></td>
       </tr>
       <tr>
         <td style="padding: 8px 0; color: #717684; font-family: monospace; font-size: 11px;">TOPICS:</td>
@@ -351,12 +358,14 @@ ${SITE_URL}
       replyTo: payload.email,
     }),
   ]);
+  // Only an email address can take a receipt.
+  const wantsReceipt = !viaWhatsApp && Boolean(payload.email);
   const studioDelivered = studioRes.status === 'fulfilled' && studioRes.value.success;
   const [visitorRes] =
-    !viaWhatsApp && (payload.leadSaved || studioDelivered)
+    wantsReceipt && (payload.leadSaved || studioDelivered)
       ? await Promise.allSettled([
           sendSingleEmail({
-            to: payload.email,
+            to: contact,
             subject: visitorSubject,
             html: visitorHtml,
             text: visitorText,
@@ -379,7 +388,7 @@ ${SITE_URL}
   }
 
   if (!visitorRes) {
-    if (!viaWhatsApp)
+    if (wantsReceipt)
       errors.push('Visitor confirmation held back: lead neither saved nor sent to the studio');
   } else if (visitorRes.status === 'fulfilled') {
     visitorEmailSent = visitorRes.value.success;

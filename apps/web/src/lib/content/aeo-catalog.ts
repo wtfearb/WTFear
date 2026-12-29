@@ -3,8 +3,8 @@
  *
  * Rules for this file (CLAUDE.md section 1):
  * - No invented numbers, prices, timelines, guarantees or claims about who works here.
- *   Every project is priced by its scope and agreed on a call; ownership terms are
- *   written into each project agreement.
+ *   Every project is priced by its scope and agreed on a call; the client owns
+ *   the code, the data and the accounts, and the agreement says so.
  * - Comparisons are fair: they say when the other option is the better fit.
  * - Technical guides give advice. Thresholds in code are examples to tune, not results.
  *
@@ -108,7 +108,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
       {
         dimension: 'Code and ownership',
         wtfearApproach:
-          'A documented handover. Ownership terms are written into each project agreement.',
+          'You own the code, the data and the accounts. The agreement says so before work starts.',
         alternativeApproach: 'Check the contract for who owns the code and when it is handed over.',
       },
       {
@@ -118,7 +118,7 @@ export const COMPARISONS: Record<string, ComparisonData> = {
         alternativeApproach: 'Often a separate support contract, sometimes with a different team.',
       },
     ],
-    updated: REVIEWED,
+    updated: '2026-12-29',
   },
   'in-house-hiring': {
     slug: 'in-house-hiring',

@@ -17,7 +17,7 @@ const ENGINEERING_PRINCIPLES: readonly { readonly title: string; readonly detail
   },
   {
     title: 'Client-owned',
-    detail: 'Clear ownership, documented code and a handover your team can work with.',
+    detail: 'The code is yours, documented, with a handover your team can work with.',
   },
   {
     title: 'Human-led',

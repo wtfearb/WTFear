@@ -91,6 +91,23 @@ describe('POST /api/audit validation & booking contract', () => {
     ]);
   });
 
+  it('takes a phone number instead of an email', async () => {
+    const res = await POST(makeAuditRequest({ phone: '98765 43210', channel: 'email' }));
+    expect(res.status).toBe(200);
+    expect((await res.json()).message).toContain('+919876543210');
+    const lead = createAuditLeadMock.mock.calls[0][0] as Record<string, unknown>;
+    expect(lead.workEmail).toBe('+919876543210');
+    const [mail] = sendAuditEmailsMock.mock.calls[0] as unknown as [Record<string, unknown>];
+    expect(mail.phone).toBe('+919876543210');
+    expect(mail.email).toBeUndefined();
+  });
+
+  it('refuses a lead with nothing to reply to', async () => {
+    for (const body of [{}, { phone: '12345' }, { phone: 'call me' }, { email: '', phone: '' }])
+      expect((await POST(makeAuditRequest(body))).status).toBe(400);
+    expect(createAuditLeadMock).not.toHaveBeenCalled();
+  });
+
   it('scores a free email address the same as a company address', async () => {
     const free = await POST(makeAuditRequest({ email: 'a@gmail.com', domains: ['website'] }));
     const company = await POST(makeAuditRequest({ email: 'a@acme.io', domains: ['website'] }));

@@ -45,7 +45,7 @@ export function ConsentBanner(): React.ReactElement | null {
     <section aria-label="Cookie choices" className="consent">
       <p>
         May we count which pages help visitors? Only if you allow it.{' '}
-        <Link href="/cookies" className="link-underline">
+        <Link href="/cookies" prefetch={false} className="link-underline">
           Cookie Policy
         </Link>
       </p>

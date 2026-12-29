@@ -7,6 +7,7 @@ import {
   BRAND_TAGLINE,
 } from '@/lib/brand';
 import { COMPARISON_LIST, PLAYBOOKS_LIST } from '@/lib/content/aeo-catalog';
+import { demoLink } from '@/lib/content/demos';
 import { HOW_WE_WORK, SERVICE_PAGES } from '@/lib/content/service-pages';
 import { STORY_PROJECTS } from '@/lib/content/work';
 import { SEED_PORTFOLIO_PROJECTS } from '@/lib/seed-data';
@@ -35,8 +36,7 @@ ${bp.checklist.map((s) => `  ${s.stepIndex}. **${s.title}:** ${s.specification}`
     (p) => `### ${p.title} (${SITE_URL}/work)
 - **Type:** Our own product, built by WTFearB. Not a client project.
 - **Area:** ${p.category}
-- **Link:** ${p.liveUrl}
-- **Code:** ${p.repoUrl}
+${demoLink(p.liveUrl) ? `- **Link:** ${p.liveUrl}\n` : ''}- **Code:** ${p.repoUrl}
 - **Summary:** ${p.summary}
 - **Stack:** ${p.stackTags.join(', ')}
 - **Key Capabilities:**
@@ -109,7 +109,7 @@ ${servicesMarkdown}
 
 ${HOW_WE_WORK.map((s, i) => `${i + 1}. **${s.step}:** ${s.detail}`).join('\n')}
 
-Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts. Ownership terms are written into each project agreement.
+Each project is priced on its scope. Price, timeline and, for partnerships, the revenue share are agreed on a call before work starts. The client owns the code, the data and the accounts, and the agreement says so before work starts.
 
 ## 4. Work: client work and stories
 

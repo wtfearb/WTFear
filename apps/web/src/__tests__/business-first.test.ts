@@ -106,7 +106,9 @@ describe('moving diagrams (falcon, 2026-12-28)', () => {
       for (const f of [loopOf(l), stillOf(l)])
         expect(existsSync(join(process.cwd(), 'public', f)), f).toBe(true);
     expect(STORY_PROJECTS.every((p) => p.look)).toBe(true);
-    expect(read('components/live/Loop.tsx')).toMatch(/prefers-reduced-motion: reduce/);
+    // The still is the default; the script leaves it alone when less motion is asked for.
+    expect(read('components/live/Loop.tsx')).toContain('src={stillOf(id)}');
+    expect(read('components/live/Motion.tsx')).toContain('if (quiet || saver');
   });
   it('stands still when the visitor asks for less movement', () => {
     const css = read('app/live.css');

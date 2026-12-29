@@ -8,6 +8,7 @@ import { Lines } from '@/components/live/Lines';
 import { Manifesto, Stack, Stages } from '@/components/live/Parts';
 import { Report } from '@/components/live/Report';
 import { Terminal } from '@/components/live/Terminal';
+import { DiscussLink } from '@/components/site/DiscussLink';
 import { Faq } from '@/components/site/Faq';
 import { FinalCall } from '@/components/site/FinalCall';
 import { HERO, HOME_FAQ } from '@/lib/content/home';
@@ -27,10 +28,11 @@ import {
   WHO_FOR,
   visibleKindWords,
 } from '@/lib/content/live';
+import { stillOf } from '@/lib/content/looks';
 import { BUILT_COUNT, WORK_PROJECTS } from '@/lib/content/work';
 import { generateFaqJsonLd } from '@/lib/schema/json-ld';
 import { BOOKING_URL } from '@/lib/site-config';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
 
@@ -66,11 +68,27 @@ function Band({ words }: { words: readonly string[] }): React.ReactElement {
   );
 }
 
-/** Home, live (falcon, 2026-12-28). Section order and pace follow the reference he chose. */
+/** Home, live (falcon, 2026-12-28). Section order and pace follow the reference falcon chose. */
 export default function HomePage(): React.ReactElement {
   const kind = visibleKindWords();
+  // The front card of the phone hero is the biggest thing on that screen, so phones fetch it first.
+  const front = SHOWCASE.find((c) => c.stage === 'running');
+  const card = front
+    ? getImageProps({ src: stillOf(front.look), alt: '', fill: true, sizes: '360px' }).props
+    : undefined;
   return (
     <>
+      {card ? (
+        <link
+          rel="preload"
+          as="image"
+          href={card.src}
+          imageSrcSet={card.srcSet}
+          imageSizes={card.sizes}
+          media="(max-width: 900px)"
+          fetchPriority="high"
+        />
+      ) : null}
       <Header />
       <main id="main-content" className="home">
         <section className="lv-hero" aria-labelledby="hero-title">
@@ -261,9 +279,7 @@ export default function HomePage(): React.ReactElement {
                 </li>
               ))}
             </ol>
-            <a className="lv-btn lv-btn-ink" href="#start">
-              Discuss your what if <span aria-hidden="true">↗</span>
-            </a>
+            <DiscussLink source="home-glance" className="lv-btn lv-btn-ink" />
           </div>
         </section>
 

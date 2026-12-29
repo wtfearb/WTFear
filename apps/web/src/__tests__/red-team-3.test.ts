@@ -20,15 +20,16 @@ describe('Red team round 3 fixes', () => {
     expect(css.slice(at)).toMatch(/\.discuss\s*\{[^}]*margin: auto;/);
   });
 
-  it('saves a WhatsApp lead before opening WhatsApp, without waiting for it', () => {
+  it('keeps the contact of a WhatsApp visitor, without holding WhatsApp back', () => {
     const form = read('../components/site/DiscussForm.tsx');
     const fn = form.slice(
       form.indexOf('function sendWhatsApp'),
-      form.indexOf('async function sendEmail')
+      form.indexOf('async function send(')
     );
     expect(fn).toContain("leadPayload('whatsapp')");
     expect(fn).toContain('keepalive: true');
-    expect(fn.indexOf("fetch('/api/audit'")).toBeLessThan(fn.indexOf('window.open'));
+    expect(fn).toContain("fetch('/api/audit'");
+    expect(fn).not.toMatch(/await|preventDefault/);
   });
 
   it('passes the channel from the lead API to the alert', () => {

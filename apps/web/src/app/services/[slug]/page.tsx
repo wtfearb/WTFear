@@ -133,9 +133,9 @@ export default async function ServiceDetailPage({
           <section aria-labelledby="service-process" className="lv-in lv-sec">
             <div className="lv-head">
               <Lines id="service-process" size="md" lines={['From questions', 'to *solutions*']} />
-              <p>The same four steps every time, so you always know what comes next.</p>
+              <p>The same five steps every time, so you always know what comes next.</p>
             </div>
-            <ol className="lv-four">
+            <ol className="lv-four lv-five">
               {HOW_WE_WORK.map((s, i) => (
                 <li key={s.step} data-rise="" style={at(i)}>
                   <small>{two(i + 1)}</small>
@@ -150,7 +150,7 @@ export default async function ServiceDetailPage({
             <section className="lv-dark lv-sheet lv-proof" aria-labelledby="proof-title">
               <div className="lv-in">
                 <div className="lv-head">
-                  <Lines id="proof-title" size="md" lines={['See it', '*working*']} />
+                  <Lines id="proof-title" size="md" lines={['Already', '*built*']} />
                   <p>
                     Client work is marked as client work. Our own products are built and run by us
                     and are not client projects.
@@ -171,16 +171,27 @@ export default async function ServiceDetailPage({
                   ) : null}
                   {page.ownProducts.map((p) => (
                     <li key={p.name}>
-                      <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">
-                        <span className="lv-tag">Our product</span>
-                        <h3>{p.name}</h3>
-                        <p>{p.what}</p>
-                        <b>
-                          {p.projectPath === '/' ? 'Visit' : 'Try the live demo'}{' '}
-                          <span aria-hidden="true">↗</span>
-                          <span className="visually-hidden"> (opens in a new tab)</span>
-                        </b>
-                      </a>
+                      {p.demoUrl ? (
+                        <a href={p.demoUrl} target="_blank" rel="noopener noreferrer">
+                          <span className="lv-tag">Our product</span>
+                          <h3>{p.name}</h3>
+                          <p>{p.what}</p>
+                          <b>
+                            {p.projectPath === '/' ? 'Visit' : 'Try the live demo'}{' '}
+                            <span aria-hidden="true">↗</span>
+                            <span className="visually-hidden"> (opens in a new tab)</span>
+                          </b>
+                        </a>
+                      ) : (
+                        <Link href={p.projectPath}>
+                          <span className="lv-tag">Our product</span>
+                          <h3>{p.name}</h3>
+                          <p>{p.what}</p>
+                          <b>
+                            See it in our work <span aria-hidden="true">↗</span>
+                          </b>
+                        </Link>
+                      )}
                     </li>
                   ))}
                 </ul>

@@ -6,6 +6,7 @@ import { TelemetryTracker } from '@/components/TelemetryTracker';
 import { Motion } from '@/components/live/Motion';
 import { ConsentBanner } from '@/components/site/ConsentBanner';
 import { DiscussProvider } from '@/components/site/DiscussProvider';
+import { OPENING } from '@/lib/opening';
 import { generateRootJsonLd } from '@/lib/schema/json-ld';
 import { BING_SITE_VERIFICATION, GOOGLE_SITE_VERIFICATION, SITE_URL } from '@/lib/site-config';
 import { Analytics } from '@vercel/analytics/next';
@@ -107,7 +108,7 @@ export const metadata: Metadata = {
 /** Runs before the first paint: turns the moving styles on, and skips the opening if it was seen. */
 // Marks the page as able to move. If the rest of the script never arrives, everything shows as is.
 const ON =
-  "(function(c){c.add('lv-js');try{sessionStorage.getItem('lv-seen')&&c.add('lv-seen')}catch(e){}setTimeout(function(){c.contains('lv-ready')||c.remove('lv-js')},5000)})(document.documentElement.classList)";
+  "(function(c){c.add('lv-js');try{sessionStorage.getItem('lv-seen')&&c.add('lv-seen')}catch(e){}setTimeout(function(){c.contains('lv-on')||c.remove('lv-js')},5000)})(document.documentElement.classList)";
 
 export default function RootLayout({
   children,
@@ -128,15 +129,16 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen overflow-x-clip antialiased selection:bg-[var(--color-accent-signal)] selection:text-white">
         <DiscussProvider>
-          <div className="lv-pre" aria-hidden="true">
+          <div className="lv-pre" aria-hidden="true" suppressHydrationWarning>
             <p>
               <span>WTFearB ©2026</span>
               <span>Loading what if</span>
             </p>
-            <em>Ask.</em>
-            <b>000</b>
-            <i />
+            <em suppressHydrationWarning>Ask.</em>
+            <b suppressHydrationWarning>000</b>
+            <i suppressHydrationWarning />
           </div>
+          <script>{OPENING}</script>
           <TelemetryTracker />
           {children}
           <Motion />

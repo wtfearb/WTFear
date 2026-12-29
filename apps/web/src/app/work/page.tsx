@@ -59,7 +59,7 @@ export default function WorkPage(): React.ReactElement {
             </div>
             <p>How we get from your what if to something running.</p>
           </div>
-          <ol className="lv-four">
+          <ol className="lv-four lv-five">
             {WORK_METHOD.map((m, i) => (
               <li key={m.title} data-rise="" style={at(i)}>
                 <small>{two(i + 1)}</small>

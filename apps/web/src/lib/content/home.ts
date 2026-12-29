@@ -287,28 +287,28 @@ export const PROCESS = {
       illus: 'discover',
     },
     {
-      name: 'Plan and scope',
+      name: 'Plan',
       detail: 'What we\u2019ll build, in what order, and the price, agreed before work starts.',
       gets: 'Visible progress',
       getsDetail: 'You see it working early.',
       illus: 'scope',
     },
     {
-      name: 'Build and check',
+      name: 'Build',
       detail: 'Working pieces you can try as we go, not one big reveal at the end.',
       gets: 'Checked work',
       getsDetail: 'Tested before it reaches customers.',
       illus: 'build',
     },
     {
-      name: 'Launch and hand over',
+      name: 'Launch',
       detail: 'It goes live, your team is shown how to use it, and you get the keys.',
       gets: 'Handover notes',
       getsDetail: 'Written down, in plain words.',
       illus: 'launch',
     },
     {
-      name: 'Maintain and improve',
+      name: 'Maintain',
       detail: 'We keep it running, fix what breaks and improve what\u2019s working.',
       gets: 'Ongoing support',
       getsDetail: 'Someone to call after launch.',
@@ -385,7 +385,7 @@ export const HOME_FAQ: readonly { readonly question: string; readonly answer: st
   {
     question: 'Who owns the website or software when it\u2019s done?',
     answer:
-      'You get a documented handover. Ownership of the code, the data and the accounts is written into each project agreement before work starts.',
+      'You do. The code, the data and the accounts are yours, and the agreement says so before work starts.',
   },
   {
     question: 'What happens after launch?',

@@ -44,17 +44,37 @@ export function domainLabels(ids: readonly string[]): string[] {
   return DISCUSS_DOMAINS.filter((d) => ids.includes(d.id)).map((d) => d.label);
 }
 
-/** The prefilled WhatsApp message for "Send on WhatsApp". */
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+export type Reply =
+  | { readonly email: string; readonly phone?: undefined }
+  | { readonly phone: string; readonly email?: undefined };
+
+/**
+ * One box takes an email or a phone number. Ten digits starting with 6 to 9 are an Indian mobile;
+ * any other number needs its country code, so we never write to a stranger.
+ */
+export function readReply(typed: string): Reply | null {
+  const text = typed.trim();
+  if (EMAIL.test(text) && text.length <= 254) return { email: text.toLowerCase() };
+  if (!/^\+?[\d\s().-]+$/.test(text)) return null;
+  const digits = text.replace(/\D/g, '');
+  const mobile = /^(?:0|91|0091)?([6-9]\d{9})$/.exec(digits)?.[1];
+  if (mobile && (!text.startsWith('+') || digits.startsWith('91')))
+    return { phone: `+91${mobile}` };
+  const abroad = text.startsWith('+') ? digits : /^00(.+)$/.exec(digits)?.[1];
+  return abroad && /^[1-9]\d{7,14}$/.test(abroad) ? { phone: `+${abroad}` } : null;
+}
+
+/** The WhatsApp message. It makes sense with nothing filled in. */
 export function buildWhatsAppMessage(
   domains: readonly string[],
-  email: string,
+  reply: string,
   note: string
 ): string {
-  const lines = [
-    'Hi WTFearB, I want to discuss my what if.',
-    `About: ${domainLabels(domains).join(', ')}`,
-    `Email: ${email}`,
-  ];
+  const lines = ['Hi WTFearB, I want to discuss my what if.'];
+  if (domains.length) lines.push(`About: ${domainLabels(domains).join(', ')}`);
+  if (reply) lines.push(`Reply to: ${reply}`);
   if (note.trim()) lines.push(`In a sentence: ${note.trim()}`);
   return lines.join('\n');
 }

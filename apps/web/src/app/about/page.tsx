@@ -45,7 +45,7 @@ const COUNT_ON: readonly {
   },
   {
     title: 'A documented handover',
-    detail: 'You get the code, the documentation and clear ownership terms in writing.',
+    detail: 'The code, the data and the accounts are yours, with the documentation, in writing.',
   },
 ];
 

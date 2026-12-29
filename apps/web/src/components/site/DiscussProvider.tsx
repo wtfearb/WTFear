@@ -38,7 +38,11 @@ export function DiscussProvider({ children }: { children: React.ReactNode }): Re
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (session && dialog && !dialog.open) dialog.showModal();
+    if (!session || !dialog || dialog.open) return;
+    dialog.showModal();
+    // Ready to type with a mouse and keyboard. On a phone the keyboard would hide the one-tap ways.
+    if (matchMedia('(pointer: fine)').matches)
+      dialog.querySelector<HTMLElement>('[data-first]')?.focus();
   }, [session]);
 
   function close(): void {
@@ -60,13 +64,8 @@ export function DiscussProvider({ children }: { children: React.ReactNode }): Re
         }}
       >
         {session ? (
-          <div className="discuss-inner relative">
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close"
-              className="close absolute right-3 top-3 text-[1.5rem] leading-none"
-            >
+          <div className="discuss-inner">
+            <button type="button" onClick={close} aria-label="Close" className="close">
               <span aria-hidden="true">&times;</span>
             </button>
             <DiscussForm

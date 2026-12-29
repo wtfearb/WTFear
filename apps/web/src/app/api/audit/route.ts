@@ -1,4 +1,4 @@
-import { DISCUSS_DOMAINS, domainLabels } from '@/lib/content/discuss';
+import { DISCUSS_DOMAINS, domainLabels, readReply } from '@/lib/content/discuss';
 import { recordActivityEvent, saveAuditLead, upsertVisitorSession } from '@/lib/db';
 import { sendAuditEmails } from '@/lib/email/mailer';
 import {
@@ -155,17 +155,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const trimmedName = rawName?.trim() || undefined;
 
     // 4. Strict Validation Invariants & Length Caps
+    // The popup takes either an email or a phone number. An email wins when both arrive.
     const emailNormalized = rawEmail.trim().toLowerCase();
-    if (
-      !emailNormalized ||
-      emailNormalized.length > 254 ||
-      !RFC_EMAIL_REGEX.test(emailNormalized)
-    ) {
+    const phone =
+      !emailNormalized && typeof body.phone === 'string' && body.phone.length <= 40
+        ? readReply(body.phone)?.phone
+        : undefined;
+    const contact = phone ?? emailNormalized;
+    if (!phone && (emailNormalized.length > 254 || !RFC_EMAIL_REGEX.test(emailNormalized))) {
       return NextResponse.json(
         {
           ok: false,
           error: 'INVALID_EMAIL',
-          message: 'A valid email address (max 254 chars) is required.',
+          message: 'A valid email address (max 254 chars) or phone number is required.',
         },
         { status: 400 }
       );
@@ -289,7 +291,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const { durable } = await saveAuditLead({
       id: leadId,
       sessionId: resolvedSession.id,
-      workEmail: emailNormalized,
+      // A phone lead keeps its number in the same column, so no database change is needed.
+      workEmail: contact,
       companyDomain: resolvedDomain,
       targetTimeline: rawTimeline,
       bottleneckDescription: trimmedBottleneck,
@@ -307,10 +310,11 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       sessionId: resolvedSession.id,
       eventType: 'audit_submit',
       path: rawSourcePage,
-      targetLabel: `Audit Booked: ${rawFocusArea} (${trimmedName || emailNormalized})`,
+      targetLabel: `Audit Booked: ${rawFocusArea} (${trimmedName || contact})`,
       payloadJson: {
         referenceId,
-        email: emailNormalized,
+        email: emailNormalized || null,
+        phone: phone ?? null,
         name: trimmedName || null,
         focusArea: rawFocusArea,
         sourcePage: rawSourcePage,
@@ -322,7 +326,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     // 9. Dual Transactional Email Routing (Resend -> SMTP fallback)
     const emailDispatch = await sendAuditEmails({
       referenceId,
-      email: emailNormalized,
+      email: emailNormalized || undefined,
+      phone,
       name: trimmedName,
       organization: resolvedDomain,
       focusArea: rawFocusArea,
@@ -352,7 +357,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const bookingUrl = bookingUrlFor({
-      email: emailNormalized,
+      email: emailNormalized || undefined,
       name: trimmedName,
     });
 
@@ -365,7 +370,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         visitorEmailSent: emailDispatch.visitorEmailSent,
         emailDispatched: emailDispatch.emailDispatched,
         bookingUrl,
-        message: `Thanks. We will reply to you at ${emailNormalized}.`,
+        message: `Thanks. We will reply to you at ${contact}.`,
         traceId,
       },
       {

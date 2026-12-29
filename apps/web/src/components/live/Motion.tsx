@@ -1,6 +1,5 @@
 'use client';
 
-import { PRELOAD_WORDS } from '@/lib/content/live';
 import { usePathname } from 'next/navigation';
 import type React from 'react';
 import { useEffect } from 'react';
@@ -9,41 +8,46 @@ const clamp = (n: number, a = 0, b = 1) => Math.min(b, Math.max(a, n));
 const all = <T extends HTMLElement>(s: string, r: ParentNode = document) =>
   Array.from(r.querySelectorAll<T>(s));
 
-/** The opening: a count to 100, then the dark sheet leaves in steps. Once per visit. */
-function opening(quiet: boolean): void {
-  const root = document.documentElement;
-  const sheet = document.querySelector<HTMLElement>('.lv-pre');
-  const done = () => {
-    root.classList.add('lv-ready');
-    try {
-      sessionStorage.setItem('lv-seen', '1');
-    } catch {
-      /* private window: it simply plays again */
-    }
+/**
+ * Project animations. The page starts with a still picture; the moving one is fetched when it is
+ * about to be seen, after everything else has loaded, and never for visitors who save data.
+ */
+function loops(quiet: boolean): () => void {
+  const saver = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+  const pics = all<HTMLImageElement>('img[data-loop]');
+  if (quiet || saver || !pics.length) return () => {};
+  const phone = matchMedia('(max-width: 760px)').matches;
+  let off = false;
+  const eye = new IntersectionObserver(
+    (es) => {
+      for (const e of es) {
+        if (!e.isIntersecting) continue;
+        const el = e.target as HTMLImageElement;
+        eye.unobserve(el);
+        const next = new Image();
+        next.src = (phone ? el.dataset.loopPhone : el.dataset.loop) ?? '';
+        next
+          .decode()
+          .then(() => {
+            if (off) return;
+            el.removeAttribute('srcset');
+            el.src = next.src;
+          })
+          .catch(() => {});
+      }
+    },
+    { rootMargin: '300px 0px' }
+  );
+  const start = () => {
+    for (const el of pics) eye.observe(el);
   };
-  if (!sheet || quiet || root.classList.contains('lv-seen')) {
-    if (sheet) sheet.hidden = true;
-    done();
-    return;
-  }
-  const num = sheet.querySelector('b');
-  const word = sheet.querySelector('em');
-  const bar = sheet.querySelector<HTMLElement>('i');
-  const t0 = performance.now();
-  const step = (t: number) => {
-    const p = clamp((t - t0) / 1100);
-    const e = 1 - (1 - p) ** 3;
-    if (num) num.textContent = String(Math.round(e * 100)).padStart(3, '0');
-    if (word) word.textContent = PRELOAD_WORDS[Math.min(3, Math.floor(p * 4))] ?? '';
-    if (bar) bar.style.transform = `scaleX(${e})`;
-    if (p < 1) return requestAnimationFrame(step);
-    sheet.dataset.out = '';
-    done();
-    setTimeout(() => {
-      sheet.hidden = true;
-    }, 1000);
+  if (document.readyState === 'complete') start();
+  else addEventListener('load', start, { once: true });
+  return () => {
+    off = true;
+    removeEventListener('load', start);
+    eye.disconnect();
   };
-  requestAnimationFrame(step);
 }
 
 /** Wheel scrolling with a little weight, for a mouse only. Keys, touch and dialogs are untouched. */
@@ -252,7 +256,7 @@ export function Motion(): React.ReactElement {
   const path = usePathname();
 
   useEffect(() => {
-    opening(matchMedia('(prefers-reduced-motion: reduce)').matches);
+    document.documentElement.classList.add('lv-on');
   }, []);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: every page brings new elements
@@ -274,7 +278,7 @@ export function Motion(): React.ReactElement {
     const head = document.querySelector('.nav-float');
     head?.removeAttribute('data-hide');
     const mouse = !quiet && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const ends = [follow(quiet), ...(mouse ? [weight(), cursor()] : [])];
+    const ends = [follow(quiet), loops(quiet), ...(mouse ? [weight(), cursor()] : [])];
     return () => {
       eye.disconnect();
       for (const end of ends) end();

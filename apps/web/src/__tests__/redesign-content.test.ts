@@ -41,7 +41,7 @@ describe('Discuss your what if popup', () => {
       ' Keep my app running '
     );
     expect(text).toContain('About: AI agents and chatbots, Technical support and maintenance');
-    expect(text).toContain('Email: me@example.com');
+    expect(text).toContain('Reply to: me@example.com');
     expect(text).toContain('In a sentence: Keep my app running');
   });
 

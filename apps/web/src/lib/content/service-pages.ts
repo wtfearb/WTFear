@@ -9,6 +9,7 @@
  */
 
 import { SUPPORT_EMAIL } from '@/lib/site-config';
+import { demoLink } from './demos';
 import type { DiscussDomainId } from './discuss';
 
 export interface ServiceFaq {
@@ -19,7 +20,8 @@ export interface ServiceFaq {
 export interface OwnProductExample {
   readonly name: string;
   readonly what: string;
-  readonly demoUrl: string;
+  /** Left out while the demo is off the site (lib/content/demos.ts). */
+  readonly demoUrl?: string;
   readonly projectPath: string;
 }
 
@@ -57,24 +59,27 @@ export interface ServicePage {
 /** How every project runs. Taken from the delivery cadence already stated on the site. */
 export const HOW_WE_WORK: readonly { readonly step: string; readonly detail: string }[] = [
   {
-    step: 'Understand',
+    step: 'Discover',
     detail:
-      'A 30-minute call about your what if: the problem, the people it affects and what has to be true for it to work.',
+      'A free 30-minute call about your what if: the problem, the people it affects and what has to be true for it to work.',
   },
   {
-    step: 'Design',
+    step: 'Plan',
     detail:
-      'We map the flow and the system, then agree the milestones and how each one will be accepted before any build starts.',
+      'We map how it should work, then agree the scope, the price and how each part will be accepted. Nothing is built before that.',
   },
   {
     step: 'Build',
-    detail:
-      'You get access to the repository from the start, working demos as each part comes together, and automated checks on the code.',
+    detail: 'A live link every week, so you can open the work, try it and tell us what to change.',
   },
   {
-    step: 'Launch and maintain',
+    step: 'Launch',
     detail:
-      'We deploy, hand over the code with documentation and run notes, and stay on for technical support and improvements.',
+      'It goes live, your team learns it, and you get the code, the documents and the accounts.',
+  },
+  {
+    step: 'Maintain',
+    detail: 'We stay on to keep it running, fix what breaks and improve what works.',
   },
 ];
 
@@ -93,7 +98,7 @@ const TIMELINE_FAQ: ServiceFaq = {
 const OWNERSHIP_FAQ: ServiceFaq = {
   question: 'Who owns the code?',
   answer:
-    'Every WTFearB project is set up for a clean handover: you get the source code, the architecture documentation and the run notes. The ownership terms are written into each project agreement.',
+    'You do. The code, the data and the accounts are yours, and the agreement says so before work starts. You also get the documentation and notes on how to run it.',
 };
 
 const START_FAQ: ServiceFaq = {
@@ -104,7 +109,7 @@ const START_FAQ: ServiceFaq = {
 
 export const SERVICE_PAGES: readonly ServicePage[] = [
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'ai-agents',
     name: 'AI agent development',
     title: 'AI Agent and Chatbot Development in India',
@@ -131,14 +136,14 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         name: 'CastorChat',
         what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
-        demoUrl: 'https://castor-chat.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://castor-chat.vercel.app/'),
+        projectPath: '/work#castor-chat',
       },
       {
         name: 'VegaDocs',
         what: 'Answers questions from legal and compliance documents and cites the source page.',
-        demoUrl: 'https://vegadocs.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://vegadocs.vercel.app/'),
+        projectPath: '/work#vega-docs',
       },
     ],
     faq: [
@@ -164,7 +169,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     slug: 'ai-automation',
     name: 'AI automation',
     title: 'AI Automation Services in Hyderabad',
@@ -191,14 +196,14 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         name: 'CastorChat',
         what: 'Takes in WhatsApp messages, drafts replies and keeps the customer record in step.',
-        demoUrl: 'https://castor-chat.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://castor-chat.vercel.app/'),
+        projectPath: '/work#castor-chat',
       },
       {
         name: 'NexusAudit',
         what: 'Checks public websites for security headers, speed and SEO gaps and writes up the fixes.',
-        demoUrl: 'https://nexusaudit.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://nexusaudit.vercel.app/'),
+        projectPath: '/work#nexus-audit',
       },
     ],
     faq: [
@@ -229,7 +234,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     slug: 'whatsapp-automation',
     name: 'WhatsApp automation',
     title: 'WhatsApp Automation for Business in Hyderabad',
@@ -262,8 +267,8 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         name: 'CastorChat',
         what: 'A WhatsApp customer support desk that drafts first replies and lets a person take over.',
-        demoUrl: 'https://castor-chat.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://castor-chat.vercel.app/'),
+        projectPath: '/work#castor-chat',
       },
     ],
     faq: [
@@ -297,7 +302,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-28',
+    updated: '2026-12-29',
     slug: 'mvp-development',
     name: 'MVP and SaaS development',
     title: 'MVP and SaaS Development Company in Hyderabad',
@@ -325,14 +330,14 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         name: 'PolarisERP',
         what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
-        demoUrl: 'https://polaris-erp-wheat.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://polaris-erp-wheat.vercel.app/'),
+        projectPath: '/work#polaris-erp',
       },
       {
         name: 'AltairCommerce',
         what: 'A multi-vendor marketplace with catalog filters, checkout and vendor commission splits.',
-        demoUrl: 'https://altair-commerce.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://altair-commerce.vercel.app/'),
+        projectPath: '/work#altair-commerce',
       },
     ],
     faq: [
@@ -353,7 +358,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'website-development',
     name: 'Website and web app development',
     title: 'Website Development Company in Hyderabad',
@@ -412,7 +417,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'management-systems',
     name: 'Management systems and CRMs',
     title: 'Custom CRM and Management Software Development',
@@ -440,14 +445,14 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       {
         name: 'PolarisERP',
         what: 'An ERP and CRM for finance and operations teams, with invoice matching and cash-flow views.',
-        demoUrl: 'https://polaris-erp-wheat.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://polaris-erp-wheat.vercel.app/'),
+        projectPath: '/work#polaris-erp',
       },
       {
         name: 'AntaresERP',
         what: 'Point of sale and stock across several warehouses, including offline checkout.',
-        demoUrl: 'https://antares-erp.vercel.app/',
-        projectPath: '/work',
+        demoUrl: demoLink('https://antares-erp.vercel.app/'),
+        projectPath: '/work#antares-erp',
       },
     ],
     faq: [
@@ -468,7 +473,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'seo-and-ai-visibility',
     name: 'Search and AI visibility',
     title: 'SEO Services in Hyderabad and AI Search Visibility',
@@ -518,7 +523,7 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'technical-support-and-maintenance',
     name: 'Technical support and maintenance',
     title: 'Website Maintenance and Technical Support',
@@ -551,14 +556,14 @@ export const SERVICE_PAGES: readonly ServicePage[] = [
       },
       {
         question: 'How do I ask for help?',
-        answer: `Write to ${SUPPORT_EMAIL}, or use \u201cDiscuss your what if\u201d and choose technical support and maintenance. Tell us what is going wrong and since when.`,
+        answer: `Write to ${SUPPORT_EMAIL}, or press \u201cDiscuss your what if\u201d on this page and leave your number. Tell us what is going wrong and since when.`,
       },
       COST_FAQ,
       START_FAQ,
     ],
   },
   {
-    updated: '2026-12-23',
+    updated: '2026-12-29',
     slug: 'white-label-development',
     name: 'White-label development for agencies',
     title: 'White-Label Web Development Agency in India',

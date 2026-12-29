@@ -22,7 +22,7 @@ import type React from 'react';
 export const metadata: Metadata = pageMetadata({
   title: 'Contact: discuss your what if',
   description:
-    'Tell WTFearB what your what if is about and send it on WhatsApp or by email, or book a 30-minute call. Hyderabad, India.',
+    'Leave your WhatsApp number or email and WTFearB will write to you, or message, call or book a 30-minute call. Hyderabad, India.',
   path: '/contact',
   ogSlug: 'contact',
 });
@@ -53,13 +53,16 @@ export default function ContactPage(): React.ReactElement {
     <>
       <Header />
       <main id="main-content">
-        <PageHead label="(Contact) — Hyderabad, India" lines={['Say it in', 'one *line*']}>
+        <PageHead
+          label="(Contact) — Hyderabad, India"
+          lines={['Leave a number,', 'we’ll *reply*']}
+        >
           <p>
             No brief needed. Tell us what is slowing your business down and we will ask the right
             questions.
           </p>
           <a className="lv-btn lv-btn-ink" href="#start">
-            Start writing <span aria-hidden="true">↓</span>
+            Leave your number <span aria-hidden="true">↓</span>
           </a>
         </PageHead>
 
@@ -71,7 +74,7 @@ export default function ContactPage(): React.ReactElement {
                 What is the <em>what if</em> your business keeps putting off?
               </li>
               <li data-rise="" style={at(4)}>
-                Pick a topic and add a line. A person reads it, not a bot.
+                Leave your number or email. A person reads it, not a bot.
               </li>
             </ul>
             <ol className="lv-steps">

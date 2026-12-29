@@ -1,4 +1,5 @@
 import { Lines } from '@/components/live/Lines';
+import { DiscussLink } from '@/components/site/DiscussLink';
 import { BRAND_FULL_NAME, BRAND_LOCATION, BRAND_NAME, BRAND_TAGLINE } from '@/lib/brand';
 import { TRACKS } from '@/lib/content/home';
 import {
@@ -122,9 +123,7 @@ export function Footer(): React.ReactElement {
         <a href={`tel:${WHATSAPP_NUMBER_E164}`} aria-label="Call us">
           <PhoneIcon />
         </a>
-        <a href="#start">
-          Discuss your what if <span aria-hidden="true">↗</span>
-        </a>
+        <DiscussLink source="dock" />
       </aside>
     </>
   );

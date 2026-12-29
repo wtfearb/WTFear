@@ -9,8 +9,8 @@ import { useEffect, useState } from 'react';
 import { lookStyle } from './Loop';
 
 const SETS = [
-  { name: 'In design', items: SHOWCASE.filter((c) => c.stage === 'design') },
   { name: 'Running', items: SHOWCASE.filter((c) => c.stage === 'running') },
+  { name: 'In design', items: SHOWCASE.filter((c) => c.stage === 'design') },
 ] as const;
 
 /** Phone hero: a small hand of work cards. Tap the front one to bring up the next. */

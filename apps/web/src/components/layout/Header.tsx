@@ -1,5 +1,6 @@
 'use client';
 
+import { DiscussLink } from '@/components/site/DiscussLink';
 import { STUDIO_EMAIL, WHATSAPP_NUMBER_DISPLAY, WHATSAPP_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -46,9 +47,9 @@ function Clock(): React.ReactElement {
 }
 
 /**
- * The bar slides away on the way down and back on the way up. Its action goes to the closing
- * section (#start), which every page ends with. On phones the links open in a full-screen native
- * <dialog> that grows out of its button: it traps focus and closes on Escape.
+ * The bar slides away on the way down and back on the way up. Its action opens the popup on the
+ * same page. On phones the links open in a full-screen native <dialog> that grows out of its
+ * button: it traps focus and closes on Escape.
  */
 export function Header(): React.ReactElement {
   const pathname = usePathname() || '/';
@@ -82,9 +83,7 @@ export function Header(): React.ReactElement {
           </nav>
           <div className="nav-end">
             <Clock />
-            <a href="#start" className="lv-btn lv-btn-ink">
-              Discuss your what if <span aria-hidden="true">↗</span>
-            </a>
+            <DiscussLink source="header" className="lv-btn lv-btn-ink" />
           </div>
           <button
             type="button"
@@ -131,9 +130,7 @@ export function Header(): React.ReactElement {
           <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
             {WHATSAPP_NUMBER_DISPLAY}
           </a>
-          <a href="#start" className="lv-btn lv-btn-hot" onClick={close}>
-            Discuss your what if <span aria-hidden="true">↗</span>
-          </a>
+          <DiscussLink source="menu" className="lv-btn lv-btn-hot" onOpen={close} />
         </div>
       </dialog>
     </>

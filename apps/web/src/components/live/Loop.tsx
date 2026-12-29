@@ -1,4 +1,5 @@
-import { LOOKS, type LookId, loopOf, stillOf } from '@/lib/content/looks';
+import { LOOKS, type LookId, loopOf, phoneLoopOf, stillOf } from '@/lib/content/looks';
+import Image from 'next/image';
 import type React from 'react';
 
 /** The project's colours, handed to everything inside it. */
@@ -14,19 +15,19 @@ export function lookStyle(id: LookId | undefined): React.CSSProperties | undefin
   } as React.CSSProperties;
 }
 
-/** A project's moving picture. Visitors who ask for less motion get the still. */
+/** A project's moving picture. It starts as a still; Motion.tsx swaps in the animation. */
 export function Loop({ id, now }: { id: LookId; now?: boolean }): React.ReactElement {
   return (
-    <picture className="lv-loop-pic">
-      <source media="(prefers-reduced-motion: reduce)" srcSet={stillOf(id)} />
-      <img
-        src={loopOf(id)}
-        alt={LOOKS[id].alt}
-        width={960}
-        height={572}
-        loading={now ? 'eager' : 'lazy'}
-        decoding="async"
-      />
-    </picture>
+    <Image
+      className="lv-loop-pic"
+      src={stillOf(id)}
+      alt={LOOKS[id].alt}
+      width={960}
+      height={572}
+      sizes="(max-width: 900px) 94vw, 960px"
+      loading={now ? 'eager' : 'lazy'}
+      data-loop={loopOf(id)}
+      data-loop-phone={phoneLoopOf(id)}
+    />
   );
 }
