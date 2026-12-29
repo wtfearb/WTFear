@@ -1658,10 +1658,6 @@ h2.lv-md.lv-lines {
   object-fit: cover;
   transition: scale 0.9s var(--expo);
 }
-.lv-shelf-pic > i {
-  color: var(--hot);
-  font: italic 400 clamp(2.4rem, 4vw, 4rem) / 1 var(--serif);
-}
 .lv-shelf :is(h3, a > small, dl) {
   margin-inline: 14px;
 }

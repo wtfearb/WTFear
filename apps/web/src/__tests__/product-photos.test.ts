@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import * as live from '@/lib/content/live';
-import { LOOKS, cardPic, stillOf } from '@/lib/content/looks';
+import { LOOKS } from '@/lib/content/looks';
 import { PHOTOS } from '@/lib/content/photos';
 import { WORK_PROJECTS } from '@/lib/content/work';
 import { describe, expect, it } from 'vitest';
@@ -12,7 +12,7 @@ const read = (p: string) => readFileSync(join(process.cwd(), 'src', p), 'utf8');
 describe('product photos (falcon, 2026-12-29)', () => {
   it('belong to real projects, exist and stay light', () => {
     const slugs = WORK_PROJECTS.map((p) => p.slug);
-    expect(Object.keys(PHOTOS).length).toBeGreaterThanOrEqual(12);
+    expect(Object.keys(PHOTOS).sort()).toEqual([...slugs].sort());
     for (const [slug, p] of Object.entries(PHOTOS)) {
       if (!p) throw new Error(slug);
       expect(slugs).toContain(slug);
@@ -22,11 +22,12 @@ describe('product photos (falcon, 2026-12-29)', () => {
     }
   });
   it('are used on the cards, the shelf, the list and the stories', () => {
-    for (const p of live.LIBRARY.filter((x) => x.image)) expect(p.image).toContain('/work/photos/');
+    for (const p of live.LIBRARY) expect(p.image, p.name).toContain('/work/photos/');
     for (const [, , img] of live.ALSO_BUILT) expect(img).toContain('/work/photos/');
-    for (const l of ['crm', 'orders', 'funnel', 'leads'] as const)
-      expect(cardPic(l)).toBe(LOOKS[l].photo);
-    expect(cardPic('comments')).toBe(stillOf('comments'));
+    for (const [l, look] of Object.entries(LOOKS))
+      expect(look.photo, l).toMatch(/^\/work\/photos\//);
+    expect(read('components/live/Deck.tsx')).toContain('LOOKS[c.look].photo');
+    expect(read('app/page.tsx')).toContain('LOOKS[front.look].photo');
     expect(read('components/site/WorkRow.tsx')).toContain('PHOTOS[project.slug]');
     expect(read('app/work/[slug]/page.tsx')).toContain('PHOTOS[project.slug]');
   });

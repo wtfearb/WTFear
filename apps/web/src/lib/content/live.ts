@@ -425,7 +425,7 @@ export const LIBRARY: readonly {
   readonly what: string;
   readonly tag: string;
   readonly facts: readonly (readonly [string, string])[];
-  readonly image?: string;
+  readonly image: string;
 }[] = [
   {
     name: 'SiriusIQ',
@@ -524,6 +524,7 @@ export const LIBRARY: readonly {
       ['Speaks', 'Back'],
       ['For', 'Phones'],
     ],
+    image: `${PHOTO}/nexus-voice.webp`,
   },
   {
     name: 'NexusPersona',
@@ -534,6 +535,7 @@ export const LIBRARY: readonly {
       ['Tests', 'Ideas'],
       ['For', 'Teams'],
     ],
+    image: `${PHOTO}/nexus-persona.webp`,
   },
 ];
 

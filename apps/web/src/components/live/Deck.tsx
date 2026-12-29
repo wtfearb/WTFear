@@ -1,7 +1,7 @@
 'use client';
 
 import { SHOWCASE } from '@/lib/content/live';
-import { cardPic } from '@/lib/content/looks';
+import { LOOKS } from '@/lib/content/looks';
 import Image from 'next/image';
 import Link from 'next/link';
 import type React from 'react';
@@ -62,7 +62,7 @@ export function Deck(): React.ReactElement {
               <span>{c.tag}</span>
             </span>
             <span className="lv-hand-shot">
-              <Image src={cardPic(c.look)} alt="" fill sizes="360px" />
+              <Image src={LOOKS[c.look].photo} alt="" fill sizes="360px" />
             </span>
             <span className="lv-hand-name">{c.name}</span>
           </button>

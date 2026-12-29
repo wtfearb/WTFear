@@ -15,8 +15,8 @@ export interface Look {
   /** Card background. */
   readonly soft: string;
   readonly alt: string;
-  /** Its product photo, for the small cards. Instaauto still needs one. */
-  readonly photo?: string;
+  /** Its product photo, for the small cards. */
+  readonly photo: string;
 }
 
 export const LOOKS: Readonly<Record<LookId, Look>> = {
@@ -48,6 +48,7 @@ export const LOOKS: Readonly<Record<LookId, Look>> = {
     alt: 'Questions from Instagram, WhatsApp and Messenger fall into one funnel and come out as orders. One buyer comes back again. Sample data.',
   },
   comments: {
+    photo: '/work/photos/instaauto.webp',
     deep: '#3a0420',
     main: '#c9185f',
     on: '#ffffff',
@@ -70,5 +71,3 @@ export const loopOf = (id: LookId): string => `/work/motion/${id}.webp`;
 /** The same animation at 720 px, for phones. */
 export const phoneLoopOf = (id: LookId): string => `/work/motion/${id}-phone.webp`;
 export const stillOf = (id: LookId): string => `/work/motion/${id}-still.webp`;
-/** What a small card shows: the product photo, or the still until there is one. */
-export const cardPic = (id: LookId): string => LOOKS[id].photo ?? stillOf(id);

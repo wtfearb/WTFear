@@ -1,7 +1,7 @@
 /**
  * One product photo per project (falcon, 2026-12-29). falcon generated the scenes; the screens in
  * them are ours, drawn with sample names and numbers, so every page that shows one says so.
- * Instaauto has no photo yet. Regenerate with our own screens, never with invented ones.
+ * Regenerate with our own screens, never with invented ones.
  */
 export interface ProductPhoto {
   readonly src: string;
@@ -27,6 +27,10 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
   'dm-growth-funnel': photo(
     'dm-growth-funnel',
     'Three phones on rising steps: a chat, an offer, then a list of repeat orders.'
+  ),
+  instaauto: photo(
+    'instaauto',
+    'Two phones beside a white shopping bag: a comment on a reel, then the link in the messages.'
   ),
   foodleads: photo(
     'foodleads',
@@ -63,5 +67,13 @@ export const PHOTOS: Readonly<Record<string, ProductPhoto | undefined>> = {
   'vega-docs': photo(
     'vega-docs',
     'VegaDocs on a tablet beside a stack of paper: a question answered from page 12 of a contract.'
+  ),
+  'nexus-voice': photo(
+    'nexus-voice',
+    'NexusVoice on a tablet and a phone beside a microphone: calls answered and passed on today.'
+  ),
+  'nexus-persona': photo(
+    'nexus-persona',
+    'NexusPersona on a laptop beside six wooden pegs: simulated users say yes, maybe or no.'
   ),
 };
