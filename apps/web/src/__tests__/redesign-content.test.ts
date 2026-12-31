@@ -21,10 +21,10 @@ describe('Work content rules (CLAUDE.md section 1)', () => {
     expect(lastClient).toBeLessThan(firstOwn);
   });
 
-  it('keeps the INSTAAUTO client anonymous and links nowhere public', () => {
+  it('keeps the INSTAAUTO client anonymous: only our own product site is linked', () => {
     const insta = STORY_PROJECTS.find((p) => p.slug === 'instaauto');
     expect(insta).toBeDefined();
-    expect(insta?.links.live).toBeUndefined();
+    expect(insta?.links.live).toBe('https://instaauto.wtfearb.com');
     expect(insta?.links.repo).toBeUndefined();
   });
 });

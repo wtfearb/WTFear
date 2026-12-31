@@ -252,7 +252,7 @@ const INSTAAUTO: WorkProject = {
     'Cashfree',
     'Vercel',
   ],
-  links: {},
+  links: { live: 'https://instaauto.wtfearb.com' },
   services: ['AI automation', 'Custom SaaS', 'Digital visibility'],
   images: [],
   placeholders: ['[to confirm: comments handled, DMs sent and sales made since launch]'],
